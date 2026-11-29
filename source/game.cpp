@@ -14,6 +14,7 @@
 	limitations under the License.
 */
 
+#include "action.h"
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
@@ -38,6 +39,8 @@ BSDATAC(creature, 1024)
 BSDATAC(enchanti, 512)
 BSDATAC(itemlay, 8192)
 BSDATAC(sitei, 2048)
+
+collectionv<actioni> actions;
 
 gamei game;
 static wearn last_wear;
@@ -441,6 +444,62 @@ static void play_minute() {
 		pass_time();
 		check_road_encounter();
 	}
+}
+
+static void choose_target_creatures(int range, fncondition proc) {
+	pushvalue push(player);
+	pushvalue push_opponent(opponent);
+	opponent = player;
+	for(auto p : parcipants) {
+		if(p == opponent)
+			continue;
+		if(area_range(opponent->index, p->index) > range)
+			continue;
+		player = p;
+		if(proc && !proc())
+			continue;
+		targets.add(p);
+	}
+}
+
+static void choose_target_features(short unsigned center, fncondition proc) {
+	for(auto d : all_around) {
+		auto i1 = to(center, d);
+		if(i1 == 0xFFFF)
+			continue;
+		if(!area->features[i1])
+			continue;
+		if(proc && !proc())
+			continue;
+		targets.add(area->features + i1);
+	}
+}
+
+static void choose_action_targets(variantn target, fncondition filter) {
+	targets.clear();
+	switch(target) {
+	case Tile: break;
+	case Item: break;
+	case Monster: choose_target_creatures(1, filter); break;
+	case Feature: choose_target_features(player->index, filter); break;
+	default: break;
+	}
+}
+
+void ready_skills() {
+	actions.clear();
+	for(auto& e : bsdata<actioni>()) {
+		choose_action_targets(e.target, e.filter);
+		if(!targets)
+			continue;
+		actions.add(&e);
+	}
+}
+
+bool actioni::apply(bool run) const {
+	if(run) {
+	}
+	return true;
 }
 
 static void play_game() {

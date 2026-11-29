@@ -61,7 +61,7 @@ void open_manual(abilityn page) {
 		sb.addn(ability_info[page]);
 		sb.add("\n\n");
 	}
-	for(auto i = (abilityfnn)0; i <= LastAbilityFormula; i = (abilityfnn)(i + 1)) {
+	for(auto i = (formulan)0; i <= LastAbilityFormula; i = (formulan)(i + 1)) {
 		auto& e = ability_formula[i];
 		if(e.ability == page) {
 			sb.addn("* \t");

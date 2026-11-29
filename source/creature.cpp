@@ -67,6 +67,7 @@ abilityfni ability_formula[LastAbilityFormula + 1] = {
 	{Strenght, 1, 3}, // AdditionalHitPoints
 	{Wits, 1, 2}, // BaseManaPoints
 	{Level}, // AdditionalManaPoints
+	{Wits}, // ChanceGatherInformation
 	{Dodge, 1, 2}, // ChanceDodgeTraps
 	{Dodge}, // ChanceDodgeVisibleTraps
 	{Dodge, 1, 3}, // ChanceDodgeBlow
@@ -849,9 +850,6 @@ static void check_freezing() {
 	}
 }
 
-static void ready_skills() {
-}
-
 static void select(collection& result, const spellable& known) {
 	allowed_spells.clear();
 	for(auto i = FirstSpell; i <= LastSpell; i = spelln(i + 1)) {
@@ -1011,7 +1009,6 @@ void make_move() {
 	// check_horror();
 	if(player->ishuman()) {
 		ready_skills();
-		// last_actions.sort(compare_actions);
 		auto last = player->wait_seconds;
 		while(last == player->wait_seconds)
 			choose_player_move();
@@ -1393,7 +1390,7 @@ bool creature::roll(abilityn v, int bonus) const {
 	return d100() < (get(v) + bonus);
 }
 
-bool creature::roll(abilityfnn v) const {
+bool creature::roll(formulan v) const {
 	return d100() < get(v);
 }
 

@@ -243,6 +243,9 @@
     <ClCompile Include="interface_debug.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
+    <ClCompile Include="action.cpp">
+      <Filter>Logic</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
@@ -376,6 +379,9 @@
     </ClInclude>
     <ClInclude Include="bstream.h">
       <Filter>Util</Filter>
+    </ClInclude>
+    <ClInclude Include="action.h">
+      <Filter>Logic</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -6,12 +6,13 @@ enum featuren : unsigned char;
 enum gendern : unsigned char;
 enum itemn : unsigned char;
 enum monstern : unsigned char;
+enum siten : unsigned char;
 enum spelln : unsigned char;
 enum tilen : unsigned char;
 
 enum variantn : unsigned char {
 	Variant,
-	Ability, Feat, Feature, Gender, Item, Monster, Spell, Tile,
+	Ability, Feat, Feature, Gender, Item, Monster, Site, Spell, Tile
 };
 union variant {
 	struct {
@@ -26,6 +27,7 @@ union variant {
 	constexpr variant(gendern v) : type(Gender), value(v) {}
 	constexpr variant(itemn v) : type(Item), value(v) {}
 	constexpr variant(monstern v) : type(Monster), value(v) {}
+	constexpr variant(siten v) : type(Site), value(v) {}
 	constexpr variant(spelln v) : type(Spell), value(v) {}
 	constexpr variant(tilen v) : type(Tile), value(v) {}
 	constexpr variant(variantn v) : type(Variant), value(v) {}

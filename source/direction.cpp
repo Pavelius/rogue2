@@ -17,6 +17,7 @@
 #include "direction.h"
 
 directionn all_around_straight[4] = {North, South, East, West};
+directionn all_around[8] = {North, South, East, West, NorthEast, NorthWest, SouthEast, SouthWest};
 
 directionn round(directionn d, directionn v) {
 	switch(v) {

@@ -45,9 +45,10 @@ enum abilityn : unsigned char {
 	LastAbility = Experience,
 	FirstSkill = Alchemy, LastSkill = Woodcutting,
 };
-enum abilityfnn : unsigned char {
+enum formulan : unsigned char {
 	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
+	ChanceGatherInformation,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
 	ChanceFindTraps, ChanceFindSecretDoor,
 	ChanceHitMelee, ChanceHitShooting,
@@ -76,7 +77,8 @@ enum namen : unsigned char {
 	NoName = 0xFF
 };
 enum speechn : unsigned char {
-	SayHello, SayItsMine, DontPushMePlaceOwner, DontPushMe,
+	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
+	DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
 
@@ -124,7 +126,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	sitei* getsite() const;
 	short unsigned bsi() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
-	int	get(abilityfnn v) const { auto& e = ability_formula[v]; return get(e.ability) * e.multiplier / e.divider; }
+	int	get(formulan v) const { auto& e = ability_formula[v]; return get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;
 	void act(messagen v) const;
 	void act(char separator, const char* format, ...) const;
@@ -170,7 +172,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool resist(featn resistane, featn immunity) const;
 	bool resist(featn resistane) const;
 	bool roll(abilityn v, int bonus = 0) const;
-	bool roll(abilityfnn v) const;
+	bool roll(formulan v) const;
 	void say(speechn v) const;
 	void set(abilityn v, int i) { if(v <= Drunk) abilities[v] = (char)i; }
 	void set(featn v) { featable::set(v); }
@@ -209,6 +211,7 @@ void logs(char separator, const char* format, ...);
 void make_move();
 bool player_move(directionn d);
 void player_shoot();
+void ready_skills();
 void update_creatures();
 void update_player();
 void update_player_full_hits();

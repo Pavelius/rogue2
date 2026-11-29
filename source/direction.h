@@ -23,6 +23,7 @@ enum directionn : unsigned char {
 };
 
 extern directionn all_around_straight[4];
+extern directionn all_around[8];
 
 directionn round(directionn d, directionn v);
 

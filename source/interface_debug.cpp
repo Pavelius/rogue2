@@ -96,18 +96,12 @@ static void debug_information() {
 	println("Creatures %1i of %2i", get_total_alive(), bsdata<creature>::count);
 }
 
-static point i2m(short unsigned v) {
-	return {(unsigned char)(v % mps), (unsigned char)(v / mps)};
-}
-
 static void debug_possession() {
 	update_creatures();
-	auto p1 = i2m(human->index);
 	for(auto p : creatures) {
 		if(p == human)
 			continue;
-		auto p2 = i2m(p->index);
-		if(distance(p1, p2)>=6)
+		if(area_range(human->index, p->index)>=6)
 			continue;
 		an.add((long)p, p->name());
 	}

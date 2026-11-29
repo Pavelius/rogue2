@@ -14,6 +14,7 @@
 //  See the License for the specific language governing permissions and
 //  limitations under the License.
 
+#include "action.h"
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
@@ -162,10 +163,6 @@ static void strokeup() {
 	line(caret.x, caret.y - height + 1);
 	line(caret.x - width + 1, caret.y);
 	fore = push_fore;
-}
-
-static apos i2m(short unsigned v) {
-	return {(unsigned char)(v % mps), (unsigned char)(v / mps)};
 }
 
 static abox camera_box() {
@@ -1296,16 +1293,47 @@ void show_message(const char* header, const char* subheader, const char* message
 	}
 }
 
-/*
-
-static void paint_action(const void* p, int index, unsigned key, fnevent proc) {
-	auto push_caret = caret;
-	auto result = button(key, 32);
-	text(getnm(((nameable*)p)->id));
-	caret = push_caret;
-	if(result)
-		execute(proc, index, 0, p);
+static void execute_action() {
+	((actioni*)hobject)->apply(true);
 }
+
+static void paint_element(void* data, int index, const char* name, unsigned key) {
+	auto push_caret = caret;
+	button(key, 32);
+	text(name);
+	fire(execute_action, index, 0, data);
+	caret = push_caret;
+}
+
+static int get_actions_width() {
+	auto result = 0;
+	for(auto p : actions) {
+		auto w = textw(p->name());
+		if(result < w)
+			result = w;
+	}
+	return result;
+}
+
+static void paint_actions() {
+	if(!actions)
+		return;
+	const int dy = texth() + 1;
+	pushrect push;
+	width = metrics::padding + get_actions_width() + 32;
+	height = actions.lenght() * dy;
+	set_ld_position();
+	strokeout(fillwindow, metrics::padding, 192);
+	strokeout(strokeborder, metrics::padding);
+	auto index = 0;
+	for(auto p : actions) {
+		paint_element(p, p->index(), p->name(), p->hotkey);
+		caret.y += dy;
+		index++;
+	}
+}
+
+/*
 
 static int get_maximum_width(const collectiona& source) {
 	auto result = 0;
@@ -1325,62 +1353,9 @@ static unsigned get_action_key(const void* pv, int index) {
 	return answer_key(index);
 }
 
-static void paint_collection(const collectiona& source, fnactionkey pkey, fnevent pcommand) {
-	if(!source)
-		return;
-	const int dy = texth() + 1;
-	pushrect push;
-	width = metrics::padding + get_maximum_width(source) + 32;
-	height = last_actions.getcount() * dy;
-	set_ld_position();
-	strokeout(fillwindow, metrics::padding, metrics::padding);
-	strokeout(strokeborder, metrics::padding, metrics::padding);
-	auto index = 0;
-	for(auto p : source) {
-		paint_action(p, index, pkey(p, index), pcommand);
-		caret.y += dy;
-		index++;
-	}
-}
-
 static void paint_actions() {
 	if(last_actions)
 		paint_collection(last_actions, get_action_key, execute_action);
-}
-
-static void execute_hotkey() {
-	auto pn = (hotkey*)hot.drawable;
-	if(pn->data.iskind<widget>())
-		choose_dialog(bsdata<widget>::elements[pn->data.value].proc);
-	else if(pn->data.iskind<script>())
-		bsdata<script>::elements[pn->data.value].proc(pn->data.counter);
-}
-
-static void right_border() {
-	pushrect push;
-	pushvalue push_fore(fore, colors::border);
-	caret.x += width - 1;
-	caret.y -= metrics::padding;
-	line(caret.x, caret.y + height + metrics::padding * 2);
-}
-
-static void show_block(const char* format, ...) {
-	pushvalue push_tab(tab_pixels, width - 26);
-	char temp[2048]; stringbuilder sb(temp);
-	sb.addv(format, xva_start(format));
-	textf(temp);
-}
-
-static void show_charsheet() {
-	setoffset(metrics::padding, metrics::padding);
-	pushrect push;
-	width = 150;
-	right_border();
-	show_block("%ListOfFeats%ListOfEffects\n%Reputation");
-	caret.y = push.caret.y;
-	caret.x += width + metrics::padding * 2;
-	right_border();
-	show_block("%ListOfSkills");
 }
 
 */
@@ -1495,6 +1470,7 @@ static void paint_area_noclip() {
 	paint_fow();
 	for_each_object(paint_health_bar);
 	paint_floatinfo();
+	paint_actions();
 }
 
 static void paint_area() {
