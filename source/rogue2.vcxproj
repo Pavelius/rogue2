@@ -43,7 +43,6 @@
     <ClCompile Include="bin_splash.cpp" />
     <ClCompile Include="bin_status.cpp" />
     <ClCompile Include="bin_walls.cpp" />
-    <ClCompile Include="bstream.cpp" />
     <ClCompile Include="collection.cpp" />
     <ClCompile Include="collectiona.cpp" />
     <ClCompile Include="color.cpp" />

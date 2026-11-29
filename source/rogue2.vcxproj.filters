@@ -90,9 +90,6 @@
     <ClCompile Include="answers.cpp">
       <Filter>Support</Filter>
     </ClCompile>
-    <ClCompile Include="bstream.cpp">
-      <Filter>Support</Filter>
-    </ClCompile>
     <ClCompile Include="collection.cpp">
       <Filter>Support</Filter>
     </ClCompile>
