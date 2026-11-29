@@ -104,13 +104,20 @@ static void check_monster_encounters() {
 	}
 }
 
+static bool is_area_human_hear(short unsigned v) {
+	return human->canhear(v);
+}
+
 static void check_road_encounter() {
 	if(!human)
 		return;
 	auto monster = random_road_encounter(area->type);
+	if(!monster)
+		return;
 	indecies.clear();
 	indecies.selectbox(human->index, locale_appear_range);
 	indecies.match(is_area_road, true);
+	indecies.match(is_area_human_hear, false);
 	if(!indecies)
 		return;
 	auto center = indecies.random();
