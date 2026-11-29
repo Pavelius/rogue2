@@ -15,7 +15,7 @@
 //  limitations under the License.
 
 #include "draw.h"
-#include "io_stream.h"
+#include "stream.h"
 #include "slice.h"
 
 #pragma pack(push)
@@ -73,7 +73,7 @@ void bitmap_write(const char* url, unsigned char* bits, int width, int height, i
 	if(!scanline)
 		scanline = color_scanline(bmi.width, bmi.bpp);
 	int wscn = color_scanline(bmi.width, bmi.bpp);
-	io::file file(url, StreamWrite);
+	iofile file(url, StreamWrite);
 	if(!file)
 		return;
 	file.write(&bmf, sizeof(bmf));

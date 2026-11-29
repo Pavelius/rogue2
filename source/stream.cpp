@@ -14,35 +14,35 @@
 //  See the License for the specific language governing permissions and
 //  limitations under the License.
 
-#include "io_stream.h"
+#include "stream.h"
 #include "stringbuilder.h"
 #include "slice.h"
 
-io::stream& io::stream::operator<<(const int n) {
+stream& stream::operator<<(const int n) {
 	char temp[32]; stringbuilder sb(temp);
 	sb.add("%1i", n);
 	return *this << temp;
 }
 
-io::stream&	io::stream::operator<<(const char* t) {
+stream&	stream::operator<<(const char* t) {
 	if(t && t[0])
 		write(t, zlen(t));
 	return *this;
 }
 
-unsigned char io::stream::get() {
+unsigned char stream::get() {
 	unsigned char r = 0;
 	read(&r, 1);
 	return r;
 }
 
-unsigned short io::stream::getLE16() {
+unsigned short stream::getLE16() {
 	unsigned char u2 = get();
 	unsigned char u1 = get();
 	return (u2 << 8) | u1;
 }
 
-unsigned io::stream::getLE32() {
+unsigned stream::getLE32() {
 	unsigned char u4 = get();
 	unsigned char u3 = get();
 	unsigned char u2 = get();
@@ -50,12 +50,12 @@ unsigned io::stream::getLE32() {
 	return (u4 << 24) | (u3 << 16) | (u2 << 8) | u1;
 }
 
-unsigned io::stream::get32() {
+unsigned stream::get32() {
 	unsigned v; read(&v, sizeof(v));
 	return v;
 }
 
-short unsigned io::stream::get16() {
+short unsigned stream::get16() {
 	short unsigned v; read(&v, sizeof(v));
 	return v;
 }
@@ -66,7 +66,7 @@ void* loadb(const char* url, int* size, int additional) {
 		*size = 0;
 	if(!url || url[0] == 0 || additional < 0)
 		return 0;
-	io::file file(url, StreamRead);
+	iofile file(url, StreamRead);
 	if(!file)
 		return 0;
 	int s = file.seek(0, SeekEnd);

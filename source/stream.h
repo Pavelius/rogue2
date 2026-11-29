@@ -24,7 +24,6 @@ enum iostreamf {
 };
 enum class codepage { No, W1251, UTF8, U16BE, U16LE };
 
-namespace io {
 // Abstract bi-stream interface
 struct stream {
 	stream&				operator<<(const char* t); // Post text string into stream data in correct coding.
@@ -41,7 +40,7 @@ struct stream {
 	virtual int			write(const void* result, int count) = 0;
 	template<class T> void write(const T& e) { write(&e, sizeof(e)); }
 };
-struct file : stream {
+struct iofile : stream {
 	struct find {
 		find(const char* url);
 		~find();
@@ -55,9 +54,9 @@ struct file : stream {
 		void*			handle;
 		void*			handle_ent;
 	};
-	file();
-	file(const char* url, unsigned feats = StreamRead);
-	~file();
+	constexpr iofile() : handle(0) {}
+	iofile(const char* url, unsigned flags = StreamRead) : iofile() { create(url, flags); }
+	~iofile() { close(); }
 	operator bool() const { return handle != 0; }
 	void				close();
 	bool				create(const char* url, unsigned feats);
@@ -74,7 +73,6 @@ struct file : stream {
 private:
 	void*				handle;
 };
-}
 
 unsigned szget(const char** input, codepage code = codepage::W1251);
 

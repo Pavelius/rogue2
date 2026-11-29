@@ -66,7 +66,7 @@
     <ClCompile Include="indexa.cpp" />
     <ClCompile Include="information.cpp" />
     <ClCompile Include="interface_debug.cpp" />
-    <ClCompile Include="io_stream.cpp" />
+    <ClCompile Include="stream.cpp" />
     <ClCompile Include="item.cpp" />
     <ClCompile Include="keyname.cpp" />
     <ClCompile Include="locale_ru.cpp" />
@@ -127,7 +127,7 @@
     <ClInclude Include="draw_floatinfo.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="indexa.h" />
-    <ClInclude Include="io_stream.h" />
+    <ClInclude Include="stream.h" />
     <ClInclude Include="item.h" />
     <ClInclude Include="itemlay.h" />
     <ClInclude Include="keyname.h" />

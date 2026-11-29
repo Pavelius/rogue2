@@ -14,8 +14,8 @@
 //  See the License for the specific language governing permissions and
 //  limitations under the License.
 
-#include "io_stream.h"
 #include "slice.h"
+#include "stream.h"
 #include "stringbuilder.h"
 
 namespace {
@@ -73,7 +73,7 @@ void read_locale(const char* url) {
 
 void write_locale(const char* url) {
 	locfile header = {"LOC", (unsigned)total_size()};
-	io::file file(url, StreamWrite);
+	iofile file(url, StreamWrite);
 	if(!file)
 		return;
 	file.write(&header, sizeof(header));

@@ -27,7 +27,6 @@
 #include "draw_object.h"
 #include "draw_floatinfo.h"
 #include "game.h"
-#include "io_stream.h"
 #include "indexa.h"
 #include "itemlay.h"
 #include "keyname.h"
@@ -36,6 +35,7 @@
 #include "pushvalue.h"
 #include "rand.h"
 #include "screenshoot.h"
+#include "stream.h"
 #include "timer.h"
 
 const int tsx = 64;

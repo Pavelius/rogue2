@@ -19,7 +19,7 @@
     <Filter Include="Help">
       <UniqueIdentifier>{6d0da46e-22be-4429-a7d7-9f3fb2afd850}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Logic\Interface">
+    <Filter Include="Interface">
       <UniqueIdentifier>{742509a9-9c9e-4e76-8531-a402cde6b990}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -31,22 +31,22 @@
       <Filter>Util</Filter>
     </ClCompile>
     <ClCompile Include="draw.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="draw_object.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="draw_surface.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="draw_text.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="draw_textf.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="draw_theme.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="win_draw.cpp">
       <Filter>Platform</Filter>
@@ -102,7 +102,7 @@
     <ClCompile Include="dice.cpp">
       <Filter>Support</Filter>
     </ClCompile>
-    <ClCompile Include="io_stream.cpp">
+    <ClCompile Include="stream.cpp">
       <Filter>Support</Filter>
     </ClCompile>
     <ClCompile Include="math.cpp">
@@ -127,7 +127,7 @@
       <Filter>Support</Filter>
     </ClCompile>
     <ClCompile Include="screenshoot.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="font_util.cpp">
       <Filter>Util</Filter>
@@ -142,10 +142,10 @@
       <Filter>Support</Filter>
     </ClCompile>
     <ClCompile Include="draw_floatinfo.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="draw_effect.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="enchant.cpp">
       <Filter>Logic</Filter>
@@ -157,7 +157,7 @@
       <Filter>Support</Filter>
     </ClCompile>
     <ClCompile Include="draw_move.cpp">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClCompile>
     <ClCompile Include="manual.cpp">
       <Filter>Logic</Filter>
@@ -249,10 +249,10 @@
       <Filter>Util</Filter>
     </ClInclude>
     <ClInclude Include="draw.h">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClInclude>
     <ClInclude Include="draw_object.h">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClInclude>
     <ClInclude Include="win.h">
       <Filter>Platform</Filter>
@@ -308,7 +308,7 @@
     <ClInclude Include="flagable.h">
       <Filter>Support</Filter>
     </ClInclude>
-    <ClInclude Include="io_stream.h">
+    <ClInclude Include="stream.h">
       <Filter>Support</Filter>
     </ClInclude>
     <ClInclude Include="math.h">
@@ -345,7 +345,7 @@
       <Filter>Support</Filter>
     </ClInclude>
     <ClInclude Include="screenshoot.h">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClInclude>
     <ClInclude Include="indexa.h">
       <Filter>Logic</Filter>
@@ -354,10 +354,10 @@
       <Filter>Logic</Filter>
     </ClInclude>
     <ClInclude Include="draw_floatinfo.h">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClInclude>
     <ClInclude Include="draw_effect.h">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClInclude>
     <ClInclude Include="draw_column.h">
       <Filter>Logic</Filter>
@@ -369,7 +369,7 @@
       <Filter>Logic</Filter>
     </ClInclude>
     <ClInclude Include="draw_move.h">
-      <Filter>Logic\Interface</Filter>
+      <Filter>Interface</Filter>
     </ClInclude>
     <ClInclude Include="manual.h">
       <Filter>Logic</Filter>
