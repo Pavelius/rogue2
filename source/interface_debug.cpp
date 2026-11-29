@@ -116,6 +116,7 @@ void debug_keys() {
 	case Ctrl + 'I': execute(choose_images); break;
 	case Ctrl + 'D': execute(debug_information); break;
 	case Ctrl + 'P': execute(debug_possession); break;
+	case Ctrl + 'E': execute(explore_all_area); break;
 	default: break;
 	}
 }

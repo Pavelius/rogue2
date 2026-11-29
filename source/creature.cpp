@@ -572,18 +572,15 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		return;
 	auto weapon_ability = weapon_skill(weapon);
 	auto damage = weapon.damage();
-	damage += player->get(damage_skill(weapon_ability));
+	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 3, FireResistance, FireImmunity);
+	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 3, ColdResistance, ColdImmunity);
 	damage = xrand(1, damage); // Damage roll
-	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 2, FireResistance, FireImmunity);
-	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 2, ColdResistance, ColdImmunity);
+	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;
 	// Roll how match damage make
 	auto roll_result = d100();
-	if(roll_result > attack_skill) {
-		// Attack miss
-		// player->logs("AttackMiss", damage_result, opponent->getnm(), roll_result, damage, -armor);
+	if(roll_result > attack_skill)
 		return;
-	}
 	if(damage_percent)
 		damage = damage * damage_percent / 100;
 	auto armor = opponent->get(Armor);
@@ -593,7 +590,6 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(block_damage > 0 && armor < damage) {
 		armor += xrand(0, block_damage);
 		if(armor >= damage) {
-			//player->logs("AttackBlocked", damage - armor, opponent->getnm(), roll_result, damage, -armor);
 			opponent->fixmsg(getnm(PlayerBlock), 0, GlowGreen);
 			return;
 		}
@@ -601,11 +597,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	auto damage_result = damage - armor;
 	if(damage_result > 0 && weapon.is(Cursed) && (d100() < 50)) // Cursed weapon miss half time
 		damage_result = 0;
-	if(opponent->roll(Dodge)) {
-		// player->logs("AttackHitButEnemyDodge", opponent->getnm());
+	if(opponent->roll(Dodge))
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
-	} else {
-		// player->logs("AttackHit", damage_result, opponent->getnm(), roll_result, damage, -armor);
+	else {
 		opponent->damage(damage_result);
 		poison_attack(weapon);
 		if(player->is(CorrozionHit, weapon))

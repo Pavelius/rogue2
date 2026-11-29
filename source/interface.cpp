@@ -1573,16 +1573,19 @@ static void show_skills() {
 
 static void standart_keys() {
 	switch(hkey) {
+	case 'Q': execute(player_shoot); break;
+	case 'P': execute(open_ground); break;
 	case 'D': execute(open_drop_item); break;
 	case 'I': execute(open_inventory); break;
-	case 'P': execute(open_ground); break;
 	case 'U': execute(open_backpack); break;
-	case 'S': execute(player_shoot); break;
 	case 'M': execute(show_area_map); break;
 	case 'X': execute(show_skills); break;
 	case Ctrl + 'M': execute(open_manual); break;
-	case Ctrl + 'E': execute(explore_all_area); break;
-	default: break;
+	default:
+#ifdef _DEBUG
+		debug_keys();
+#endif
+		break;
 	}
 }
 
@@ -1598,7 +1601,6 @@ void choose_player_move() {
 		paint_message(console_text);
 		direction_keys();
 		standart_keys();
-		debug_keys();
 		domodal();
 		update_message();
 		check_end_turn();
