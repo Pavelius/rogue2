@@ -1,6 +1,7 @@
 #include "action.h"
 #include "bsdata.h"
 #include "creature.h"
+#include "rand.h"
 #include "stringbuilder.h"
 #include "variant.h"
 
@@ -34,16 +35,21 @@ static void npc_see_player() {
 	opponent->say(SayHello);
 }
 
-actionn actioni::index() const {
-	return (actionn)(this - bsdata<actioni>::elements);
+static bool pick_pockets_allow(const void* object) {
+	return ((creature*)object)->money > 0;
 }
-
-const char* actioni::name() const {
-	return getnm(index());
+static void pick_pockets() {
+	opponent->say(SayPickPockets);
+	auto steal_coins = xrand(6, 36);
+	if(steal_coins > player->money)
+		steal_coins = player->money;
+	player->money -= steal_coins;
+	opponent->money += steal_coins;
 }
 
 BSDATA(actioni) = {
-	{'C', Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
+	{0, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 	{'C', Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
+	{'T', Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, chat_fail},
 };
 BSDATAF(actioni)

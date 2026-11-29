@@ -1516,7 +1516,6 @@ static void direction_keys() {
 	case KeyRight: execute(player_move_cmd, East); break;
 	case KeyPageDown: execute(player_move_cmd, SouthEast); break;
 	case KeyEnd: execute(player_move_cmd, SouthWest); break;
-	case 'T': execute(turn_player); break;
 	default: break;
 	}
 }

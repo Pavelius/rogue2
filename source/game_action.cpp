@@ -6,6 +6,7 @@
 #include "game.h"
 #include "pushvalue.h"
 #include "rand.h"
+#include "stringbuilder.h"
 
 static void choose_target_creatures(int range, fnvisible proc) {
 	for(auto p : parcipants) {
@@ -118,4 +119,12 @@ bool actioni::apply(bool run) const {
 			apply_targets(target, object, fail);
 	}
 	return true;
+}
+
+actionn actioni::index() const {
+	return (actionn)(this - bsdata<actioni>::elements);
+}
+
+const char* actioni::name() const {
+	return getnm(index());
 }

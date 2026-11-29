@@ -41,7 +41,7 @@ struct monsteri {
 	statblock	stats;
 };
 static monsteri monsters[] = {
-	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Religion, Haggling}},
+	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Religion, Haggling, Thievery}},
 	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {PoisonResistance, Mining}},
 	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Stealth}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
@@ -114,7 +114,7 @@ void apply_monster(monstern type) {
 	player->basic.abilities[Dexterity] += e.dexterity;
 	player->basic.abilities[Wits] += e.wits;
 	// Additional skills and ability from template
-	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i+1)) {
+	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i + 1)) {
 		for(auto n = 0; n < e.stats.abilities[i]; n++)
 			raise_ability(i);
 	}
@@ -133,6 +133,9 @@ void apply_monster(monstern type) {
 			if(player->basic.abilities[v])
 				player->basic.abilities[v] += e.level * 2;
 		}
+		// Staring funds
+		if(player->basic.abilities[Wits] >= 20)
+			player->money += xrand(3 * e.level, 18 * e.level);
 	} else {
 		static abilityn random_hero_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
 		player->basic.abilities[WeaponSkill] += 40;

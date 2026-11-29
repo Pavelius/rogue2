@@ -68,6 +68,7 @@ formulai formulas[LastAbilityFormula + 1] = {
 	{Wits, 1, 2}, // BaseManaPoints
 	{Level}, // AdditionalManaPoints
 	{Wits}, // ChanceGatherInformation
+	{Thievery}, // ChanceToStealMoney
 	{Dodge, 1, 2}, // ChanceDodgeTraps
 	{Dodge}, // ChanceDodgeVisibleTraps
 	{Dodge, 1, 3}, // ChanceDodgeBlow

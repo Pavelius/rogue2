@@ -49,6 +49,7 @@ enum formulan : unsigned char {
 	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
 	ChanceGatherInformation,
+	ChanceStealMoney,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
 	ChanceFindTraps, ChanceFindSecretDoor,
 	ChanceHitMelee, ChanceHitShooting,
@@ -78,6 +79,7 @@ enum namen : unsigned char {
 };
 enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
+	SayPickPockets,
 	DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
