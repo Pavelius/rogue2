@@ -43,7 +43,7 @@ const char* actioni::name() const {
 }
 
 BSDATA(actioni) = {
-	{'C', Monster, ChanceGatherInformation, npc_only, human_character, npc_see_player, 0},
-	{'C', Monster, ChanceGatherInformation, human_character, chat_allow, chat_success, chat_fail},
+	{'C', Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
+	{'C', Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
 };
 BSDATAF(actioni)

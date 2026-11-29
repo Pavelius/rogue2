@@ -75,6 +75,10 @@ bool ready_skills() {
 	for(auto& e : bsdata<actioni>()) {
 		if(!player->istrain(formulas[e.check].ability))
 			continue;
+		if(e.flags.is(HumanOnly) && !player->ishuman())
+			continue;
+		if(e.flags.is(NpcOnly) && player->ishuman())
+			continue;
 		if(e.condition && !e.condition(player))
 			continue;
 		choose_action_targets(e.target, e.filter);
