@@ -287,9 +287,6 @@
     <ClInclude Include="bsdata.h">
       <Filter>Support</Filter>
     </ClInclude>
-    <ClInclude Include="bstream.h">
-      <Filter>Support</Filter>
-    </ClInclude>
     <ClInclude Include="collection.h">
       <Filter>Support</Filter>
     </ClInclude>
@@ -376,6 +373,9 @@
     </ClInclude>
     <ClInclude Include="creaturea.h">
       <Filter>Logic</Filter>
+    </ClInclude>
+    <ClInclude Include="bstream.h">
+      <Filter>Util</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
