@@ -3,6 +3,7 @@
 #include "creature.h"
 #include "rand.h"
 #include "stringbuilder.h"
+#include "stringset.h"
 #include "variant.h"
 
 static bool chat_allow(const void* object) {
@@ -17,11 +18,19 @@ static bool npc_only(const void* object) {
 	return !((creature*)object)->ishuman();
 }
 
+static void speak(tipn v) {
+	auto pn = game_tips + v;
+	player->say(pn->names[xrand() % pn->count]);
+}
+
 static void chat_success() {
+	static tipn dwarven_smith_tips[] = {TipsArmor, TipsWeapon};
 	if(player->isunaware())
 		player->say(SayIamBusy);
 	else if(player->is(NothingToSay))
 		player->say(SayNothingToSay);
+	else if(player->type == DwarfSmith)
+		speak(maprnd(dwarven_smith_tips));
 	else
 		player->say(SayHello);
 }

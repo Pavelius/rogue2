@@ -28,6 +28,7 @@ enum visualn : unsigned char;
 
 struct creature;
 struct sitei;
+struct stringset;
 
 enum abilityn : unsigned char {
 	Level,
@@ -66,7 +67,7 @@ enum monstern : unsigned char {
 	GiantAnt, GiantAntWarrior, GiantAntQueen,
 	Rabbit, RabbitFemale, Racoon, Rat,
 	Skeleton, Zombie,
-	PriestOfGod, DwarfSmith, Trader, Druid, Elder, Beggar, BeggarFemale,
+	PriestOfGod, DwarfSmith, DwarfBartender, Trader, Druid, Elder, Beggar, BeggarFemale,
 	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirl—ute,
 	FirstRace = Human, LastRace = Elf,
@@ -83,6 +84,9 @@ enum speechn : unsigned char {
 	DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
+enum tipn : unsigned char {
+	TipsArmor, TipsBrewing, TipsWeapon
+};
 
 struct statable {
 	char abilities[Drunk + 1] = {};
@@ -95,6 +99,7 @@ struct formulai {
 	int basic = 0;
 };
 
+extern const stringset game_tips[];
 extern char levelup_skills[LastSkill + 1];
 extern const char* ability_info[];
 extern const char* creature_names[4 * 50];
@@ -176,6 +181,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool roll(abilityn v, int bonus = 0) const;
 	bool roll(formulan v) const;
 	void say(speechn v) const;
+	void say(const char* format) const;
 	void set(abilityn v, int i) { if(v <= Drunk) abilities[v] = (char)i; }
 	void set(featn v) { featable::set(v); }
 	void setindex(short unsigned i);

@@ -1405,13 +1405,16 @@ void creature::damage(int v) {
 		kill();
 }
 
-void creature::say(speechn v) const {
+void creature::say(const char* format) const {
 	if(!isvisible())
 		return;
-	auto n = speechn(v * 3 + xrand() % 3);
 	println("[%1:] \"", name());
-	print(getnm(n));
+	print(format);
 	print("\"");
+}
+
+void creature::say(speechn v) const {
+	say(getnm(speechn(v * 3 + xrand() % 3)));
 }
 
 bool creature::isowner() const {

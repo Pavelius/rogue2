@@ -181,7 +181,7 @@ BSENUM(monstern) = {
 	"Кролик", "Крольчиха", "Енот",
 	"Крыса",
 	"Скелет", "Зомби",
-	"Жрец", "Кузнец", "Торговец", "Друид", "Староста", "Нищий", "Нищая",
+	"Жрец", "Кузнец", "Бартендер", "Торговец", "Друид", "Староста", "Нищий", "Нищая",
 	"Вор", "Воровка", "Вор", "Воровка",
 	"Крестьянин", "Крестьянка", "Мальчик", "Девочка", "Девочка",
 }; BSTEST(monstern, LastMonster)
@@ -293,7 +293,6 @@ static const char* HistoryObject[] = {"кольцо", "сокровище", "дракона", "источни
 static const char* House[] = {"храм", "подземелье", "таверну", "бардель", "магазин"};
 static const char* Person[] = {"гном", "хоббит", "гоблин", "воин", "эльф", "маг", "жрец"};
 static const char* PersonOf[] = {"гнома", "хоббита", "гоблина", "воина", "эльфа", "мага", "жреца"};
-
 stringset stringset_data[] = {
 	DSTEXT(HistoryObject),
 	DSTEXT(House),
@@ -301,17 +300,18 @@ stringset stringset_data[] = {
 	DSTEXT(PersonOf),
 	{}};
 
-slice<const char*> locale_data[] = {
-	bsenum<abilityn>::names,
-	bsenum<directionn>::names,
-	bsenum<itemn>::names,
-	bsenum<magicn>::names,
-	bsenum<messagen>::names,
-	bsenum<monstern>::names,
-	creature_names,
-	bsenum<speechn>::names,
-	bsenum<wearn>::names,
-	power_names,
-	spell_power_names,
-	item_state_names,
-	{}};
+static const char* ArmorTips[] = {
+	"Чем тяжелее броня тем больше урона она поглащяет при каждом ударе, но тем сложнее в ней уклоняться от ударов.",
+};
+static const char* BrewingTips[] = {
+	"Пиво восстанавливает силы, но будь осторожен - от него можно охмелеть.",
+};
+static const char* WeaponTips[] = {
+	"Топоры обладают можным ударом. Ловкий воин может нанести больше урона, так как использует вес оружия.",
+	"Копье может протыкать врага насквозь, каким бы бронированным он бы не был, а также держать его на расстоянии нанося постоянные ранения.",
+};
+const stringset game_tips[] = {
+	DSTEXT(ArmorTips),
+	DSTEXT(BrewingTips),
+	DSTEXT(WeaponTips)
+}; BSCTEST(game_tips, game_tips, TipsWeapon +1);
