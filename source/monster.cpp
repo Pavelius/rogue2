@@ -53,6 +53,7 @@ struct statblock : featable, statable, spellable {
 	}
 };
 struct monsteri {
+	const char*	id;
 	char		level;
 	monstern	race;
 	short		strenght, dexterity, wits;
@@ -61,43 +62,47 @@ struct monsteri {
 	statblock	stats;
 };
 static monsteri monsters[] = {
-	{0, Human, 20, 20, 20, BloodyRemains, "human", {Religion, Haggling}}, // Human
-	{0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {PoisonResistance, Mining}}, // Dwarf
-	{0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Stealth}}, // Elf
-	{1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}}, // Goblin
-	{1, Goblin, 8, 32, 11, BloodyRemains, "0_f", {Female, Dagger, Dodge}}, // Goblin Female
-	{8, Bear, 50, 20, 4, Meat, "347"}, // Bear
-	{4, Boar, 30, 25, 3, Meat, "357", {Block}}, // Boar
-	{3, Wolf, 20, 30, 4, BloodyRemains, "113", {BleedingHit, WeaponSkill}}, // Wolf
-	{5, Boar, 45, 25, 3, Meat, "478", {Block, StunningHit}}, // DireBoar
-	{5, Wolf, 35, 30, 4, BloodyRemains, "91", {BleedingHit, WeaponSkill, DamageMelee}}, // DireWolf
-	{2, Dog, 20, 30, 4, BloodyRemains, "6", {WeaponSkill}}, // Dog
-	{10, StagBeetle, 30, 15, 1, Shell, "26", {StunningHit}}, // StagBeelte
-	{2, GiantFrog, 20, 25, 3, BloodyRemains, "9", {DamageMelee}}, // GiantFrog
-	{1, GiantBat, 10, 30, 3, BloodyRemains, "2"}, // GiantBat
-	{6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Armor, Armor}}, // GiantLizard
-	{4, GiantSpider, 35, 20, 1, BloodyRemains, "29", {StrongPoison}}, // GiantSpider
-	{1, GiantAnt, 10, 20, 1, Shell, "10", {WeakPoison}}, // GiantAnt
-	{2, GiantAnt, 15, 20, 1, Shell, "11", {WeakPoison}}, // GiantAntWarrior
-	{10, GiantAnt, 40, 20, 3, Shell, "12", {WeakPoison, SummonMinions}}, // GiantAntQueen
-	{1, Rabbit, 6, 20, 3, Meat, "103"}, // Rabbit
-	{1, Rabbit, 5, 22, 3, Meat, "104"}, // RabbitFemale
-	{2, Racoon, 10, 30, 3, Meat, "89"}, // Racoon
-	{1, Rat, 5, 30, 3, BloodyRemains, "3"}, // Rat
-	{1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Block, Spear}}, // Skeleton
-	{2, Zombie, 30, 10, 8, Bones, "16", {Dagger}}, // Zombie
-	{3, Human, 25, 10, 40, BloodyRemains, "307", {Staff}}, // Priest of God
-	{3, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, Metallurgy, Metallurgy}}, // Dwarf Smith
-	{3, Human, 10, 13, 14, BloodyRemains, "84", {Haggling}}, // Trader
-	{5, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy}}, // Druid
-	{4, Human, 10, 13, 14, BloodyRemains, "297", {Staff, History, Religion}}, // Elder
-	{1, Human, 15, 12, 12, BloodyRemains, "312", {}}, // Beggar, male
-	{1, Human, 13, 12, 12, BloodyRemains, "312_f", {}}, // Beggar, female
-	{1, Human, 20, 10, 15, BloodyRemains, "282", {}}, // Peasant Male
-	{1, Human, 20, 10, 15, BloodyRemains, "284", {Female}}, // Peasant Female
-	{1, Human, 10, 14, 13, BloodyRemains, "283", {}}, // Young boy
-	{1, Human, 10, 13, 11, BloodyRemains, "283_f", {Female}}, // Young girl
-	{1, Human, 10, 13, 11, BloodyRemains, "375", {Female}}, // Young girl, cute
+	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Religion, Haggling}},
+	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {PoisonResistance, Mining}},
+	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Stealth}},
+	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
+	{"GoblinFemale", 1, Goblin, 8, 32, 11, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
+	{"Bear", 8, Bear, 50, 20, 4, Meat, "347"},
+	{"Boar", 4, Boar, 30, 25, 3, Meat, "357", {Block}},
+	{"Wolf", 3, Wolf, 20, 30, 4, BloodyRemains, "113", {BleedingHit, WeaponSkill}},
+	{"Dog", 2, Dog, 20, 30, 4, BloodyRemains, "6", {WeaponSkill}},
+	{"DireBoar", 5, Boar, 45, 25, 3, Meat, "478", {Block, StunningHit}},
+	{"DireWolf", 5, Wolf, 35, 30, 4, BloodyRemains, "91", {BleedingHit, WeaponSkill, DamageMelee}},
+	{"StagBeetle", 10, StagBeetle, 30, 15, 1, Shell, "26", {StunningHit}},
+	{"GiantFrog", 2, GiantFrog, 20, 25, 3, BloodyRemains, "9", {DamageMelee}},
+	{"GiantBat", 1, GiantBat, 10, 30, 3, BloodyRemains, "2"},
+	{"GiantLizard", 6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Armor, Armor}},
+	{"GiantSpider", 4, GiantSpider, 35, 20, 1, BloodyRemains, "29", {StrongPoison}},
+	{"GiantAnt", 1, GiantAnt, 10, 20, 1, Shell, "10", {WeakPoison}},
+	{"GiantAntWarrior", 2, GiantAnt, 15, 20, 1, Shell, "11", {WeakPoison}},
+	{"GiantAntQueen", 10, GiantAnt, 40, 20, 3, Shell, "12", {WeakPoison, SummonMinions}},
+	{"Rabbit", 1, Rabbit, 6, 20, 3, Meat, "103"},
+	{"RabbitFemale", 1, Rabbit, 5, 22, 3, Meat, "104"},
+	{"Racoon", 2, Racoon, 10, 30, 3, Meat, "89"},
+	{"Rat", 1, Rat, 5, 30, 3, BloodyRemains, "3"},
+	{"Skeleton", 1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Block, Spear}},
+	{"Zombie", 2, Zombie, 30, 10, 8, Bones, "16", {Dagger}},
+	{"PriestOfGod", 3, Human, 25, 10, 40, BloodyRemains, "307", {Staff}},
+	{"DwarfSmith", 3, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, Metallurgy, Metallurgy}},
+	{"Trader", 3, Human, 10, 13, 14, BloodyRemains, "84", {Haggling}},
+	{"Druid", 5, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy}},
+	{"Elder", 4, Human, 10, 13, 14, BloodyRemains, "297", {Staff, History, Religion}},
+	{"Beggar", 1, Human, 15, 12, 12, BloodyRemains, "312", {}},
+	{"BeggarFemale", 1, Human, 13, 12, 12, BloodyRemains, "312_f", {Female}},
+	{"Theif", 1, Human, 20, 15, 15, BloodyRemains, "314", {Dagger, Dodge, Thievery}},
+	{"TheifFemale", 1, Human, 20, 15, 15, BloodyRemains, "314_f", {Female, Dagger, Dodge, Thievery}},
+	{"TheifMaster", 3, Human, 25, 30, 15, BloodyRemains, "313", {Dagger, Dodge, Thievery, Thievery, Thievery}},
+	{"TheifMasterFemale", 3, Human, 25, 30, 15, BloodyRemains, "313_f", {Female, Dagger, Dodge, Thievery, Thievery, Thievery}},
+	{"PeasantMale", 1, Human, 20, 10, 15, BloodyRemains, "282", {}},
+	{"PeasantFemale", 1, Human, 20, 10, 15, BloodyRemains, "284", {Female}},
+	{"YoungBoy", 1, Human, 10, 14, 13, BloodyRemains, "283", {}},
+	{"YoungGirl", 1, Human, 10, 13, 11, BloodyRemains, "283_f", {Female}},
+	{"YoungGirlCute", 1, Human, 10, 13, 11, BloodyRemains, "375", {Female}},
 };
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 

@@ -219,6 +219,8 @@ static void create_content(const abox& rc, siten v) {
 	case Shop:
 		place_house(rc);
 		area_set(rc.resize(1, 1), RandomFood, xrand(3, 12));
+		create_creature(center, Trader);
+		set_owner();
 		break;
 	case Barracs:
 		place_house(rc);
@@ -244,27 +246,6 @@ static void create_content(const abox& rc, siten v) {
 	default:
 		break;
 	}
-}
-
-void create_site(siten type) {
-	if(current_box_index >= locations.count)
-		return; // Overflow locations.
-	type = random(type);
-	last_site = bsdata<sitei>::add();
-	last_site->set(locations.data[current_box_index++]);
-	last_site->area_index = current_area;
-	last_site->type = type;
-	last_site->owner_id = 0xFFFF;
-	create_content(*last_site, last_site->type);
-#ifdef DEBUG_SHOW_SITE
-	explore_all_area();
-	show_area_map();
-#endif
-}
-
-void create_site(siten type, int count) {
-	for(int i = 0; i < count; i++)
-		create_site(type);
 }
 
 static void area_landscape(landscapen type) {
@@ -299,6 +280,27 @@ static void area_landscape(landscapen type) {
 	default:
 		break;
 	}
+}
+
+void create_site(siten type) {
+	if(current_box_index >= locations.count)
+		return; // Overflow locations.
+	type = random(type);
+	last_site = bsdata<sitei>::add();
+	last_site->set(locations.data[current_box_index++]);
+	last_site->area_index = current_area;
+	last_site->type = type;
+	last_site->owner_id = 0xFFFF;
+	create_content(*last_site, last_site->type);
+#ifdef DEBUG_SHOW_SITE
+	explore_all_area();
+	show_area_map();
+#endif
+}
+
+void create_site(siten type, int count) {
+	for(int i = 0; i < count; i++)
+		create_site(type);
 }
 
 void area_generate(landscapen type) {

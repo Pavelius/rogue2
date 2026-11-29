@@ -278,7 +278,7 @@ void create_creature(short unsigned index_position, monstern type) {
 		return;
 	player = bsdata<creature>::addz();
 	if(!player)
-		return;
+		return; // Creature's don't create anymore. Reaching limit. This is correct.
 	player->clear();
 	player->type = type;
 	player->render = RenderCreature;
@@ -293,7 +293,7 @@ void create_creature(short unsigned index_position, monstern type) {
 void create_monster(short unsigned index, monstern type, bool enemy) {
 	create_creature(index, type);
 	if(!player)
-		return;
+		return; // Monster don't create anymore. Reaching limit. This is correct.
 	player->set(Local);
 	if(enemy)
 		player->set(Enemy);

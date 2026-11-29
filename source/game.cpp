@@ -108,6 +108,16 @@ static bool is_area_human_hear(short unsigned v) {
 	return human->canhear(v);
 }
 
+static bool match_sight(point p1, point p2, directionn d) {
+	if(d == Center)
+		return true;
+	return lookat(p1, p2) == d;
+}
+
+static bool is_area_human_sight(short unsigned v) {
+	return match_sight(i2s(human->index), i2s(v), game.sight);
+}
+
 static void check_road_encounter() {
 	if(!human)
 		return;
@@ -118,12 +128,13 @@ static void check_road_encounter() {
 	indecies.selectbox(human->index, locale_appear_range);
 	indecies.match(is_area_road, true);
 	indecies.match(is_area_human_hear, false);
+	indecies.match(is_area_human_sight, true);
 	if(!indecies)
 		return;
 	auto center = indecies.random();
 	if(area_have_monsters(center, 2))
 		return; // If any monster present - not spawn any creatures
-	create_monster(center, PeasantMale, false);
+	create_monster(center, monster, false);
 }
 
 void check_human_turn() {

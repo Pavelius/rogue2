@@ -65,6 +65,7 @@ enum monstern : unsigned char {
 	Rabbit, RabbitFemale, Racoon, Rat,
 	Skeleton, Zombie,
 	PriestOfGod, DwarfSmith, Trader, Druid, Elder, Beggar, BeggarFemale,
+	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirl—ute,
 	FirstRace = Human, LastRace = Elf,
 	FirstNpc = PriestOfGod,
@@ -179,6 +180,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 };
 
 abilityn choose_levelup_skill(int times);
+directionn lookat(point from, point to);
 
 creature* find_creature(short unsigned i);
 
