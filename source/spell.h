@@ -15,7 +15,7 @@ enum spelln : unsigned char {
 extern const char* spell_power_names[LastSpell + 1];
 
 struct spellable {
-	unsigned spells;
+	unsigned spells = 0;
 	constexpr bool is(spelln v) const { return (spells & (1 << v)) != 0; }
 	constexpr void set(spelln v) { spells |= (1 << v); }
 	constexpr void remove(spelln v) { spells &= ~(1 << v); }

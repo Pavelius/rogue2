@@ -513,7 +513,7 @@ int main(int argc, char* argv[]) {
 	xrand_origin_seed = 1795808268;
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
-	area_generate(Village);
+	area_generate(Village, 0);
 	test_player();
 	next_scene(play_game);
 	start_scene();

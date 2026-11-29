@@ -20,8 +20,6 @@
 #include "rand.h"
 #include "slice.h"
 
-static abilityn random_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
-
 struct statblock : featable, statable, spellable {
 	itemn items[4];
 	constexpr statblock() : featable(), statable(), items{} {}
@@ -29,26 +27,13 @@ struct statblock : featable, statable, spellable {
 	constexpr statblock(T v, Ts... args) : statblock(args...) { set(v); }
 	constexpr void set(featn v) { featable::set(v); }
 	constexpr void set(spelln v) { spellable::set(v); }
+	constexpr void set(abilityn v) { abilities[v]++; }
 	constexpr void set(itemn v) {
 		for(auto& e : items) {
 			if(!e) {
 				e = v;
 				break;
 			}
-		}
-	}
-	constexpr void set(abilityn v) {
-		switch(v) {
-		case Armor: case Block: case BlockRanged:
-		case DamageMelee: case DamageRanged: case DamageThrown:
-			abilities[v]++;
-			break;
-		default:
-			if(abilities[v])
-				abilities[v] += 5;
-			else
-				abilities[v] += d6();
-			break;
 		}
 	}
 };
@@ -126,27 +111,37 @@ void apply_monster(monstern type) {
 	player->abilities[Level] += e.level;
 	if(!player->abilities[Level])
 		player->abilities[Level] = 1;
+	// Basic ability by template
 	player->basic.abilities[Strenght] += e.strenght;
 	player->basic.abilities[Dexterity] += e.dexterity;
 	player->basic.abilities[Wits] += e.wits;
-	for(auto i = 0; i < lenghtof(e.stats.abilities); i++)
-		player->basic.abilities[i] += e.stats.abilities[i];
+	// Additional skills and ability from template
+	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i+1)) {
+		for(auto n = 0; n < e.stats.abilities[i]; n++)
+			raise_ability(i);
+	}
+	// Feats by template
+	player->featable::add(e.stats);
+	// Spells by template
+	player->spells = e.stats.spells;
 	if(type >= FirstMonster && type <= LastMonster) {
-		player->basic.abilities[WeaponSkill] += imax(30, e.level * 5);
-		player->basic.abilities[BalisticSkill] += imax(30, e.level * 5);
-		player->featable::add(e.stats);
-		player->spells = e.stats.spells;
+		player->basic.abilities[WeaponSkill] += imax(30, e.level * 4);
+		player->basic.abilities[BalisticSkill] += imax(30, e.level * 4);
 		for(auto v : e.stats.items) {
 			if(v)
 				player->equip(v);
 		}
+		// Skill progress
+		for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
+			if(player->basic.abilities[v])
+				player->basic.abilities[v] += e.level * 2;
+		}
 	} else {
+		static abilityn random_hero_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
 		player->basic.abilities[WeaponSkill] += 40;
 		player->basic.abilities[BalisticSkill] += 40;
 		player->basic.abilities[Literacy] += xrand(3, 18);
-		player->featable::add(e.stats);
-		player->spells = e.stats.spells;
-		for(auto i = 0; i < 3; i++) // Additional skills
-			raise_ability(maprnd(random_skills));
+		for(auto i = 0; i < 3; i++) // Additional random skills that have any hero
+			raise_ability(maprnd(random_hero_skills));
 	}
 }

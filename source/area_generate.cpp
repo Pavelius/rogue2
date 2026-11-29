@@ -70,7 +70,7 @@ static void create_road(abox rc) {
 	area_set(rc, Rock);
 }
 
-static void create_overland_level(abox p1 = {0, 0, mps - 1, mps - 1}, int level = 0) {
+static void create_overland_level(abox p1, int level = 0) {
 	if(p1.maximum() < minimal_size * 2) {
 		locations.add(random(p1).resize(1, 1));
 		return;
@@ -96,7 +96,7 @@ static void create_overland_level(abox p1 = {0, 0, mps - 1, mps - 1}, int level 
 	}
 }
 
-static void create_city_level(const abox& rc = {0, 0, mps - 1, mps - 1}, int level = 0) {
+static void create_city_level(const abox& rc, int level) {
 	const int min_building_size = 5;
 	const int max_building_size = 8;
 	auto w = rc.w;
@@ -255,24 +255,26 @@ static void area_landscape(landscapen type) {
 		place(FootHill, 3);
 		place(FootMud, 2);
 		place(Tree, 2);
+		create_overland_level(crc, 0);
 		break;
 	case Forest:
 		place(Grass);
 		place(FootHill, 3);
 		place(Tree, 10);
+		create_overland_level(crc, 0);
 		break;
 	case DeepForest:
 		place(Grass);
 		place(FootHill, 3);
 		place(Tree, 20);
-		create_overland_level();
+		create_overland_level(crc, 0);
 		break;
 	case Village:
 		place(Grass);
 		place(FootHill, 3);
 		place(FootMud, 2);
 		place(Tree, 2);
-		create_city_level();
+		create_city_level(crc, 0);
 		locations.sort(compare_location);
 		create_site(RandomBuilding, xrand(3, 5));
 		create_site(RandomHouse, 25);
@@ -303,12 +305,13 @@ void create_site(siten type, int count) {
 		create_site(type);
 }
 
-void area_generate(landscapen type) {
+void area_generate(landscapen type, int level) {
 	area = bsdata<areai>::add();
 	if(!area)
 		return;
 	area->clear();
 	area->type = type;
+	area->level = level;
 	current_area = getbsi(area);
 	locations.clear();
 	current_box_index = 0;
