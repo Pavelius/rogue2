@@ -368,3 +368,4 @@ FodyWeavers.xsd
 /source/*_util.h
 /source/png.cpp
 /source/zip.cpp
+/source/bstream.h
