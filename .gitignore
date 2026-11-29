@@ -366,3 +366,5 @@ FodyWeavers.xsd
 /source/sprite_util.h
 /source/*_util.cpp
 /source/*_util.h
+/source/png.cpp
+/source/zip.cpp
