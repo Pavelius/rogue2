@@ -21,6 +21,7 @@ struct actioni {
 	flagable<1>	flags; // Special flags
 	fnvisible	condition, filter; // For each target make a test.
 	fnevent		success, fail; // If success or fail result.
+	formulan	penalty;
 	const char*	name() const;
 	actionn index() const;
 	bool apply(bool run) const;

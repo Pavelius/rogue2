@@ -111,8 +111,8 @@ bool actioni::apply(bool run) const {
 	if(!targets || !success)
 		return false;
 	if(run) {
-		auto chance_success = player->get(check);
 		auto object = targets.random();
+		auto chance_success = player->get(check) - get_penalty(target, object, penalty);
 		if(d100() < chance_success)
 			apply_targets(target, object, success);
 		else

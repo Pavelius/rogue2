@@ -57,7 +57,7 @@ static void pick_pockets() {
 }
 static void pick_pockets_fail() {
 	opponent->say(SayPickPockets);
-	if(chance(30)) {
+	if(chance(25)) {
 		player->say(SayCatchTheives);
 		player->set(Enemy);
 	} else

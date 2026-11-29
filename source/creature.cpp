@@ -69,12 +69,12 @@ formulai formulas[] = {
 	{Level}, // AdditionalManaPoints
 	{Wits}, // ChanceGatherInformation
 	{Thievery}, // ChanceToStealMoney
+	{Alertness, 1, 3}, // PenaltyTheivery
 	{Dodge, 1, 2}, // ChanceDodgeTraps
 	{Dodge}, // ChanceDodgeVisibleTraps
 	{Dodge, 1, 3}, // ChanceDodgeBlow
 	{Alertness}, // ChanceFindTraps
 	{Alertness, 1, 2}, // ChanceFindSecretDoor
-	{Alertness}, // ChanceToDetect Theivery
 	{WeaponSkill}, // ChanceHitMelee
 	{BalisticSkill}, // ChanceHitShooting
 	{Religion, 1, 10}, // FaithMaximum
