@@ -62,6 +62,7 @@ static monstern random(monstern v) {
 abilityfni ability_formula[LastAbilityFormula + 1] = {
 	{Strenght, 1, 20}, // AdditionalArmor
 	{Strenght, 1, 15}, // AdditionalDamageMelee
+	{Wits, 1, 8, 3}, // Hearing distance
 	{Level, 3}, // BaseHitPoints
 	{Strenght, 1, 3}, // AdditionalHitPoints
 	{Wits, 1, 2}, // BaseManaPoints
@@ -1283,7 +1284,7 @@ int creature::getlos() const {
 }
 
 bool creature::canhear(short unsigned i) const {
-	auto n = 3 + get(Wits) / 7;
+	auto n = get(HearingDistance);
 	return area_range(index, i) <= n;
 }
 

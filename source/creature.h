@@ -46,7 +46,7 @@ enum abilityn : unsigned char {
 	FirstSkill = Alchemy, LastSkill = Woodcutting,
 };
 enum abilityfnn : unsigned char {
-	AdditionalArmor, AdditionalDamageMelee,
+	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
 	ChanceFindTraps, ChanceFindSecretDoor,
@@ -88,12 +88,12 @@ struct abilityfni {
 	abilityn ability;
 	int multiplier = 1;
 	int divider = 1;
+	int basic = 0;
 };
 
 extern char levelup_skills[LastSkill + 1];
 extern const char* ability_info[];
 extern const char* creature_names[4 * 50];
-extern const char* ability_formula_names[LastAbilityFormula + 1];
 extern abilityfni ability_formula[LastAbilityFormula + 1];
 
 extern creature* human;

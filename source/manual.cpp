@@ -65,7 +65,7 @@ void open_manual(abilityn page) {
 		auto& e = ability_formula[i];
 		if(e.ability == page) {
 			sb.addn("* \t");
-			sb.add(ability_formula_names[i]);
+			sb.add(getnm(i));
 			sb.add(".");
 			add(sb, e);
 		}

@@ -120,9 +120,10 @@ const char* ability_info[] = {
 	0, 0, 0, 0, 0, 0,
 	0
 }; BSXTEST(ability_info, LastAbility)
-const char* ability_formula_names[LastAbilityFormula + 1] = {
+BSENUM(abilityfnn) = {
 	"Дополнительная броня",
 	"Дополнительный рукопашный урон",
+	"Дистанция слуха",
 	"Базовое значение очков жизни",
 	"Дополнительное количество очков жизни",
 	"Базовое значение очков манны",
@@ -138,7 +139,7 @@ const char* ability_formula_names[LastAbilityFormula + 1] = {
 	"Шанс получить благословение бога во время молитвы",
 	"Начальное значение навыка, который использует ловкость в качестве базы",
 	"Начальное значение навыка, который использует разум в качестве базы",
-};
+}; BSTEST(abilityfnn, LastAbilityFormula)
 const char* topic_names[LastTopic + 1] = {
 	"Мануал",
 	"Навыки",
