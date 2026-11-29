@@ -64,7 +64,7 @@ void* loadb(const char* url, int* size, int additional) {
 	void* p = 0;
 	if(size)
 		*size = 0;
-	if(!url || url[0] == 0)
+	if(!url || url[0] == 0 || additional < 0)
 		return 0;
 	io::file file(url, StreamRead);
 	if(!file)
@@ -73,8 +73,8 @@ void* loadb(const char* url, int* size, int additional) {
 	if(!s) // Something wrong
 		return 0;
 	file.seek(0, SeekSet);
-	p = malloc(s);
-	memset(p, 0, s);
+	p = malloc(s + additional);
+	memset(p, 0, s + additional);
 	file.read(p, s);
 	if(size)
 		*size = s;
