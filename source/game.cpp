@@ -486,6 +486,32 @@ static void choose_action_targets(variantn target, fncondition filter) {
 	}
 }
 
+static void apply_targets(variantn target, void* object, fnevent effect) {
+	if(!effect)
+		return;
+	pushvalue push_player(player), push_opponent(opponent);
+	pushvalue push_index(last_index);
+	switch(target) {
+	case Monster:
+		opponent = player;
+		player = (creature*)object;
+		effect();
+		break;
+	case Feature:
+		last_index = p2i((unsigned char*)object);
+		effect();
+		break;
+	default:
+		break;
+	}
+}
+
+static int compare_actions(const void* v1, const void* v2) {
+	auto p1 = *((actioni**)v1);
+	auto p2 = *((actioni**)v2);
+	return p1->hotkey - p2->hotkey;
+}
+
 void ready_skills() {
 	actions.clear();
 	for(auto& e : bsdata<actioni>()) {
@@ -494,10 +520,30 @@ void ready_skills() {
 			continue;
 		actions.add(&e);
 	}
+	if(player->ishuman())
+		actions.sort(compare_actions);
+}
+
+static int get_penalty(variantn target, void* object, formulan formula) {
+	if(!formula)
+		return 0;
+	switch(target) {
+	case Monster: return ((creature*)object)->get(formula);
+	default: return 0;
+	}
 }
 
 bool actioni::apply(bool run) const {
+	choose_action_targets(target, filter);
+	if(!targets || !success)
+		return false;
 	if(run) {
+		auto chance_success = player->get(check);
+		auto object = targets.random();
+		if(d100() < chance_success)
+			apply_targets(target, object, success);
+		else
+			apply_targets(target, object, fail);
 	}
 	return true;
 }

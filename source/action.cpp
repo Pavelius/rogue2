@@ -11,10 +11,14 @@ static bool chat_test() {
 static void chat_success() {
 	if(player->isunaware())
 		player->say(SayIamBusy);
+	else if(player->is(NothingToSay))
+		player->say(SayNothingToSay);
+	else
+		player->say(SayHello);
 }
 
 static void chat_fail() {
-	player->say(SayNothingToSay);
+	chat_success();
 	player->set(NothingToSay);
 }
 

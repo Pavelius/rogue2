@@ -142,6 +142,7 @@ struct areai {
 	bool isoverland() const { return level == 0; }
 };
 extern areai* area;
+extern short unsigned last_index;
 
 directionn move_lower(short unsigned start, short unsigned goal);
 directionn move_greater(short unsigned start, short unsigned goal);
