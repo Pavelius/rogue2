@@ -7,36 +7,33 @@
 #include "pushvalue.h"
 #include "rand.h"
 
-static void choose_target_creatures(int range, fncondition proc) {
-	pushvalue push(player);
-	pushvalue push_opponent(opponent);
-	opponent = player;
+static void choose_target_creatures(int range, fnvisible proc) {
 	for(auto p : parcipants) {
-		if(p == opponent)
+		if(p == player)
 			continue;
-		if(area_range(opponent->index, p->index) > range)
+		if(area_range(player->index, p->index) > range)
 			continue;
-		player = p;
-		if(proc && !proc())
+		if(proc && !proc(p))
 			continue;
 		targets.add(p);
 	}
 }
 
-static void choose_target_features(short unsigned center, fncondition proc) {
+static void choose_target_features(short unsigned center, fnvisible proc) {
 	for(auto d : all_around) {
 		auto i1 = to(center, d);
 		if(i1 == 0xFFFF)
 			continue;
 		if(!area->features[i1])
 			continue;
-		if(proc && !proc())
+		auto p = i2p(i1);
+		if(proc && !proc(p))
 			continue;
-		targets.add(area->features + i1);
+		targets.add(p);
 	}
 }
 
-static void choose_action_targets(variantn target, fncondition filter) {
+static void choose_action_targets(variantn target, fnvisible filter) {
 	targets.clear();
 	switch(target) {
 	case Tile: break;
@@ -73,9 +70,11 @@ static int compare_actions(const void* v1, const void* v2) {
 	return p1->hotkey - p2->hotkey;
 }
 
-void ready_skills() {
+bool ready_skills() {
 	actions.clear();
 	for(auto& e : bsdata<actioni>()) {
+		if(e.condition && !e.condition(player))
+			continue;
 		choose_action_targets(e.target, e.filter);
 		if(!targets)
 			continue;
@@ -83,6 +82,12 @@ void ready_skills() {
 	}
 	if(player->ishuman())
 		actions.sort(compare_actions);
+	return actions.operator bool();
+}
+
+void use_random_action() {
+	if(actions)
+		((actioni*)actions.random())->apply(true);
 }
 
 static int get_penalty(variantn target, void* object, formulan formula) {

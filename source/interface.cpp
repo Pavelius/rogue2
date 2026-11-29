@@ -1443,7 +1443,6 @@ static void paint_area_noclip() {
 	paint_fow();
 	for_each_object(paint_health_bar);
 	paint_floatinfo();
-	paint_actions();
 }
 
 static void paint_area() {
@@ -1540,6 +1539,7 @@ static void play_game_animate() {
 	paint_status();
 	link_camera();
 	paint_area();
+	paint_actions();
 	paint_message(console_text);
 }
 
@@ -1595,6 +1595,7 @@ void choose_player_move() {
 	while(ismodal()) {
 		paint_status();
 		paint_area();
+		paint_actions();
 		paint_message(console_text);
 		direction_keys();
 		standart_keys();

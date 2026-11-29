@@ -1034,7 +1034,8 @@ void make_move() {
 				player->move_index = 0xFFFF;
 			else if(!player->moveto(player->move_index))
 				player->move_index = 0xFFFF;
-		}
+		} else if(d100() < 20 && ready_skills())
+			use_random_action();
 		//if(player->isfollowmaster())
 		//	player->moveto(player->getowner()->getposition());
 		//else if(d100() < 20)

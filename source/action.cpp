@@ -4,8 +4,16 @@
 #include "stringbuilder.h"
 #include "variant.h"
 
-static bool chat_test() {
-	return player->canspeak();
+static bool chat_allow(const void* object) {
+	return ((creature*)object)->canspeak();
+}
+
+static bool human_character(const void* object) {
+	return ((creature*)object)->ishuman();
+}
+
+static bool npc_only(const void* object) {
+	return !((creature*)object)->ishuman();
 }
 
 static void chat_success() {
@@ -22,6 +30,10 @@ static void chat_fail() {
 	player->set(NothingToSay);
 }
 
+static void npc_see_player() {
+	opponent->say(SayHello);
+}
+
 actionn actioni::index() const {
 	return (actionn)(this - bsdata<actioni>::elements);
 }
@@ -31,6 +43,7 @@ const char* actioni::name() const {
 }
 
 BSDATA(actioni) = {
-	{'C', Monster, ChanceGatherInformation, chat_test, chat_success, chat_fail},
+	{'C', Monster, ChanceGatherInformation, npc_only, human_character, npc_see_player, 0},
+	{'C', Monster, ChanceGatherInformation, human_character, chat_allow, chat_success, chat_fail},
 };
 BSDATAF(actioni)
