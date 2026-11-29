@@ -184,6 +184,7 @@ directionn lookat(point from, point to);
 
 creature* find_creature(short unsigned i);
 
+const char* getid(monstern v);
 const char* get_avatar(monstern v);
 
 itemn get_remains(monstern type);

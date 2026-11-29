@@ -1,6 +1,8 @@
 #include "answers.h"
+#include "area.h"
 #include "bsdata.h"
 #include "creature.h"
+#include "creaturea.h"
 #include "draw.h"
 #include "game.h"
 #include "print.h"
@@ -94,10 +96,32 @@ static void debug_information() {
 	println("Creatures %1i of %2i", get_total_alive(), bsdata<creature>::count);
 }
 
+static point i2m(short unsigned v) {
+	return {(unsigned char)(v % mps), (unsigned char)(v / mps)};
+}
+
+static void debug_possession() {
+	update_creatures();
+	auto p1 = i2m(human->index);
+	for(auto p : creatures) {
+		if(p == human)
+			continue;
+		auto p2 = i2m(p->index);
+		if(distance(p1, p2)>=6)
+			continue;
+		an.add((long)p, p->name());
+	}
+	auto p = (creature*)choose_menu(getnm(Cancel), 0, 140, 200);
+	if(!p)
+		return;
+	human = p;
+}
+
 void debug_keys() {
 	switch(hkey) {
 	case Ctrl + 'I': execute(choose_images); break;
 	case Ctrl + 'D': execute(debug_information); break;
+	case Ctrl + 'P': execute(debug_possession); break;
 	default: break;
 	}
 }

@@ -22,7 +22,7 @@
 #include "slice.h"
 
 struct statblock : featable, statable, spellable {
-	adat<itemn> items;
+	adat<itemn, 8> items;
 	constexpr statblock() : featable(), statable(), items{} {}
 	template<typename T, typename... Ts>
 	constexpr statblock(T v, Ts... args) : statblock(args...) { set(v); }
@@ -84,6 +84,10 @@ static monsteri monsters[] = {
 	{"YoungGirlCute", 1, Human, 10, 13, 11, BloodyRemains, "375", {Female}},
 };
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
+
+const char* getid(monstern v) {
+	return monsters[v].id;
+}
 
 const char* get_avatar(monstern v) {
 	return monsters[v].avatar;

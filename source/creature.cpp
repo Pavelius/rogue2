@@ -453,7 +453,7 @@ static void damage_equipment(int value) {
 }
 
 static void check_locale_remove() {
-	if(!human || human == player || !player->is(Local))
+	if(!human || player->ishuman() || !player->is(Local))
 		return;
 	if(human->area_index != player->area_index)
 		return;

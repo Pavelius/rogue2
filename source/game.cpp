@@ -138,7 +138,7 @@ static void check_road_encounter() {
 }
 
 void check_human_turn() {
-	if(!human || player != human)
+	if(!human || !player->ishuman())
 		return;
 	check_monster_encounters();
 }
