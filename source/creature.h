@@ -64,12 +64,12 @@ enum monstern : unsigned char {
 	GiantAnt, GiantAntWarrior, GiantAntQueen,
 	Rabbit, RabbitFemale, Racoon, Rat,
 	Skeleton, Zombie,
-	PriestOfGod, DwarfSmith,
-	PeasantMale, PeasantFemale, YoungBoy, YoungGirl,
+	PriestOfGod, DwarfSmith, Trader, Druid, Elder, Beggar, BeggarFemale,
+	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirl—ute,
 	FirstRace = Human, LastRace = Elf,
 	FirstNpc = PriestOfGod,
-	FirstMonster = Goblin, LastMonster = YoungGirl,
-	RandomPeasant, RandomChild, RandomVillager,
+	FirstMonster = Goblin, LastMonster = YoungGirl—ute,
+	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
 };
 enum namen : unsigned char {
 	NoName = 0xFF

@@ -88,10 +88,16 @@ static monsteri monsters[] = {
 	{2, Zombie, 30, 10, 8, Bones, "16", {Dagger}}, // Zombie
 	{3, Human, 25, 10, 40, BloodyRemains, "307", {Staff}}, // Priest of God
 	{3, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, Metallurgy, Metallurgy}}, // Dwarf Smith
+	{3, Human, 10, 13, 14, BloodyRemains, "84", {Haggling}}, // Trader
+	{5, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy}}, // Druid
+	{4, Human, 10, 13, 14, BloodyRemains, "297", {Staff, History, Religion}}, // Elder
+	{1, Human, 15, 12, 12, BloodyRemains, "312", {}}, // Beggar, male
+	{1, Human, 13, 12, 12, BloodyRemains, "312_f", {}}, // Beggar, female
 	{1, Human, 20, 10, 15, BloodyRemains, "282", {}}, // Peasant Male
 	{1, Human, 20, 10, 15, BloodyRemains, "284", {Female}}, // Peasant Female
 	{1, Human, 10, 14, 13, BloodyRemains, "283", {}}, // Young boy
-	{1, Human, 10, 13, 14, BloodyRemains, "283_f", {Female}}, // Young girl
+	{1, Human, 10, 13, 11, BloodyRemains, "283_f", {Female}}, // Young girl
+	{1, Human, 10, 13, 11, BloodyRemains, "375", {Female}}, // Young girl, cute
 };
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 

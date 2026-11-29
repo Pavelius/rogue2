@@ -19,6 +19,8 @@
 typedef void(*fnevent)(); // Callback function of any command executing
 typedef bool(*fnvisible)(const void* object);
 
+enum directionn : unsigned char;
+
 enum resid : unsigned char {
 	FontT, Font1, Font2, Font3,
 	ResPCBody, ResPCArms, ResPCAccessories,
@@ -56,8 +58,9 @@ enum messagen : unsigned char {
 
 struct sprite;
 struct gamei {
-	unsigned restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
-	unsigned minutes;
+	unsigned	restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
+	unsigned	minutes;
+	directionn	sight; // Current human player sight direction
 };
 
 extern gamei game;
