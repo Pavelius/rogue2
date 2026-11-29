@@ -277,6 +277,7 @@ const char* creature_names[4 * 50] = {
 BSENUM(actionn) = {
 	"Украсть кошелек",
 	"Ремонт оружия",
+	"Выковать оружие",
 	"Поговорить",
 	"Поговорить",
 }; BSTEST(actionn, ActionTalkNpc)

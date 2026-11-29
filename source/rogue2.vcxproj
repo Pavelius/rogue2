@@ -101,6 +101,7 @@
     <ClCompile Include="stringset.cpp" />
     <ClCompile Include="stringvar.cpp" />
     <ClCompile Include="interface.cpp" />
+    <ClCompile Include="testing.cpp" />
     <ClCompile Include="timer.cpp" />
     <ClCompile Include="win_draw.cpp" />
     <ClCompile Include="win_io_file.cpp" />

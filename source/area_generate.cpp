@@ -16,6 +16,7 @@ const int minimal_size = 10;
 static unsigned char current_box_index;
 static adat<abox> locations;
 static abox crc = {0, 0, mps, mps};
+static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
 static siten random_house[] = {PeasantHouse};
@@ -255,26 +256,26 @@ static void area_landscape(landscapen type) {
 		place(FootHill, 3);
 		place(FootMud, 2);
 		place(Tree, 2);
-		create_overland_level(crc, 0);
+		create_overland_level(crcm, 0);
 		break;
 	case Forest:
 		place(Grass);
 		place(FootHill, 3);
 		place(Tree, 10);
-		create_overland_level(crc, 0);
+		create_overland_level(crcm, 0);
 		break;
 	case DeepForest:
 		place(Grass);
 		place(FootHill, 3);
 		place(Tree, 20);
-		create_overland_level(crc, 0);
+		create_overland_level(crcm, 0);
 		break;
 	case Village:
 		place(Grass);
 		place(FootHill, 3);
 		place(FootMud, 2);
 		place(Tree, 2);
-		create_city_level(crc, 0);
+		create_city_level(crcm, 0);
 		locations.sort(compare_location);
 		create_site(RandomBuilding, xrand(3, 5));
 		create_site(RandomHouse, 25);

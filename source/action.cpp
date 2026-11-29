@@ -72,13 +72,16 @@ static void pick_pockets_fail() {
 }
 
 static void weapon_repair() {
+}
 
+static void weapon_craft() {
 }
 
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, 0, feature_smith, weapon_repair},
+	{ActionCraftWeapon, Feature, ChanceRepairWeapon, 0, 0, feature_smith, weapon_craft},
 	{ActionTalk, Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
-};
+}; static_assert(lenghtof(bsdata<actioni>::elements) == ActionTalkNpc + 1, "Incorect count of actioni elements.");
 BSDATAF(actioni)
