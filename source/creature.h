@@ -51,7 +51,7 @@ enum formulan : unsigned char {
 	ChanceGatherInformation,
 	ChanceStealMoney,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
-	ChanceFindTraps, ChanceFindSecretDoor,
+	ChanceFindTraps, ChanceFindSecretDoor, ChanceDetectTheivery,
 	ChanceHitMelee, ChanceHitShooting,
 	FaithMaximum, ChanceGodBlessing,
 	BaseDexteritySkill, BaseWitsSkill,
@@ -79,7 +79,7 @@ enum namen : unsigned char {
 };
 enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
-	SayPickPockets,
+	SayPickPockets, SayCatchTheives, SayThisIsStupid,
 	DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
@@ -98,7 +98,7 @@ struct formulai {
 extern char levelup_skills[LastSkill + 1];
 extern const char* ability_info[];
 extern const char* creature_names[4 * 50];
-extern formulai formulas[LastAbilityFormula + 1];
+extern formulai formulas[];
 
 extern creature* human;
 extern creature* player;
@@ -126,7 +126,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	creature* getboss() const;
 	creature* getfear() const;
 	sitei* getsite() const;
-	short unsigned bsi() const;
+	// short unsigned bsi() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
 	int	get(formulan v) const { auto& e = formulas[v]; return get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;

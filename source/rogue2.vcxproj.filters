@@ -249,6 +249,9 @@
     <ClCompile Include="game_action.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
+    <ClCompile Include="stringset.cpp">
+      <Filter>Support</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
@@ -385,6 +388,9 @@
     </ClInclude>
     <ClInclude Include="action.h">
       <Filter>Logic</Filter>
+    </ClInclude>
+    <ClInclude Include="stringset.h">
+      <Filter>Support</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

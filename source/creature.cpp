@@ -59,7 +59,7 @@ static monstern random(monstern v) {
 	}
 }
 
-formulai formulas[LastAbilityFormula + 1] = {
+formulai formulas[] = {
 	{Strenght, 1, 20}, // AdditionalArmor
 	{Strenght, 1, 15}, // AdditionalDamageMelee
 	{Wits, 1, 8, 3}, // Hearing distance
@@ -74,13 +74,14 @@ formulai formulas[LastAbilityFormula + 1] = {
 	{Dodge, 1, 3}, // ChanceDodgeBlow
 	{Alertness}, // ChanceFindTraps
 	{Alertness, 1, 2}, // ChanceFindSecretDoor
+	{Alertness}, // ChanceToDetect Theivery
 	{WeaponSkill}, // ChanceHitMelee
 	{BalisticSkill}, // ChanceHitShooting
 	{Religion, 1, 10}, // FaithMaximum
 	{Religion}, // ChanceGodBlessing
 	{Dexterity, 1, 4}, // BaseDexteritySkill
 	{Wits, 1, 4}, // BaseWitsSkill
-};
+}; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
 
 static int compare_distace(const void* v1, const void* v2) {
 	auto p1 = (*((creature**)v1))->index;
@@ -205,7 +206,7 @@ static void copy_stats(statable& v1, const statable& v2, abilityn from, abilityn
 }
 
 static void update_boost_effect() {
-	short unsigned parent = player->bsi();
+	short unsigned parent = getbsi(player);
 	for(auto& e : bsdata<enchanti>()) {
 		if(e && e.parent == parent)
 			apply_boost(e.value);
@@ -570,8 +571,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(!opponent)
 		return;
 	auto weapon_ability = weapon_skill(weapon);
-	auto damage = xrand(1, weapon.damage());
+	auto damage = weapon.damage();
 	damage += player->get(damage_skill(weapon_ability));
+	damage = xrand(1, damage); // Damage roll
 	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 2, FireResistance, FireImmunity);
 	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 2, ColdResistance, ColdImmunity);
 	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;
@@ -1114,7 +1116,7 @@ bool creature::apply(abilityn v, magicn magic, bool run) {
 			}
 			break;
 		default:
-			add_enchant(bsi(), v, game.minutes + xrand(60, 120) * multiply);
+			add_enchant(getbsi(this), v, game.minutes + xrand(60, 120) * multiply);
 			break;
 		}
 		break;
@@ -1132,7 +1134,7 @@ bool creature::apply(featn v, magicn magic, bool run) {
 	case Blessed: duration = duration * 3; break;
 	default: break;
 	}
-	add_enchant(bsi(), v, game.minutes + duration);
+	add_enchant(getbsi(this), v, game.minutes + duration);
 	return true;
 }
 
@@ -1407,7 +1409,9 @@ void creature::say(speechn v) const {
 	if(!isvisible())
 		return;
 	auto n = speechn(v * 3 + xrand() % 3);
-	println("[%1:] \"%2\"", name(), getnm(n));
+	println("[%1:] \"", name());
+	print(getnm(n));
+	print("\"");
 }
 
 bool creature::isowner() const {
@@ -1552,12 +1556,8 @@ bool item::use(bool run) {
 
 void creature::enchant(spelln spell, unsigned duration) {
 	fixmsg(getnm(spell), 0, GlowGreen);
-	add_enchant(bsi(), spell, game.minutes + duration);
+	add_enchant(getbsi(this), spell, game.minutes + duration);
 	update();
-}
-
-short unsigned creature::bsi() const {
-	return this - bsdata<creature>::elements;
 }
 
 void creature::heal(int v) {

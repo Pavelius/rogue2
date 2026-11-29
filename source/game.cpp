@@ -31,6 +31,7 @@
 #include "rand.h"
 #include "stringbuilder.h"
 #include "stringvar.h"
+#include "stringset.h"
 #include "timer.h"
 #include "variant.h"
 
@@ -462,6 +463,8 @@ static void put_item(short unsigned i, itemn v) {
 
 static void game_string(stringbuilder& sb, const char* id) {
 	if(stringvar_identifier(sb, id))
+		return;
+	if(stringset_identifier(sb, id))
 		return;
 	if(stringparam_identifier(sb, id))
 		return;

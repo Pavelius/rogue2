@@ -95,6 +95,7 @@
     </ClCompile>
     <ClCompile Include="stringbuilder.cpp" />
     <ClCompile Include="stringlocale.cpp" />
+    <ClCompile Include="stringset.cpp" />
     <ClCompile Include="stringvar.cpp" />
     <ClCompile Include="interface.cpp" />
     <ClCompile Include="timer.cpp" />
@@ -149,6 +150,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="stringbuilder.h" />
+    <ClInclude Include="stringset.h" />
     <ClInclude Include="stringvar.h" />
     <ClInclude Include="timer.h" />
     <ClInclude Include="variant.h" />

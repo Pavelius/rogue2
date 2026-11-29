@@ -46,10 +46,18 @@ static void pick_pockets() {
 	player->money -= steal_coins;
 	opponent->money += steal_coins;
 }
+static void pick_pockets_fail() {
+	opponent->say(SayPickPockets);
+	if(chance(30)) {
+		player->say(SayCatchTheives);
+		player->set(Enemy);
+	} else
+		player->say(SayThisIsStupid);
+}
 
 BSDATA(actioni) = {
 	{0, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 	{'C', Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
-	{'T', Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, chat_fail},
+	{'T', Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 };
 BSDATAF(actioni)
