@@ -86,7 +86,7 @@ struct statable {
 	char abilities[Drunk + 1] = {};
 	void add(abilityn v, int i) { abilities[v] += i; }
 };
-struct abilityfni {
+struct formulai {
 	abilityn ability;
 	int multiplier = 1;
 	int divider = 1;
@@ -96,7 +96,7 @@ struct abilityfni {
 extern char levelup_skills[LastSkill + 1];
 extern const char* ability_info[];
 extern const char* creature_names[4 * 50];
-extern abilityfni ability_formula[LastAbilityFormula + 1];
+extern formulai formulas[LastAbilityFormula + 1];
 
 extern creature* human;
 extern creature* player;
@@ -126,7 +126,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	sitei* getsite() const;
 	short unsigned bsi() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
-	int	get(formulan v) const { auto& e = ability_formula[v]; return get(e.ability) * e.multiplier / e.divider; }
+	int	get(formulan v) const { auto& e = formulas[v]; return get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;
 	void act(messagen v) const;
 	void act(char separator, const char* format, ...) const;

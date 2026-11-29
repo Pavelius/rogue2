@@ -59,7 +59,7 @@ static monstern random(monstern v) {
 	}
 }
 
-abilityfni ability_formula[LastAbilityFormula + 1] = {
+formulai formulas[LastAbilityFormula + 1] = {
 	{Strenght, 1, 20}, // AdditionalArmor
 	{Strenght, 1, 15}, // AdditionalDamageMelee
 	{Wits, 1, 8, 3}, // Hearing distance
@@ -1038,8 +1038,6 @@ void make_move() {
 			use_random_action();
 		//if(player->isfollowmaster())
 		//	player->moveto(player->getowner()->getposition());
-		//else if(d100() < 20)
-		//	use_skills();
 		//else if(allowed_spells && d100() < 20)
 		//	cast_spell(*((spelli*)allowed_spells.random()));
 		//else if(area->isvalid(player->moveorder)) {

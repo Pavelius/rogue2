@@ -73,6 +73,8 @@ static int compare_actions(const void* v1, const void* v2) {
 bool ready_skills() {
 	actions.clear();
 	for(auto& e : bsdata<actioni>()) {
+		if(!player->istrain(formulas[e.check].ability))
+			continue;
 		if(e.condition && !e.condition(player))
 			continue;
 		choose_action_targets(e.target, e.filter);

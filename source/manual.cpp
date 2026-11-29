@@ -43,7 +43,7 @@ static void add_content(topicn page) {
 	}
 }
 
-static void add(stringbuilder& sb, const abilityfni& v) {
+static void add(stringbuilder& sb, const formulai& v) {
 	if(v.multiplier == 1 && v.divider == 1)
 		return;
 	sb.add("[~");
@@ -62,7 +62,7 @@ void open_manual(abilityn page) {
 		sb.add("\n\n");
 	}
 	for(auto i = (formulan)0; i <= LastAbilityFormula; i = (formulan)(i + 1)) {
-		auto& e = ability_formula[i];
+		auto& e = formulas[i];
 		if(e.ability == page) {
 			sb.addn("* \t");
 			sb.add(getnm(i));
