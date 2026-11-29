@@ -14,6 +14,7 @@
 //  See the License for the specific language governing permissions and
 //  limitations under the License.
 
+#include "adat.h"
 #include "bsdata.h"
 #include "creature.h"
 #include "math.h"
@@ -21,21 +22,14 @@
 #include "slice.h"
 
 struct statblock : featable, statable, spellable {
-	itemn items[4];
+	adat<itemn> items;
 	constexpr statblock() : featable(), statable(), items{} {}
 	template<typename T, typename... Ts>
 	constexpr statblock(T v, Ts... args) : statblock(args...) { set(v); }
 	constexpr void set(featn v) { featable::set(v); }
 	constexpr void set(spelln v) { spellable::set(v); }
 	constexpr void set(abilityn v) { abilities[v]++; }
-	constexpr void set(itemn v) {
-		for(auto& e : items) {
-			if(!e) {
-				e = v;
-				break;
-			}
-		}
-	}
+	constexpr void set(itemn v) { items.add(v); }
 };
 struct monsteri {
 	const char*	id;
@@ -124,13 +118,12 @@ void apply_monster(monstern type) {
 	player->featable::add(e.stats);
 	// Spells by template
 	player->spells = e.stats.spells;
+	// Items equip by template
+	for(auto v : e.stats.items)
+		player->equip(v);
 	if(type >= FirstMonster && type <= LastMonster) {
 		player->basic.abilities[WeaponSkill] += imax(30, e.level * 4);
 		player->basic.abilities[BalisticSkill] += imax(30, e.level * 4);
-		for(auto v : e.stats.items) {
-			if(v)
-				player->equip(v);
-		}
 		// Skill progress
 		for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 			if(player->basic.abilities[v])

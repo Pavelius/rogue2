@@ -41,6 +41,7 @@ struct adat {
 	constexpr explicit operator bool() const { return count != 0; }
 	constexpr size_t lenght() const { return count; }
 	constexpr size_t maximum() const { return count_max; }
+	constexpr void add(const T& v) { if(count < count_max) data[count++] = v; }
 	T* add() { if(count < count_max) return data + (count++); return 0; }
 	T* addz() { for(auto& e : *this) if(!e) return &e; return add(); }
 	constexpr T* begin() { return data; }
@@ -50,7 +51,6 @@ struct adat {
 	constexpr const T* endof() const { return data + count_max; }
 	size_t find(const T t) const { for(auto& e : *this) if(e == t) return &e - data; return -1; }
 	size_t indexof(const void* e) const { if(e >= data && e < data + count) return (T*)e - data; return -1; }
-	void add(const T& v) { if(count < count_max) data[count++] = v; }
 	void clear() { count = 0; }
 	bool have(const void* e) const { return e >= data && e < (data + count); }
 	void remove(size_t index) { if(index >= count) return; if(index < count - 1) memmove(data + index, data + index + 1, sizeof(data[0]) * (count - index - 1)); count--; }
