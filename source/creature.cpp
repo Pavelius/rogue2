@@ -62,7 +62,7 @@ static monstern random(monstern v) {
 abilityfni ability_formula[LastAbilityFormula + 1] = {
 	{Strenght, 1, 20}, // AdditionalArmor
 	{Strenght, 1, 15}, // AdditionalDamageMelee
-	{Level, 5}, // BaseHitPoints
+	{Level, 3}, // BaseHitPoints
 	{Strenght, 1, 3}, // AdditionalHitPoints
 	{Wits, 1, 2}, // BaseManaPoints
 	{Level}, // AdditionalManaPoints

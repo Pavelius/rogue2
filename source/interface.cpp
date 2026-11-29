@@ -1513,6 +1513,21 @@ static void paint_area_cursor(short unsigned i) {
 	clipping = push_clip;
 }
 
+static void paint_skills_block() {
+	pushvalue push(width, panel_width + 32);
+	for(auto v = FirstSkill; v <= LastSkill; v = abilityn(v + 1)) {
+		if(!player->istrain(v))
+			continue;
+		paint_field(getnm(v), str("%1i%%", player->get(v)));
+	}
+}
+
+static void paint_skills() {
+	paint_header(getnm(Skills));
+	caret.x += metrics::padding; paint_skills_block();
+	press_key_exit();
+}
+
 static void check_end_turn() {
 	if(need_end_turn) {
 		need_end_turn = false;
@@ -1591,20 +1606,6 @@ void explore_all_area() {
 	area_set({0, 0, mps, mps}, Explored);
 }
 
-static void standart_keys() {
-	switch(hkey) {
-	case 'D': execute(open_drop_item); break;
-	case 'I': execute(open_inventory); break;
-	case 'P': execute(open_ground); break;
-	case 'U': execute(open_backpack); break;
-	case 'S': execute(player_shoot); break;
-	case 'M': execute(show_area_map); break;
-	case Ctrl + 'M': execute(open_manual); break;
-	case Ctrl + 'E': execute(explore_all_area); break;
-	default: break;
-	}
-}
-
 static void show_game(fnevent proc) {
 	while(ismodal()) {
 		paint_status();
@@ -1616,6 +1617,25 @@ static void show_game(fnevent proc) {
 
 void show_area_map() {
 	show_game(paint_area_map);
+}
+
+static void show_skills() {
+	show_game(paint_skills);
+}
+
+static void standart_keys() {
+	switch(hkey) {
+	case 'D': execute(open_drop_item); break;
+	case 'I': execute(open_inventory); break;
+	case 'P': execute(open_ground); break;
+	case 'U': execute(open_backpack); break;
+	case 'S': execute(player_shoot); break;
+	case 'M': execute(show_area_map); break;
+	case 'X': execute(show_skills); break;
+	case Ctrl + 'M': execute(open_manual); break;
+	case Ctrl + 'E': execute(explore_all_area); break;
+	default: break;
+	}
 }
 
 void choose_player_move() {

@@ -154,8 +154,9 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool isfemale() const { return is(Female); }
 	bool isguard() const { return guard_index != 0xFFFF; }
 	bool ishuman() const { return this == human; }
-	bool isowner() const;
 	bool ismirror() const { return is(Mirrorred); }
+	bool isowner() const;
+	bool istrain(abilityn v) const { return basic.abilities[v] != 0; }
 	bool isunaware() const { return wait_seconds >= 25 * 4 * 6; }
 	bool isvisible() const;
 	void kill();

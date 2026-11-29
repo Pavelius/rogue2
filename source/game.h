@@ -39,7 +39,7 @@ enum glown : unsigned char {
 	LastGlow = GlowYellow,
 };
 enum messagen : unsigned char {
-	ApplicationTitle, Cancel, Apply, PickUp, DropDown, Inventory,
+	ApplicationTitle, Cancel, Apply, PickUp, DropDown, Inventory, Skills,
 	Coins, Rounds,
 	LevelUp, MsgMultiplyChoose,
 	MsgHeal, MsgCurePoison, MsgTwoHands,
