@@ -1,10 +1,17 @@
 #include "action.h"
+#include "area.h"
 #include "bsdata.h"
 #include "creature.h"
 #include "rand.h"
 #include "stringbuilder.h"
 #include "stringset.h"
 #include "variant.h"
+
+static bool feature_smith(const void* object) {
+	auto i = p2i((unsigned char*)object);
+	auto v = area->features[i];
+	return v == Furnance;
+}
 
 static bool chat_allow(const void* object) {
 	return ((creature*)object)->canspeak();
@@ -64,9 +71,14 @@ static void pick_pockets_fail() {
 		player->say(SayThisIsStupid);
 }
 
+static void weapon_repair() {
+
+}
+
 BSDATA(actioni) = {
-	{0, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
-	{'C', Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
-	{'T', Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
+	{ActionStealCoins, Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
+	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, 0, feature_smith, weapon_repair},
+	{ActionTalk, Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
+	{ActionTalkNpc, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 };
 BSDATAF(actioni)

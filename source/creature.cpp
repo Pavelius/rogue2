@@ -73,6 +73,7 @@ formulai formulas[] = {
 	{Dodge, 1, 2}, // ChanceDodgeTraps
 	{Dodge}, // ChanceDodgeVisibleTraps
 	{Dodge, 1, 3}, // ChanceDodgeBlow
+	{Metallurgy}, // ChanceRepairWeapon
 	{Alertness}, // ChanceFindTraps
 	{Alertness, 1, 2}, // ChanceFindSecretDoor
 	{WeaponSkill}, // ChanceHitMelee

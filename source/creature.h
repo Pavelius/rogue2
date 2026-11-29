@@ -52,6 +52,7 @@ enum formulan : unsigned char {
 	ChanceGatherInformation,
 	ChanceStealMoney, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
+	ChanceRepairWeapon,
 	ChanceFindTraps, ChanceFindSecretDoor,
 	ChanceHitMelee, ChanceHitShooting,
 	FaithMaximum, ChanceGodBlessing,

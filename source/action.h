@@ -3,7 +3,6 @@
 #include "flagable.h"
 #include "collectiona.h"
 
-enum actionn : unsigned char;
 enum formulan : unsigned char;
 enum variantn : unsigned char;
 
@@ -13,9 +12,13 @@ typedef void(*fnevent)();
 enum actionf : unsigned char {
 	UseUntrained, NpcOnly, HumanOnly
 };
+enum actionn : unsigned char {
+	ActionStealCoins, ActionRepairWeapon,
+	ActionTalk, ActionTalkNpc,
+};
 
 struct actioni {
-	char		hotkey; // Hot key of keyboard input
+	actionn		index; // Current action
 	variantn	target; // Type of target. Distance to target is always 1. Always is one target.
 	formulan	check; // Make roll with this formula to success.
 	flagable<1>	flags; // Special flags
@@ -23,8 +26,8 @@ struct actioni {
 	fnevent		success, fail; // If success or fail result.
 	formulan	penalty;
 	const char*	name() const;
-	actionn index() const;
-	bool apply(bool run) const;
+	void apply() const;
+	bool allow() const;
 };
 
 extern collectionv<actioni> actions;

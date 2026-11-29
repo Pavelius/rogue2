@@ -1294,7 +1294,7 @@ void show_message(const char* header, const char* subheader, const char* message
 }
 
 static void execute_action() {
-	((actioni*)hobject)->apply(true);
+	((actioni*)hobject)->apply();
 }
 
 static void paint_element(void* data, int index, const char* name, unsigned key) {
@@ -1327,7 +1327,7 @@ static void paint_actions() {
 	strokeout(strokeborder, metrics::padding);
 	auto index = 0;
 	for(auto p : actions) {
-		paint_element(p, p->index(), p->name(), p->hotkey);
+		paint_element(p, p->index, p->name(), answer_key(index));
 		caret.y += dy;
 		index++;
 	}

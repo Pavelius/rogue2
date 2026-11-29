@@ -65,11 +65,13 @@ static void apply_targets(variantn target, void* object, fnevent effect) {
 	}
 }
 
+/*
 static int compare_actions(const void* v1, const void* v2) {
 	auto p1 = *((actioni**)v1);
 	auto p2 = *((actioni**)v2);
 	return p1->hotkey - p2->hotkey;
 }
+*/
 
 bool ready_skills() {
 	actions.clear();
@@ -82,19 +84,18 @@ bool ready_skills() {
 			continue;
 		if(e.condition && !e.condition(player))
 			continue;
-		choose_action_targets(e.target, e.filter);
-		if(!targets)
+		if(!e.allow())
 			continue;
 		actions.add(&e);
 	}
-	if(player->ishuman())
-		actions.sort(compare_actions);
+//	if(player->ishuman())
+//		actions.sort(compare_actions);
 	return actions.operator bool();
 }
 
 void use_random_action() {
 	if(actions)
-		((actioni*)actions.random())->apply(true);
+		((actioni*)actions.random())->apply();
 }
 
 static int get_penalty(variantn target, void* object, formulan formula) {
@@ -106,25 +107,24 @@ static int get_penalty(variantn target, void* object, formulan formula) {
 	}
 }
 
-bool actioni::apply(bool run) const {
-	choose_action_targets(target, filter);
-	if(!targets || !success)
+bool actioni::allow() const {
+	if(!success)
 		return false;
-	if(run) {
-		auto object = targets.random();
-		auto chance_success = player->get(check) - get_penalty(target, object, penalty);
-		if(d100() < chance_success)
-			apply_targets(target, object, success);
-		else
-			apply_targets(target, object, fail);
-	}
-	return true;
+	choose_action_targets(target, filter);
+	return targets.operator bool();
 }
 
-actionn actioni::index() const {
-	return (actionn)(this - bsdata<actioni>::elements);
+void actioni::apply() const {
+	if(!allow())
+		return;
+	auto object = targets.random();
+	auto chance_success = player->get(check) - get_penalty(target, object, penalty);
+	if(d100() < chance_success)
+		apply_targets(target, object, success);
+	else
+		apply_targets(target, object, fail);
 }
 
 const char* actioni::name() const {
-	return getnm(index());
+	return getnm(index);
 }
