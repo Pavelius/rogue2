@@ -1333,33 +1333,6 @@ static void paint_actions() {
 	}
 }
 
-/*
-
-static int get_maximum_width(const collectiona& source) {
-	auto result = 0;
-	for(auto p : source) {
-		auto pn = getnm(((nameable*)p)->id);
-		auto w = textw(pn);
-		if(result < w)
-			result = w;
-	}
-	return result;
-}
-
-static unsigned get_action_key(const void* pv, int index) {
-	auto p = (siteskilli*)pv;
-	if(p->key)
-		return p->key;
-	return answer_key(index);
-}
-
-static void paint_actions() {
-	if(last_actions)
-		paint_collection(last_actions, get_action_key, execute_action);
-}
-
-*/
-
 static void paint_legends(point origin, int z) {
 	auto push_caret = caret;
 	auto push_fore = fore;
