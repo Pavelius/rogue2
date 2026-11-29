@@ -190,6 +190,7 @@ void clear_path();
 void create_site(siten type);
 void create_site(siten type, int count);
 void explore_all_area();
+bool is_area_road(short unsigned i);
 bool is_trap(featuren v);
 bool is_free(featuren v, bool ignore_doors);
 bool is_free(tilen v, bool water_free);

@@ -25,6 +25,8 @@ typedef int(*fncompare)(const void*, const void*);
 extern "C" void* memmove(void* destination, const void* source, size_t size) noexcept(true);
 extern "C" void	qsort(void* base, size_t num, size_t size, fncompare proc) noexcept(true);
 
+int xrand();
+
 template<class T, size_t count_max = 128>
 struct adat {
 	typedef T data_type;
@@ -48,10 +50,11 @@ struct adat {
 	constexpr const T* endof() const { return data + count_max; }
 	size_t find(const T t) const { for(auto& e : *this) if(e == t) return &e - data; return -1; }
 	size_t indexof(const void* e) const { if(e >= data && e < data + count) return (T*)e - data; return -1; }
-	void add(const T& e) { if(count < count_max) data[count++] = e; }
+	void add(const T& v) { if(count < count_max) data[count++] = v; }
 	void clear() { count = 0; }
 	bool have(const void* e) const { return e >= data && e < (data + count); }
 	void remove(size_t index) { if(index >= count) return; if(index < count - 1) memmove(data + index, data + index + 1, sizeof(data[0]) * (count - index - 1)); count--; }
 	void sort(fncompare proc) { qsort(data, count, sizeof(data[0]), proc); }
 	void top(unsigned v) { if(count > v) count = v; }
+	T random() const { if(!count) return {}; return data[xrand() % count]; }
 };

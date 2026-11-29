@@ -303,6 +303,8 @@ static void area_landscape(landscapen type) {
 
 void area_generate(landscapen type) {
 	area = bsdata<areai>::add();
+	if(!area)
+		return;
 	area->clear();
 	area->type = type;
 	current_area = getbsi(area);

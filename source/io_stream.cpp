@@ -69,7 +69,9 @@ void* loadb(const char* url, int* size, int additional) {
 	io::file file(url, StreamRead);
 	if(!file)
 		return 0;
-	int s = file.seek(0, SeekEnd) + additional;
+	int s = file.seek(0, SeekEnd);
+	if(!s) // Something wrong
+		return 0;
 	file.seek(0, SeekSet);
 	p = malloc(s);
 	memset(p, 0, s);

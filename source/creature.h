@@ -69,7 +69,7 @@ enum monstern : unsigned char {
 	FirstRace = Human, LastRace = Elf,
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirl,
-	RandomPeasant,
+	RandomPeasant, RandomChild, RandomVillager,
 };
 enum namen : unsigned char {
 	NoName = 0xFF
@@ -103,6 +103,7 @@ extern bool need_update_creatures;
 extern bool need_end_turn;
 
 const int locale_remove_range = 19;
+const int locale_appear_range = locale_remove_range - 2;
 
 struct creature : drawable, posable, statable, featable, spellable, wearable {
 	namen			custom_name; // Random name seed or 0xFF if no name

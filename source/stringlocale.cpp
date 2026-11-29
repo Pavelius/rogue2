@@ -23,6 +23,12 @@ struct locfile {
 	char		signature[4];
 	unsigned	count;
 	unsigned	checksum;
+	bool sign(const char* v) const {
+		for(unsigned i = 0; i < sizeof(signature) / sizeof(signature[0]); i++)
+			if(signature[i] != v[i])
+				return false;
+		return true;
+	}
 };
 }
 
@@ -51,6 +57,11 @@ void read_locale(const char* url) {
 	loc = (locfile*)loadb(url);
 	if(!loc)
 		return;
+	if(!loc->sign("LOC")
+		|| loc->count != total_size()) {
+		free(loc);
+		return;
+	}
 	auto pm = (const char*)loc + sizeof(locfile);
 	for(auto p = locale_data; *p; p++) {
 		for(unsigned i = 0; i < p->count; i++) {

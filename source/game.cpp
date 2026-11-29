@@ -24,6 +24,7 @@
 #include "enchant.h"
 #include "game.h"
 #include "itemlay.h"
+#include "indexa.h"
 #include "print.h"
 #include "pushvalue.h"
 #include "rand.h"
@@ -64,14 +65,22 @@ static void all_next(fnevent proc) {
 static monstern random_encounter(siten v) {
 	switch(v) {
 	case PeasantHouse: return RandomPeasant;
-	case Blacksmith: return RandomPeasant;
+	default: return (monstern)0;
+	}
+}
+
+static monstern random_road_encounter(landscapen v) {
+	switch(v) {
+	case Village: return RandomVillager;
 	default: return (monstern)0;
 	}
 }
 
 static bool is_hostile(monstern v) {
 	switch(v) {
-	case RandomPeasant: return false;
+	case RandomPeasant:
+	case RandomVillager:
+		return false;
 	default: return v < FirstNpc;
 	}
 }
@@ -93,6 +102,21 @@ static void check_monster_encounters() {
 		for(auto i = 0; i < count; i++)
 			create_monster(center, monster, is_hostile(monster));
 	}
+}
+
+static void check_road_encounter() {
+	if(!human)
+		return;
+	auto monster = random_road_encounter(area->type);
+	indecies.clear();
+	indecies.selectbox(human->index, locale_appear_range);
+	indecies.match(is_area_road, true);
+	if(!indecies)
+		return;
+	auto center = indecies.random();
+	if(area_have_monsters(center, 2))
+		return; // If any monster present - not spawn any creatures
+	create_monster(center, PeasantMale, false);
 }
 
 void check_human_turn() {
@@ -397,6 +421,7 @@ static void play_minute() {
 			}
 		}
 		pass_time();
+		check_road_encounter();
 	}
 }
 
@@ -463,7 +488,8 @@ int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
 	main_util();
-	test_array();
+	if(!test_array())
+		return -1;
 #endif
 	// xrand_origin_seed = srand_time();
 	xrand_origin_seed = 1795808268;

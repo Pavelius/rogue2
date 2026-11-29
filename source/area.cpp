@@ -83,6 +83,10 @@ bool is_trap(featuren v) {
 	return v == AcidTrap;
 }
 
+bool is_area_road(short unsigned v) {
+	return area->tiles[v] == Rock;
+}
+
 void block_features(bool ignore_water) {
 	for(auto i = 0; i < mps * mps; i++) {
 		if(!is_free(area->features[i], ignore_water))

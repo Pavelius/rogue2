@@ -47,8 +47,12 @@ static short unsigned compare_index;
 
 static monstern random(monstern v) {
 	static monstern random_peasant[] = {PeasantMale, PeasantMale, PeasantFemale};
+	static monstern random_child[] = {YoungBoy, YoungGirl};
+	static monstern random_villager[] = {RandomPeasant, RandomChild};
 	switch(v) {
-	case RandomPeasant: return maprnd(random_peasant);
+	case RandomChild: return random(maprnd(random_child));
+	case RandomPeasant: return random(maprnd(random_peasant));
+	case RandomVillager: return random(maprnd(random_villager));
 	default: return v;
 	}
 }

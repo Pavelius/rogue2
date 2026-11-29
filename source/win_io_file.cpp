@@ -18,6 +18,8 @@
 #include "stringbuilder.h"
 #include "win.h"
 
+#define INVALID_SET_FILE_POINTER ((DWORD)-1)
+
 io::file::file() : handle(0) {
 }
 
@@ -134,7 +136,10 @@ int io::file::seek(int pos, int rel) {
 	case SeekCur: mm = FILE_CURRENT; break;
 	case SeekEnd: mm = FILE_END; break;
 	}
-	return SetFilePointer(handle, pos, 0, mm);
+	auto n = SetFilePointer(handle, pos, 0, mm);
+	if(n == INVALID_SET_FILE_POINTER)
+		return 0;
+	return n;
 }
 
 bool io::file::exist(const char* url) {

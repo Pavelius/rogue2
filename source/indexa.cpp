@@ -75,14 +75,42 @@ void indexa::select(short unsigned i, int radius, fnareais allow, bool keep) {
 	count = pb - data;
 }
 
+void indexa::selectbox(short unsigned i, int radius) {
+	if(i == 0xFFFF)
+		return;
+	auto cy = i / mps, cx = i % mps;
+	auto x1 = cx - radius;
+	auto x2 = cx + radius;
+	auto y1 = cy - radius;
+	auto y2 = cy + radius;
+	if(x1 >= 0 && x1 < mps) {
+		for(auto y = y1; y <= y2; y++)
+			if(y >= 0 && y < mps)
+				add(m2i(x1, y));
+	}
+	if(x2 >= 0 && x2 < mps) {
+		for(auto y = y1; y <= y2; y++)
+			if(y >= 0 && y < mps)
+				add(m2i(x2, y));
+	}
+	if(y1 >= 0 && y1 < mps) {
+		for(auto x = x1; x <= x2; x++)
+			if(x >= 0 && x < mps)
+				add(m2i(x, y1));
+	}
+	if(y2 >= 0 && y2 < mps) {
+		for(auto x = x1; x <= x2; x++)
+			if(x >= 0 && x < mps)
+				add(m2i(x, y2));
+	}
+}
+
 void indexa::select(fnareais allow, bool keep) {
-	auto ps = data;
 	for(short unsigned i = 0; i < mps * mps; i++) {
 		if(allow(i) != keep)
 			continue;
-		*ps++ = i;
+		add(i);
 	}
-	count = ps - data;
 }
 
 void indexa::match(areafn v, bool keep) {
