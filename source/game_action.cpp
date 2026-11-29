@@ -1,0 +1,110 @@
+#include "action.h"
+#include "area.h"
+#include "bsdata.h"
+#include "creature.h"
+#include "creaturea.h"
+#include "game.h"
+#include "pushvalue.h"
+#include "rand.h"
+
+static void choose_target_creatures(int range, fncondition proc) {
+	pushvalue push(player);
+	pushvalue push_opponent(opponent);
+	opponent = player;
+	for(auto p : parcipants) {
+		if(p == opponent)
+			continue;
+		if(area_range(opponent->index, p->index) > range)
+			continue;
+		player = p;
+		if(proc && !proc())
+			continue;
+		targets.add(p);
+	}
+}
+
+static void choose_target_features(short unsigned center, fncondition proc) {
+	for(auto d : all_around) {
+		auto i1 = to(center, d);
+		if(i1 == 0xFFFF)
+			continue;
+		if(!area->features[i1])
+			continue;
+		if(proc && !proc())
+			continue;
+		targets.add(area->features + i1);
+	}
+}
+
+static void choose_action_targets(variantn target, fncondition filter) {
+	targets.clear();
+	switch(target) {
+	case Tile: break;
+	case Item: break;
+	case Monster: choose_target_creatures(1, filter); break;
+	case Feature: choose_target_features(player->index, filter); break;
+	default: break;
+	}
+}
+
+static void apply_targets(variantn target, void* object, fnevent effect) {
+	if(!effect)
+		return;
+	pushvalue push_player(player), push_opponent(opponent);
+	pushvalue push_index(last_index);
+	switch(target) {
+	case Monster:
+		opponent = player;
+		player = (creature*)object;
+		effect();
+		break;
+	case Feature:
+		last_index = p2i((unsigned char*)object);
+		effect();
+		break;
+	default:
+		break;
+	}
+}
+
+static int compare_actions(const void* v1, const void* v2) {
+	auto p1 = *((actioni**)v1);
+	auto p2 = *((actioni**)v2);
+	return p1->hotkey - p2->hotkey;
+}
+
+void ready_skills() {
+	actions.clear();
+	for(auto& e : bsdata<actioni>()) {
+		choose_action_targets(e.target, e.filter);
+		if(!targets)
+			continue;
+		actions.add(&e);
+	}
+	if(player->ishuman())
+		actions.sort(compare_actions);
+}
+
+static int get_penalty(variantn target, void* object, formulan formula) {
+	if(!formula)
+		return 0;
+	switch(target) {
+	case Monster: return ((creature*)object)->get(formula);
+	default: return 0;
+	}
+}
+
+bool actioni::apply(bool run) const {
+	choose_action_targets(target, filter);
+	if(!targets || !success)
+		return false;
+	if(run) {
+		auto chance_success = player->get(check);
+		auto object = targets.random();
+		if(d100() < chance_success)
+			apply_targets(target, object, success);
+		else
+			apply_targets(target, object, fail);
+	}
+	return true;
+}

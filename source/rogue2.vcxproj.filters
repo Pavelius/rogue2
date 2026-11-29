@@ -246,6 +246,9 @@
     <ClCompile Include="action.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
+    <ClCompile Include="game_action.cpp">
+      <Filter>Logic</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
