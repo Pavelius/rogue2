@@ -483,11 +483,11 @@ static short unsigned area_free_vert(short unsigned index, int count, fnareais t
 	return 0xFFFF;
 }
 
-short unsigned area_free(short unsigned index, fnareais test_free) {
+short unsigned area_free(short unsigned index, fnareais test_free, int max_radius) {
 	if(test_free(index))
 		return index;
 	apos m = index;
-	for(auto radius = 1; radius < 6; radius++) {
+	for(auto radius = 1; radius <= max_radius; radius++) {
 		auto x1 = m.x - radius;
 		if(x1 < 0)
 			x1 = 0;
@@ -532,4 +532,15 @@ short unsigned area_free(short unsigned index, fnareais test_free) {
 		}
 	}
 	return 0xFFFF;
+}
+
+static featuren compare_feature;
+
+static bool is_feature(short unsigned i) {
+	return area->features[i] == compare_feature;
+}
+
+short unsigned find_feature(short unsigned center, featuren v) {
+	compare_feature = v;
+	return area_free(center, is_feature, 1);
 }
