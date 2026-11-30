@@ -17,7 +17,6 @@
 #include "stringbuilder.h"
 #include "slice.h"
 
-char current_locale[4] = {"ru"};
 static const char spaces[] = " \n\t\r.,!?;:";
 
 stringbuilder::fncustom stringbuilder::custom = default_string;
@@ -447,13 +446,6 @@ const char* stringbuilder::readformat(const char* src, const char* vl) {
 		}
 	}
 	return src;
-}
-
-void stringbuilder::add(char sym) {
-	if(p < pe) {
-		*p++ = sym;
-		*p = 0;
-	}
 }
 
 void stringbuilder::add(const char* format, ...) {

@@ -19,7 +19,7 @@ static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
-static siten random_house[] = {PeasantHouse};
+static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, Armory, WeaponSmith, Shop};
 
 siten random(siten v) {
@@ -242,6 +242,10 @@ static void create_content(const abox& rc, siten v) {
 		set_owner();
 		break;
 	case PeasantHouse:
+		place_house(rc);
+		area_set(rc.resize(1, 1), Webbed, 20);
+		break;
+	case RatFilledHouse:
 		place_house(rc);
 		break;
 	default:

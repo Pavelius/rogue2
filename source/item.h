@@ -94,12 +94,12 @@ struct itemi {
 extern itemi item_data[LastItem + 1];
 
 struct item {
-	itemn type;
+	itemn		type;
 	union {
 		unsigned char count;
 		struct {
 			unsigned char identified : 1; // Identified item
-			unsigned char power : 3; // Item magical power index (1-15) or 0 - if no magical power
+			unsigned char power : 3; // Item magical power index (1-7) or 0 - if no magical power
 			unsigned char hits : 2; // 0-1 undamaged, 2 used, 3 damaged
 			magicn magic : 2; // Mundane, Cursed, Blessed, Artifact
 		};
@@ -128,8 +128,8 @@ struct item {
 	variant getpower() const;
 	void act(messagen v, glown glow) const;
 	bool apply(spelln v, bool run = true);
-	void broke(messagen msg = (messagen)0);
-	void clear() { count = 0; type = (itemn)0; }
+	void clear() { count = 0; type = (itemn)0; need_update_items = true; }
+	void consume(messagen msg = (messagen)0);
 	void create(int chance_blessed = 10, int chance_cursed = 5, int chance_power = 20);
 	bool is(magicn v) const { return magic == v; }
 	bool is(wearn v) const;

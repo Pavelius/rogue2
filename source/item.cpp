@@ -344,31 +344,29 @@ bool item::is(wearn v) const {
 	}
 }
 
-void item::broke(messagen msg_broke_away) {
+void item::consume(messagen msg_broke_away) {
 	if(countable()) {
 		if(msg_broke_away && owner() == player)
 			act(msg_broke_away, GlowBlack);
 		if(count)
 			count--;
-		else {
+		else
 			clear();
-			need_update_items = true;
-		}
 	} else {
 		switch(magic) {
 		case Blessed:
 			// RULE: Blessed don't always use charge
-			if(chance(30))
+			if(chance(40))
 				return;
 			break;
 		case Artifact:
 			// RULE: Artifact don't always use charge
-			if(chance(70))
+			if(chance(90))
 				return;
 			break;
 		default:
 			// RULE: Mundane item don't always use charge
-			if(chance(10))
+			if(chance(20))
 				return;
 			break;
 		}
@@ -376,7 +374,6 @@ void item::broke(messagen msg_broke_away) {
 			if(msg_broke_away && owner() == player)
 				act(msg_broke_away, GlowBlack);
 			clear();
-			need_update_items = true;
 		} else
 			hits++;
 	}

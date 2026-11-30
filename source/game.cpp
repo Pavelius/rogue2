@@ -69,6 +69,7 @@ static void all_next(fnevent proc) {
 static monstern random_encounter(siten v) {
 	switch(v) {
 	case PeasantHouse: return RandomPeasant;
+	case RatFilledHouse: return Rat;
 	default: return (monstern)0;
 	}
 }
@@ -382,7 +383,7 @@ void drop_item(short unsigned index, itemn v) {
 }
 
 static void apply_decoy(item& e) {
-	e.broke(ItemDecoy);
+	e.consume(ItemDecoy);
 }
 
 static void decoy_items() {

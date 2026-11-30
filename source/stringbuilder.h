@@ -32,8 +32,6 @@ struct xva_gcc_list {
 	auto format_param = ((xva_gcc_list*)(&args))->reg_save_area + ((xva_gcc_list*)(&args))->gpr;
 #endif
 
-extern char current_locale[4];
-
 const char* ids(const char* p1, const char* p2);
 const char* ids(const char* p1, const char* p2, const char* p3);
 const char* psbon(const char* p, int& result);
@@ -72,9 +70,6 @@ bool szstart(const char* text, const char* value);
 bool szmatch(const char* text, const char* value);
 bool szpmatch(const char* text, const char* pattern);
 
-void read_locale(const char* url);
-void write_locale(const char* url);
-
 class stringbuilder {
 	struct grammar;
 	char* p;
@@ -91,7 +86,7 @@ public:
 	explicit constexpr operator bool() const { return pb[0]; }
 	static fncustom	custom;
 	void add(const char* format, ...);
-	void add(char sym);
+	void add(char sym) { if(p < pe) { *p++ = sym; *p = 0; } }
 	void addby(const char* s);
 	void addch(char sym);
 	void addint(int value, int precision, const int radix);
@@ -119,15 +114,14 @@ public:
 	bool ispos(const char* v) const { return p == v; }
 	void left(unsigned value) { auto pn = pb + value; if(p > pn) { p = pn; p[0] = 0; }}
 	void lower() { szlower(pb); }
-	void reset() { p = pb; }
 	void set(char* v) { p = v; p[0] = 0; }
 	void trimr();
 	void upper() { szupper(pb); }
 	unsigned maximum() const { return (unsigned)(pe - pb - 1); }
 	unsigned size() const { return (unsigned)(p - pb); }
 	char* get() const { return p; }
-	const char* begin() const { return pb; }
-	const char* end() const { return pe; }
+	constexpr const char* begin() const { return pb; }
+	constexpr const char* end() const { return pe; }
 	const char* psidf(const char* pb);
 	const char* psstr(const char* p, char end_symbol);
 	const char* psstrlf(const char* p);
@@ -139,6 +133,8 @@ typedef void (*fnprint)(stringbuilder& sb);
 const char*	psidf(const char* p, stringbuilder& result);
 
 void default_string(stringbuilder& sb, const char* id);
+void read_locale(const char* url);
+void write_locale(const char* url);
 
 template<typename T>
 struct bsenum {

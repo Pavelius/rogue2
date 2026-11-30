@@ -599,7 +599,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	auto damage = weapon.damage();
 	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 3, FireResistance, FireImmunity);
 	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 3, ColdResistance, ColdImmunity);
-	damage = xrand(1, damage); // Damage roll
+	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;
 	// Roll how match damage make
@@ -635,7 +635,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		}
 	}
 	if(roll_result >= 95 && d100() < 30)
-		weapon.broke();
+		weapon.consume();
 }
 
 static bool make_attack_missile(bool run) {
@@ -654,7 +654,7 @@ static bool make_attack_missile(bool run) {
 		make_attack(player->wears[RangedWeapon], 0, 100);
 		pay_attack(player->wears[RangedWeapon]);
 		if(ammo) {
-			player->wears[Ammunition].broke();
+			player->wears[Ammunition].consume();
 			if(chance(35))
 				drop_item(target_index, player->wears[Ammunition].type);
 		}
@@ -1442,9 +1442,11 @@ bool creature::isowner() const {
 
 static bool drink_potion(item& v, bool run) {
 	auto power = v.getpower();
+	auto magic = v.magic;
+	v.clear();
 	switch(power.type) {
-	case Ability: return player->apply((abilityn)power.value, v.magic, run);
-	case Feat: return player->apply((featn)power.value, v.magic, run);
+	case Ability: return player->apply((abilityn)power.value, magic, run);
+	case Feat: return player->apply((featn)power.value, magic, run);
 	default: return false;
 	}
 }
@@ -1495,7 +1497,7 @@ static bool read_tome(item& v, bool run) {
 			// Lose hits
 			// Lose time
 		}
-		v.broke(TomeReaded);
+		v.consume(TomeReaded);
 		player->wait(xrand(1000, 3000));
 	}
 	return true;
@@ -1552,7 +1554,7 @@ static bool rod_use(item& it, bool run) {
 		return false;
 	}
 	if(run) {
-		it.broke(PlayerUseLastRodCharge);
+		it.consume(PlayerUseLastRodCharge);
 		player->wait();
 	}
 	return true;
