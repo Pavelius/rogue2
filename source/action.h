@@ -16,6 +16,7 @@ enum actionf : unsigned char {
 };
 enum actionn : unsigned char {
 	ActionStealCoins, ActionRepairWeapon, ActionCraftWeapon,
+	ActionDonate,
 	ActionTalk, ActionTalkNpc,
 };
 
@@ -26,8 +27,6 @@ struct actioni {
 	flagable<1>			flags; // Special flags
 	fnvisible			condition, filter; // For each target make a test.
 	fnevent				success, fail; // If success or fail result.
-	slice<featuren>		features;
-	slice<itemn>		items;
 	formulan			penalty;
 	const char*	name() const;
 	void apply() const;

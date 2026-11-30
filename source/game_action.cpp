@@ -88,8 +88,6 @@ bool ready_skills() {
 			continue;
 		actions.add(&e);
 	}
-//	if(player->ishuman())
-//		actions.sort(compare_actions);
 	return actions.operator bool();
 }
 

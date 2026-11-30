@@ -152,7 +152,7 @@ inline short unsigned p2i(unsigned char* v) { return (tilen*)v - area->tiles; }
 inline char unsigned* i2p(unsigned short v) { return (char unsigned*)area->tiles + v; }
 
 short unsigned area_free(short unsigned index, fnareais test_free, int max_radius = 5);
-short unsigned find_feature(short unsigned center, featuren v);
+short unsigned area_nearest(short unsigned center, featuren v, int max_radius = 1);
 
 siten random(siten v);
 

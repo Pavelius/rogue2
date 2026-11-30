@@ -540,7 +540,7 @@ static bool is_feature(short unsigned i) {
 	return area->features[i] == compare_feature;
 }
 
-short unsigned find_feature(short unsigned center, featuren v) {
+short unsigned area_nearest(short unsigned center, featuren v, int max_radius) {
 	compare_feature = v;
 	return area_free(center, is_feature, 1);
 }

@@ -7,10 +7,15 @@
 #include "stringset.h"
 #include "variant.h"
 
-static bool feature_smith(const void* object) {
-	auto i = p2i((unsigned char*)object);
-	auto v = area->features[i];
-	return v == Furnance;
+static bool near_furnance(const void* object) {
+	return area_nearest(((creature*)object)->index, Furnance, 1) != 0xFFFF;
+}
+
+static bool near_altar(const void* object) {
+	auto p = (creature*)object;
+	return area_nearest(p->index, AltarEvil, 1) != 0xFFFF
+		|| area_nearest(p->index, AltarGood, 1) != 0xFFFF
+		|| area_nearest(p->index, AltarNeutral, 1) != 0xFFFF;
 }
 
 static bool chat_allow(const void* object) {
@@ -77,10 +82,14 @@ static void weapon_repair() {
 static void weapon_craft() {
 }
 
+static void donate() {
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
-	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, 0, feature_smith, weapon_repair},
-	{ActionCraftWeapon, Feature, ChanceRepairWeapon, 0, 0, feature_smith, weapon_craft},
+	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_repair},
+	{ActionCraftWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_craft},
+	{ActionDonate, Feature, ChanceRepairWeapon, 0, near_altar, 0, weapon_craft},
 	{ActionTalk, Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 }; static_assert(lenghtof(bsdata<actioni>::elements) == ActionTalkNpc + 1, "Incorect count of actioni elements.");
