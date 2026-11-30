@@ -217,6 +217,11 @@ static void create_content(const abox& rc, siten v) {
 		place_house(rc);
 		area_set(rc.resize(1, 1), RandomWeapon, xrand(3, 12));
 		break;
+	case Tavern:
+		place_house(rc);
+		create_creature(center, DwarfBartender);
+		set_owner();
+		break;
 	case Shop:
 		place_house(rc);
 		area_set(rc.resize(1, 1), RandomFood, xrand(3, 12));

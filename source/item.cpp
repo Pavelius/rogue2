@@ -72,8 +72,9 @@ static itemn gems_red[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian
 
 itemi item_data[LastItem + 1] = {
 	{Backpack, 0, 0, "item-1", {}, {0, 2}},
-	{MeleeWeapon, 0, 0, "item-1", {}, {0, 4, 8}}, // Bite
-	{MeleeWeapon, 0, 0, "item-1", {}, {0, 3, 10}}, // Claws
+	{MeleeWeapon, 0, 0, "item-1", {PierceHit}, {0, 4, 7}}, // Bite
+	{MeleeWeapon, 0, 0, "item-1", {BleedingHit}, {0, 3, 8}}, // Claws
+	{MeleeWeapon, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 5, 5}}, // Slam
 	{MeleeWeapon, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {0, 5, 7}, swords_powers}, // Staff
 	{MeleeWeapon, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6}, pierce_melee_weapon_powers}, // Spear
 	{MeleeWeapon, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5}, swords_powers}, // Axe
