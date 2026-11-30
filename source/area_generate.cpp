@@ -243,10 +243,10 @@ static void create_content(const abox& rc, siten v) {
 		break;
 	case PeasantHouse:
 		place_house(rc);
-		area_set(rc.resize(1, 1), Webbed, 20);
 		break;
 	case RatFilledHouse:
 		place_house(rc);
+		area_set(rc.resize(1, 1), Webbed, 20);
 		break;
 	default:
 		break;

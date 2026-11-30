@@ -35,7 +35,7 @@ enum magicn : unsigned char {
 	Mundane, Cursed, Blessed, Artifact,
 };
 enum itemn : unsigned char {
-	NoItem,
+	NoItem, Bite, Claws,
 	Staff, Spear, Axe, Mace, WarHammer, GreatMace, GreatAxe,
 	Dagger, ShortSword, LongSword, Scimitar, GreatSword,
 	ShortBow, LongBow, Crossbow, HeavyCrossbow,
@@ -136,6 +136,7 @@ struct item {
 	bool is(featn v) const;
 	bool iscoins() const { return type >= CP && type <= GP; }
 	bool ismagical() const;
+	bool isnatural() const { return type <= Claws; }
 	bool ispower(variant v) const;
 	void join(item& v);
 	void setslot(item& v);

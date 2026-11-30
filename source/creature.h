@@ -49,6 +49,7 @@ enum abilityn : unsigned char {
 enum formulan : unsigned char {
 	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
+	ChanceFreeMovement,
 	ChanceGatherInformation,
 	ChanceStealMoney, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,

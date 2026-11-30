@@ -67,6 +67,7 @@ formulai formulas[] = {
 	{Strenght, 1, 3}, // AdditionalHitPoints
 	{Wits, 1, 2}, // BaseManaPoints
 	{Level}, // AdditionalManaPoints
+	{Strenght}, // ChanceFreeMovement
 	{Wits}, // ChanceGatherInformation
 	{Thievery}, // ChanceToStealMoney
 	{Alertness, 1, 3}, // PenaltyTheivery
@@ -727,6 +728,16 @@ static directionn get_player_move() {
 
 bool player_move(directionn d) {
 	player->look(d);
+	// If web present test to move
+	if(area_is(player->index, Webbed)) {
+		if(player->roll(ChanceFreeMovement))
+			area_remove(player->index, Webbed);
+		else {
+			player->fixact(d);
+			player->wait();
+			return false;
+		}
+	}
 	auto i1 = to(player->index, d);
 	if(player_interact(i1, d))
 		return true;
@@ -1204,7 +1215,7 @@ void creature::update() {
 
 static void drop_throphy(creature* player, int percent) {
 	for(auto& e : player->wears) {
-		if(!e)
+		if(!e || e.isnatural())
 			continue;
 		if(!chance(percent))
 			continue;
