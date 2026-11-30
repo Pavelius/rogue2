@@ -256,12 +256,37 @@ void update_player_full_hits() {
 		player->mana = player->mana_maximum;
 }
 
+static unsigned char get_name_index(monstern race) {
+	switch(race) {
+	case Dwarf: return 1;
+	case Elf: return 2;
+	default: return 0;
+	}
+}
+
+static bool exist_name(unsigned char name_id) {
+	for(auto& e : bsdata<creature>()) {
+		if(e && e.custom_name == name_id)
+			return true;
+	}
+	return false;
+}
+
+static namen unique_name(monstern race, int modifier) {
+	adat<unsigned char, 256> source;
+	auto b = get_name_index(race) * 50;
+	for(unsigned char i = 0 + modifier; i < 50; i += 2) {
+		if(exist_name(i + b))
+			continue;
+		source.add(i + b);
+	}
+	return (namen)source.random();
+}
+
 static void random_name() {
-	if(player->ischaracter()) {
-		player->custom_name = namen(2 * (xrand() % 25));
-		if(player->isfemale())
-			player->custom_name = namen(player->custom_name + 1);
-	} else
+	if(player->ischaracter())
+		player->custom_name = unique_name(player->type, player->isfemale() ? 1 : 0);
+	else
 		player->custom_name = NoName;
 }
 
