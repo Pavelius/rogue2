@@ -40,7 +40,7 @@ static int roll_result, last_value;
 collectionv<creature> creatures, parcipants, enemies;
 bool need_update_creatures;
 bool need_end_turn;
-char levelup_skills[LastSkill + 1];
+char levelup_skills[Experience + 1];
 
 static collection allowed_spells;
 static short unsigned compare_index;
@@ -202,8 +202,7 @@ static void create_finish() {
 }
 
 static void copy_stats(statable& v1, const statable& v2, abilityn from, abilityn to) {
-	memcpy(v1.abilities + from, v2.abilities + from,
-		(to - from + 1) * sizeof(v1.abilities[0]));
+	memcpy(v1.abilities + from, v2.abilities + from, (to - from + 1) * sizeof(v1.abilities[0]));
 }
 
 static void update_boost_effect() {
@@ -937,12 +936,10 @@ static bool use_items() {
 
 static void initialize_levelup_skills() {
 	memset(levelup_skills, 0, sizeof(levelup_skills));
-	for(auto i = Strenght; i <= LastSkill; i = (abilityn)(i + 1)) {
+	for(auto i = Strenght; i <= Mana; i = (abilityn)(i + 1)) {
 		if(i >= DamageMelee && i <= EnemyAttacks)
 			continue;
-		if(!player->basic.abilities[i])
-			continue;
-		if(i >= FirstSkill && i <= LastSkill)
+		if((i >= FirstSkill && i <= LastSkill) || i==Mana || i==Hits)
 			levelup_skills[i] = xrand(1, 4);
 		else
 			levelup_skills[i] = xrand(1, 3);

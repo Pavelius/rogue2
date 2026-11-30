@@ -211,7 +211,22 @@ static const char* levelup_name(int index, long value, const char* format) {
 }
 
 static const char* levelup_current(int index, long value, const char* format) {
-	return str("%1i%%", player->abilities[value]);
+	auto current = player->abilities[value];
+	switch(value) {
+	case Hits:
+		current = player->basic.abilities[value];
+		current += player->get(BaseHitPoints);
+		current += player->get(AdditionalHitPoints);
+		break;
+	case Mana:
+		current = player->basic.abilities[value];
+		current += player->get(BaseManaPoints);
+		current += player->get(AdditionalManaPoints);
+		break;
+	default:
+		break;
+	}
+	return str("%1i%%", current);
 }
 
 static const char* levelup_add(int index, long value, const char* format) {
@@ -250,8 +265,14 @@ abilityn choose_levelup_skill(int times) {
 		{}};
 	pushvalue push(answers::header, getnm(LevelUp));
 	pushvalue push_columns(last_columns, columns);
-	an.clear();
-	for(auto v = Strenght; v <= LastSkill; v = (abilityn)(v + 1)) {
+	an.add(Strenght, getnm(Strenght));
+	an.add(Dexterity, getnm(Dexterity));
+	an.add(Wits, getnm(Wits));
+	an.add(WeaponSkill, getnm(WeaponSkill));
+	an.add(BalisticSkill, getnm(BalisticSkill));
+	an.add(Hits, getnm(Hits));
+	an.add(Mana, getnm(Mana));
+	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 		if(player->basic.abilities[v])
 			an.add(v, getnm(v));
 	}
@@ -261,6 +282,7 @@ abilityn choose_levelup_skill(int times) {
 		sb.adds(getnm(MsgMultiplyChoose), times);
 		sb.add(".");
 	}
+	update_player_full_hits();
 	return (abilityn)choose_menu(0, footer, 240);
 }
 
@@ -483,8 +505,6 @@ static void initialize_strings() {
 void main_util();
 #endif
 
-void write_locale(const char* url);
-
 static void test_player() {
 	create_creature(apos(4, 3), Human);
 	add_equipment(Spear);
@@ -497,7 +517,7 @@ static void test_player() {
 	player->additem(i3);
 	player->update();
 	human = player;
-	player->experience += 950;
+	player->experience += 1500;
 }
 
 int main(int argc, char* argv[]) {

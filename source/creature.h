@@ -101,7 +101,7 @@ struct formulai {
 };
 
 extern const stringset game_tips[];
-extern char levelup_skills[LastSkill + 1];
+extern char levelup_skills[Experience + 1];
 extern const char* ability_info[];
 extern const char* creature_names[4 * 50];
 extern formulai formulas[];
