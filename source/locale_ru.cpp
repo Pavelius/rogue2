@@ -319,4 +319,4 @@ const stringset game_tips[] = {
 	DSTEXT(ArmorTips),
 	DSTEXT(BrewingTips),
 	DSTEXT(WeaponTips)
-}; BSCTEST(game_tips, game_tips, TipsWeapon +1);
+}; BSCTEST(game_tips, game_tips, TipsWeapon + 1);

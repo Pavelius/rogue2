@@ -420,7 +420,7 @@ static void pay_movement() {
 }
 
 static void pay_attack(const item& weapon) {
-	auto cost = 150 - weapon.speed() * 2 - player->get(Dexterity) / 10;
+	auto cost = 150 - weapon.speed() * 5 - player->get(Dexterity) / 10;
 	if(player->is(FastAttack))
 		cost /= 2;
 	else if(player->is(SlowAttack))

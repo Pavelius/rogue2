@@ -73,17 +73,17 @@ static itemn gems_red[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian
 itemi item_data[LastItem + 1] = {
 	{Backpack, 0, 0, "item-1", {}, {0, 2}},
 	{MeleeWeapon, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {0, 5, 7}, swords_powers}, // Staff
-	{MeleeWeapon, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 7}, pierce_melee_weapon_powers}, // Spear
-	{MeleeWeapon, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 7}, swords_powers}, // Axe
-	{MeleeWeapon, 5 * lb, 1 * gp, "item7", {StunningHit}, {0, 6, 7}, swords_powers}, // Mace
-	{MeleeWeapon, 5 * lb, 4 * gp, "item42", {StunningHit}, {0, 7, 7}, swords_powers}, // WarHammer
-	{MeleeWeapon, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {-1, 9, 10}, swords_powers}, // GreatMace
-	{MeleeWeapon, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {-1, 9, 10}, swords_powers}, // GreatAxe
-	{MeleeWeapon, 1 * lb, 5 * gp, "item0", {PierceHit}, {0, 4, 2}, swords_powers}, // Dagger
-	{MeleeWeapon, 2 * lb, 5 * gp, "item2", {}, {0, 6, 6}, swords_powers}, // ShortSword
-	{MeleeWeapon, 3 * lb, 5 * gp, "item4", {}, {0, 8, 7}, swords_powers}, // LongSword
-	{MeleeWeapon, 2 * lb, 6 * gp, "item36", {}, {0, 7, 7}, swords_powers}, // Scimitar
-	{MeleeWeapon, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {-1, 10, 10}, swords_powers}, // GreatSword
+	{MeleeWeapon, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6}, pierce_melee_weapon_powers}, // Spear
+	{MeleeWeapon, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5}, swords_powers}, // Axe
+	{MeleeWeapon, 5 * lb, 1 * gp, "item7", {StunningHit}, {0, 6, 4}, swords_powers}, // Mace
+	{MeleeWeapon, 5 * lb, 4 * gp, "item42", {StunningHit}, {0, 7, 4}, swords_powers}, // WarHammer
+	{MeleeWeapon, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {0, 9, 2}, swords_powers}, // GreatMace
+	{MeleeWeapon, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {0, 9, 2}, swords_powers}, // GreatAxe
+	{MeleeWeapon, 1 * lb, 5 * gp, "item0", {PierceHit}, {0, 4, 10}, swords_powers}, // Dagger
+	{MeleeWeapon, 2 * lb, 5 * gp, "item2", {}, {1, 6, 6}, swords_powers}, // ShortSword
+	{MeleeWeapon, 3 * lb, 5 * gp, "item4", {}, {1, 8, 5}, swords_powers}, // LongSword
+	{MeleeWeapon, 2 * lb, 6 * gp, "item36", {}, {1, 7, 6}, swords_powers}, // Scimitar
+	{MeleeWeapon, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {1, 10, 3}, swords_powers}, // GreatSword
 	{RangedWeapon, 1 * lb, 10 * gp, "item50", {Large}, {0, 6, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // ShortBow
 	{RangedWeapon, 2 * lb, 20 * gp, "item76", {Large}, {0, 7, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // LongBow
 	{RangedWeapon, 3 * lb, 20 * gp, "item67", {Large}, {0, 7, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // Crossbow
