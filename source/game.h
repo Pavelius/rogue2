@@ -49,7 +49,7 @@ enum messagen : unsigned char {
 	PlayerEat, PlayerReadTome, PlayerKilled, PlayerFoundSecretDoor, PlayerFoundTrap,
 	PlayerBlock, PlayerDodge,
 	PlayerPickUpItem, PlayerDropItem,
-	PlayerUseLastRodCharge,
+	PlayerUseLastRodCharge, PlayerUseLastAmmo,
 	MsgSkillFooter,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemCrumbleToDust, ItemCrushingOut,

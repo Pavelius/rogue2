@@ -87,10 +87,10 @@ itemi item_data[LastItem + 1] = {
 	{MeleeWeapon, 3 * lb, 5 * gp, "item4", {}, {1, 8, 5}, swords_powers}, // LongSword
 	{MeleeWeapon, 2 * lb, 6 * gp, "item36", {}, {1, 7, 6}, swords_powers}, // Scimitar
 	{MeleeWeapon, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {1, 10, 3}, swords_powers}, // GreatSword
-	{RangedWeapon, 1 * lb, 10 * gp, "item50", {Large}, {0, 6, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // ShortBow
-	{RangedWeapon, 2 * lb, 20 * gp, "item76", {Large}, {0, 7, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // LongBow
-	{RangedWeapon, 3 * lb, 20 * gp, "item67", {Large}, {0, 7, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // Crossbow
-	{RangedWeapon, 5 * lb, 30 * gp, "item77", {Large}, {0, 10, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // HeavyCrossbow
+	{RangedWeapon, 1 * lb, 10 * gp, "item50", {Large}, {0, 6, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // ShortBow
+	{RangedWeapon, 2 * lb, 20 * gp, "item76", {Large}, {0, 7, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // LongBow
+	{RangedWeapon, 3 * lb, 20 * gp, "item67", {Large}, {0, 7, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // Crossbow
+	{RangedWeapon, 5 * lb, 30 * gp, "item77", {Large}, {0, 10, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // HeavyCrossbow
 	{Torso, 10 * lb, 5 * gp, "item8", {}, {0, 0, 0, 0, 0}}, // Robe
 	{Torso, 15 * lb, 10 * gp, "item29", {}, {0, 0, 0, 1, 0}}, // LeatherArmor
 	{Torso, 25 * lb, 15 * gp, "item43", {}, {0, 0, -1, 1, 1}}, // StuddedArmor

@@ -612,7 +612,10 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	auto armor = opponent->get(Armor);
 	if(player->roll(Dexterity))
 		special_attack(weapon, opponent, armor, damage); // If hit critical
+	// Blocking damage melee or ranged
 	auto block_damage = opponent->get(Block);
+	if(attack_skill == BalisticSkill)
+		block_damage += opponent->get(BlockRanged);
 	if(block_damage > 0 && armor < damage) {
 		armor += xrand(0, block_damage);
 		if(armor >= damage) {
@@ -620,22 +623,22 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 			return;
 		}
 	}
-	auto damage_result = damage - armor;
-	if(damage_result > 0 && weapon.is(Cursed) && (d100() < 50)) // Cursed weapon miss half time
-		damage_result = 0;
-	if(opponent->roll(Dodge))
+	// Cursed weapon miss 50% times
+	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
+		damage = 0;
+	if(!damage || opponent->roll(Dodge)) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
-	else {
-		opponent->damage(damage_result);
-		poison_attack(weapon);
-		if(player->is(CorrozionHit, weapon))
-			acid_attack(opponent, 1);
-		if(opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
-			if(!player->roll(Dodge))
-				player->damage(1);
-		}
+		return; // Opponent dodge damage
 	}
-	if(roll_result >= 95 && d100() < 30)
+	opponent->harm(damage, StunResistance, armor);
+	poison_attack(weapon);
+	if(player->is(CorrozionHit, weapon))
+		acid_attack(opponent, 1);
+	if(opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
+		if(!player->roll(Dodge))
+			player->damage(1);
+	}
+	if(chance(5)) // Each hit have 5% of damage weapon
 		weapon.consume();
 }
 
@@ -647,7 +650,7 @@ static bool make_attack_missile(bool run) {
 	auto ammo = player->wears[RangedWeapon].ammo();
 	if(ammo) {
 		if(player->wears[Ammunition].type != ammo)
-			return failmsg(MsgNoRangedWeapon, run);
+			return failmsg(MsgNoAmmo, run);
 	}
 	auto target_index = opponent->index;
 	if(run) {
@@ -1605,7 +1608,7 @@ void creature::heal(int v) {
 		fixmsg("%1i", hits - last_hits, GlowGreen);
 }
 
-void creature::harm(int v, featn resistance) {
+void creature::harm(int v, featn resistance, int armor) {
 	if(resistance) {
 		auto immunity = get_immunity(resistance);
 		if(is(immunity))
@@ -1613,7 +1616,9 @@ void creature::harm(int v, featn resistance) {
 		if(is(resistance))
 			v /= 2;
 	}
-	v -= get(Armor);
+	if(armor == -10000)
+		armor = get(Armor);
+	v -= armor;
 	if(v > 0)
 		damage(v);
 }
