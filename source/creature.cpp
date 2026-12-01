@@ -562,15 +562,11 @@ static void apply_pierce(int& armor, int pierce) {
 		armor = 0;
 }
 
-static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance, featn immunity) {
+static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance, featn& attack_type) {
 	if(!player->is(feat, weapon))
 		return 0;
-	auto bonus_damage = value;
-	if(immunity && enemy->is(immunity))
-		bonus_damage = 0;
-	else if(resistance && enemy->is(resistance))
-		bonus_damage /= 2;
-	return bonus_damage;
+	attack_type = resistance;
+	return value;
 }
 
 static void fix_shoot_ammo() {
@@ -596,10 +592,11 @@ static bool failmsg(messagen id, bool run) {
 static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(!opponent)
 		return;
+	auto attack_type = weapon.geti().combat.type;
 	auto weapon_ability = weapon_skill(weapon);
 	auto damage = weapon.damage();
-	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 3, FireResistance, FireImmunity);
-	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 3, ColdResistance, ColdImmunity);
+	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 2, ColdResistance, attack_type);
+	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 2, FireResistance, attack_type);
 	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;

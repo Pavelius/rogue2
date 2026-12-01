@@ -71,39 +71,39 @@ static itemn gems_green[] = {GreenAventurine, GreenAventurine, GreenAventurine, 
 static itemn gems_red[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian, RedGarnet, RedGarnet, RedSpinel, Ruby};
 
 itemi item_data[LastItem + 1] = {
-	{Backpack, 0, 0, "item-1", {}, {0, 2}},
-	{MeleeWeapon, 0, 0, "item-1", {PierceHit}, {0, 4, 7}}, // Bite
-	{MeleeWeapon, 0, 0, "item-1", {BleedingHit}, {0, 3, 8}}, // Claws
-	{MeleeWeapon, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 5, 5}}, // Slam
-	{MeleeWeapon, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {0, 5, 7}, swords_powers}, // Staff
-	{MeleeWeapon, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6}, pierce_melee_weapon_powers}, // Spear
-	{MeleeWeapon, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5}, swords_powers}, // Axe
-	{MeleeWeapon, 5 * lb, 1 * gp, "item7", {StunningHit}, {0, 6, 4}, swords_powers}, // Mace
-	{MeleeWeapon, 5 * lb, 4 * gp, "item42", {StunningHit}, {0, 7, 4}, swords_powers}, // WarHammer
-	{MeleeWeapon, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {0, 9, 2}, swords_powers}, // GreatMace
-	{MeleeWeapon, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {0, 9, 2}, swords_powers}, // GreatAxe
-	{MeleeWeapon, 1 * lb, 5 * gp, "item0", {PierceHit}, {0, 4, 10}, swords_powers}, // Dagger
-	{MeleeWeapon, 2 * lb, 5 * gp, "item2", {}, {1, 6, 6}, swords_powers}, // ShortSword
-	{MeleeWeapon, 3 * lb, 5 * gp, "item4", {}, {1, 8, 5}, swords_powers}, // LongSword
-	{MeleeWeapon, 2 * lb, 6 * gp, "item36", {}, {1, 7, 6}, swords_powers}, // Scimitar
-	{MeleeWeapon, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {1, 10, 3}, swords_powers}, // GreatSword
-	{RangedWeapon, 1 * lb, 10 * gp, "item50", {Large}, {0, 6, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // ShortBow
-	{RangedWeapon, 2 * lb, 20 * gp, "item76", {Large}, {0, 7, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // LongBow
-	{RangedWeapon, 3 * lb, 20 * gp, "item67", {Large}, {0, 7, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // Crossbow
-	{RangedWeapon, 5 * lb, 30 * gp, "item77", {Large}, {0, 10, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // HeavyCrossbow
-	{Torso, 10 * lb, 5 * gp, "item8", {}, {0, 0, 0, 0, 0}}, // Robe
-	{Torso, 15 * lb, 10 * gp, "item29", {}, {0, 0, 0, 1, 0}}, // LeatherArmor
-	{Torso, 25 * lb, 15 * gp, "item43", {}, {0, 0, -1, 1, 1}}, // StuddedArmor
-	{Torso, 30 * lb, 30 * gp, "item10", {}, {0, 0, -2, 2, 0}}, // HideArmor
-	{Torso, 45 * lb, 70 * gp, "item11", {}, {0, 0, -4, 3, 1}}, // ScaleMail
-	{Torso, 40 * lb, 100 * gp, "item12", {}, {0, 0, -3, 3, 0}}, // ChainMail
-	{Torso, 50 * lb, 300 * gp, "item13", {}, {0, 0, -6, 4, 0}}, // PlateMail
-	{MeleeWeaponOffhand, 5 * lb, 10 * gp, "item16", {}, {0, 0, 0, 0, 1}}, // Shield small
-	{MeleeWeaponOffhand, 10 * lb, 10 * gp, "item17", {}, {0, 0, 0, 0, 2}},
-	{MeleeWeaponOffhand, 15 * lb, 10 * gp, "item18", {}, {0, 0, 0, 1, 1}},
-	{MeleeWeaponOffhand, 20 * lb, 10 * gp, "item19", {}, {0, 0, -1, 1, 2}},
-	{Legs, 3 * lb, 10 * gp, "item40", {}, {0, 0, 0, 0, 1}}, // LeatherBoots
-	{Legs, 7 * lb, 10 * gp, "item58", {}, {0, 0, 0, 1, 0}}, // Iron boots
+	{Backpack, 0, 0, "item-1", {}, {HitResistance, 0, 2}},
+	{MeleeWeapon, 0, 0, "item-1", {PierceHit}, {HitResistance, 0, 4, 7}}, // Bite
+	{MeleeWeapon, 0, 0, "item-1", {BleedingHit}, {HitResistance, 0, 3, 8}}, // Claws
+	{MeleeWeapon, 0, 0, "item-1", {StunningHit, MightyHit}, {HitResistance, 0, 5, 5}}, // Slam
+	{MeleeWeapon, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {HitResistance, 0, 5, 7}, swords_powers}, // Staff
+	{MeleeWeapon, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {HitResistance, 0, 6, 6}, pierce_melee_weapon_powers}, // Spear
+	{MeleeWeapon, 2 * lb, 5 * gp, "item3", {MightyHit}, {HitResistance, 0, 6, 5}, swords_powers}, // Axe
+	{MeleeWeapon, 5 * lb, 1 * gp, "item7", {StunningHit}, {HitResistance, 0, 6, 4}, swords_powers}, // Mace
+	{MeleeWeapon, 5 * lb, 4 * gp, "item42", {StunningHit}, {HitResistance, 0, 7, 4}, swords_powers}, // WarHammer
+	{MeleeWeapon, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {HitResistance, 0, 9, 2}, swords_powers}, // GreatMace
+	{MeleeWeapon, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {HitResistance, 0, 9, 2}, swords_powers}, // GreatAxe
+	{MeleeWeapon, 1 * lb, 5 * gp, "item0", {PierceHit}, {HitResistance, 0, 4, 10}, swords_powers}, // Dagger
+	{MeleeWeapon, 2 * lb, 5 * gp, "item2", {}, {HitResistance, 1, 6, 6}, swords_powers}, // ShortSword
+	{MeleeWeapon, 3 * lb, 5 * gp, "item4", {}, {HitResistance, 1, 8, 5}, swords_powers}, // LongSword
+	{MeleeWeapon, 2 * lb, 6 * gp, "item36", {}, {HitResistance, 1, 7, 6}, swords_powers}, // Scimitar
+	{MeleeWeapon, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {HitResistance, 1, 10, 3}, swords_powers}, // GreatSword
+	{RangedWeapon, 1 * lb, 10 * gp, "item50", {Large}, {HitResistance, 0, 6, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // ShortBow
+	{RangedWeapon, 2 * lb, 20 * gp, "item76", {Large}, {HitResistance, 0, 7, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // LongBow
+	{RangedWeapon, 3 * lb, 20 * gp, "item67", {Large}, {HitResistance, 0, 7, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // Crossbow
+	{RangedWeapon, 5 * lb, 30 * gp, "item77", {Large}, {HitResistance, 0, 10, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // HeavyCrossbow
+	{Torso, 10 * lb, 5 * gp, "item8", {}, {(featn)0, 0, 0, 0, 0, 0}}, // Robe
+	{Torso, 15 * lb, 10 * gp, "item29", {}, {(featn)0, 0, 0, 1, 0}}, // LeatherArmor
+	{Torso, 25 * lb, 15 * gp, "item43", {}, {(featn)0, 0, -1, 1, 1}}, // StuddedArmor
+	{Torso, 30 * lb, 30 * gp, "item10", {}, {(featn)0, 0, -2, 2, 0}}, // HideArmor
+	{Torso, 45 * lb, 70 * gp, "item11", {}, {(featn)0, 0, -4, 3, 1}}, // ScaleMail
+	{Torso, 40 * lb, 100 * gp, "item12", {}, {(featn)0, 0, -3, 3, 0}}, // ChainMail
+	{Torso, 50 * lb, 300 * gp, "item13", {}, {(featn)0, 0, -6, 4, 0}}, // PlateMail
+	{MeleeWeaponOffhand, 5 * lb, 10 * gp, "item16", {}, {(featn)0, 0, 0, 0, 1}}, // Shield small
+	{MeleeWeaponOffhand, 10 * lb, 10 * gp, "item17", {}, {(featn)0, 0, 0, 0, 2}},
+	{MeleeWeaponOffhand, 15 * lb, 10 * gp, "item18", {}, {(featn)0, 0, 0, 1, 1}},
+	{MeleeWeaponOffhand, 20 * lb, 10 * gp, "item19", {}, {(featn)0, 0, -1, 1, 2}},
+	{Legs, 3 * lb, 10 * gp, "item40", {}, {(featn)0, 0, 0, 0, 1}}, // LeatherBoots
+	{Legs, 7 * lb, 10 * gp, "item58", {}, {(featn)0, 0, 0, 1, 0}}, // Iron boots
 	{Backpack, 1 * lb, 10 * gp, "item488", {}, {}, blue_potion_powers}, // Blue Potions
 	{Backpack, 1 * lb, 10 * gp, "item482", {}, {}, green_potion_powers}, // Green Potions
 	{Backpack, 1 * lb, 10 * gp, "item567", {}, {}, red_potion_powers}, // Red Potions

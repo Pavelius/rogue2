@@ -133,7 +133,6 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	creature* getboss() const;
 	creature* getfear() const;
 	sitei* getsite() const;
-	// short unsigned bsi() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
 	int	get(formulan v) const { auto& e = formulas[v]; return get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;

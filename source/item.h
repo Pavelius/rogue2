@@ -65,7 +65,7 @@ enum featn : unsigned char {
 	Female, DarkVision, Large,
 	BleedingHit, CorrozionHit, MightyHit, ParalizeHit, PierceHit, StunningHit, PushHit, VorpalHit, RetaliateHit,
 	WeakPoison, StrongPoison, DeathPoison, ColdDamage, FireDamage,
-	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
+	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance, HitResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack,
 	Blooding, Regenerating, Boosting, Stun,
@@ -79,6 +79,7 @@ extern const char* item_state_names[4 * 2]; // Status: used and damaged
 typedef flagable<1 + LastFeat / 32, unsigned> featable;
 
 struct attacki {
+	featn		type; // This is resistance feat.
 	char		attack, damage, speed, dodge, armor, block;
 	itemn		ammo;
 };
