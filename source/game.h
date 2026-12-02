@@ -27,6 +27,7 @@ enum resid : unsigned char {
 	ResFow, ResLos, ResCursors,
 	ResFloor, ResBorders, ResDecals, ResFeatures, ResItems, ResMonsters,
 	ResStatus, ResConditions, ResSplash, ResMissile,
+	ResWmpPlains, ResWmpPeaks,
 	ResWalls, ResShadows,
 };
 enum durationn : unsigned {

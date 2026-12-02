@@ -44,6 +44,8 @@
     <ClCompile Include="bin_splash.cpp" />
     <ClCompile Include="bin_status.cpp" />
     <ClCompile Include="bin_walls.cpp" />
+    <ClCompile Include="bin_wmp_plains.cpp" />
+    <ClCompile Include="bin_wmp_tmount.cpp" />
     <ClCompile Include="collection.cpp" />
     <ClCompile Include="collectiona.cpp" />
     <ClCompile Include="color.cpp" />
@@ -106,6 +108,7 @@
     <ClCompile Include="win_draw.cpp" />
     <ClCompile Include="win_io_file.cpp" />
     <ClCompile Include="win_time.cpp" />
+    <ClCompile Include="world.cpp" />
     <ClCompile Include="zip.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </ClCompile>
@@ -161,6 +164,7 @@
     <ClInclude Include="timer.h" />
     <ClInclude Include="variant.h" />
     <ClInclude Include="win.h" />
+    <ClInclude Include="world.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\help\combat.md" />

@@ -28,7 +28,7 @@ enum rendern : unsigned char {
 	RenderShadow, RenderFeature, RenderWall, RenderCreature,
 };
 enum landscapen : unsigned char {
-	Plains, Forest, DeepForest, Swamp, Hills, Mountains,
+	Plains, Forest, DeepForest, Swamp, Hills, Mountains, Peaks,
 	Caves, Ruins,
 	Village,
 };
