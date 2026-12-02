@@ -62,13 +62,15 @@ enum formulan : unsigned char {
 };
 enum monstern : unsigned char {
 	Human, Dwarf, Elf,
-	Goblin, GoblinFemale, Ork, OrkFemale, Hobgoblin, HobgoblinFemale, Kobold, KoboldFemale,
+	Goblin, GoblinFemale, Ork, OrkFemale, Hobgoblin, HobgoblinFemale,
+	Kobold, KoboldFemale, Gnoll, GnollFemale,
+	Ogre, OgreFemale, Troll, TrollFemale,
 	Bear, Boar, Wolf, Dog, DireBoar, DireWolf,
 	StagBeetle,
 	GiantFrog, GiantBat, GiantLizard, GiantSpider,
 	GiantAnt, GiantAntWarrior, GiantAntQueen,
 	Rabbit, RabbitFemale, Racoon, Rat,
-	Skeleton, Zombie,
+	Skeleton, Zombie, Ghoul, GhoulFemale,
 	PriestOfGod, DwarfSmith, DwarfBartender, Trader, Druid, Elder, Beggar, BeggarFemale,
 	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirlCute,
