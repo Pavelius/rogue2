@@ -438,7 +438,7 @@ static void poison_attack(creature* player, int value) {
 		return;
 	auto v = player->get(Poison) + value;
 	player->fixact(PoisonVisual);
-	if(v >= player->basic.abilities[Hits])
+	if(v >= player->hits_maximum || v >= 120) // Reach maximum hits or maximum poison value
 		player->kill();
 	else
 		player->set(Poison, v);
@@ -611,7 +611,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		special_attack(weapon, opponent, armor, damage); // If hit critical
 	// Blocking damage melee or ranged
 	auto block_damage = opponent->get(Block);
-	if(attack_skill == BalisticSkill)
+	if(weapon_ability == BalisticSkill)
 		block_damage += opponent->get(BlockRanged);
 	if(block_damage > 0 && armor < damage) {
 		armor += xrand(0, block_damage);
@@ -627,7 +627,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent dodge damage
 	}
-	opponent->harm(damage, StunResistance, armor);
+	opponent->harm(damage, attack_type, armor);
 	poison_attack(weapon);
 	if(player->is(CorrozionHit, weapon))
 		acid_attack(opponent, 1);
