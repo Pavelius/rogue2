@@ -64,7 +64,7 @@ enum siten : unsigned char {
 	MonstersLair, CursedGraveyard, DarkenedRoom, TreasureRoom, HerbsPlace,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
-	Armory, WeaponSmith, Shop, PeasantHouse, RatFilledHouse,
+	Armory, WeaponSmith, Shop, PeasantHouse, ElderHouse, RatFilledHouse,
 	HerdAnimals,
 	LastSite = HerdAnimals,
 	RandomHouse, RandomBuilding,
@@ -126,7 +126,7 @@ struct sitei : abox {
 	short unsigned	area_index;
 	short unsigned	owner_id; // Creature owner
 	bool			ispresent() const { return area_index == current_area; }
-	bool			ismarkable() const { return type != PeasantHouse; }
+	bool			ismarkable() const;
 };
 extern sitei* last_site;
 struct areai {

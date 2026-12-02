@@ -22,6 +22,17 @@ static directionn strait_direction[] = {North, South, West, East};
 static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, Armory, WeaponSmith, Shop};
 
+bool sitei::ismarkable() const {
+	switch(type) {
+	case RandomHouse:
+	case PeasantHouse:
+	case RatFilledHouse:
+		return false;
+	default:
+		return true;
+	}
+}
+
 siten random(siten v) {
 	switch(v) {
 	case RandomHouse: return maprnd(random_house);
@@ -215,7 +226,6 @@ static void create_content(const abox& rc, siten v) {
 		break;
 	case WeaponSmith:
 		place_house(rc);
-		area_set(rc.resize(1, 1), RandomWeapon, xrand(3, 12));
 		break;
 	case Tavern:
 		place_house(rc);
@@ -230,6 +240,7 @@ static void create_content(const abox& rc, siten v) {
 		break;
 	case Barracs:
 		place_house(rc);
+		area_set(rc.resize(1, 1), RandomWeapon, xrand(2, 8));
 		break;
 	case Temple:
 		place_house(rc);
