@@ -291,7 +291,7 @@ static void random_name() {
 		player->custom_name = NoName;
 }
 
-static bool is_free_no_creature(short unsigned index) {
+bool is_free_no_creature(short unsigned index) {
 	if(!is_free(area->tiles[index], false))
 		return false;
 	if(!is_free(area->features[index], false))
@@ -385,6 +385,8 @@ static void add_hits(creature* player, int value) {
 
 static sitei* find_site(apos m) {
 	for(auto& e : bsdata<sitei>()) {
+		if(!e.ispresent())
+			continue;
 		if(e.have(m))
 			return &e;
 	}
@@ -491,7 +493,6 @@ static void check_locale_remove() {
 	auto range = area_range(human->index, player->index);
 	if(range <= locale_remove_range)
 		return;
-	remove_order(player);
 	player->clear();
 }
 
@@ -1188,6 +1189,7 @@ bool creature::apply(featn v, magicn magic, bool run) {
 }
 
 void creature::clear() {
+	remove_order(this);
 	memset((void*)this, 0, sizeof(*this));
 	index = move_index = guard_index = 0xFFFF;
 	area_index = 0xFFFF;
@@ -1261,7 +1263,6 @@ void creature::kill() {
 	fixact(BloodVisual);
 	logn(PlayerKilled);
 	auto human_killed = ishuman();
-	remove_order(this);
 	drop_remains(this);
 	drop_treasure(this);
 	drop_throphy(this, 30);

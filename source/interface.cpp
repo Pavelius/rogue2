@@ -1374,6 +1374,8 @@ static void paint_legends_text(point origin) {
 	auto index = 1;
 	char temp[260]; stringbuilder sb(temp);
 	for(auto& e : bsdata<sitei>()) {
+		if(!e.ispresent())
+			continue;
 		if(!e.ismarkable())
 			continue;
 		if(!area_is(e.center(), Explored))

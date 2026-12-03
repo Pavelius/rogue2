@@ -495,13 +495,26 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 	area_generate(landscape, world_index, level);
 }
 
+static void remove_all_locals() {
+	update_creatures();
+	for(auto& e : bsdata<creature>()) {
+		if(e && e.is(Local))
+			e.clear();
+	}
+	bsdata<creature>::shrinkall();
+}
+
 static void continue_enter_scene() {
+	remove_all_locals();
 	area = find_area(enter_world_index, enter_world_level);
 	if(!area)
 		area_generate(enter_world_index, enter_world_level);
 	if(!area)
 		return;
 	current_area = getbsi(area);
+	enter_area_index = area_free(enter_area_index, is_free_no_creature);
+	if(enter_area_index == 0xFFFF)
+		return;
 	human->setindex(enter_area_index);
 	need_update_creatures = true;
 	need_update_items = true;
