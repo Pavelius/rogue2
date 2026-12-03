@@ -6,7 +6,7 @@ enum spelln : unsigned char;
 
 struct enchanti {
 	unsigned		stop;
-	short unsigned	parent;
+	short unsigned	parent; // Creature ID.
 	variant			value;
 	constexpr explicit operator bool() const { return stop != 0; }
 	void clear();

@@ -507,11 +507,11 @@ static void pass_travel_time() {
 		// Test riding for get longer
 		rounds += rounds * xrand(20, 50) / 100;
 		if(!player->roll(ChanceRideSafe)) {
-			// TODO: test fro some bad events (lose something, get in neighboard location, meet hostile creatures).
+			// TODO: test for some bad events (lose something, get in neighboard location, meet hostile creatures).
 		}
 	} else {
 		if(player->roll(ChanceRideGood)) {
-			// TODO: test fro some bad events (lose something, get in neighboard location, meet hostile creatures).
+			// TODO: test for some good events (change shortcut, find something useful).
 		}
 	}
 	auto wait_minutes = rounds / (100 * 6);
