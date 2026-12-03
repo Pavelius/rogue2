@@ -15,3 +15,7 @@ void world_set(short unsigned index, landscapen v, int sx, int sy) {
 		}
 	}
 }
+
+short unsigned world_to(short unsigned index, directionn d) {
+	return Center;
+}

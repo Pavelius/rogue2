@@ -60,9 +60,10 @@ enum messagen : unsigned char {
 
 struct sprite;
 struct gamei {
-	unsigned	restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
-	unsigned	minutes;
-	directionn	sight; // Current human player sight direction
+	short unsigned	location; // Location index on world map
+	unsigned		restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
+	unsigned		minutes; // Current turn counter
+	directionn		sight; // Current human player sight direction
 };
 
 extern gamei game;
