@@ -163,6 +163,7 @@ apos random_pos(const abox& v);
 int area_get_monsters(short unsigned i1, int radius);
 int area_range(short unsigned i1, short unsigned i2);
 int get_move_cost(featuren v);
+int get_overland_move_cost(landscapen v);
 
 directionn area_border(apos v);
 

@@ -45,6 +45,15 @@ static const directionn orientations_7b7[49] = {
 };
 static directionn all_directions[] = { West, East, North, South, NorthWest, NorthEast, SouthWest, SouthEast };
 
+int get_overland_move_cost(landscapen v) {
+	switch(v) {
+	case Mountains: return 200;
+	case Hills: return 150;
+	case Swamp: return 150;
+	default: return 100;
+	}
+}
+
 directionn lookat(point s, point d) {
 	const int osize = 7;
 	int dx = d.x - s.x;

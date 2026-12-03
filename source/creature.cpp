@@ -47,43 +47,45 @@ static collection allowed_spells;
 static short unsigned compare_index;
 
 static monstern random(monstern v) {
-	static monstern random_beggar[] = { Beggar, Beggar, BeggarFemale };
-	static monstern random_peasant[] = { PeasantMale, PeasantMale, PeasantFemale };
-	static monstern random_child[] = { YoungBoy, YoungGirl, YoungGirlCute };
-	static monstern random_villager[] = { RandomPeasant, RandomChild, RandomBeggar };
+	static monstern random_beggar[] = {Beggar, Beggar, BeggarFemale};
+	static monstern random_peasant[] = {PeasantMale, PeasantMale, PeasantFemale};
+	static monstern random_child[] = {YoungBoy, YoungGirl, YoungGirlCute};
+	static monstern random_villager[] = {RandomPeasant, RandomChild, RandomBeggar};
 	switch(v) {
-		case RandomBeggar: return random(maprnd(random_beggar));
-		case RandomChild: return random(maprnd(random_child));
-		case RandomPeasant: return random(maprnd(random_peasant));
-		case RandomVillager: return random(maprnd(random_villager));
-		default: return v;
+	case RandomBeggar: return random(maprnd(random_beggar));
+	case RandomChild: return random(maprnd(random_child));
+	case RandomPeasant: return random(maprnd(random_peasant));
+	case RandomVillager: return random(maprnd(random_villager));
+	default: return v;
 	}
 }
 
 formulai formulas[] = {
-	{ Strenght, 1, 20 }, // AdditionalArmor
-	{ Strenght, 1, 15 }, // AdditionalDamageMelee
-	{ Wits, 1, 8, 3 }, // Hearing distance
-	{ Level, 3 }, // BaseHitPoints
-	{ Strenght, 1, 3 }, // AdditionalHitPoints
-	{ Wits, 1, 2 }, // BaseManaPoints
-	{ Level }, // AdditionalManaPoints
-	{ Strenght }, // ChanceFreeMovement
-	{ Wits }, // ChanceGatherInformation
-	{ Thievery }, // ChanceToStealMoney
-	{ Alertness, 1, 3 }, // PenaltyTheivery
-	{ Dodge, 1, 2 }, // ChanceDodgeTraps
-	{ Dodge }, // ChanceDodgeVisibleTraps
-	{ Dodge, 1, 3 }, // ChanceDodgeBlow
-	{ Metallurgy }, // ChanceRepairWeapon
-	{ Alertness }, // ChanceFindTraps
-	{ Alertness, 1, 2 }, // ChanceFindSecretDoor
-	{ WeaponSkill }, // ChanceHitMelee
-	{ BalisticSkill }, // ChanceHitShooting
-	{ Religion, 1, 10 }, // FaithMaximum
-	{ Religion }, // ChanceGodBlessing
-	{ Dexterity, 1, 4 }, // BaseDexteritySkill
-	{ Wits, 1, 4 }, // BaseWitsSkill
+	{Strenght, 1, 20}, // AdditionalArmor
+	{Strenght, 1, 15}, // AdditionalDamageMelee
+	{Wits, 1, 8, 3}, // Hearing distance
+	{Level, 3}, // BaseHitPoints
+	{Strenght, 1, 3}, // AdditionalHitPoints
+	{Wits, 1, 2}, // BaseManaPoints
+	{Level}, // AdditionalManaPoints
+	{Strenght}, // ChanceFreeMovement
+	{Wits}, // ChanceGatherInformation
+	{Thievery}, // ChanceToStealMoney
+	{Alertness, 1, 3}, // PenaltyTheivery
+	{Dodge, 1, 2}, // ChanceDodgeTraps
+	{Dodge}, // ChanceDodgeVisibleTraps
+	{Dodge, 1, 3}, // ChanceDodgeBlow
+	{Metallurgy}, // ChanceRepairWeapon
+	{Alertness}, // ChanceFindTraps
+	{Alertness, 1, 2}, // ChanceFindSecretDoor
+	{WeaponSkill}, // ChanceHitMelee
+	{BalisticSkill}, // ChanceHitShooting
+	{Riding}, // ChanceRideSafe
+	{Riding, 1, 2}, // ChanceRideGood
+	{Religion, 1, 10}, // FaithMaximum
+	{Religion}, // ChanceGodBlessing
+	{Dexterity, 1, 4}, // BaseDexteritySkill
+	{Wits, 1, 4}, // BaseWitsSkill
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
 
 static int compare_distace(const void* v1, const void* v2) {
@@ -133,19 +135,19 @@ static void add_value(abilityn v, int value) {
 
 static void apply_boost(variant v) {
 	switch(v.type) {
-		case Ability: player->add((abilityn)v.value, 5); break;
-		case Feat: player->set((featn)v.value); break;
-		case Spell: player->spellable::set((spelln)v.value); break;
-		default: break;
+	case Ability: player->add((abilityn)v.value, 5); break;
+	case Feat: player->set((featn)v.value); break;
+	case Spell: player->spellable::set((spelln)v.value); break;
+	default: break;
 	}
 }
 
 static void apply_cursed(variant v) {
 	switch(v.type) {
-		case Ability: player->add((abilityn)v.value, -10); break;
-		case Feat: player->set((featn)v.value); break;
-		case Spell: player->spellable::set((spelln)v.value); break;
-		default: break;
+	case Ability: player->add((abilityn)v.value, -10); break;
+	case Feat: player->set((featn)v.value); break;
+	case Spell: player->spellable::set((spelln)v.value); break;
+	default: break;
 	}
 }
 
@@ -153,8 +155,8 @@ static void apply_boost(variant v, magicn magic) {
 	if(!v)
 		return;
 	switch(magic) {
-		case Cursed: apply_cursed(v); break;
-		default: apply_boost(v); break;
+	case Cursed: apply_cursed(v); break;
+	default: apply_boost(v); break;
 	}
 }
 
@@ -217,12 +219,12 @@ static void update_boost_effect() {
 
 static abilityn get_skill_base(abilityn v) {
 	switch(v) {
-		case Alchemy: case Alertness: case Literacy:
-		case Haggling: case Survival:
-		case History: case Religion:
-			return Wits;
-		default:
-			return Dexterity;
+	case Alchemy: case Alertness: case Literacy:
+	case Haggling: case Survival:
+	case History: case Religion:
+		return Wits;
+	default:
+		return Dexterity;
 	}
 }
 
@@ -259,9 +261,9 @@ void update_player_full_hits() {
 
 static unsigned char get_name_index(monstern race) {
 	switch(race) {
-		case Dwarf: return 1;
-		case Elf: return 2;
-		default: return 0;
+	case Dwarf: return 1;
+	case Elf: return 2;
+	default: return 0;
 	}
 }
 
@@ -367,13 +369,13 @@ bool is_free(short unsigned i) {
 bool use_area(short unsigned i) {
 	auto f = area->features[i];
 	switch(f) {
-		case Door:
-			area->features[i] = OpenedDoor;
-			break;
-		case LockedDoor:
-			break;
-		default:
-			return false;
+	case Door:
+		area->features[i] = OpenedDoor;
+		break;
+	case LockedDoor:
+		break;
+	default:
+		return false;
 	}
 	return true;
 }
@@ -522,8 +524,8 @@ static abilityn weapon_skill(const item& weapon) {
 
 static abilityn damage_skill(abilityn v) {
 	switch(v) {
-		case BalisticSkill: return DamageRanged;
-		default: return DamageMelee;
+	case BalisticSkill: return DamageRanged;
+	default: return DamageMelee;
 	}
 }
 
@@ -579,9 +581,9 @@ static void fix_shoot_ammo() {
 		return;
 	auto range = area_range(player->index, opponent->index);
 	switch(ammo.type) {
-		case Arrow: add_effect(player->position, opponent->position, ShootArrow, 250 * range); break;
-		case Bolt: add_effect(player->position, opponent->position, ShootArrow, 250 * range); break;
-		default: break;
+	case Arrow: add_effect(player->position, opponent->position, ShootArrow, 250 * range); break;
+	case Bolt: add_effect(player->position, opponent->position, ShootArrow, 250 * range); break;
+	default: break;
 	}
 }
 
@@ -715,7 +717,7 @@ static bool free_move_owner(short unsigned i1) {
 }
 
 static directionn get_player_move() {
-	directionn directions[] = { North, South, West, East };
+	directionn directions[] = {North, South, West, East};
 	zshuffle(directions, lenghtof(directions));
 	for(auto d : directions) {
 		auto i1 = to(player->index, d);
@@ -1130,7 +1132,7 @@ static int get_experience_reward(const creature* player) {
 	static int rewards[] = {
 		5, 10, 15, 20, 25, 30, 35, 50, 75, 125,
 		175, 225, 275, 350, 450, 650, 900, 1100, 1350, 2000,
-		2500 };
+		2500};
 	auto level = player->get(Level);
 	return maptbl(rewards, level);
 }
@@ -1138,38 +1140,38 @@ static int get_experience_reward(const creature* player) {
 bool creature::apply(abilityn v, magicn magic, bool run) {
 	auto multiply = 1;
 	switch(magic) {
-		case Artifact:
+	case Artifact:
+		if(run)
+			basic.add(v, 1);
+		break;
+	case Cursed:
+		if(run)
+			basic.add(v, -1);
+		break;
+	default:
+		if(magic == Blessed)
+			multiply = 4;
+		switch(v) {
+		case Hits:
+			if(hits >= hits_maximum)
+				return false;
 			if(run)
-				basic.add(v, 1);
+				heal(xrand(3, 12) * multiply);
 			break;
-		case Cursed:
-			if(run)
-				basic.add(v, -1);
-			break;
-		default:
-			if(magic == Blessed)
-				multiply = 4;
-			switch(v) {
-				case Hits:
-					if(hits >= hits_maximum)
-						return false;
-					if(run)
-						heal(xrand(3, 12) * multiply);
-					break;
-				case Mana:
-					if(mana >= get(Mana))
-						return false;
-					if(run) {
-						mana += xrand(3, 18) * multiply;
-						if(mana > mana_maximum)
-							mana = mana_maximum;
-					}
-					break;
-				default:
-					add_enchant(getbsi(this), v, game.minutes + xrand(60, 120) * multiply);
-					break;
+		case Mana:
+			if(mana >= get(Mana))
+				return false;
+			if(run) {
+				mana += xrand(3, 18) * multiply;
+				if(mana > mana_maximum)
+					mana = mana_maximum;
 			}
 			break;
+		default:
+			add_enchant(getbsi(this), v, game.minutes + xrand(60, 120) * multiply);
+			break;
+		}
+		break;
 	}
 	return true;
 }
@@ -1179,10 +1181,10 @@ bool creature::apply(featn v, magicn magic, bool run) {
 		return false;
 	unsigned duration = xrand(60, 120);
 	switch(magic) {
-		case Artifact: duration = duration * 10; break;
-		case Cursed: break;
-		case Blessed: duration = duration * 3; break;
-		default: break;
+	case Artifact: duration = duration * 10; break;
+	case Cursed: break;
+	case Blessed: duration = duration * 3; break;
+	default: break;
 	}
 	add_enchant(getbsi(this), v, game.minutes + duration);
 	return true;
@@ -1212,18 +1214,18 @@ void creature::add(abilityn v, int i) {
 	if(v < sizeof(abilities) / sizeof(abilities[0])) {
 		i += abilities[v];
 		switch(v) {
-			case DamageMelee: case DamageRanged: case DamageThrown:
-				if(i > 120)
-					i = 120;
-				else if(i < -120)
-					i = -120;
-				break;
-			default:
-				if(i > 120)
-					i = 120;
-				else if(i < 0)
-					i = 0;
-				break;
+		case DamageMelee: case DamageRanged: case DamageThrown:
+			if(i > 120)
+				i = 120;
+			else if(i < -120)
+				i = -120;
+			break;
+		default:
+			if(i > 120)
+				i = 120;
+			else if(i < 0)
+				i = 0;
+			break;
 		}
 		abilities[v] = (char)i;
 	} else if(v == Experience)
@@ -1277,18 +1279,18 @@ void creature::look(directionn d) {
 	if(ishuman())
 		game.sight = d;
 	switch(d) {
-		case NorthWest:
-		case West:
-		case SouthWest:
-			set(Mirrorred);
-			break;
-		case NorthEast:
-		case East:
-		case SouthEast:
-			remove(Mirrorred);
-			break;
-		default:
-			break;
+	case NorthWest:
+	case West:
+	case SouthWest:
+		set(Mirrorred);
+		break;
+	case NorthEast:
+	case East:
+	case SouthEast:
+		remove(Mirrorred);
+		break;
+	default:
+		break;
 	}
 }
 
@@ -1306,14 +1308,14 @@ bool creature::resist(featn resist, featn immunity) const {
 
 static featn get_immunity(featn v) {
 	switch(v) {
-		case PoisonResistance: return PoisonImmunity;
-		case DiseaseResist: return DiseaseImmunity;
-		case AcidResistance: return AcidImmunity;
-		case ColdResistance: return ColdImmunity;
-		case DeathResistance: return DeathImmunity;
-		case FireResistance: return FireImmunity;
-		case StunResistance: return StunImmunity;
-		default: return DeathImmunity;
+	case PoisonResistance: return PoisonImmunity;
+	case DiseaseResist: return DiseaseImmunity;
+	case AcidResistance: return AcidImmunity;
+	case ColdResistance: return ColdImmunity;
+	case DeathResistance: return DeathImmunity;
+	case FireResistance: return FireImmunity;
+	case StunResistance: return StunImmunity;
+	default: return DeathImmunity;
 	}
 }
 
@@ -1478,9 +1480,9 @@ static bool drink_potion(item& v, bool run) {
 	auto magic = v.magic;
 	v.clear();
 	switch(power.type) {
-		case Ability: return player->apply((abilityn)power.value, magic, run);
-		case Feat: return player->apply((featn)power.value, magic, run);
-		default: return false;
+	case Ability: return player->apply((abilityn)power.value, magic, run);
+	case Feat: return player->apply((featn)power.value, magic, run);
+	default: return false;
 	}
 }
 
@@ -1504,25 +1506,25 @@ static bool read_tome(item& v, bool run) {
 		return false;
 	auto literacy_bonus = 0;
 	switch(v.magic) {
-		case Cursed:
-			literacy_bonus -= 20;
-			break;
-		case Blessed:
-			literacy_bonus += 10;
-			break;
-		case Artifact:
-			literacy_bonus += 40;
-			break;
+	case Cursed:
+		literacy_bonus -= 20;
+		break;
+	case Blessed:
+		literacy_bonus += 10;
+		break;
+	case Artifact:
+		literacy_bonus += 40;
+		break;
 	}
 	if(run) {
 		player->act(PlayerReadTome);
 		if(player->roll(Literacy, literacy_bonus)) {
 			switch(power.type) {
-				case Ability: read_effect((abilityn)power.value); break;
-				case Spell: read_effect((spelln)power.value); break;
-					// Gain experience
-					// Change alignment
-				default: break;
+			case Ability: read_effect((abilityn)power.value); break;
+			case Spell: read_effect((spelln)power.value); break;
+				// Gain experience
+				// Change alignment
+			default: break;
 			}
 		} else {
 			player->act(TomeLearnNothing);
@@ -1548,22 +1550,22 @@ static bool eat_edible(item& v, bool run) {
 	if(chance(40))
 		add_hits += 1;
 	switch(v.type) {
-		case BloodyRemains:
-			if(player->type != Goblin)
-				chance_disease += 30;
-			break;
-		case Meat:
-			chance_disease += 5;
-			chance_raise_ability += 1;
-			break;
-		case Apple:
-			chance_raise_ability += 2;
-			break;
-		case Ration:
-			add_hits += xrand(1, 2);
-			break;
-		default:
-			break;
+	case BloodyRemains:
+		if(player->type != Goblin)
+			chance_disease += 30;
+		break;
+	case Meat:
+		chance_disease += 5;
+		chance_raise_ability += 1;
+		break;
+	case Apple:
+		chance_raise_ability += 2;
+		break;
+	case Ration:
+		add_hits += xrand(1, 2);
+		break;
+	default:
+		break;
 	}
 	if(chance(chance_disease) && !player->resist(DiseaseResist))
 		player->add(Illness, 1); // Catch disease
@@ -1579,12 +1581,12 @@ static bool rod_use(item& it, bool run) {
 	if(!power)
 		return false;
 	switch(power.type) {
-		case Spell:
-			if(!player->cast((spelln)power.value, 0, run))
-				return false;
-			break;
-		default:
+	case Spell:
+		if(!player->cast((spelln)power.value, 0, run))
 			return false;
+		break;
+	default:
+		return false;
 	}
 	if(run) {
 		it.consume(PlayerUseLastRodCharge);
@@ -1596,16 +1598,16 @@ static bool rod_use(item& it, bool run) {
 bool item::use(bool run) {
 	pushvalue push(last_item, this);
 	switch(type) {
-		case RedPotion: case BluePotion: case GreenPotion:
-			return drink_potion(*this, run);
-		case Ration: case BloodyRemains:
-			return eat_edible(*this, run);
-		case RedTome: case BlueTome: case GreenTome:
-			return read_tome(*this, run);
-		case RedRod: case BlueRod: case GreenRod:
-			return rod_use(*this, true);
-		default:
-			return false;
+	case RedPotion: case BluePotion: case GreenPotion:
+		return drink_potion(*this, run);
+	case Ration: case BloodyRemains:
+		return eat_edible(*this, run);
+	case RedTome: case BlueTome: case GreenTome:
+		return read_tome(*this, run);
+	case RedRod: case BlueRod: case GreenRod:
+		return rod_use(*this, true);
+	default:
+		return false;
 	}
 }
 

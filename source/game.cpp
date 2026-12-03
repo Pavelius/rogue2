@@ -47,7 +47,8 @@ collectionv<actioni> actions;
 gamei game;
 static wearn last_wear;
 static short unsigned enter_world_index;
-static short unsigned enter_area_index;
+static short unsigned enter_area_start;
+static landscapen last_area_landscape;
 static unsigned char enter_world_level;
 
 areai* find_area(short unsigned index, unsigned char level) {
@@ -482,11 +483,6 @@ static void play_minute() {
 	}
 }
 
-static void continue_game() {
-	while(checkalive() && running_scene())
-		play_minute();
-}
-
 static void area_generate(short unsigned world_index, unsigned char level) {
 	auto landscape = world_tiles[world_index];
 	if(landscape == NoLandscape) {
@@ -504,6 +500,30 @@ static void remove_all_locals() {
 	bsdata<creature>::shrinkall();
 }
 
+static void pass_travel_time() {
+	auto percent = (get_overland_move_cost(last_area_landscape) + get_overland_move_cost(area->type)) / 2;
+	auto rounds = 60 * 8 * 100 * 6 * percent / 100;
+	if(!player->roll(ChanceRideSafe)) {
+		// Test riding for get longer
+		rounds += rounds * xrand(20, 50) / 100;
+		if(!player->roll(ChanceRideSafe)) {
+			// TODO: test fro some bad events (lose something, get in neighboard location, meet hostile creatures).
+		}
+	} else {
+		if(player->roll(ChanceRideGood)) {
+			// TODO: test fro some bad events (lose something, get in neighboard location, meet hostile creatures).
+		}
+	}
+	auto wait_minutes = rounds / (100 * 6);
+	print(getnm(PassedTravelTime), wait_minutes / 60);
+	player->wait(rounds);
+}
+
+static void continue_game() {
+	while(checkalive() && running_scene())
+		play_minute();
+}
+
 static void continue_enter_scene() {
 	remove_all_locals();
 	area = find_area(enter_world_index, enter_world_level);
@@ -512,12 +532,14 @@ static void continue_enter_scene() {
 	if(!area)
 		return;
 	current_area = getbsi(area);
-	enter_area_index = area_free(enter_area_index, is_free_no_creature);
-	if(enter_area_index == 0xFFFF)
+	enter_area_start = area_free(enter_area_start, is_free_no_creature);
+	if(enter_area_start == 0xFFFF)
 		return;
-	human->setindex(enter_area_index);
+	player = human;
+	player->setindex(enter_area_start);
 	need_update_creatures = true;
 	need_update_items = true;
+	pass_travel_time();
 	next_scene(continue_game);
 }
 
@@ -527,7 +549,11 @@ void end_game() {
 void area_enter(short unsigned index, unsigned char level, short unsigned start) {
 	enter_world_index = index;
 	enter_world_level = level;
-	enter_area_index = start;
+	enter_area_start = start;
+	if(area)
+		last_area_landscape = area->type;
+	else
+		last_area_landscape = Plains;
 	next_scene(continue_enter_scene);
 }
 
