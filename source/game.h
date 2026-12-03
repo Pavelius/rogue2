@@ -78,7 +78,6 @@ void choose_player_move();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280);
 bool confirm(const char* format);
 void debug_keys();
-void area_enter(short unsigned index, unsigned char level, short unsigned start);
 void end_game();
 void initialize_gui();
 void open_backpack();

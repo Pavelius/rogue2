@@ -46,6 +46,9 @@ collectionv<actioni> actions;
 
 gamei game;
 static wearn last_wear;
+static short unsigned enter_world_index;
+static short unsigned enter_area_index;
+static unsigned char enter_world_level;
 
 areai* find_area(short unsigned index, unsigned char level) {
 	for(auto& e : bsdata<areai>()) {
@@ -479,31 +482,45 @@ static void play_minute() {
 	}
 }
 
-static void play_game() {
+static void continue_game() {
 	while(checkalive() && running_scene())
 		play_minute();
+}
+
+static void area_generate(short unsigned world_index, unsigned char level) {
+	auto landscape = world_tiles[world_index];
+	if(landscape == NoLandscape) {
+		landscape = Plains;
+	}
+	area_generate(landscape, world_index, level);
+}
+
+static void continue_enter_scene() {
+	area = find_area(enter_world_index, enter_world_level);
+	if(!area)
+		area_generate(enter_world_index, enter_world_level);
+	if(!area)
+		return;
+	current_area = getbsi(area);
+	human->setindex(enter_area_index);
+	need_update_creatures = true;
+	need_update_items = true;
+	next_scene(continue_game);
 }
 
 void end_game() {
 }
 
-void game_clear() {
-	memset(&game, 0, sizeof(game));
-	memset(world_tiles, NoLandscape, sizeof(world_tiles));
+void area_enter(short unsigned index, unsigned char level, short unsigned start) {
+	enter_world_index = index;
+	enter_world_level = level;
+	enter_area_index = start;
+	next_scene(continue_enter_scene);
 }
 
-void area_enter(short unsigned index, unsigned char level, short unsigned start) {
-	area = find_area(index, level);
-	if(!area) {
-		auto landscape = world_tiles[index];
-		if(landscape == NoLandscape) {
-			landscape = Plains;
-		}
-		area_generate(landscape, index, level);
-	}
-	if(!area)
-		return;
-	current_area = getbsi(area);
+static void game_clear() {
+	memset(&game, 0, sizeof(game));
+	memset(world_tiles, NoLandscape, sizeof(world_tiles));
 }
 
 static void put_item(short unsigned i, itemn v) {
@@ -554,16 +571,17 @@ int main(int argc, char* argv[]) {
 #ifdef _DEBUG
 	main_util();
 #endif
-	// xrand_origin_seed = srand_time();
-	xrand_origin_seed = 1796014557;
+	xrand_origin_seed = srand_time();
+	// xrand_origin_seed = 1796319712;
+	xrand_origin_seed = 1796320113;
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
 	game_clear();
-	auto start_area = wm2i(64, 64);
+	auto start_area = wm2i(32, 32);
 	world_set(start_area, Village);
-	area_enter(start_area, 0, m2i(mps/2, mps-1));
+	area_generate(start_area, 0);
 	test_player();
-	next_scene(play_game);
+	area_enter(start_area, 0, m2i(mps / 2, mps - 1));
 	start_scene();
 	return 0;
 }

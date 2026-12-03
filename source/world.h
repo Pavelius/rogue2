@@ -3,7 +3,7 @@
 enum landscapen : unsigned char;
 enum directionn : unsigned char;
 
-const unsigned char wms = 32;
+const unsigned char wms = 64;
 
 inline short unsigned wm2i(int x, int y) { return (unsigned short)(y * wms + x); }
 inline int wm2x(short unsigned i) { return i % wms; }

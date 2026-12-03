@@ -167,6 +167,7 @@ int get_move_cost(featuren v);
 directionn area_border(apos v);
 
 void area_change(tilen t1, tilen t2);
+void area_enter(short unsigned index, unsigned char level, short unsigned start);
 void area_generate(landscapen type, short unsigned index, unsigned char level);
 bool area_is(short unsigned i, areafn f);
 bool area_iswall(short unsigned i);
