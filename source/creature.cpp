@@ -31,6 +31,7 @@
 #include "pushvalue.h"
 #include "rand.h"
 #include "stringbuilder.h"
+#include "world.h"
 
 creature* human;
 creature* player;
@@ -726,7 +727,22 @@ static directionn get_player_move() {
 	return Center;
 }
 
-bool player_move(directionn d) {
+static bool check_leave_area(directionn direction) {
+	if(area->level != 0)
+		return false;
+	auto border = area_border(player->index);
+	if(border == Center || border != direction)
+		return false;
+	if(player->ishuman()) {
+		// auto np = to(world.position, direction);
+		if(confirm(getnm(ConfirmLeaveArea)))
+			enter_area(wm2i(world.position), 0, direction);
+	}
+	pay_action();
+	return true;
+}
+
+void player_move(directionn d) {
 	player->look(d);
 	// If web present test to move
 	if(area_is(player->index, Webbed)) {
@@ -735,22 +751,22 @@ bool player_move(directionn d) {
 		else {
 			player->fixact(d);
 			player->wait();
-			return false;
 		}
 	}
+	if(check_leave_area(d))
+		return;
 	auto i1 = to(player->index, d);
 	if(player_interact(i1, d))
-		return true;
+		return;
 	if(i1 == Blocked || !is_free(i1)) {
 		player->fixact(d);
 		if(use_area(i1))
 			player->wait();
-		return false;
+		return;
 	}
 	player->index = i1;
 	pay_movement();
 	update_site(player);
-	return true;
 }
 
 static bool is_free_light_set(short unsigned i) {
@@ -950,7 +966,7 @@ static void initialize_levelup_skills() {
 	for(auto i = Strenght; i <= Mana; i = (abilityn)(i + 1)) {
 		if(i >= DamageMelee && i <= EnemyAttacks)
 			continue;
-		if((i >= FirstSkill && i <= LastSkill) || i==Mana || i==Hits)
+		if((i >= FirstSkill && i <= LastSkill) || i == Mana || i == Hits)
 			levelup_skills[i] = xrand(1, 4);
 		else
 			levelup_skills[i] = xrand(1, 3);

@@ -478,6 +478,9 @@ static void play_game() {
 void end_game() {
 }
 
+void enter_area(short unsigned index, short unsigned start, directionn side) {
+}
+
 static void put_item(short unsigned i, itemn v) {
 	item it(v); it.create(20);
 	it.identified = 1;

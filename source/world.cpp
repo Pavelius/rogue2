@@ -1,6 +1,7 @@
+#include "direction.h"
 #include "world.h"
 
-landscapen world[wms * wms];
+worldi world;
 
 void world_set(short unsigned index, landscapen v, int sx, int sy) {
 	auto x1 = index % wms;
@@ -10,7 +11,7 @@ void world_set(short unsigned index, landscapen v, int sx, int sy) {
 			auto m = wm2i(x1 + x, y1 + y);
 			if(m >= wms * wms)
 				continue;
-			world[m] = v;
+			world.tiles[m] = v;
 		}
 	}
 }

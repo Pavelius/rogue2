@@ -220,7 +220,7 @@ bool is_skill(unsigned char v);
 void logs(messagen v);
 void logs(char separator, const char* format, ...);
 void make_move();
-bool player_move(directionn d);
+void player_move(directionn d);
 void player_shoot();
 bool ready_skills();
 void update_creatures();

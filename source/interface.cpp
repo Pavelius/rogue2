@@ -971,6 +971,7 @@ long choose_answers() {
 	}
 	screen.restore();
 	console.clear();
+	an.clear();
 	return getresult();
 }
 
@@ -1641,6 +1642,13 @@ short unsigned choose_indecies(const char* header, bool can_cancel) {
 		}
 	}
 	return (short unsigned)getresult();
+}
+
+bool confirm(const char* format) {
+	println(format);
+	an.add(1, getnm(Yes));
+	an.add(0, getnm(No));
+	return choose_answers();
 }
 
 static void camera_initialize() {

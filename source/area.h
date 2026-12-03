@@ -162,6 +162,8 @@ int area_get_monsters(short unsigned i1, int radius);
 int area_range(short unsigned i1, short unsigned i2);
 int get_move_cost(featuren v);
 
+directionn area_border(apos v);
+
 void area_change(tilen t1, tilen t2);
 void area_generate(landscapen type, int level);
 bool area_is(short unsigned i, areafn f);

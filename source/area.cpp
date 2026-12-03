@@ -555,3 +555,15 @@ short unsigned area_nearest(short unsigned center, featuren v, int max_radius) {
 	compare_feature = v;
 	return area_free(center, is_feature, 1);
 }
+
+directionn area_border(apos v) {
+	if(v.x == 0)
+		return West;
+	else if(v.x == mps - 1)
+		return East;
+	else if(v.y == 0)
+		return North;
+	else if(v.y == mps - 1)
+		return South;
+	return Center;
+}

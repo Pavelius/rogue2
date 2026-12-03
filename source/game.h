@@ -40,7 +40,7 @@ enum glown : unsigned char {
 	LastGlow = GlowYellow,
 };
 enum messagen : unsigned char {
-	ApplicationTitle, Cancel, Apply, PickUp, DropDown, Inventory, Skills,
+	ApplicationTitle, Cancel, Apply, Yes, No, PickUp, DropDown, Inventory, Skills,
 	Coins, Rounds,
 	LevelUp, MsgMultiplyChoose,
 	MsgHeal, MsgCurePoison, MsgTwoHands,
@@ -52,6 +52,7 @@ enum messagen : unsigned char {
 	PlayerPickUpItem, PlayerDropItem,
 	PlayerUseLastRodCharge, PlayerUseLastAmmo,
 	MsgSkillFooter,
+	ConfirmLeaveArea,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemCrumbleToDust, ItemCrushingOut,
 	LastMessage = ItemCrushingOut,
@@ -75,7 +76,9 @@ inline sprite* gres(resid id) { return resid_data[id]; }
 void add_answer_items(short unsigned area_index, short unsigned index, fnvisible filter);
 void choose_player_move();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280);
+bool confirm(const char* format);
 void debug_keys();
+void enter_area(short unsigned index, short unsigned start, directionn side);
 void end_game();
 void initialize_gui();
 void open_backpack();
