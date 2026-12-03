@@ -479,7 +479,7 @@ static void play_game() {
 void end_game() {
 }
 
-void enter_area(short unsigned index, unsigned char level, short unsigned start, directionn side) {
+void enter_area(short unsigned index, unsigned char level, short unsigned start) {
 }
 
 static void put_item(short unsigned i, itemn v) {

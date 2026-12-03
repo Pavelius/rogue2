@@ -43,7 +43,7 @@ static const directionn orientations_7b7[49] = {
 	SouthWest, SouthWest, SouthWest, South, SouthEast, SouthEast, SouthEast,
 	SouthWest, SouthWest, South, South, South, SouthEast, SouthEast,
 };
-static directionn all_directions[] = {West, East, North, South, NorthWest, NorthEast, SouthWest, SouthEast};
+static directionn all_directions[] = { West, East, North, South, NorthWest, NorthEast, SouthWest, SouthEast };
 
 directionn lookat(point s, point d) {
 	const int osize = 7;
@@ -566,4 +566,16 @@ directionn area_border(apos v) {
 	else if(v.y == mps - 1)
 		return South;
 	return Center;
+}
+
+short unsigned area_border(short unsigned index, directionn d) {
+	if(index == Blocked)
+		return index;
+	switch(d) {
+	case North: return m2i(index % mps, 0);
+	case South: return m2i(index % mps, mps-1);
+	case East: return m2i(0, index % mps);
+	case West: return m2i(mps-1, index % mps);
+	default: return index;
+	}
 }
