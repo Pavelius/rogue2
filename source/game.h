@@ -60,7 +60,6 @@ enum messagen : unsigned char {
 
 struct sprite;
 struct gamei {
-	short unsigned	location; // Location index on world map
 	unsigned		restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
 	unsigned		minutes; // Current turn counter
 	directionn		sight; // Current human player sight direction
@@ -79,7 +78,7 @@ void choose_player_move();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280);
 bool confirm(const char* format);
 void debug_keys();
-void enter_area(short unsigned index, short unsigned start, directionn side);
+void enter_area(short unsigned index, unsigned char level, short unsigned start, directionn side);
 void end_game();
 void initialize_gui();
 void open_backpack();

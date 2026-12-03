@@ -34,6 +34,7 @@
 #include "stringset.h"
 #include "timer.h"
 #include "variant.h"
+#include "world.h"
 
 BSDATAC(areai, 512)
 BSDATAC(creature, 1024)
@@ -478,7 +479,7 @@ static void play_game() {
 void end_game() {
 }
 
-void enter_area(short unsigned index, short unsigned start, directionn side) {
+void enter_area(short unsigned index, unsigned char level, short unsigned start, directionn side) {
 }
 
 static void put_item(short unsigned i, itemn v) {
@@ -533,7 +534,7 @@ int main(int argc, char* argv[]) {
 	xrand_origin_seed = 1796014557;
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
-	area_generate(Village, 0);
+	area_generate(Village, wm2i(64, 64), 0);
 	test_player();
 	next_scene(play_game);
 	start_scene();

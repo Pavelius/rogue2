@@ -326,12 +326,13 @@ void create_site(siten type, int count) {
 		create_site(type);
 }
 
-void area_generate(landscapen type, int level) {
+void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area = bsdata<areai>::add();
 	if(!area)
 		return;
 	area->clear();
 	area->type = type;
+	area->index = index;
 	area->level = level;
 	current_area = getbsi(area);
 	locations.clear();

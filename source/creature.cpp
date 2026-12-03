@@ -733,10 +733,12 @@ static bool check_leave_area(directionn direction) {
 	auto border = area_border(player->index);
 	if(border == Center || border != direction)
 		return false;
+	auto np = world_to(area->index, direction);
+	if (np == 0xFFFF)
+		return false;
 	if(player->ishuman()) {
-		// auto np = to(world.position, direction);
 		if(confirm(getnm(ConfirmLeaveArea)))
-			enter_area(wm2i(world.position), 0, direction);
+			enter_area(np, 0, 0, direction);
 	}
 	pay_action();
 	return true;
