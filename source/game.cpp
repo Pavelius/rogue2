@@ -47,6 +47,14 @@ collectionv<actioni> actions;
 gamei game;
 static wearn last_wear;
 
+areai* find_area(short unsigned index, unsigned char level) {
+	for(auto& e : bsdata<areai>()) {
+		if(e.index == index && e.level == level)
+			return &e;
+	}
+	return 0;
+}
+
 static void all(fnevent proc) {
 	pushvalue push(player);
 	update_creatures();
@@ -479,7 +487,23 @@ static void play_game() {
 void end_game() {
 }
 
-void enter_area(short unsigned index, unsigned char level, short unsigned start) {
+void game_clear() {
+	memset(&game, 0, sizeof(game));
+	memset(world_tiles, NoLandscape, sizeof(world_tiles));
+}
+
+void area_enter(short unsigned index, unsigned char level, short unsigned start) {
+	area = find_area(index, level);
+	if(!area) {
+		auto landscape = world_tiles[index];
+		if(landscape == NoLandscape) {
+			landscape = Plains;
+		}
+		area_generate(landscape, index, level);
+	}
+	if(!area)
+		return;
+	current_area = getbsi(area);
 }
 
 static void put_item(short unsigned i, itemn v) {
@@ -534,7 +558,10 @@ int main(int argc, char* argv[]) {
 	xrand_origin_seed = 1796014557;
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
-	area_generate(Village, wm2i(64, 64), 0);
+	game_clear();
+	auto start_area = wm2i(64, 64);
+	world_set(start_area, Village);
+	area_enter(start_area, 0, m2i(mps/2, mps-1));
 	test_player();
 	next_scene(play_game);
 	start_scene();

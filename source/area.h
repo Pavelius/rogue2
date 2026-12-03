@@ -31,6 +31,7 @@ enum landscapen : unsigned char {
 	Plains, Forest, DeepForest, Swamp, Hills, Mountains, Peaks,
 	Caves, Ruins,
 	Village,
+	NoLandscape = 0xFF,
 };
 enum blocktypen : short unsigned {
 	NotCalculatedMovement = 0xFFF0, Blocked = 0xFFFF,

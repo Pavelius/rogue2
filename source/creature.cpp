@@ -740,7 +740,7 @@ static bool check_leave_area(directionn direction) {
 		if(confirm(getnm(ConfirmLeaveArea))) {
 			auto d1 = round(direction, South);
 			auto i1 = area_border(player->index, d1);
-			enter_area(np, 0, i1);
+			area_enter(np, 0, i1);
 		}
 	}
 	pay_action();

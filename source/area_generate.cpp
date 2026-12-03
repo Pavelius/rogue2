@@ -7,6 +7,7 @@
 #include "draw_object.h"
 #include "item.h"
 #include "game.h"
+#include "pushvalue.h"
 #include "rand.h"
 
 // #define DEBUG_SHOW_SITE
