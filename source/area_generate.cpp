@@ -265,6 +265,11 @@ static void create_content(const abox& rc, siten v) {
 		place_house(rc);
 		area_set(rc.resize(1, 1), Webbed, 20);
 		break;
+	case ElderHouse:
+		place_house(rc);
+		create_creature(center, Elder);
+		set_owner();
+		break;
 	default:
 		break;
 	}
@@ -298,6 +303,7 @@ static void area_landscape(landscapen type) {
 		place(Tree, 2);
 		create_city_level(crcm, 0);
 		locations.sort(compare_location);
+		create_site(ElderHouse);
 		create_site(RandomBuilding, xrand(3, 5));
 		create_site(RandomHouse, 25);
 		break;
