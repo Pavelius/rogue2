@@ -675,11 +675,11 @@ static void test_player() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	// main_util();
-#endif
-	xrand_origin_seed = srand_time();
-	// xrand_origin_seed = 1796319712;
+	main_util();
 	xrand_origin_seed = 1796320113;
+#else
+	xrand_origin_seed = srand_time();
+#endif
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
 	game_clear();

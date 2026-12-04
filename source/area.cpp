@@ -67,9 +67,11 @@ directionn lookat(point s, point d) {
 }
 
 apos random_pos(const abox& v) {
-	if(v.x && v.y)
-		return apos(v.x + xrand() % v.w, v.y + xrand() % v.h);
-	return apos(v.x, v.y);
+	if(!v.w || !v.h)
+		return apos(v.x, v.y);
+	return apos(
+		v.x + xrand(v.w),
+		v.y + xrand(v.h));
 }
 
 static void addwave(short unsigned v) {
@@ -273,6 +275,8 @@ void area_set(const abox& m, fnarea proc, int count) {
 	indexa source;
 	area_set(source, m);
 	source.shuffle();
+	if(source.count < unsigned(count))
+		count = source.count;
 	for(auto i = 0; i < count; i++)
 		proc(source.data[i]);
 }
@@ -281,6 +285,8 @@ void area_set(const abox& m, itemn type, int count) {
 	indexa source;
 	area_set(source, m);
 	source.shuffle();
+	if(source.count < unsigned(count))
+		count = source.count;
 	for(auto i = 0; i < count; i++) {
 		auto it = citem(type);
 		add_item(current_area, source.data[i], it);

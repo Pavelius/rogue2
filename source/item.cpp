@@ -54,7 +54,14 @@ static variant green_rod[mp] = {Sleep, Entaglement, MageArmor, Web};
 static variant red_rod[mp] = {BurningHands, FireBolt};
 
 static itemn random_coins[] = {CP, CP, CP, CP, SP, SP, SP, GP};
-static itemn random_gems[] = {BlueGem, BlueGem, BlueGem, WhiteGem, WhiteGem, YellowGem, YellowGem, GreenGem, RedGem};
+static itemn random_gems[] = {
+	WhiteGem, WhiteGem, WhiteGem, WhiteGem,
+	WhiteGem, WhiteGem, WhiteGem, WhiteGem,
+	YellowGem, YellowGem, YellowGem,
+	YellowGem, YellowGem,
+	BlueGem, BlueGem, BlueGem, BlueGem,
+	GreenGem, GreenGem,
+	RedGem};
 static itemn random_treasure[] = {RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomGems};
 static itemn random_small_blades[] = {Dagger, Dagger, ShortSword, Scimitar};
 static itemn random_blades[] = {ShortSword, LongSword, GreatSword};

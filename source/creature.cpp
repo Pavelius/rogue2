@@ -1065,7 +1065,7 @@ void make_move() {
 	if(player->ishuman()) {
 		ready_skills();
 		auto last = player->wait_seconds;
-		while(last == player->wait_seconds)
+		while(last == player->wait_seconds && running_scene())
 			choose_player_move();
 	} else if(player->getfear()) {
 		auto master = player->getfear();

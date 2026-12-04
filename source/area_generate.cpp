@@ -65,7 +65,7 @@ static void place(tilen v) {
 }
 
 static void place(tilen v, int chance) {
-	area_set(crc, v);
+	area_set(crc, v, chance);
 }
 
 static void create_road(abox rc) {
@@ -326,6 +326,8 @@ void create_site(siten type) {
 		return; // Overflow locations.
 	type = random(type);
 	last_site = bsdata<sitei>::add();
+	if(!last_site)
+		return; // Memory overflow. Not create site.
 	last_site->set(locations.data[current_box_index++]);
 	last_site->area_index = current_area;
 	last_site->type = type;
