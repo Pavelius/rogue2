@@ -588,16 +588,25 @@ void item::create(int chance_blessed, int chance_cursed, int chance_power) {
 	}
 }
 
-static void add_support(itemn type) {
-	auto ammo = get_ammo(type);
-	if(ammo)
-		player->equip(item(ammo, xrand(3, 18)));
+void item::loot() {
+	switch(type) {
+	case Arrow: case Bolt:
+		count = xrand(3, 18);
+		break;
+	default:
+		break;
+	}
 }
 
 void add_equipment(itemn type) {
-	item it(type); it.create(10, 0, 20);
+	type = random(type);
+	item it(type);
+	it.loot();
+	it.create(10, 0, 20);
 	player->equip(it);
-	add_support(type);
+	auto ammo = get_ammo(type);
+	if(ammo)
+		add_equipment(ammo);
 }
 
 item citem(itemn v) {

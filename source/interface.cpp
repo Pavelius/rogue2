@@ -1434,7 +1434,7 @@ static void paint_night_effect() {
 	unsigned char ap = get_night_filter();
 	if(!ap)
 		return;
-	pushfore push(color(0, 0, 128));
+	pushfore push(color(0, 0, 64));
 	auto pb = (unsigned char*)canvas->ptr(caret.x, caret.y);
 	auto pe = pb + width * sizeof(color);
 	auto h = height;

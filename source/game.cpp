@@ -642,20 +642,34 @@ static void initialize_strings() {
 void main_util();
 #endif
 
+static item create(itemn type, variant power) {
+	item m(type);
+	m.loot();
+	m.setpower(power);
+	m.identified = 1;
+	return m;
+}
+
+static item create(itemn type) {
+	item m(type);
+	m.loot();
+	m.setpower();
+	m.identified = 1;
+	return m;
+}
+
 static void test_player() {
 	create_creature(apos(4, 3), Human);
 	add_equipment(Mace);
 	add_equipment(LeatherArmor);
 	add_equipment(LeatherBoots);
 	add_equipment(ShortBow);
-	item i2 = BluePotion; i2.setpower(Hits); i2.identified = 1;
-	player->additem(i2);
-	item i3 = RedRod; i3.setpower(); i3.identified = 1;
-	player->additem(i3);
+	player->additem(create(BluePotion, Hits));
+	player->additem(create(RedRod));
 	player->update();
 	human = player;
 	player->experience += 950;
-	game.minutes += 3 * 60;
+	// game.minutes += 8 * 60;
 }
 
 int main(int argc, char* argv[]) {

@@ -140,6 +140,7 @@ struct item {
 	bool isnatural() const { return type <= Slam; }
 	bool ispower(variant v) const;
 	void join(item& v);
+	void loot();
 	void setslot(item& v);
 	bool setpower();
 	bool setpower(variant v);

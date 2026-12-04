@@ -39,6 +39,7 @@ struct monsteri {
 	itemn		remains;
 	const char*	avatar;
 	statblock	stats;
+	monstern	minions;
 };
 static monsteri monsters[] = {
 	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Religion, Haggling, Metallurgy}},
@@ -71,7 +72,7 @@ static monsteri monsters[] = {
 	{"GiantSpider", 4, GiantSpider, 35, 20, 1, BloodyRemains, "29", {Bite, StrongPoison}},
 	{"GiantAnt", 1, GiantAnt, 10, 20, 1, Shell, "10", {Bite, WeakPoison}},
 	{"GiantAntWarrior", 2, GiantAnt, 15, 20, 1, Shell, "11", {Bite, WeakPoison}},
-	{"GiantAntQueen", 10, GiantAnt, 40, 20, 3, Shell, "12", {Bite, WeakPoison, SummonMinions}},
+	{"GiantAntQueen", 10, GiantAnt, 40, 20, 3, Shell, "12", {Bite, WeakPoison, SummonMinions}, GiantAnt},
 	{"Rabbit", 1, Rabbit, 6, 20, 3, Meat, "103", {Bite}},
 	{"RabbitFemale", 1, Rabbit, 5, 22, 3, Meat, "104", {Bite}},
 	{"Racoon", 2, Racoon, 10, 30, 3, Meat, "89", {Bite}},
@@ -112,6 +113,10 @@ itemn get_remains(monstern type) {
 	return monsters[type].remains;
 }
 
+monstern get_minions(monstern type) {
+	return monsters[type].minions;
+}
+
 static void raise_ability(abilityn v) {
 	if(player->basic.abilities[v])
 		player->basic.abilities[v] += 5;
@@ -139,7 +144,7 @@ void apply_monster(monstern type) {
 	player->spells = e.stats.spells;
 	// Items equip by template
 	for(auto v : e.stats.items)
-		player->equip(v);
+		add_equipment(v);
 	if(type >= FirstMonster && type <= LastMonster) {
 		player->basic.abilities[WeaponSkill] += imax(30, e.level * 4);
 		player->basic.abilities[BalisticSkill] += imax(30, e.level * 4);

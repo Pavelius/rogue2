@@ -205,6 +205,8 @@ const char* get_avatar(monstern v);
 
 itemn get_remains(monstern type);
 
+monstern get_minions(monstern type);
+
 point i2s(short unsigned i);
 
 int getv(monstern v, abilityn a);
