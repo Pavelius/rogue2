@@ -55,15 +55,23 @@ int get_hour() {
 	return (game.minutes / 60) % 24;
 }
 
+static unsigned char gradient_slice(unsigned char r1, unsigned char r2, int value, int maximum) {
+	if(!maximum)
+		return 0;
+	return (r1 * (maximum - value) + r2 * value) / maximum;
+}
+
 unsigned char get_night_filter() {
-	auto h = get_hour();
-	if(h >= 23 || h <= 5)
+	auto m = game.minutes % (24 * 60);
+	if(m < 5 * 60)
 		return 128;
-	else if(h >= 6 && h <= 7)
-		return 64;
-	else if(h >= 21 && h <= 22)
-		return 64;
-	return 0;
+	else if(m < 7 * 60)
+		return gradient_slice(128, 0, m - 5 * 60, 2 * 60);
+	else if(m < 20 * 60)
+		return 0;
+	else if(m < 22 * 60)
+		return gradient_slice(0, 128, m - 20 * 60, 2 * 60);
+	return 128;
 }
 
 areai* find_area(short unsigned index, unsigned char level) {
@@ -266,14 +274,14 @@ static const char* levelup_add(int index, long value, const char* format) {
 }
 
 static drawcolumn backpack_columns[] = {
-	{inventory_item, 352, 0},
-	{inventory_item_weight, 30, AlignCenter},
-	{}};
+	{ inventory_item, 352, 0 },
+	{ inventory_item_weight, 30, AlignCenter },
+	{} };
 static drawcolumn inventory_columns[] = {
-	{inventory_wear_name, 72, 0},
-	{inventory_item, 280, 0},
-	{inventory_item_weight, 30, AlignCenter},
-	{}};
+	{ inventory_wear_name, 72, 0 },
+	{ inventory_item, 280, 0 },
+	{ inventory_item_weight, 30, AlignCenter },
+	{} };
 
 item* choose_inventory() {
 	pushvalue push(answers::header, getnm(Inventory));
@@ -288,10 +296,10 @@ item* choose_inventory() {
 
 abilityn choose_levelup_skill(int times) {
 	static drawcolumn columns[] = {
-		{levelup_name, 140, 0},
-		{levelup_current, 32, 0},
-		{levelup_add, 32, 0},
-		{}};
+		{ levelup_name, 140, 0 },
+		{ levelup_current, 32, 0 },
+		{ levelup_add, 32, 0 },
+		{} };
 	pushvalue push(answers::header, getnm(LevelUp));
 	pushvalue push_columns(last_columns, columns);
 	an.add(Strenght, getnm(Strenght));
