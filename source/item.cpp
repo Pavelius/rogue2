@@ -130,36 +130,36 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, 1 * lb, 10 * gp, "item103"},
 	{Ammunition, 1 * lb, 10 * gp, "item51"}, // Arrow
 	{Ammunition, 1 * lb, 10 * gp, "item34"},
-	{Backpack, 1 * lb, 10 * gp, "item404"}, // White gem
-	{Backpack, 1 * lb, 10 * gp, "item402"},
-	{Backpack, 1 * lb, 10 * gp, "item406"},
-	{Backpack, 1 * lb, 10 * gp, "item405"},
-	{Backpack, 1 * lb, 10 * gp, "item403"},
-	{Backpack, 1 * lb, 10 * gp, "item404"}, // RockCrystal
-	{Backpack, 1 * lb, 10 * gp, "item404"}, // MilkyQuartz
+	{Backpack, 1 * lb, 5 * gp, "item404"}, // White gem
+	{Backpack, 1 * lb, 15 * gp, "item402"},
+	{Backpack, 1 * lb, 30 * gp, "item406"},
+	{Backpack, 1 * lb, 60 * gp, "item405"},
+	{Backpack, 1 * lb, 120 * gp, "item403"},
+	{Backpack, 1 * lb, 5 * gp, "item404"}, // RockCrystal
+	{Backpack, 1 * lb, 8 * gp, "item404"}, // MilkyQuartz
 	{Backpack, 1 * lb, 10 * gp, "item404"}, // WhiteAgate
-	{Backpack, 1 * lb, 10 * gp, "item404"}, // Moonstone
-	{Backpack, 1 * lb, 10 * gp, "item404"}, // WhiteOpal
-	{Backpack, 1 * lb, 10 * gp, "item402"}, // YellowJasper
-	{Backpack, 1 * lb, 10 * gp, "item402"},
-	{Backpack, 1 * lb, 10 * gp, "item402"},
-	{Backpack, 1 * lb, 10 * gp, "item402"},
-	{Backpack, 1 * lb, 10 * gp, "item402"},
-	{Backpack, 1 * lb, 10 * gp, "item406"}, // Sodalite
-	{Backpack, 1 * lb, 10 * gp, "item406"},
-	{Backpack, 1 * lb, 10 * gp, "item406"},
-	{Backpack, 1 * lb, 10 * gp, "item406"},
-	{Backpack, 1 * lb, 10 * gp, "item406"},
-	{Backpack, 1 * lb, 10 * gp, "item405"}, // GreenAventurine
-	{Backpack, 1 * lb, 10 * gp, "item405"},
-	{Backpack, 1 * lb, 10 * gp, "item405"},
-	{Backpack, 1 * lb, 10 * gp, "item405"},
-	{Backpack, 1 * lb, 10 * gp, "item405"},
-	{Backpack, 1 * lb, 10 * gp, "item403"}, // RedJasper
-	{Backpack, 1 * lb, 10 * gp, "item403"},
-	{Backpack, 1 * lb, 10 * gp, "item403"},
-	{Backpack, 1 * lb, 10 * gp, "item403"},
-	{Backpack, 1 * lb, 10 * gp, "item403"},
+	{Backpack, 1 * lb, 15 * gp, "item404"}, // Moonstone
+	{Backpack, 1 * lb, 20 * gp, "item404"}, // WhiteOpal
+	{Backpack, 1 * lb, 15 * gp, "item402"}, // YellowJasper
+	{Backpack, 1 * lb, 20 * gp, "item402"},
+	{Backpack, 1 * lb, 25 * gp, "item402"},
+	{Backpack, 1 * lb, 35 * gp, "item402"},
+	{Backpack, 1 * lb, 50 * gp, "item402"},
+	{Backpack, 1 * lb, 30 * gp, "item406"}, // Sodalite
+	{Backpack, 1 * lb, 40 * gp, "item406"},
+	{Backpack, 1 * lb, 60 * gp, "item406"},
+	{Backpack, 1 * lb, 80 * gp, "item406"},
+	{Backpack, 1 * lb, 120 * gp, "item406"},
+	{Backpack, 1 * lb, 60 * gp, "item405"}, // GreenAventurine
+	{Backpack, 1 * lb, 80 * gp, "item405"},
+	{Backpack, 1 * lb, 100 * gp, "item405"},
+	{Backpack, 1 * lb, 150 * gp, "item405"},
+	{Backpack, 1 * lb, 250 * gp, "item405"},
+	{Backpack, 1 * lb, 120 * gp, "item403"}, // RedJasper
+	{Backpack, 1 * lb, 150 * gp, "item403"},
+	{Backpack, 1 * lb, 200 * gp, "item403"},
+	{Backpack, 1 * lb, 300 * gp, "item403"},
+	{Backpack, 1 * lb, 500 * gp, "item403"},
 	{Backpack, 1 * lb, 10 * gp, "items37"}, // CP
 	{Backpack, 1 * lb, 10 * gp, "items37"},
 	{Backpack, 1 * lb, 10 * gp, "items37"},
