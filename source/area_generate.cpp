@@ -270,6 +270,10 @@ static void create_content(const abox& rc, siten v) {
 		create_creature(center, Elder);
 		set_owner();
 		break;
+	case LockedHouse:
+		place_house(rc);
+		// Lock doors. Get one item in center. Book or armor.
+		break;
 	default:
 		break;
 	}

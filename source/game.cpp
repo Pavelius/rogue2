@@ -133,13 +133,13 @@ static void random_monster(apos center, monstern monster) {
 		if(chance(60)) {
 			create_monster(center, PeasantFemale, false);
 			if(chance(30)) {
-				for(auto i = xrand(1,3); i > 0; i--)
+				for(auto i = xrand(1, 3); i > 0; i--)
 					create_monster(center, RandomChild, false);
 			}
 		}
 		break;
 	default:
-		for(auto i = xrand(2, 4); i>0; i--)
+		for(auto i = xrand(2, 4); i > 0; i--)
 			create_monster(center, monster, is_hostile(monster));
 		break;
 	}
