@@ -1325,6 +1325,12 @@ bool creature::resist(featn v) const {
 
 int creature::getlos() const {
 	int darkness = 0;
+	if(is_overland(area->type)) {
+		if(is_darktime())
+			darkness++;
+		if(is_night())
+			darkness++;
+	}
 	if(is(DarkVision))
 		darkness--;
 	if(darkness > 4)

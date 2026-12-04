@@ -55,6 +55,16 @@ int get_hour() {
 	return (game.minutes / 60) % 24;
 }
 
+bool is_night() {
+	auto m = game.minutes % (24 * 60);
+	return m < 5 * 60;
+}
+
+bool is_darktime() {
+	auto m = game.minutes % (24 * 60);
+	return m < 6 * 60 || m >= 21 * 60;
+}
+
 static unsigned char gradient_slice(unsigned char r1, unsigned char r2, int value, int maximum) {
 	if(!maximum)
 		return 0;
@@ -62,6 +72,8 @@ static unsigned char gradient_slice(unsigned char r1, unsigned char r2, int valu
 }
 
 unsigned char get_night_filter() {
+	if(!is_overland(area->type))
+		return 0;
 	auto m = game.minutes % (24 * 60);
 	if(m < 5 * 60)
 		return 128;

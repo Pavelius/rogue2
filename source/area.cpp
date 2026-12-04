@@ -97,6 +97,16 @@ bool is_area_road(short unsigned v) {
 	return area->tiles[v] == Rock;
 }
 
+bool is_overland(landscapen v) {
+	switch(v) {
+	case Caves:
+	case Ruins:
+		return false;
+	default:
+		return true;
+	}
+}
+
 void block_features(bool ignore_water) {
 	for(auto i = 0; i < mps * mps; i++) {
 		if(!is_free(area->features[i], ignore_water))
