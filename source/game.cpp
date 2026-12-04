@@ -104,7 +104,7 @@ static void all_next(fnevent proc) {
 
 static monstern random_encounter(siten v) {
 	switch(v) {
-	case PeasantHouse: return RandomPeasant;
+	case PeasantHouse: return RandomFamily;
 	case RatFilledHouse: return Rat;
 	default: return (monstern)0;
 	}
@@ -126,6 +126,25 @@ static bool is_hostile(monstern v) {
 	}
 }
 
+static void random_monster(apos center, monstern monster) {
+	switch(monster) {
+	case RandomFamily:
+		create_monster(center, PeasantMale, false);
+		if(chance(60)) {
+			create_monster(center, PeasantFemale, false);
+			if(chance(30)) {
+				for(auto i = xrand(1,3); i > 0; i--)
+					create_monster(center, RandomChild, false);
+			}
+		}
+		break;
+	default:
+		for(auto i = xrand(2, 4); i>0; i--)
+			create_monster(center, monster, is_hostile(monster));
+		break;
+	}
+}
+
 static void check_monster_encounters() {
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
@@ -139,9 +158,7 @@ static void check_monster_encounters() {
 			continue;
 		if(area_have_monsters(center, 3))
 			continue; // If any monster present - not spawn any creatures
-		auto count = xrand(2, 4);
-		for(auto i = 0; i < count; i++)
-			create_monster(center, monster, is_hostile(monster));
+		random_monster(center, monster);
 	}
 }
 

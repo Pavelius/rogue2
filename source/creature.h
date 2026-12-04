@@ -79,6 +79,7 @@ enum monstern : unsigned char {
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
+	RandomFamily,
 };
 enum namen : unsigned char {
 	NoName = 0xFF
