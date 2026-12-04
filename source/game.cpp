@@ -626,6 +626,7 @@ static void test_player() {
 	player->update();
 	human = player;
 	player->experience += 950;
+	game.minutes += 3 * 60;
 }
 
 int main(int argc, char* argv[]) {
