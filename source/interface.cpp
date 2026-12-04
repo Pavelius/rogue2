@@ -1430,6 +1430,26 @@ static void add_creatures() {
 	}
 }
 
+static void paint_night_effect() {
+	unsigned char ap = get_night_filter();
+	if(!ap)
+		return;
+	pushfore push(color(0, 0, 128));
+	auto pb = (unsigned char*)canvas->ptr(caret.x, caret.y);
+	auto pe = pb + width * sizeof(color);
+	auto h = height;
+	while(h > 0) {
+		for(auto p = pb; p < pe; p += sizeof(color)) {
+			p[0] = (((int)p[0] * (255 - ap)) + ((fore.b) * (ap))) >> 8;
+			p[1] = (((int)p[1] * (255 - ap)) + ((fore.g) * (ap))) >> 8;
+			p[2] = (((int)p[2] * (255 - ap)) + ((fore.r) * (ap))) >> 8;
+		}
+		pb += canvas->scanline;
+		pe += canvas->scanline;
+		h--;
+	}
+}
+
 static void paint_area_noclip() {
 	set_srceen_area();
 	clear_drawobjects();
@@ -1442,6 +1462,7 @@ static void paint_area_noclip() {
 	paint_objects();
 	paint_effects();
 	paint_move_effects();
+	paint_night_effect();
 	paint_los();
 	paint_fow();
 	for_each_object(paint_health_bar);

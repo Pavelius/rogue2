@@ -69,6 +69,10 @@ extern gamei game;
 extern sprite* resid_data[];
 extern bool interactive;
 
+int get_hour();
+
+unsigned char get_night_filter();
+
 short unsigned choose_indecies(const char* header, bool can_cancel = true);
 
 inline sprite* gres(resid id) { return resid_data[id]; }

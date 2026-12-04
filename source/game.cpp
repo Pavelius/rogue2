@@ -51,6 +51,21 @@ static short unsigned enter_area_start;
 static landscapen last_area_landscape;
 static unsigned char enter_world_level;
 
+int get_hour() {
+	return (game.minutes / 60) % 24;
+}
+
+unsigned char get_night_filter() {
+	auto h = get_hour();
+	if(h >= 23 || h <= 5)
+		return 128;
+	else if(h >= 6 && h <= 7)
+		return 64;
+	else if(h >= 21 && h <= 22)
+		return 64;
+	return 0;
+}
+
 areai* find_area(short unsigned index, unsigned char level) {
 	for(auto& e : bsdata<areai>()) {
 		if(e.index == index && e.level == level)
@@ -608,7 +623,7 @@ static void test_player() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	main_util();
+	// main_util();
 #endif
 	xrand_origin_seed = srand_time();
 	// xrand_origin_seed = 1796319712;
