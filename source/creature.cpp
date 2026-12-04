@@ -349,6 +349,17 @@ void update_creatures() {
 	}
 }
 
+bool is_present(short unsigned i, int radius, monstern type) {
+	update_creatures();
+	for(auto p : creatures) {
+		if(p->type != type)
+			continue;
+		if(area_range(i, p->index) <= radius)
+			return true;
+	}
+	return false;
+}
+
 creature* find_creature(short unsigned i) {
 	update_creatures();
 	for(auto p : creatures) {

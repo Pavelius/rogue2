@@ -20,6 +20,9 @@ int get_mana(spelln v) {
 	case CureCriticalWounds: return 11;
 	case CureDisease: return 20;
 	case CurePoison: return 10;
+	case SummonMinions: return 8;
+	case SummonUndead: return 10;
+	case SummonAnimals: return 10;
 	case Teleport: return 40;
 	case Gate: return 50;
 	default: return 3;
@@ -78,13 +81,6 @@ static variantn get_target(spelln v) {
 	}
 }
 
-static monstern get_minions(monstern v) {
-	switch(v) {
-	case GiantAntQueen: return GiantAnt;
-	default: (monstern)0;
-	}
-}
-
 static void area_set_near(short unsigned i, areafn v, int maximum) {
 	directionn source[] = {North, South, East, West, NorthEast, SouthEast, NorthWest, SouthWest};
 	zshuffle(source, lenghtof(source));
@@ -96,6 +92,20 @@ static void area_set_near(short unsigned i, areafn v, int maximum) {
 
 bool area_apply(short unsigned index, spelln spell, bool run) {
 	return false;
+}
+
+static bool summon_monsters(monstern monster, short unsigned index, bool check_presence, bool is_hostile, bool run) {
+	if(!monster)
+		return false; // You don't have any minions
+	if(check_presence) {
+		if(is_present(index, 3, monster))
+			return false; // Your minions already present in the sight.
+	}
+	if(run) {
+		for(auto i = xrand(1, 3); i > 0; i--)
+			create_monster(index, monster, is_hostile);
+	}
+	return true;
 }
 
 bool creature::apply(spelln v, bool run) {
@@ -164,8 +174,8 @@ bool creature::apply(spelln v, bool run) {
 			harm(xrand(1, 8), ColdResistance);
 		}
 		break;
+	case SummonMinions: return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
 	case SummonAnimals:
-	case SummonMinions:
 	case SummonUndead:
 		break;
 	default:

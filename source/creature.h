@@ -219,6 +219,7 @@ void create_creature(short unsigned index_position, monstern type);
 void create_monster(short unsigned index_position, monstern type, bool enemy = true);
 void creature_every_minute();
 void creature_every_10_minutes();
+bool is_present(short unsigned i, int radius, monstern type);
 bool is_free(short unsigned i);
 bool is_free_no_creature(short unsigned index);
 bool is_skill(unsigned char v);

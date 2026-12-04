@@ -160,9 +160,9 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, 1 * lb, 200 * gp, "item403"},
 	{Backpack, 1 * lb, 300 * gp, "item403"},
 	{Backpack, 1 * lb, 500 * gp, "item403"},
-	{Backpack, 1 * lb, 10 * gp, "items37"}, // CP
-	{Backpack, 1 * lb, 10 * gp, "items37"},
-	{Backpack, 1 * lb, 10 * gp, "items37"},
+	{Backpack, 1 * lb, 1 * cp, "items37"}, // CP
+	{Backpack, 1 * lb, 1 * sp, "items37"},
+	{Backpack, 1 * lb, 1 * gp, "items37"},
 };
 
 itemn random(itemn v) {
