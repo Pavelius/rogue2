@@ -287,6 +287,11 @@ static void area_landscape(landscapen type) {
 		place(FootMud, 2);
 		place(Tree, 2);
 		create_overland_level(crcm, 0);
+		locations.sort(compare_location);
+		create_site(HerbsPlace);
+		create_site(HerbsPlace);
+		create_site(ThornedArea);
+		create_site(DeepTreeArea);
 		break;
 	case Forest:
 		place(Grass);
