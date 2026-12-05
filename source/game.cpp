@@ -55,6 +55,10 @@ int get_hour() {
 	return (game.minutes / 60) % 24;
 }
 
+int get_minute() {
+	return game.minutes % 60;
+}
+
 bool is_night() {
 	auto m = game.minutes % (24 * 60);
 	return m < 5 * 60;
@@ -665,7 +669,7 @@ static void test_player() {
 	player->update();
 	human = player;
 	player->experience += 950;
-	// game.minutes += 8 * 60;
+	game.minutes += 6 * 60;
 }
 
 int main(int argc, char* argv[]) {

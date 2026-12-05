@@ -17,10 +17,17 @@
 #include "bsdata.h"
 #include "creature.h"
 #include "dice.h"
+#include "game.h"
 #include "stringbuilder.h"
 #include "stringvar.h"
 
-static void list_of_feats(stringbuilder& sb) {
+static void print_time(stringbuilder& sb, messagen id, int value) {
+	if(value)
+		sb.adds("%1i %2", value, getnm(id));
+}
+
+static void print_time(stringbuilder& sb) {
+	sb.add("%1.2i:%2.2i", get_hour(), get_minute());
 }
 
 static void player_name(stringbuilder& sb) {
@@ -41,7 +48,7 @@ static void addv(stringbuilder& sb, abilityn id) {
 
 BSDATA(stringvari) = {
 	{"Item", item_name},
-	{"ListOfFeats", list_of_feats},
 	{"Player", player_name},
+	{"Time", print_time},
 };
 BSDATAF(stringvari)

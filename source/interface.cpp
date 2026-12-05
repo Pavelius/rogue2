@@ -1157,7 +1157,8 @@ static void paint_player_status() {
 	paint_separator();
 	paint_field(Experience);
 	paint_field(getnm(Coins), str("%1i", player->money));
-	paint_field(getnm(Rounds), str("%1i", game.minutes));
+	// paint_field(getnm(Rounds), str("%1i", game.minutes));
+	paint_field(getnm(Time), str("%Time"));
 }
 
 static void paint_status() {

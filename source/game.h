@@ -41,7 +41,7 @@ enum glown : unsigned char {
 };
 enum messagen : unsigned char {
 	ApplicationTitle, Cancel, Apply, Yes, No, PickUp, DropDown, Inventory, Skills,
-	Coins, Rounds,
+	Coins, Rounds, Time, Days, Hours, Minutes,
 	LevelUp, MsgMultiplyChoose,
 	MsgHeal, MsgCurePoison, MsgTwoHands,
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
@@ -70,6 +70,7 @@ extern sprite* resid_data[];
 extern bool interactive;
 
 int get_hour();
+int get_minute();
 
 unsigned char get_night_filter();
 
