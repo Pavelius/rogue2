@@ -23,6 +23,7 @@ enum directionn : unsigned char;
 enum monstern : unsigned char;
 
 struct creature;
+struct item;
 
 enum rendern : unsigned char {
 	RenderShadow, RenderFeature, RenderWall, RenderCreature,
@@ -65,7 +66,8 @@ enum siten : unsigned char {
 	MonstersLair, CursedGraveyard, DarkenedRoom, TreasureRoom, HerbsPlace,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
-	Armory, WeaponSmith, Shop, PeasantHouse, ElderHouse,
+	ArmoryShop, WeaponSmith, Shop, JewellerShop,
+	PeasantHouse, ElderHouse,
 	RatFilledHouse, LockedHouse,
 	HerdAnimals,
 	LastSite = HerdAnimals,

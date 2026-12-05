@@ -43,6 +43,14 @@ static const char* test_items() {
 	return 0;
 }
 
+static const char* test_random_item_sets() {
+	for(auto i = itemn(LastItem + 1); i <= LastRandomItem; i = (itemn)(i + 1)) {
+		if(i == random(i))
+			return "Not identified random item set declaration.";
+	}
+	return 0;
+}
+
 static void pass(const char* id, const char* (*proc)()) {
 	auto result = proc();
 	if(result) {
@@ -58,5 +66,6 @@ static void pass(const char* id, const char* (*proc)()) {
 bool pass_all_test() {
 	pass("stringset", test_stringset);
 	pass("item", test_items);
+	pass("random_item", test_random_item_sets);
 	return test_failed;
 }

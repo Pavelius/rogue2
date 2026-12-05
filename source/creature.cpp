@@ -17,8 +17,8 @@
 #include "area.h"
 #include "bsdata.h"
 #include "collection.h"
-#include "collectiona.h"
 #include "creature.h"
+#include "creaturea.h"
 #include "draw_effect.h"
 #include "draw_floatinfo.h"
 #include "draw_move.h"
@@ -780,6 +780,32 @@ static bool check_leave_area(directionn direction) {
 	return true;
 }
 
+static void player_examine_items() {
+	if(!player->ishuman())
+		return;
+	update_items();
+	collectionv<item> source;
+	for(auto p : items) {
+		if(p->ispresent() && p->index==player->index)
+			source.add(p);
+	}
+	if(!source)
+		return;
+	print(getnm(ItemLayHere));
+	auto index = 0;
+	for(auto p : source) {
+		if(index > 0) {
+			if(index == source.count - 1)
+				print(getnm(And));
+			else
+				printv(0, ", ", 0);
+		}
+		print(p->name());
+		index++;
+	}
+	printv(0, ".", 0);
+}
+
 void player_move(directionn d) {
 	player->look(d);
 	// If web present test to move
@@ -805,6 +831,7 @@ void player_move(directionn d) {
 		return;
 	}
 	player->index = i1;
+	player_examine_items();
 	pay_movement();
 	update_site(player);
 }

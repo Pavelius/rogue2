@@ -58,9 +58,11 @@ enum itemn : unsigned char {
 	CP, SP, GP,
 	LastItem = GP,
 	// Random items set
-	RandomTreasure, RandomCoins, RandomGems,
+	RandomTreasure, RandomCoins,
+	RandomGems, RandomWhiteGem, RandomYellowGem, RandomBlueGem, RandomGreenGem, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
-	RandomArmor, RandomWeapon, RandomFood, RandomLag,
+	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag,
+	LastRandomItem = RandomLag,
 };
 enum featn : unsigned char {
 	Female, DarkVision, Large,

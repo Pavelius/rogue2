@@ -84,6 +84,7 @@ static monsteri monsters[] = {
 	{"PriestOfGod", 10, Human, 25, 10, 40, BloodyRemains, "307", {Staff}},
 	{"DwarfSmith", 10, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, PoisonResistance, Metallurgy, Metallurgy}},
 	{"DwarfBartender", 10, Dwarf, 25, 10, 30, BloodyRemains, "130", {PoisonResistance, Haggling}},
+	{"DwarfJeweller", 10, Dwarf, 25, 10, 30, BloodyRemains, "374", {PoisonResistance, Gemcutting, Gemcutting}},
 	{"Trader", 10, Human, 10, 13, 20, BloodyRemains, "84", {Haggling}},
 	{"Druid", 20, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy}},
 	{"Elder", 15, Human, 10, 13, 20, BloodyRemains, "297", {Staff, History, Religion}},

@@ -21,7 +21,7 @@ static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
 static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
-static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, Armory, WeaponSmith, Shop};
+static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, WeaponSmith, Shop, JewellerShop};
 
 bool sitei::ismarkable() const {
 	switch(type) {
@@ -225,6 +225,10 @@ static void create_content(const abox& rc, siten v) {
 	case LightTreeArea:
 		area_set(rc, Tree, 10);
 		break;
+	case ArmoryShop:
+		place_house(rc);
+		area_set(rc, RandomArmorOrShield, xrand(3, 8));
+		break;
 	case WeaponSmith:
 		place_house(rc);
 		area_set(rc, RandomWeapon, xrand(3, 8));
@@ -238,6 +242,12 @@ static void create_content(const abox& rc, siten v) {
 		place_house(rc);
 		area_set(rc.resize(1, 1), RandomFood, xrand(3, 12));
 		create_creature(center, Trader);
+		set_owner();
+		break;
+	case JewellerShop:
+		place_house(rc);
+		area_set(rc.resize(1, 1), RandomJewelry, xrand(3, 18));
+		create_creature(center, DwarfJeweller);
 		set_owner();
 		break;
 	case Barracs:

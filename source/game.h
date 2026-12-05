@@ -40,7 +40,7 @@ enum glown : unsigned char {
 	LastGlow = GlowYellow,
 };
 enum messagen : unsigned char {
-	ApplicationTitle, Cancel, Apply, Yes, No, PickUp, DropDown, Inventory, Skills,
+	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory, Skills,
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	LevelUp, MsgMultiplyChoose,
 	MsgHeal, MsgCurePoison, MsgTwoHands,
@@ -54,6 +54,7 @@ enum messagen : unsigned char {
 	PlayerUseLastRodCharge, PlayerUseLastAmmo,
 	MsgSkillFooter, PassedTravelTime,
 	ConfirmLeaveArea,
+	ItemLayHere,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemCrumbleToDust, ItemCrushingOut,
 	LastMessage = ItemCrushingOut,

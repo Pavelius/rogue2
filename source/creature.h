@@ -79,7 +79,7 @@ enum monstern : unsigned char {
 	GiantAnt, GiantAntWarrior, GiantAntQueen,
 	Rabbit, RabbitFemale, Racoon, Rat,
 	Skeleton, Zombie, Ghoul, GhoulFemale,
-	PriestOfGod, DwarfSmith, DwarfBartender, Trader, Druid, Elder, Beggar, BeggarFemale,
+	PriestOfGod, DwarfSmith, DwarfBartender, DwarfJeweller, Trader, Druid, Elder, Beggar, BeggarFemale,
 	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirlCute,
 	FirstRace = Human, LastRace = Elf,

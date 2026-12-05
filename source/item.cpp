@@ -53,8 +53,6 @@ static variant blue_rod[mp] = {CureSeriousWounds, CureDisease, CurePoison, IceSp
 static variant green_rod[mp] = {Sleep, Entaglement, MageArmor, Web};
 static variant red_rod[mp] = {BurningHands, FireBolt};
 
-static itemn random_coins[] = {CP, CP, CP, CP, SP, SP, SP, GP};
-static itemn random_lags[] = {Lag, Lag, Lag, Lag, LagBig};
 static itemn random_gems[] = {
 	WhiteGem, WhiteGem, WhiteGem, WhiteGem,
 	WhiteGem, WhiteGem, WhiteGem, WhiteGem,
@@ -63,20 +61,25 @@ static itemn random_gems[] = {
 	BlueGem, BlueGem, BlueGem, BlueGem,
 	GreenGem, GreenGem,
 	RedGem};
+static itemn random_jewelry[] = {RandomWhiteGem, RandomWhiteGem, RandomWhiteGem, RandomWhiteGem, RandomYellowGem, RandomYellowGem, RandomYellowGem, RandomBlueGem, RandomBlueGem, RandomGreenGem};
+static itemn random_white_gem[] = {RockCrystal, RockCrystal, RockCrystal, RockCrystal, MilkyQuartz, MilkyQuartz, MilkyQuartz, WhiteAgate, WhiteAgate, Moonstone, WhiteOpal};
+static itemn random_yellow_gem[] = {YellowJasper, YellowJasper, YellowJasper, YellowJasper, Citrine, Citrine, Citrine, YellowGarnet, YellowGarnet, GoldenTopaz, Heliodor};
+static itemn random_blue_gem[] = {Sodalite, Sodalite, Sodalite, Sodalite, LapisLazuli, LapisLazuli, LapisLazuli, Aquamarine, Aquamarine, Tanzanite, BlueSapphire};
+static itemn random_green_gem[] = {GreenAventurine, GreenAventurine, GreenAventurine, GreenAventurine, Malachite, Malachite, Malachite, Peridot, Peridot, Jadeite, Emerald};
+static itemn random_red_gems[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian, RedGarnet, RedGarnet, RedSpinel, Ruby};
+
+static itemn random_coins[] = {CP, CP, CP, CP, SP, SP, SP, GP};
+static itemn random_lags[] = {Lag, Lag, Lag, Lag, LagBig};
 static itemn random_treasure[] = {RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomGems};
 static itemn random_small_blades[] = {Dagger, Dagger, ShortSword, Scimitar};
 static itemn random_blades[] = {ShortSword, LongSword, GreatSword};
 static itemn random_martial_weapons[] = {Staff, Spear, Spear, Axe, Axe, Mace, Mace, WarHammer, WarHammer, GreatMace, GreatAxe};
 static itemn random_missile_weapons[] = {ShortBow, ShortBow, LongBow, Crossbow, HeavyCrossbow};
-static itemn random_armors[] = {Robe, LeatherArmor, LeatherArmor, LeatherArmor, StuddedArmor, StuddedArmor, HideArmor, HideArmor, ScaleMail, ChainMail, PlateMail};
+static itemn random_armors[] = {Robe, LeatherArmor, LeatherArmor, LeatherArmor, StuddedArmor, StuddedArmor, HideArmor, HideArmor, ScaleMail, ChainMail, PlateMail, RandomShield};
+static itemn random_shield[] = {ShieldSmall, ShieldMedium, ShieldMedium, ShieldMedium, ShieldLarge, ShieldLarge, ShieldTower};
+static itemn random_armor_or_shield[] = {RandomArmor, RandomArmor, RandomArmor, RandomShield};
 static itemn random_weapon[] = {RandomBladesSmall, RandomBlades, RandomMartialWeapon, RandomMartialWeapon, RandomMissileWeapon};
 static itemn random_food[] = {Meat, Ration, Bread};
-
-static itemn gems_white[] = {RockCrystal, RockCrystal, RockCrystal, MilkyQuartz, MilkyQuartz, WhiteAgate, WhiteAgate, Moonstone, WhiteOpal};
-static itemn gems_yellow[] = {YellowJasper, YellowJasper, YellowJasper, Citrine, Citrine, YellowGarnet, YellowGarnet, GoldenTopaz, Heliodor};
-static itemn gems_blue[] = {Sodalite, Sodalite, Sodalite, LapisLazuli, LapisLazuli, Aquamarine, Aquamarine, Tanzanite, BlueSapphire};
-static itemn gems_green[] = {GreenAventurine, GreenAventurine, GreenAventurine, Malachite, Malachite, Peridot, Peridot, Jadeite, Emerald};
-static itemn gems_red[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian, RedGarnet, RedGarnet, RedSpinel, Ruby};
 
 const int gmw = lb / 10;
 
@@ -174,6 +177,8 @@ itemi item_data[LastItem + 1] = {
 itemn random(itemn v) {
 	switch(v) {
 	case RandomArmor: return random(maprnd(random_armors));
+	case RandomArmorOrShield: return random(maprnd(random_armor_or_shield));
+	case RandomShield: return random(maprnd(random_shield));
 	case RandomBlades: return random(maprnd(random_blades));
 	case RandomBladesSmall: return random(maprnd(random_small_blades));
 	case RandomCoins: return random(maprnd(random_coins));
@@ -184,49 +189,12 @@ itemn random(itemn v) {
 	case RandomTreasure: return random(maprnd(random_treasure));
 	case RandomFood: return random(maprnd(random_food));
 	case RandomWeapon: return random(maprnd(random_weapon));
+	case RandomWhiteGem: return random(maprnd(random_white_gem));
+	case RandomYellowGem: return random(maprnd(random_yellow_gem));
+	case RandomBlueGem: return random(maprnd(random_blue_gem));
+	case RandomGreenGem: return random(maprnd(random_green_gem));
+	case RandomJewelry: return random(maprnd(random_jewelry));
 	default: return v;
-	}
-}
-
-static itemn random_upgrade(itemn v) {
-	switch(v) {
-	case WhiteGem: return maprnd(gems_white);
-	case YellowGem: return maprnd(gems_yellow);
-	case BlueGem: return maprnd(gems_blue);
-	case GreenGem: return maprnd(gems_green);
-	case RedGem: return maprnd(gems_red);
-	default: return NoItem;
-	}
-}
-
-static itemn lower_upgrade(itemn v) {
-	switch(v) {
-	case WhiteGem: return gems_white[0];
-	case YellowGem: return gems_yellow[0];
-	case BlueGem: return gems_blue[0];
-	case GreenGem: return gems_green[0];
-	case RedGem: return gems_red[0];
-	default: return NoItem;
-	}
-}
-
-static itemn next_group(itemn v) {
-	switch(v) {
-	case WhiteGem: return YellowGem;
-	case YellowGem: return BlueGem;
-	case BlueGem: return GreenGem;
-	case GreenGem: return RedGem;
-	default: return NoItem;
-	}
-}
-
-static itemn prev_group(itemn v) {
-	switch(v) {
-	case YellowGem: return WhiteGem;
-	case BlueGem: return YellowGem;
-	case GreenGem: return BlueGem;
-	case RedGem: return GreenGem;
-	default: return NoItem;
 	}
 }
 
