@@ -28,6 +28,13 @@ static void choose_target_items(fnvisible proc) {
 			continue;
 		targets.add(&e);
 	}
+	if(player->is(Local))
+		return; // Optimization: not human characters not have items in backpack
+	for(auto p = player->nextitem(0); p; p = player->nextitem(p)) {
+		if(proc && !proc(p))
+			continue;
+		targets.add(p);
+	}
 }
 
 static void choose_target_features(short unsigned center, fnvisible proc) {
@@ -58,6 +65,7 @@ static void choose_action_targets(variantn target, fnvisible filter) {
 static void apply_targets(variantn target, void* object, fnevent effect) {
 	if(!effect)
 		return;
+	pushvalue push_item(last_item);
 	pushvalue push_player(player), push_opponent(opponent);
 	pushvalue push_index(last_index);
 	switch(target) {
@@ -68,6 +76,10 @@ static void apply_targets(variantn target, void* object, fnevent effect) {
 		break;
 	case Feature:
 		last_index = p2i((unsigned char*)object);
+		effect();
+		break;
+	case Item:
+		last_item = (item*)object;
 		effect();
 		break;
 	default:

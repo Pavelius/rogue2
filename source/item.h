@@ -173,6 +173,7 @@ item* choose_backpack();
 item* choose_backpack(wearn wear);
 item* choose_ground();
 item* choose_inventory();
+item* next_item(item* previous, creature* owner);
 
 int decoy_chance(itemn v);
 

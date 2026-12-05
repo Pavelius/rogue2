@@ -334,6 +334,25 @@ void add_item(creature* p, item& v) {
 	add_item(0xFFFF, p - bsdata<creature>::elements, v);
 }
 
+static itemlay* next_item(itemlay* previous) {
+	if(!previous)
+		return bsdata<itemlay>::elements;
+	else if(!bsdata<itemlay>::have(previous))
+		return 0;
+	else
+		return previous + 1;
+}
+
+item* creature::nextitem(item* previous) const {
+	auto index = getbsi(this);
+	for(itemlay* p = next_item(previous ? static_cast<itemlay*>(previous) : 0); p; p = next_item(p)) {
+		if(p->area_index != 0xFFFF || p->index != index)
+			continue;
+		return p;
+	}
+	return 0;
+}
+
 void update_creatures() {
 	if(!need_update_creatures)
 		return;
