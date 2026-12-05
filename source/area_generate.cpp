@@ -202,6 +202,8 @@ static void place_house(const abox& rc) {
 
 static void set_owner() {
 	last_site->owner_id = getbsi(player);
+	player->set(PlaceOwner);
+	random_name();
 }
 
 static void create_content(const abox& rc, siten v) {

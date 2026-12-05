@@ -98,6 +98,12 @@ areai* find_area(short unsigned index, unsigned char level) {
 	return 0;
 }
 
+static void place_hidden_npc(short unsigned index) {
+	auto p = find_hidden_creature();
+	if(p)
+		p->setindex(area_free(index, is_free_no_creature));
+}
+
 static void all(fnevent proc) {
 	pushvalue push(player);
 	update_creatures();
@@ -122,6 +128,10 @@ static monstern random_encounter(siten v) {
 	switch(v) {
 	case PeasantHouse: return RandomFamily;
 	case RatFilledHouse: return Rat;
+	case Tavern: case Temple:
+	case Shop: case ArmoryShop: case WeaponSmith:
+	case Blacksmith:
+		return RandomNPC;
 	default: return (monstern)0;
 	}
 }
@@ -143,21 +153,29 @@ static bool is_hostile(monstern v) {
 }
 
 static void random_monster(apos center, monstern monster) {
-	switch(monster) {
-	case RandomFamily:
-		create_monster(center, PeasantMale, false);
-		if(chance(60)) {
-			create_monster(center, PeasantFemale, false);
-			if(chance(30)) {
-				for(auto i = xrand(1, 3); i > 0; i--)
-					create_monster(center, RandomChild, false);
+	if(monster == RandomNPC) {
+		if(area_have_npc(center, 3))
+			return; // If any other npc present
+		place_hidden_npc(center);
+	} else {
+		if(area_have_monsters(center, 3))
+			return; // If any monster present - not spawn any 
+		switch(monster) {
+		case RandomFamily:
+			create_monster(center, PeasantMale, false);
+			if(chance(60)) {
+				create_monster(center, PeasantFemale, false);
+				if(chance(30)) {
+					for(auto i = xrand(1, 3); i > 0; i--)
+						create_monster(center, RandomChild, false);
+				}
 			}
+			break;
+		default:
+			for(auto i = xrand(2, 4); i > 0; i--)
+				create_monster(center, monster, is_hostile(monster));
+			break;
 		}
-		break;
-	default:
-		for(auto i = xrand(2, 4); i > 0; i--)
-			create_monster(center, monster, is_hostile(monster));
-		break;
 	}
 }
 
@@ -170,11 +188,8 @@ static void check_monster_encounters() {
 		if(range != locale_remove_range - 2)
 			continue;
 		auto monster = random_encounter(e.type);
-		if(!monster)
-			continue;
-		if(area_have_monsters(center, 3))
-			continue; // If any monster present - not spawn any creatures
-		random_monster(center, monster);
+		if(monster)
+			random_monster(center, monster);
 	}
 }
 
@@ -672,6 +687,21 @@ static void test_player() {
 	game.minutes += 6 * 60;
 }
 
+static void generate_npc() {
+	for(auto i = xrand(20, 30); i > 0; i--)
+		create_npc(RandomNPC, chance(50));
+}
+
+static void start_game() {
+	game_clear();
+	auto start_area = wm2i(32, 32);
+	world_set(start_area, Village);
+	area_generate(start_area, 0);
+	test_player();
+	generate_npc();
+	area_enter(start_area, 0, m2i(mps / 2, mps - 1));
+}
+
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
@@ -684,12 +714,7 @@ int main(int argc, char* argv[]) {
 #endif
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
-	game_clear();
-	auto start_area = wm2i(32, 32);
-	world_set(start_area, Village);
-	area_generate(start_area, 0);
-	test_player();
-	area_enter(start_area, 0, m2i(mps / 2, mps - 1));
+	start_game();
 	start_scene();
 	return 0;
 }

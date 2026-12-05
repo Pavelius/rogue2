@@ -102,6 +102,12 @@ static monsteri monsters[] = {
 };
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 
+monstern get_race(monstern type) {
+	if(type <= LastMonster)
+		return monsters[type].race;
+	return Human;
+}
+
 const char* getid(monstern v) {
 	return monsters[v].id;
 }

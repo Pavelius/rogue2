@@ -177,6 +177,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level);
 bool area_is(short unsigned i, areafn f);
 bool area_iswall(short unsigned i);
 bool area_have_monsters(short unsigned i1, int radius);
+bool area_have_npc(short unsigned i1, int radius);
 void area_los(short unsigned i, int r, fnareais test);
 void area_hor(short unsigned i, tilen v, short unsigned count);
 void area_remove(short unsigned i, areafn f);

@@ -513,6 +513,18 @@ bool area_have_monsters(short unsigned i1, int radius) {
 	return false;
 }
 
+bool area_have_npc(short unsigned i1, int radius) {
+	update_creatures();
+	for(auto p : creatures) {
+		if(!(*p) || p->is(Local) || p->is(PlaceOwner))
+			continue;
+		if(area_range(i1, p->index) > radius)
+			continue;
+		return true;
+	}
+	return false;
+}
+
 static short unsigned area_free_horz(short unsigned index, int count, fnareais test_free) {
 	if(count <= 0)
 		return 0xFFFF;

@@ -87,7 +87,7 @@ enum monstern : unsigned char {
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
 	RandomUndeadLow,
-	RandomFamily,
+	RandomFamily, RandomNPC,
 };
 enum namen : unsigned char {
 	NoName = 0xFF
@@ -209,6 +209,7 @@ abilityn choose_levelup_skill(int times);
 directionn lookat(point from, point to);
 
 creature* find_creature(short unsigned i);
+creature* find_hidden_creature();
 
 const char* getid(monstern v);
 const char* get_avatar(monstern v);
@@ -216,6 +217,7 @@ const char* get_avatar(monstern v);
 itemn get_remains(monstern type);
 
 monstern get_minions(monstern type);
+monstern get_race(monstern type);
 
 point i2s(short unsigned i);
 
@@ -227,6 +229,7 @@ void check_human_turn();
 void check_level_up();
 void create_creature(short unsigned index_position, monstern type);
 void create_monster(short unsigned index_position, monstern type, bool enemy = true);
+void create_npc(monstern type, bool female);
 void creature_every_minute();
 void creature_every_10_minutes();
 bool is_present(short unsigned i, int radius, monstern type);
@@ -239,6 +242,7 @@ bool make_action_by_tool(short unsigned index, directionn d, bool run);
 void make_move();
 void player_move(directionn d);
 void player_shoot();
+void random_name();
 bool ready_skills();
 void update_creatures();
 void update_player();

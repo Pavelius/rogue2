@@ -47,6 +47,7 @@ static collection allowed_spells;
 static short unsigned compare_index;
 
 static monstern random(monstern v) {
+	static monstern random_npc[] = {Human, Human, Dwarf, Elf};
 	static monstern random_beggar[] = {Beggar, Beggar, BeggarFemale};
 	static monstern random_peasant[] = {PeasantMale, PeasantMale, PeasantFemale};
 	static monstern random_child[] = {YoungBoy, YoungGirl, YoungGirlCute};
@@ -57,6 +58,7 @@ static monstern random(monstern v) {
 	case RandomChild: return random(maprnd(random_child));
 	case RandomFamily: case RandomPeasant: return random(maprnd(random_peasant));
 	case RandomVillager: return random(maprnd(random_villager));
+	case RandomNPC: return random(maprnd(random_npc));
 	case RandomUndeadLow: return random(maprnd(random_undead_low));
 	default: return v;
 	}
@@ -284,11 +286,8 @@ static namen unique_name(monstern race, int modifier) {
 	return (namen)source.random();
 }
 
-static void random_name() {
-	if(player->ischaracter())
-		player->custom_name = unique_name(player->type, player->isfemale() ? 1 : 0);
-	else
-		player->custom_name = NoName;
+void random_name() {
+	player->custom_name = unique_name(get_race(player->type), player->isfemale() ? 1 : 0);
 }
 
 bool is_free_no_creature(short unsigned index) {
@@ -316,6 +315,26 @@ void create_creature(short unsigned index_position, monstern type) {
 	player->priority = 10;
 	player->setindex(index_position);
 	apply_monster(type);
+	update_player();
+	create_finish();
+	if(player->ischaracter())
+		random_name();
+}
+
+void create_npc(monstern type, bool female) {
+	type = random(type);
+	player = bsdata<creature>::addz();
+	if(!player)
+		return; // Creature's don't create anymore. Reaching limit. This is correct.
+	player->clear();
+	player->type = type;
+	player->render = RenderCreature;
+	player->priority = 10;
+	player->area_index = current_area;
+	player->index = Blocked;
+	apply_monster(type);
+	if(female)
+		player->set(Female);
 	update_player();
 	create_finish();
 	random_name();
@@ -363,7 +382,8 @@ void update_creatures() {
 	need_update_creatures = false;
 	creatures.clear();
 	for(auto& e : bsdata<creature>()) {
-		if(e.ispresent())
+		// If index==0xFFFF creature hide in this location and not visible
+		if(e.ispresent() && e.index != 0xFFFF)
 			creatures.add(&e);
 	}
 }
@@ -377,6 +397,15 @@ bool is_present(short unsigned i, int radius, monstern type) {
 			return true;
 	}
 	return false;
+}
+
+creature* find_hidden_creature() {
+	update_creatures();
+	for(auto& e : bsdata<creature>()) {
+		if(e.area_index == current_area && e.index == 0xFFFF)
+			return &e;
+	}
+	return 0;
 }
 
 creature* find_creature(short unsigned i) {
@@ -786,7 +815,7 @@ static void player_examine_items() {
 	update_items();
 	collectionv<item> source;
 	for(auto p : items) {
-		if(p->ispresent() && p->index==player->index)
+		if(p->ispresent() && p->index == player->index)
 			source.add(p);
 	}
 	if(!source)
