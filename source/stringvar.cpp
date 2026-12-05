@@ -37,9 +37,7 @@ bool stringvar_identifier(stringbuilder& sb, const char* identifier) {
 }
 
 bool stringparam_identifier(stringbuilder& sb, const char* identifier) {
-	if(identifier[0] == 'P'
-		&& identifier[1] >= '1' && identifier[1] <= '4'
-		&& identifier[2] == 0) {
+	if(identifier[0] == 'P' && identifier[1] >= '1' && identifier[1] <= '4' && identifier[2] == 0) {
 		sb.add(string_params[identifier[1] - '1']);
 		return true;
 	}

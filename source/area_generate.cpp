@@ -227,6 +227,7 @@ static void create_content(const abox& rc, siten v) {
 		break;
 	case WeaponSmith:
 		place_house(rc);
+		area_set(rc, RandomWeapon, xrand(3, 8));
 		break;
 	case Tavern:
 		place_house(rc);

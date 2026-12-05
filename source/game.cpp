@@ -637,10 +637,6 @@ static void initialize_strings() {
 	stringbuilder::custom = game_string;
 }
 
-#ifdef _DEBUG
-void main_util();
-#endif
-
 static item create(itemn type, variant power) {
 	item m(type);
 	m.loot();

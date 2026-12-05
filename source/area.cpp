@@ -530,14 +530,14 @@ short unsigned area_free(short unsigned index, fnareais test_free, int max_radiu
 		if(x1 < 0)
 			x1 = 0;
 		auto x2 = m.x + radius;
-		if(x2 > mps)
-			x2 = mps;
+		if(x2 >= mps)
+			x2 = mps - 1;
 		auto y1 = m.y - radius;
 		if(y1 < 0)
 			y1 = 0;
 		auto y2 = m.y + radius;
-		if(y2 > mps)
-			y2 = mps;
+		if(y2 >= mps)
+			y2 = mps - 1;
 		if((xrand() % 2) != 0) {
 			auto n = area_free_horz(apos(x1, y1), x2 - x1 + 1, test_free);
 			if(n != 0xFFFF)

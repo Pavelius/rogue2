@@ -87,6 +87,7 @@ void end_game();
 void initialize_gui();
 bool is_darktime();
 bool is_night();
+void main_util();
 void open_backpack();
 void open_drop_item();
 void open_inventory();

@@ -177,6 +177,7 @@ itemn random(itemn v) {
 	case RandomMartialWeapon: return random(maprnd(random_martial_weapons));
 	case RandomMissileWeapon: return random(maprnd(random_missile_weapons));
 	case RandomTreasure: return random(maprnd(random_treasure));
+	case RandomFood: return random(maprnd(random_food));
 	case RandomWeapon: return random(maprnd(random_weapon));
 	default: return v;
 	}
@@ -232,23 +233,6 @@ static int get_power_count(const variant* source) {
 			return i;
 	}
 	return 8;
-}
-
-itemn use_upgrade_skill(itemn type, int skill, int skill_next_group) {
-	itemn result = NoItem;
-	if(chance(skill)) {
-		if(chance(skill_next_group)) {
-			auto next = next_group(type);
-			if(next)
-				type = next;
-		}
-	} else {
-		if(!chance(skill_next_group))
-			type = prev_group(type);
-		else
-			return lower_upgrade(type);
-	}
-	return random_upgrade(type);
 }
 
 variant item::getpower() const {
@@ -602,26 +586,25 @@ void item::loot() {
 	case Arrow: case Bolt:
 		count = xrand(3, 18);
 		break;
+	case CP: case GP: case SP:
+		count = xrand(4, 24);
+		break;
 	default:
 		break;
 	}
 }
 
+item citem(itemn type) {
+	item it(random(type));
+	it.loot();
+	it.create();
+	return it;
+}
+
 void add_equipment(itemn type) {
 	type = random(type);
-	item it(type);
-	it.loot();
-	it.create(10, 0, 20);
-	player->equip(it);
+	player->equip(citem(type));
 	auto ammo = get_ammo(type);
 	if(ammo)
 		add_equipment(ammo);
-}
-
-item citem(itemn v) {
-	v = random(v);
-	item it(v); it.create();
-	if(it.iscoins())
-		it.count = xrand(3, 18);
-	return it;
 }

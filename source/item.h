@@ -131,7 +131,7 @@ struct item {
 	bool apply(spelln v, bool run = true);
 	void clear() { count = 0; type = (itemn)0; need_update_items = true; }
 	void consume(messagen msg = (messagen)0);
-	void create(int chance_blessed = 10, int chance_cursed = 5, int chance_power = 20);
+	void create(int chance_blessed = 10, int chance_cursed = 5, int chance_power = 10);
 	bool is(magicn v) const { return magic == v; }
 	bool is(wearn v) const;
 	bool is(featn v) const;
@@ -167,7 +167,6 @@ struct wearable {
 item citem(itemn v);
 
 itemn random(itemn v);
-itemn use_upgrade_skill(itemn type, int skill, int skill_next_group);
 
 item* choose_backpack();
 item* choose_backpack(wearn wear);
