@@ -68,7 +68,7 @@ enum featn : unsigned char {
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance, HitResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,
-	Blooding, Regenerating, Boosting, Stun,
+	Blooding, Regenerating, Boosting, Stunning,
 	NothingToSay, Mirrorred, Enemy, Local,
 	LastFeat = Local,
 };
@@ -86,6 +86,7 @@ struct attacki {
 
 struct itemi {
 	wearn		wear;
+	itemn		basic; // Basic item type
 	int			weight, cost;
 	const char* id; // Avatar
 	featable	feats;
@@ -135,6 +136,7 @@ struct item {
 	bool is(magicn v) const { return magic == v; }
 	bool is(wearn v) const;
 	bool is(featn v) const;
+	bool is(itemn v) const { return type == v || item_data[type].basic==v; }
 	bool iscoins() const { return type >= CP && type <= GP; }
 	bool ismagical() const;
 	bool isnatural() const { return type <= Slam; }

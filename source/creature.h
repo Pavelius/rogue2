@@ -64,7 +64,7 @@ enum formulan : unsigned char {
 	ChanceHitMelee, ChanceHitShooting,
 	ChanceRideSafe, ChanceRideGood,
 	FaithMaximum, ChanceGodBlessing,
-	ChanceGemCutting,
+	ChanceGemCutting, ChanceCutTree,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };
@@ -128,6 +128,7 @@ extern bool need_update_creatures;
 extern bool need_end_turn;
 
 struct creature : drawable, posable, statable, featable, spellable, wearable {
+	directionn		sight; // Sight direction
 	namen			custom_name; // Random name seed or 0xFF if no name
 	monstern		type; // Character or Monster type
 	statable		basic; // Raw ability before any modification
@@ -234,6 +235,7 @@ bool is_free_no_creature(short unsigned index);
 bool is_skill(unsigned char v);
 void logs(messagen v);
 void logs(char separator, const char* format, ...);
+bool make_action_by_tool(short unsigned index, directionn d, bool run);
 void make_move();
 void player_move(directionn d);
 void player_shoot();

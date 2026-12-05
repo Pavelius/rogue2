@@ -51,10 +51,22 @@ static void choose_target_features(short unsigned center, fnvisible proc) {
 	}
 }
 
+static void choose_target_tiles(short unsigned center, fnvisible proc) {
+	for(auto d : all_around) {
+		auto i1 = to(center, d);
+		if(i1 == 0xFFFF)
+			continue;
+		auto p = i2p(i1);
+		if(proc && !proc(p))
+			continue;
+		targets.add(p);
+	}
+}
+
 static void choose_action_targets(variantn target, fnvisible filter) {
 	targets.clear();
 	switch(target) {
-	case Tile: break;
+	case Tile: choose_target_tiles(player->index, filter); break;
 	case Item: choose_target_items(filter); break;
 	case Monster: choose_target_creatures(1, filter); break;
 	case Feature: choose_target_features(player->index, filter); break;
@@ -72,10 +84,13 @@ static void apply_targets(variantn target, void* object, fnevent effect) {
 	case Monster:
 		opponent = player;
 		player = (creature*)object;
+		opponent->sight = area_look(opponent->index, player->index);
 		effect();
 		break;
 	case Feature:
+	case Tile:
 		last_index = p2i((unsigned char*)object);
+		player->sight = area_look(player->index, last_index);
 		effect();
 		break;
 	case Item:
@@ -95,16 +110,30 @@ static int compare_actions(const void* v1, const void* v2) {
 }
 */
 
+bool actioni::cando() const {
+	if(!flags.is(UseUntrained)) {
+		if(!player->istrain(formulas[check].ability))
+			return false;
+	}
+	if(flags.is(ToolRequired)) {
+		if(!tool)
+			return false;
+		if(!player->wears[item_data[tool].wear].is(tool))
+			return false;
+	}
+	if(flags.is(HumanOnly) && !player->ishuman())
+		return false;
+	if(flags.is(NpcOnly) && player->ishuman())
+		return false;
+	if(condition && !condition(player))
+		return false;
+	return true;
+}
+
 bool ready_skills() {
 	actions.clear();
 	for(auto& e : bsdata<actioni>()) {
-		if(!player->istrain(formulas[e.check].ability))
-			continue;
-		if(e.flags.is(HumanOnly) && !player->ishuman())
-			continue;
-		if(e.flags.is(NpcOnly) && player->ishuman())
-			continue;
-		if(e.condition && !e.condition(player))
+		if(!e.cando())
 			continue;
 		if(!e.allow())
 			continue;
@@ -134,6 +163,14 @@ bool actioni::allow() const {
 	return targets.operator bool();
 }
 
+void actioni::apply(void* object) const {
+	auto chance_success = player->get(check) - get_penalty(target, object, penalty);
+	if(d100() < chance_success)
+		apply_targets(target, object, success);
+	else
+		apply_targets(target, object, fail);
+}
+
 void actioni::apply() const {
 	if(!allow())
 		return;
@@ -145,6 +182,41 @@ void actioni::apply() const {
 		apply_targets(target, object, fail);
 }
 
+bool actioni::iskickable() const {
+	if(!tool)
+		return false; // Only action with tool is valid
+	if(!flags.is(ToolRequired))
+		return false; // Tool must be required
+	if(target != Tile && target != Feature)
+		return false; // Only area target is valid
+	return true;
+}
+
 const char* actioni::name() const {
 	return getnm(index);
+}
+
+static bool make_action_by_tool(const actioni& e, short unsigned index, directionn d, bool run) {
+	if(!e.iskickable())
+		return false;
+	if(!e.cando())
+		return false;
+	auto object = i2p(index);
+	if(!e.filter(object))
+		return false;
+	if(run) {
+		player->fixact(d);
+		e.apply(object);
+	}
+	return true;
+}
+
+bool make_action_by_tool(short unsigned index, directionn d, bool run) {
+	if(index == Blocked)
+		return false;
+	for(auto& e : bsdata<actioni>()) {
+		if(make_action_by_tool(e, index, d, run))
+			return true;
+	}
+	return false;
 }

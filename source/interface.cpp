@@ -82,7 +82,7 @@ static tilei flag_frames[] = {
 	{0}, // Visible
 	{0}, // Hidden
 	{0}, // Darkened
-	{0, {4, 3}}, // Blooded
+	{0, {4, 3}}, // Blooding
 	{0, {3, 1}}, // Iced
 	{0, {0, 3}}, // Webbed
 };
@@ -502,7 +502,7 @@ static void paint_floor() {
 				if(ei.decals)
 					image(pd, ei.decals.get(r >> 3), 0);
 			}
-			for(auto f = Blooded; f <= Webbed; f = (areafn)(f + 1)) {
+			for(auto f = Blood; f <= Webbed; f = (areafn)(f + 1)) {
 				if(!area_is(i, f))
 					continue;
 				if(flag_frames[f].frame)
@@ -718,7 +718,7 @@ static void paint_statuses(const creature* player) {
 	auto ps = gres(ResStatus);
 	caret.x += 4;
 	caret.y += 4;
-	paint_status(ps, 32, player->is(Stun));
+	paint_status(ps, 32, player->is(Stunning));
 	paint_status(ps, 2, player->is(Blooding));
 	paint_status(ps, 24, player->is(Corrosion));
 }

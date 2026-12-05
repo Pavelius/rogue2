@@ -37,7 +37,7 @@ enum blocktypen : short unsigned {
 	NotCalculatedMovement = 0xFFF0, Blocked = 0xFFFF,
 };
 enum areafn : unsigned char {
-	Explored, Visible, Hidden, Darkened, Blooded, Iced, Webbed
+	Explored, Visible, Hidden, Darkened, Blood, Iced, Webbed
 };
 enum tilen : unsigned char {
 	NoTile,
@@ -148,9 +148,10 @@ extern short unsigned last_index;
 
 directionn move_lower(short unsigned start, short unsigned goal);
 directionn move_greater(short unsigned start, short unsigned goal);
+directionn area_look(apos s, apos d);
 
 inline apos i2m(short unsigned v) { return {(unsigned char)(v % mps), (unsigned char)(v / mps)}; }
-inline short unsigned p2i(unsigned char* v) { return (tilen*)v - area->tiles; }
+inline short unsigned p2i(const void* v) { return (tilen*)v - area->tiles; }
 inline char unsigned* i2p(unsigned short v) { return (char unsigned*)area->tiles + v; }
 
 short unsigned area_border(short unsigned index, directionn d);

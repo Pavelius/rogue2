@@ -66,6 +66,18 @@ directionn lookat(point s, point d) {
 	return orientations_7b7[(ay + (osize / 2)) * osize + ax + (osize / 2)];
 }
 
+directionn area_look(apos s, apos d) {
+	const int osize = 7;
+	int dx = d.x - s.x;
+	int dy = d.y - s.y;
+	int st = (2 * imax(iabs(dx), iabs(dy)) + osize - 1) / osize;
+	if(!st)
+		return Center;
+	int ax = dx / st;
+	int ay = dy / st;
+	return orientations_7b7[(ay + (osize / 2)) * osize + ax + (osize / 2)];
+}
+
 apos random_pos(const abox& v) {
 	if(!v.w || !v.h)
 		return apos(v.x, v.y);

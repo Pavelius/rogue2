@@ -87,6 +87,7 @@ formulai formulas[] = {
 	{FaithMaximum, Religion, 1, 10},
 	{ChanceGodBlessing, Religion},
 	{ChanceGemCutting, Gemcutting},
+	{ChanceCutTree, Woodcutting, 1, 2},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
@@ -165,7 +166,7 @@ static void update_wear_items() {
 }
 
 static void update_abilities() {
-	if(player->is(Stun)) {
+	if(player->is(Stunning)) {
 		add_value(Dexterity, -10);
 		add_value(WeaponSkill, -10);
 		add_value(BalisticSkill, -10);
@@ -559,7 +560,7 @@ static abilityn damage_skill(abilityn v) {
 
 static void attack_effect_stun(creature* opponent) {
 	if(!opponent->resist(StunResistance, StunImmunity))
-		opponent->set(Stun);
+		opponent->set(Stunning);
 }
 
 static void special_attack(item& weapon, creature* opponent, int& armor, int& damage) {
@@ -794,6 +795,8 @@ void player_move(directionn d) {
 	auto i1 = to(player->index, d);
 	if(player_interact(i1, d))
 		return;
+	if(make_action_by_tool(i1, d, true))
+		return;
 	if(i1 == Blocked || !is_free(i1)) {
 		player->fixact(d);
 		if(use_area(i1))
@@ -850,18 +853,18 @@ static void nullify_elements() {
 static void check_blooding() {
 	if(player->is(Blooding)) {
 		player->damage(1);
-		area_set(player->index, Blooded);
+		area_set(player->index, Blood);
 		if(player->roll(Strenght))
 			player->remove(Blooding);
 	}
 }
 
 static void check_stun() {
-	if(player->is(Stun)) {
+	if(player->is(Stunning)) {
 		if(player->roll(Strenght))
-			player->remove(Stun);
+			player->remove(Stunning);
 		if(player->is(StunResistance) && player->roll(Strenght))
-			player->remove(Stun);
+			player->remove(Stunning);
 	}
 }
 
@@ -1289,7 +1292,7 @@ static void drop_treasure(creature* player) {
 
 void creature::kill() {
 	if(d100() < 40)
-		area_set(index, Blooded);
+		area_set(index, Blood);
 	fixact(BloodVisual);
 	logn(PlayerKilled);
 	auto human_killed = ishuman();

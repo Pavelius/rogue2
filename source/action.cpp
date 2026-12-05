@@ -10,6 +10,10 @@
 
 static unsigned improve_items[5];
 
+static void pass_few_minutes() {
+	player->spend(xrand(2, 5));
+}
+
 static bool near_furnance(const void* object) {
 	return area_nearest(((creature*)object)->index, Furnance, 1) != 0xFFFF;
 }
@@ -128,12 +132,25 @@ static void gem_cutting() {
 	player->spend(xrand(20, 30));
 }
 
+static bool is_tree(const void* object) {
+	auto index = p2i(object);
+	auto t = area->features[index];
+	return t == Tree || t == TreePalm;
+}
+
+static void cut_tree() {
+	area->features[last_index] = NoFeature;
+//	if(player->roll(ChanceCutTree))
+//		drop_item(last_index, Lag);
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_repair},
 	{ActionCraftWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_craft},
 	{ActionDonate, Feature, ChanceRepairWeapon, 0, near_altar, 0, weapon_craft},
 	{ActionGemCutting, Item, ChanceGemCutting, FG(LongTimeAction) | FG(HumanOnly), 0, is_uncutten_gem, gem_cutting, gem_cutting},
+	{ActionCutWoods, Feature, ChanceGemCutting, FG(ToolRequired), 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
 	{ActionTalk, Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 }; static_assert(lenghtof(bsdata<actioni>::elements) == ActionTalkNpc + 1, "Incorect count of actioni elements.");

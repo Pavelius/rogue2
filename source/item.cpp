@@ -80,91 +80,92 @@ static itemn gems_red[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian
 const int gmw = lb / 10;
 
 itemi item_data[LastItem + 1] = {
-	{Backpack, 0, 0, "item-1", {}, {HitResistance, 0, 2}},
-	{MeleeWeapon, 0, 0, "item-1", {PierceHit}, {HitResistance, 0, 4, 7}}, // Bite
-	{MeleeWeapon, 0, 0, "item-1", {BleedingHit}, {HitResistance, 0, 3, 8}}, // Claws
-	{MeleeWeapon, 0, 0, "item-1", {StunningHit, MightyHit}, {HitResistance, 0, 5, 5}}, // Slam
-	{MeleeWeapon, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {HitResistance, 0, 5, 7}, swords_powers}, // Staff
-	{MeleeWeapon, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {HitResistance, 0, 6, 6}, pierce_melee_weapon_powers}, // Spear
-	{MeleeWeapon, 2 * lb, 5 * gp, "item3", {MightyHit}, {HitResistance, 0, 6, 5}, swords_powers}, // Axe
-	{MeleeWeapon, 5 * lb, 1 * gp, "item7", {StunningHit}, {HitResistance, 0, 6, 4}, swords_powers}, // Mace
-	{MeleeWeapon, 5 * lb, 4 * gp, "item42", {StunningHit}, {HitResistance, 0, 7, 4}, swords_powers}, // WarHammer
-	{MeleeWeapon, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {HitResistance, 0, 9, 2}, swords_powers}, // GreatMace
-	{MeleeWeapon, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {HitResistance, 0, 9, 2}, swords_powers}, // GreatAxe
-	{MeleeWeapon, 1 * lb, 5 * gp, "item0", {PierceHit}, {HitResistance, 0, 4, 10}, swords_powers}, // Dagger
-	{MeleeWeapon, 2 * lb, 5 * gp, "item2", {}, {HitResistance, 1, 6, 6}, swords_powers}, // ShortSword
-	{MeleeWeapon, 3 * lb, 5 * gp, "item4", {}, {HitResistance, 1, 8, 5}, swords_powers}, // LongSword
-	{MeleeWeapon, 2 * lb, 6 * gp, "item36", {}, {HitResistance, 1, 7, 6}, swords_powers}, // Scimitar
-	{MeleeWeapon, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {HitResistance, 1, 10, 3}, swords_powers}, // GreatSword
-	{RangedWeapon, 1 * lb, 10 * gp, "item50", {Large}, {HitResistance, 0, 6, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // ShortBow
-	{RangedWeapon, 2 * lb, 20 * gp, "item76", {Large}, {HitResistance, 0, 7, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers}, // LongBow
-	{RangedWeapon, 3 * lb, 20 * gp, "item67", {Large}, {HitResistance, 0, 7, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // Crossbow
-	{RangedWeapon, 5 * lb, 30 * gp, "item77", {Large}, {HitResistance, 0, 10, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers}, // HeavyCrossbow
-	{Torso, 10 * lb, 5 * gp, "item8", {}, {(featn)0, 0, 0, 0, 0, 0}}, // Robe
-	{Torso, 15 * lb, 10 * gp, "item29", {}, {(featn)0, 0, 0, 1, 0}}, // LeatherArmor
-	{Torso, 25 * lb, 15 * gp, "item43", {}, {(featn)0, 0, -1, 1, 1}}, // StuddedArmor
-	{Torso, 30 * lb, 30 * gp, "item10", {}, {(featn)0, 0, -2, 2, 0}}, // HideArmor
-	{Torso, 45 * lb, 70 * gp, "item11", {}, {(featn)0, 0, -4, 3, 1}}, // ScaleMail
-	{Torso, 40 * lb, 100 * gp, "item12", {}, {(featn)0, 0, -3, 3, 0}}, // ChainMail
-	{Torso, 50 * lb, 300 * gp, "item13", {}, {(featn)0, 0, -6, 4, 0}}, // PlateMail
-	{MeleeWeaponOffhand, 5 * lb, 10 * gp, "item16", {}, {(featn)0, 0, 0, 0, 1}}, // Shield small
-	{MeleeWeaponOffhand, 10 * lb, 10 * gp, "item17", {}, {(featn)0, 0, 0, 0, 2}},
-	{MeleeWeaponOffhand, 15 * lb, 10 * gp, "item18", {}, {(featn)0, 0, 0, 1, 1}},
-	{MeleeWeaponOffhand, 20 * lb, 10 * gp, "item19", {}, {(featn)0, 0, -1, 1, 2}},
-	{Legs, 3 * lb, 10 * gp, "item40", {}, {(featn)0, 0, 0, 0, 1}}, // LeatherBoots
-	{Legs, 7 * lb, 10 * gp, "item58", {}, {(featn)0, 0, 0, 1, 0}}, // Iron boots
-	{Backpack, 1 * lb, 10 * gp, "item488", {}, {}, blue_potion_powers}, // Blue Potions
-	{Backpack, 1 * lb, 10 * gp, "item482", {}, {}, green_potion_powers}, // Green Potions
-	{Backpack, 1 * lb, 10 * gp, "item567", {}, {}, red_potion_powers}, // Red Potions
-	{Backpack, 2 * lb, 10 * gp, "item682", {}, {}, blue_tome}, // Blue tome
-	{Backpack, 3 * lb, 10 * gp, "item450", {}, {}, green_tome}, // Green tome
-	{Backpack, 3 * lb, 10 * gp, "item88", {}, {}, red_tome}, // Red tome
-	{Backpack, 1 * lb, 10 * gp, "item230", {}, {}, blue_rod}, // Blue rod
-	{Backpack, 1 * lb, 10 * gp, "item364", {}, {}, green_rod}, // Green rod
-	{Backpack, 1 * lb, 10 * gp, "item231", {}, {}, red_rod}, // Red rod
+	{Backpack, NoItem, 0, 0, "item-1", {}, {HitResistance, 0, 2}},
+	{MeleeWeapon, Bite, 0, 0, "item-1", {PierceHit}, {HitResistance, 0, 4, 7}},
+	{MeleeWeapon, Claws, 0, 0, "item-1", {BleedingHit}, {HitResistance, 0, 3, 8}},
+	{MeleeWeapon, Slam, 0, 0, "item-1", {StunningHit, MightyHit}, {HitResistance, 0, 5, 5}},
+	{MeleeWeapon, Staff, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {HitResistance, 0, 5, 7}, swords_powers},
+	{MeleeWeapon, Spear, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {HitResistance, 0, 6, 6}, pierce_melee_weapon_powers},
+	{MeleeWeapon, Axe, 2 * lb, 5 * gp, "item3", {MightyHit}, {HitResistance, 0, 6, 5}, swords_powers},
+	{MeleeWeapon, Mace, 5 * lb, 1 * gp, "item7", {StunningHit}, {HitResistance, 0, 6, 4}, swords_powers},
+	{MeleeWeapon, WarHammer, 5 * lb, 4 * gp, "item42", {StunningHit}, {HitResistance, 0, 7, 4}, swords_powers},
+	{MeleeWeapon, Mace, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {HitResistance, 0, 9, 2}, swords_powers},
+	{MeleeWeapon, Axe, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {HitResistance, 0, 9, 2}, swords_powers},
+	{MeleeWeapon, Dagger, 1 * lb, 5 * gp, "item0", {PierceHit}, {HitResistance, 0, 4, 10}, swords_powers},
+	{MeleeWeapon, ShortSword, 2 * lb, 5 * gp, "item2", {}, {HitResistance, 1, 6, 6}, swords_powers},
+	{MeleeWeapon, ShortSword, 3 * lb, 5 * gp, "item4", {}, {HitResistance, 1, 8, 5}, swords_powers},
+	{MeleeWeapon, ShortSword, 2 * lb, 6 * gp, "item36", {}, {HitResistance, 1, 7, 6}, swords_powers},
+	{MeleeWeapon, ShortSword, 10 * lb, 40 * gp, "item190", {BleedingHit, Large}, {HitResistance, 1, 10, 3}, swords_powers},
+	{RangedWeapon, ShortBow, 1 * lb, 10 * gp, "item50", {Large}, {HitResistance, 0, 6, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
+	{RangedWeapon, ShortBow, 2 * lb, 20 * gp, "item76", {Large}, {HitResistance, 0, 7, 0, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
+	{RangedWeapon, Crossbow, 3 * lb, 20 * gp, "item67", {Large}, {HitResistance, 0, 7, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
+	{RangedWeapon, Crossbow, 5 * lb, 30 * gp, "item77", {Large}, {HitResistance, 0, 10, 0, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
+	{Torso, Robe, 10 * lb, 5 * gp, "item8", {}, {(featn)0, 0, 0, 0, 0, 0}},
+	{Torso, LeatherArmor, 15 * lb, 10 * gp, "item29", {}, {(featn)0, 0, 0, 1, 0}},
+	{Torso, StuddedArmor, 25 * lb, 15 * gp, "item43", {}, {(featn)0, 0, -1, 1, 1}},
+	{Torso, HideArmor, 30 * lb, 30 * gp, "item10", {}, {(featn)0, 0, -2, 2, 0}},
+	{Torso, ScaleMail, 45 * lb, 70 * gp, "item11", {}, {(featn)0, 0, -4, 3, 1}},
+	{Torso, ChainMail, 40 * lb, 100 * gp, "item12", {}, {(featn)0, 0, -3, 3, 0}},
+	{Torso, PlateMail, 50 * lb, 300 * gp, "item13", {}, {(featn)0, 0, -6, 4, 0}},
+	{MeleeWeaponOffhand, ShieldMedium, 5 * lb, 10 * gp, "item16", {}, {(featn)0, 0, 0, 0, 1}},
+	{MeleeWeaponOffhand, ShieldMedium, 10 * lb, 10 * gp, "item17", {}, {(featn)0, 0, 0, 0, 2}},
+	{MeleeWeaponOffhand, ShieldMedium, 15 * lb, 10 * gp, "item18", {}, {(featn)0, 0, 0, 1, 1}},
+	{MeleeWeaponOffhand, ShieldMedium, 20 * lb, 10 * gp, "item19", {}, {(featn)0, 0, -1, 1, 2}},
+	{Legs, LeatherBoots, 3 * lb, 10 * gp, "item40", {}, {(featn)0, 0, 0, 0, 1}},
+	{Legs, LeatherBoots, 7 * lb, 10 * gp, "item58", {}, {(featn)0, 0, 0, 1, 0}},
+	{Backpack, BluePotion, 1 * lb, 10 * gp, "item488", {}, {}, blue_potion_powers},
+	{Backpack, BluePotion, 1 * lb, 10 * gp, "item482", {}, {}, green_potion_powers},
+	{Backpack, BluePotion, 1 * lb, 10 * gp, "item567", {}, {}, red_potion_powers},
+	{Backpack, BlueTome, 2 * lb, 10 * gp, "item682", {}, {}, blue_tome},
+	{Backpack, BlueTome, 3 * lb, 10 * gp, "item450", {}, {}, green_tome},
+	{Backpack, BlueTome, 3 * lb, 10 * gp, "item88", {}, {}, red_tome},
+	{Backpack, BlueRod, 1 * lb, 10 * gp, "item230", {}, {}, blue_rod},
+	{Backpack, BlueRod, 1 * lb, 10 * gp, "item364", {}, {}, green_rod},
+	{Backpack, BlueRod, 1 * lb, 10 * gp, "item231", {}, {}, red_rod},
 	// Countable
-	{Backpack, 1 * lb, 10 * gp, "item21"}, // Rations
-	{Backpack, 1 * lb, 10 * gp, "item55"},
-	{Backpack, 1 * lb, 10 * gp, "item240"},
-	{Backpack, 1 * lb, 10 * gp, "item22"},
-	{Backpack, 1 * lb, 10 * gp, "item258"},
-	{Backpack, 1 * lb, 10 * gp, "items383"},
-	{Backpack, 1 * lb, 10 * gp, "item103"},
-	{Ammunition, 1 * lb, 10 * gp, "item51"}, // Arrow
-	{Ammunition, 1 * lb, 10 * gp, "item34"},
-	{Backpack, gmw, 5 * gp, "item404"}, // White gem
-	{Backpack, gmw, 15 * gp, "item402"},
-	{Backpack, gmw, 30 * gp, "item406"},
-	{Backpack, gmw, 60 * gp, "item405"},
-	{Backpack, gmw, 120 * gp, "item403"},
-	{Backpack, gmw, 5 * gp, "item404"}, // RockCrystal
-	{Backpack, gmw, 8 * gp, "item404"}, // MilkyQuartz
-	{Backpack, gmw, 10 * gp, "item404"}, // WhiteAgate
-	{Backpack, gmw, 15 * gp, "item404"}, // Moonstone
-	{Backpack, gmw, 20 * gp, "item404"}, // WhiteOpal
-	{Backpack, gmw, 15 * gp, "item402"}, // YellowJasper
-	{Backpack, gmw, 20 * gp, "item402"},
-	{Backpack, gmw, 25 * gp, "item402"},
-	{Backpack, gmw, 35 * gp, "item402"},
-	{Backpack, gmw, 50 * gp, "item402"},
-	{Backpack, gmw, 30 * gp, "item406"}, // Sodalite
-	{Backpack, gmw, 40 * gp, "item406"},
-	{Backpack, gmw, 60 * gp, "item406"},
-	{Backpack, gmw, 80 * gp, "item406"},
-	{Backpack, gmw, 120 * gp, "item406"},
-	{Backpack, gmw, 60 * gp, "item405"}, // GreenAventurine
-	{Backpack, gmw, 80 * gp, "item405"},
-	{Backpack, gmw, 100 * gp, "item405"},
-	{Backpack, gmw, 150 * gp, "item405"},
-	{Backpack, gmw, 250 * gp, "item405"},
-	{Backpack, gmw, 120 * gp, "item403"}, // RedJasper
-	{Backpack, gmw, 150 * gp, "item403"},
-	{Backpack, gmw, 200 * gp, "item403"},
-	{Backpack, gmw, 300 * gp, "item403"},
-	{Backpack, gmw, 500 * gp, "item403"},
-	{Backpack, 1 * lb, 1 * cp, "items37"}, // CP
-	{Backpack, 1 * lb, 1 * sp, "items37"},
-	{Backpack, 1 * lb, 1 * gp, "items37"},
+	{Backpack, Ration, 1 * lb, 10 * gp, "item21"},
+	{Backpack, Apple, 1 * lb, 10 * gp, "item55"},
+	{Backpack, Bread, 1 * lb, 10 * gp, "item240"},
+	{Backpack, Meat, 1 * lb, 10 * gp, "item22"},
+	{Backpack, Shell, 1 * lb, 10 * gp, "item258"},
+	{Backpack, Bones, 1 * lb, 10 * gp, "items383"},
+	{Backpack, BloodyRemains, 1 * lb, 10 * gp, "item103"},
+	{Ammunition, Arrow, 1 * lb, 10 * gp, "item51"},
+	{Ammunition, Bolt, 1 * lb, 10 * gp, "item34"},
+	{Backpack, WhiteGem, gmw, 5 * gp, "item404"},
+	{Backpack, YellowGem, gmw, 15 * gp, "item402"},
+	{Backpack, BlueGem, gmw, 30 * gp, "item406"},
+	{Backpack, GreenGem, gmw, 60 * gp, "item405"},
+	{Backpack, RedGem, gmw, 120 * gp, "item403"},
+	{Backpack, WhiteGem, gmw, 5 * gp, "item404"},
+	{Backpack, WhiteGem, gmw, 8 * gp, "item404"},
+	{Backpack, WhiteGem, gmw, 10 * gp, "item404"},
+	{Backpack, WhiteGem, gmw, 15 * gp, "item404"},
+	{Backpack, WhiteGem, gmw, 20 * gp, "item404"},
+	{Backpack, YellowGem, gmw, 15 * gp, "item402"},
+	{Backpack, YellowGem, gmw, 20 * gp, "item402"},
+	{Backpack, YellowGem, gmw, 25 * gp, "item402"},
+	{Backpack, YellowGem, gmw, 35 * gp, "item402"},
+	{Backpack, YellowGem, gmw, 50 * gp, "item402"},
+	{Backpack, BlueGem, gmw, 30 * gp, "item406"},
+	{Backpack, BlueGem, gmw, 40 * gp, "item406"},
+	{Backpack, BlueGem, gmw, 60 * gp, "item406"},
+	{Backpack, BlueGem, gmw, 80 * gp, "item406"},
+	{Backpack, BlueGem, gmw, 120 * gp, "item406"},
+	{Backpack, GreenGem, gmw, 60 * gp, "item405"},
+	{Backpack, GreenGem, gmw, 80 * gp, "item405"},
+	{Backpack, GreenGem, gmw, 100 * gp, "item405"},
+	{Backpack, GreenGem, gmw, 150 * gp, "item405"},
+	{Backpack, GreenGem, gmw, 250 * gp, "item405"},
+	{Backpack, RedGem, gmw, 120 * gp, "item403"},
+	{Backpack, RedGem, gmw, 150 * gp, "item403"},
+	{Backpack, RedGem, gmw, 200 * gp, "item403"},
+	{Backpack, RedGem, gmw, 300 * gp, "item403"},
+	{Backpack, RedGem, gmw, 500 * gp, "item403"},
+	// Coins
+	{Backpack, CP, 1 * lb, 1 * cp, "items37"},
+	{Backpack, CP, 1 * lb, 1 * sp, "items37"},
+	{Backpack, CP, 1 * lb, 1 * gp, "items37"},
 };
 
 itemn random(itemn v) {

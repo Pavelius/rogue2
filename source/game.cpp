@@ -655,7 +655,7 @@ static item create(itemn type) {
 
 static void test_player() {
 	create_creature(apos(4, 3), Human);
-	add_equipment(Mace);
+	add_equipment(Axe);
 	add_equipment(LeatherArmor);
 	add_equipment(LeatherBoots);
 	add_equipment(ShortBow);
