@@ -264,6 +264,9 @@
     <ClCompile Include="world.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
+    <ClCompile Include="quest.cpp">
+      <Filter>Logic</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
@@ -405,6 +408,9 @@
       <Filter>Support</Filter>
     </ClInclude>
     <ClInclude Include="world.h">
+      <Filter>Logic</Filter>
+    </ClInclude>
+    <ClInclude Include="quest.h">
       <Filter>Logic</Filter>
     </ClInclude>
   </ItemGroup>
