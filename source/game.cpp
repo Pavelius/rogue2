@@ -676,6 +676,8 @@ int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
 	main_util();
+	if(!pass_all_test())
+		return -1;
 	xrand_origin_seed = 1796320113;
 #else
 	xrand_origin_seed = srand_time();

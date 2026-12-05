@@ -92,6 +92,7 @@ void open_drop_item();
 void open_inventory();
 void open_ground();
 void paint_item_description(int index, long value, const char* format);
+bool pass_all_test();
 bool running_scene();
 void set_disabled_fore();
 void show_area_map();

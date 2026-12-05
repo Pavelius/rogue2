@@ -1514,7 +1514,7 @@ static void player_move_cmd() {
 }
 
 void set_item_color(const item& it) {
-	if(!it.identified)
+	if(it.countable() || !it.identified)
 		return;
 	if(it.is(Cursed))
 		fore = fore.mix(colors::red, 128);
