@@ -23,6 +23,12 @@
 #include "posable.h"
 #include "spell.h"
 
+const int locale_remove_range = 19;
+const int locale_appear_range = locale_remove_range - 2;
+
+const int refresh_per_move = 25;
+const int moves_per_minute = 5 * 4;
+
 enum messagen : unsigned char;
 enum visualn : unsigned char;
 
@@ -121,9 +127,6 @@ extern creature* opponent;
 extern bool need_update_creatures;
 extern bool need_end_turn;
 
-const int locale_remove_range = 19;
-const int locale_appear_range = locale_remove_range - 2;
-
 struct creature : drawable, posable, statable, featable, spellable, wearable {
 	namen			custom_name; // Random name seed or 0xFF if no name
 	monstern		type; // Character or Monster type
@@ -134,7 +137,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	short unsigned	move_index, guard_index; // Move to this point
 	short			hits, hits_maximum, mana, mana_maximum;
 	int				experience;
-	int				wait_seconds;
+	int				wait_refresh;
 	constexpr explicit operator bool() const { return hits > 0; }
 	const char* name() const;
 	creature* getboss() const;
@@ -175,7 +178,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool ismirror() const { return is(Mirrorred); }
 	bool isowner() const;
 	bool istrain(abilityn v) const { return basic.abilities[v] != 0; }
-	bool isunaware() const { return wait_seconds >= 25 * 4 * 6; }
+	bool isunaware() const { return wait_refresh >= 25 * 4 * 6; }
 	bool isvisible() const;
 	void kill();
 	void logn(messagen v) const {}
@@ -183,6 +186,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool move(directionn d);
 	bool moveto(short unsigned ni);
 	bool moveaway(short unsigned ni);
+	void spend(int minutes) { wait(moves_per_minute * refresh_per_move * minutes); }
 	void remove(featn v) { featable::remove(v); }
 	void remove(spelln v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
@@ -196,7 +200,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void set(featn v) { featable::set(v); }
 	void setindex(short unsigned i);
 	void update();
-	void wait(int v) { wait_seconds += v; need_end_turn = true; }
+	void wait(int v) { wait_refresh += v; need_end_turn = true; }
 	void wait() { wait(100); }
 };
 

@@ -346,6 +346,8 @@ static itemlay* next_item(itemlay* previous) {
 item* creature::nextitem(item* previous) const {
 	auto index = getbsi(this);
 	for(itemlay* p = next_item(previous ? static_cast<itemlay*>(previous) : 0); p; p = next_item(p)) {
+		if(!p->operator bool())
+			continue;
 		if(p->area_index != 0xFFFF || p->index != index)
 			continue;
 		return p;
@@ -1067,8 +1069,8 @@ static void random_walk() {
 
 void make_move() {
 	// Recoil form action
-	if(player->wait_seconds > 0) {
-		player->wait_seconds -= 25;
+	if(player->wait_refresh > 0) {
+		player->wait_refresh -= 25;
 		return;
 	}
 	pushvalue push_opponent(opponent, (creature*)0);
@@ -1090,8 +1092,8 @@ void make_move() {
 	// check_horror();
 	if(player->ishuman()) {
 		ready_skills();
-		auto last = player->wait_seconds;
-		while(last == player->wait_seconds && running_scene())
+		auto last = player->wait_refresh;
+		while(last == player->wait_refresh && running_scene())
 			choose_player_move();
 	} else if(player->getfear()) {
 		auto master = player->getfear();
@@ -1569,7 +1571,7 @@ static bool read_tome(item& v, bool run) {
 			// Lose time
 		}
 		v.consume(TomeReaded);
-		player->wait(xrand(1000, 3000));
+		player->spend(xrand(20, 40));
 	}
 	return true;
 }

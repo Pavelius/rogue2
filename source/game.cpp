@@ -493,8 +493,8 @@ static void pass_minute() {
 }
 
 static void make_long_rest() {
-	if(player->wait_seconds > 25 * 4)
-		player->wait_seconds -= 25 * 4;
+	if(player->wait_refresh > 25 * 4)
+		player->wait_refresh -= 25 * 4;
 }
 
 static void pass_time() {
@@ -517,7 +517,6 @@ static bool checkalive() {
 }
 
 static void play_minute() {
-	const int moves_per_minute = 5 * 4;
 	bool need_continue = true;
 	while(need_continue) {
 		need_continue = true;

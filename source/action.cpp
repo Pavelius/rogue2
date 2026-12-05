@@ -125,6 +125,7 @@ static void gem_cutting() {
 		player->additem(v);
 		player->act(PlayerCutGems);
 	}
+	player->spend(xrand(20, 30));
 }
 
 BSDATA(actioni) = {
@@ -132,7 +133,7 @@ BSDATA(actioni) = {
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_repair},
 	{ActionCraftWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_craft},
 	{ActionDonate, Feature, ChanceRepairWeapon, 0, near_altar, 0, weapon_craft},
-	{ActionGemCutting, Item, ChanceGemCutting, FG(LongTimeAction)|FG(HumanOnly), 0, is_uncutten_gem, gem_cutting, gem_cutting},
+	{ActionGemCutting, Item, ChanceGemCutting, FG(LongTimeAction) | FG(HumanOnly), 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionTalk, Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 }; static_assert(lenghtof(bsdata<actioni>::elements) == ActionTalkNpc + 1, "Incorect count of actioni elements.");
