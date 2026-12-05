@@ -130,7 +130,7 @@ static void raise_ability(abilityn v) {
 			if(player->basic.abilities[v])
 				player->basic.abilities[v] += 5;
 			else
-				player->basic.abilities[v] += xrand(3, 18);
+				player->basic.abilities[v] += 10 + xrand(2, 12);
 		}
 		break;
 	}
