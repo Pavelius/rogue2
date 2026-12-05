@@ -687,18 +687,12 @@ static void test_player() {
 	game.minutes += 6 * 60;
 }
 
-static void generate_npc() {
-	for(auto i = xrand(20, 30); i > 0; i--)
-		create_npc(RandomNPC, chance(50));
-}
-
 static void start_game() {
 	game_clear();
 	auto start_area = wm2i(32, 32);
 	world_set(start_area, Village);
 	area_generate(start_area, 0);
 	test_player();
-	generate_npc();
 	area_enter(start_area, 0, m2i(mps / 2, mps - 1));
 }
 

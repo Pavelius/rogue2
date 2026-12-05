@@ -23,6 +23,11 @@ static directionn strait_direction[] = {North, South, West, East};
 static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, WeaponSmith, Shop, JewellerShop};
 
+static void generate_random_npc() {
+	for(auto i = xrand(2, 4); i > 0; i--)
+		create_npc(RandomNPC, chance(50));
+}
+
 bool sitei::ismarkable() const {
 	switch(type) {
 	case RandomHouse:
@@ -326,8 +331,9 @@ static void area_landscape(landscapen type) {
 		create_city_level(crcm, 0);
 		locations.sort(compare_location);
 		create_site(ElderHouse);
-		create_site(RandomBuilding, xrand(3, 5));
+		create_site(RandomBuilding, xrand(4, 8));
 		create_site(RandomHouse, 25);
+		generate_random_npc();
 		break;
 	default:
 		break;
