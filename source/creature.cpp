@@ -51,41 +51,44 @@ static monstern random(monstern v) {
 	static monstern random_peasant[] = {PeasantMale, PeasantMale, PeasantFemale};
 	static monstern random_child[] = {YoungBoy, YoungGirl, YoungGirlCute};
 	static monstern random_villager[] = {RandomPeasant, RandomChild, RandomBeggar};
+	static monstern random_undead_low[] = {Skeleton, Skeleton, Skeleton, Zombie, Zombie, Ghoul};
 	switch(v) {
 	case RandomBeggar: return random(maprnd(random_beggar));
 	case RandomChild: return random(maprnd(random_child));
-	case RandomPeasant: return random(maprnd(random_peasant));
+	case RandomFamily: case RandomPeasant: return random(maprnd(random_peasant));
 	case RandomVillager: return random(maprnd(random_villager));
+	case RandomUndeadLow: return random(maprnd(random_undead_low));
 	default: return v;
 	}
 }
 
 formulai formulas[] = {
-	{Strenght, 1, 20}, // AdditionalArmor
-	{Strenght, 1, 15}, // AdditionalDamageMelee
-	{Wits, 1, 8, 3}, // Hearing distance
-	{Level, 3}, // BaseHitPoints
-	{Strenght, 1, 3}, // AdditionalHitPoints
-	{Wits, 1, 2}, // BaseManaPoints
-	{Level}, // AdditionalManaPoints
-	{Strenght}, // ChanceFreeMovement
-	{Wits}, // ChanceGatherInformation
-	{Thievery}, // ChanceToStealMoney
-	{Alertness, 1, 3}, // PenaltyTheivery
-	{Dodge, 1, 2}, // ChanceDodgeTraps
-	{Dodge}, // ChanceDodgeVisibleTraps
-	{Dodge, 1, 3}, // ChanceDodgeBlow
-	{Metallurgy}, // ChanceRepairWeapon
-	{Alertness}, // ChanceFindTraps
-	{Alertness, 1, 2}, // ChanceFindSecretDoor
-	{WeaponSkill}, // ChanceHitMelee
-	{BalisticSkill}, // ChanceHitShooting
-	{Riding}, // ChanceRideSafe
-	{Riding, 1, 2}, // ChanceRideGood
-	{Religion, 1, 10}, // FaithMaximum
-	{Religion}, // ChanceGodBlessing
-	{Dexterity, 1, 4}, // BaseDexteritySkill
-	{Wits, 1, 4}, // BaseWitsSkill
+	{AdditionalArmor, Strenght, 1, 20},
+	{AdditionalDamageMelee, Strenght, 1, 15},
+	{HearingDistance, Wits, 1, 8, 3},
+	{BaseHitPoints, Level, 3},
+	{AdditionalHitPoints, Strenght, 1, 3},
+	{BaseManaPoints, Wits, 1, 2},
+	{AdditionalManaPoints, Level},
+	{ChanceFreeMovement, Strenght},
+	{ChanceGatherInformation, Wits},
+	{ChanceStealMoney, Thievery},
+	{PenaltyTheivery, Alertness, 1, 3},
+	{ChanceDodgeTraps, Dodge, 1, 2},
+	{ChanceDodgeVisibleTraps, Dodge},
+	{ChanceDodgeBlow, Dodge, 1, 3},
+	{ChanceRepairWeapon, Metallurgy},
+	{ChanceFindTraps, Alertness},
+	{ChanceFindSecretDoor, Alertness, 1, 2},
+	{ChanceHitMelee, WeaponSkill},
+	{ChanceHitShooting, BalisticSkill},
+	{ChanceRideSafe, Riding},
+	{ChanceRideGood, Riding, 1, 2},
+	{FaithMaximum, Religion, 1, 10},
+	{ChanceGodBlessing, Religion},
+	{ChanceGemCutting, Gemcutting},
+	{BaseDexteritySkill, Dexterity, 1, 4},
+	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
 
 static int compare_distace(const void* v1, const void* v2) {
@@ -99,13 +102,6 @@ static int compare_distace(const void* v1, const void* v2) {
 bool is_skill(unsigned char v) {
 	return v >= FirstSkill && v <= LastSkill;
 }
-
-/*int damage_mode(abilityn mode) {
-	switch(mode) {
-	case BalisticSkill: return DamageRanged;
-	default: return DamageMelee;
-	}
-}*/
 
 static int get_bonus(magicn v) {
 	return 0;
@@ -1463,6 +1459,10 @@ bool creature::roll(abilityn v, int bonus) const {
 
 bool creature::roll(formulan v) const {
 	return d100() < get(v);
+}
+
+bool creature::roll(formulan v, int bonus) const {
+	return d100() < (get(v) + bonus);
 }
 
 void creature::damage(int v) {

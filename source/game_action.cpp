@@ -20,6 +20,16 @@ static void choose_target_creatures(int range, fnvisible proc) {
 	}
 }
 
+static void choose_target_items(fnvisible proc) {
+	for(auto& e : player->wears) {
+		if(!e)
+			continue;
+		if(proc && !proc(&e))
+			continue;
+		targets.add(&e);
+	}
+}
+
 static void choose_target_features(short unsigned center, fnvisible proc) {
 	for(auto d : all_around) {
 		auto i1 = to(center, d);
@@ -38,7 +48,7 @@ static void choose_action_targets(variantn target, fnvisible filter) {
 	targets.clear();
 	switch(target) {
 	case Tile: break;
-	case Item: break;
+	case Item: choose_target_items(filter); break;
 	case Monster: choose_target_creatures(1, filter); break;
 	case Feature: choose_target_features(player->index, filter); break;
 	default: break;

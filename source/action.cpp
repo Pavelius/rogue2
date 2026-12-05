@@ -2,10 +2,13 @@
 #include "area.h"
 #include "bsdata.h"
 #include "creature.h"
+#include "game.h"
 #include "rand.h"
 #include "stringbuilder.h"
 #include "stringset.h"
 #include "variant.h"
+
+static unsigned improve_items[5];
 
 static bool near_furnance(const void* object) {
 	return area_nearest(((creature*)object)->index, Furnance, 1) != 0xFFFF;
@@ -85,11 +88,51 @@ static void weapon_craft() {
 static void donate() {
 }
 
+static bool is_uncutten_gem(const void* object) {
+	auto t = ((item*)object)->type;
+	return t >= WhiteGem && t <= RedGem;
+}
+
+static unsigned char craft_item(formulan id) {
+	unsigned char result = 0;
+	if(player->roll(id)) {
+		result++;
+		if(player->roll(id, -10)) {
+			result++;
+			if(player->roll(id, -20)) {
+				result++;
+				if(player->roll(id, -30))
+					result++;
+			}
+		}
+	}
+	return result;
+}
+
+static void gem_cutting() {
+	auto type = last_item->type;
+	auto count = last_item->count;
+	last_item->clear();
+	unsigned char results[5] = {};
+	for(unsigned char i = 0; i < count; i++)
+		results[craft_item(ChanceGemCutting)]++;
+	for(unsigned i = 0; i < 5; i++) {
+		if(!results[i])
+			continue;
+		auto result = (itemn)(WhiteGem + (type - WhiteGem + 1) * 5 + i);
+		item v(result);
+		v.count = results[i];
+		player->additem(v);
+		player->act(PlayerCutGems);
+	}
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, 0, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_repair},
 	{ActionCraftWeapon, Feature, ChanceRepairWeapon, 0, near_furnance, 0, weapon_craft},
 	{ActionDonate, Feature, ChanceRepairWeapon, 0, near_altar, 0, weapon_craft},
+	{ActionGemCutting, Item, ChanceGemCutting, FG(LongTimeAction)|FG(HumanOnly), 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionTalk, Monster, ChanceGatherInformation, FG(HumanOnly), 0, chat_allow, chat_success, chat_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, FG(NpcOnly), 0, human_character, npc_see_player, 0},
 }; static_assert(lenghtof(bsdata<actioni>::elements) == ActionTalkNpc + 1, "Incorect count of actioni elements.");

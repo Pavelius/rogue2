@@ -175,11 +175,9 @@ bool creature::apply(spelln v, bool run) {
 		}
 		break;
 	case SummonMinions: return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
-	case SummonAnimals:
-	case SummonUndead:
-		break;
-	default:
-		return false;
+	case SummonUndead: return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
+	case SummonAnimals: break;
+	default: return false;
 	}
 	return true;
 }

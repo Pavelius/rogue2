@@ -58,6 +58,7 @@ enum formulan : unsigned char {
 	ChanceHitMelee, ChanceHitShooting,
 	ChanceRideSafe, ChanceRideGood,
 	FaithMaximum, ChanceGodBlessing,
+	ChanceGemCutting,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };
@@ -79,6 +80,7 @@ enum monstern : unsigned char {
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
+	RandomUndeadLow,
 	RandomFamily,
 };
 enum namen : unsigned char {
@@ -99,10 +101,11 @@ struct statable {
 	void add(abilityn v, int i) { abilities[v] += i; }
 };
 struct formulai {
-	abilityn ability;
-	int multiplier = 1;
-	int divider = 1;
-	int basic = 0;
+	formulan	index;
+	abilityn	ability;
+	int			multiplier = 1;
+	int			divider = 1;
+	int			basic = 0;
 };
 
 extern const stringset game_tips[];
@@ -185,6 +188,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool resist(featn resistane) const;
 	bool roll(abilityn v, int bonus = 0) const;
 	bool roll(formulan v) const;
+	bool roll(formulan v, int bonus) const;
 	void say(speechn v) const;
 	void say(const char* format) const;
 	void set(abilityn v, int i) { if(v <= Drunk) abilities[v] = (char)i; }

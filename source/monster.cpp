@@ -42,9 +42,9 @@ struct monsteri {
 	monstern	minions;
 };
 static monsteri monsters[] = {
-	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Religion, Haggling, Metallurgy}},
-	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {PoisonResistance, Mining}},
-	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Stealth}},
+	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Literacy, Religion, Haggling, Gemcutting}},
+	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Literacy, PoisonResistance, Mining}},
+	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Literacy, Alertness, Stealth}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
 	{"GoblinFemale", 1, Goblin, 8, 32, 11, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
 	{"Ork", 1, Ork, 30, 15, 10, BloodyRemains, "1", {Scimitar, LeatherArmor}},
@@ -118,10 +118,22 @@ monstern get_minions(monstern type) {
 }
 
 static void raise_ability(abilityn v) {
-	if(player->basic.abilities[v])
-		player->basic.abilities[v] += 5;
-	else
-		player->basic.abilities[v] += d6();
+	switch(v) {
+	case Level: case Strenght: case Dexterity: case Wits:
+		break; // Already raised in statistic
+	case DamageMelee: case DamageRanged: case DamageThrown:
+	case Armor: case Block: case BlockRanged:
+		player->basic.abilities[v]++; // This ability raise only per one points
+		break;
+	default:
+		if(v >= FirstSkill && v <= LastSkill) {
+			if(player->basic.abilities[v])
+				player->basic.abilities[v] += 5;
+			else
+				player->basic.abilities[v] += xrand(3, 18);
+		}
+		break;
+	}
 }
 
 void apply_monster(monstern type) {
@@ -135,7 +147,7 @@ void apply_monster(monstern type) {
 	player->basic.abilities[Wits] += e.wits;
 	// Additional skills and ability from template
 	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i + 1)) {
-		for(auto n = 0; n < e.stats.abilities[i]; n++)
+		for(auto n = e.stats.abilities[i]; n > 0; n--)
 			raise_ability(i);
 	}
 	// Feats by template
@@ -145,14 +157,14 @@ void apply_monster(monstern type) {
 	// Items equip by template
 	for(auto v : e.stats.items)
 		add_equipment(v);
+	// Separate known skill progress
+	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
+		if(player->basic.abilities[v])
+			player->basic.abilities[v] += e.level * 2;
+	}
 	if(type >= FirstMonster && type <= LastMonster) {
 		player->basic.abilities[WeaponSkill] += imax(30, e.level * 4);
 		player->basic.abilities[BalisticSkill] += imax(30, e.level * 4);
-		// Skill progress
-		for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
-			if(player->basic.abilities[v])
-				player->basic.abilities[v] += e.level * 2;
-		}
 		// Staring funds
 		if(player->basic.abilities[Wits] >= 20)
 			player->money += xrand(3 * e.level, 18 * e.level);
@@ -160,7 +172,6 @@ void apply_monster(monstern type) {
 		static abilityn random_hero_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
 		player->basic.abilities[WeaponSkill] += 40;
 		player->basic.abilities[BalisticSkill] += 40;
-		player->basic.abilities[Literacy] += xrand(3, 18);
 		player->basic.abilities[Hits] += 10; // Heroic hit points
 		for(auto i = 0; i < 3; i++) // Additional random skills that have any hero
 			raise_ability(maprnd(random_hero_skills));

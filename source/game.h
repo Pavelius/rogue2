@@ -48,6 +48,7 @@ enum messagen : unsigned char {
 	NotEnoughMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,
 	TasteBad, TasteNormal, TasteGood,
 	PlayerEat, PlayerReadTome, PlayerKilled, PlayerFoundSecretDoor, PlayerFoundTrap,
+	PlayerCutGems,
 	PlayerBlock, PlayerDodge,
 	PlayerPickUpItem, PlayerDropItem,
 	PlayerUseLastRodCharge, PlayerUseLastAmmo,

@@ -666,6 +666,7 @@ static void test_player() {
 	add_equipment(ShortBow);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
+	player->additem(item(WhiteGem, 5));
 	player->update();
 	human = player;
 	player->experience += 950;
