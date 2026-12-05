@@ -1,8 +1,5 @@
 #pragma once
 
-#include "flagable.h"
-#include "collectiona.h"
-
 enum itemn: unsigned char;
 enum featuren: unsigned char;
 enum formulan : unsigned char;
@@ -20,11 +17,19 @@ enum actionn : unsigned char {
 	ActionTalk, ActionTalkNpc,
 };
 
+struct actionfc {
+	unsigned data = 0;
+	actionfc() = default;
+	template<typename... Ts> constexpr actionfc(actionf v, Ts... args) : actionfc(args...) { set(v); }
+	constexpr void clear() { data = 0; }
+	constexpr bool is(actionf v) const { return (data & (1 << v)) != 0; }
+	constexpr void set(actionf v) { data |= (1 << v); }
+};
 struct actioni {
 	actionn		index; // Current action
 	variantn	target; // Type of target. Distance to target is always 1. Always is one target.
 	formulan	check; // Make roll with this formula to success.
-	flagable<1>	flags; // Special `actionf` flags
+	actionfc	flags; // Special `actionf` flags
 	fnvisible	condition; // One test for player to do this action
 	fnvisible	filter; // For each target (item, monster,tile) make a test.
 	fnevent		success, fail; // If success or fail result.
@@ -32,10 +37,9 @@ struct actioni {
 	itemn		tool; // Tool use with skill.
 	const char*	name() const;
 	bool allow() const;
+	bool is(actionf v) const { return flags.is(v); }
 	bool iskickable() const;
 	void apply() const;
 	void apply(void* object) const;
 	bool cando() const;
 };
-
-extern collectionv<actioni> actions;

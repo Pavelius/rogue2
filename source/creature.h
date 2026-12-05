@@ -89,6 +89,12 @@ enum monstern : unsigned char {
 	RandomUndeadLow,
 	RandomFamily, RandomNPC,
 };
+enum backgroundn : unsigned char {
+	Commoner,
+	Fighter, Rogue, Cleric, Mage,
+	LastBackground = Mage,
+	RandomBackground,
+};
 enum namen : unsigned char {
 	NoName = 0xFF
 };
@@ -127,10 +133,19 @@ extern creature* opponent;
 extern bool need_update_creatures;
 extern bool need_end_turn;
 
+struct racenc {
+	unsigned data = 0;
+	racenc() = default;
+	template<typename... Ts> constexpr racenc(monstern v, Ts... args) : racenc(args...) { set(v); }
+	constexpr void clear() { data = 0; }
+	constexpr bool is(monstern v) const { return (data & (1 << v)) != 0; }
+	constexpr void set(monstern v) { data |= (1 << v); }
+};
 struct creature : drawable, posable, statable, featable, spellable, wearable {
 	directionn		sight; // Sight direction
 	namen			custom_name; // Random name seed or 0xFF if no name
 	monstern		type; // Character or Monster type
+	backgroundn		background; // Character profession (commoner if default)
 	statable		basic; // Raw ability before any modification
 	spellable		known; // Known spells
 	short unsigned	fear_id, boss_id;
@@ -216,6 +231,8 @@ const char* get_avatar(monstern v);
 
 itemn get_remains(monstern type);
 
+backgroundn random(backgroundn v);
+
 monstern get_minions(monstern type);
 monstern get_race(monstern type);
 
@@ -225,6 +242,7 @@ int getv(monstern v, abilityn a);
 
 void add_equipment(itemn type);
 void apply_monster(monstern type);
+void apply_monster(backgroundn type);
 void check_human_turn();
 void check_level_up();
 void create_creature(short unsigned index_position, monstern type);

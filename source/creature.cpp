@@ -103,6 +103,14 @@ static int compare_distace(const void* v1, const void* v2) {
 	return d1 - d2;
 }
 
+backgroundn random(backgroundn v) {
+	static backgroundn random_background[] = {Fighter, Mage, Cleric, Rogue};
+	switch(v) {
+	case RandomBackground: return random(maprnd(random_background));
+	default: return v;
+	}
+}
+
 bool is_skill(unsigned char v) {
 	return v >= FirstSkill && v <= LastSkill;
 }
@@ -332,6 +340,8 @@ void create_npc(monstern type, bool female) {
 	player->priority = 10;
 	player->area_index = current_area;
 	player->index = Blocked;
+	player->background = random(RandomBackground);
+	apply_monster(type);
 	apply_monster(type);
 	if(female)
 		player->set(Female);

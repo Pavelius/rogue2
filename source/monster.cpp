@@ -41,6 +41,11 @@ struct monsteri {
 	statblock	stats;
 	monstern	minions;
 };
+struct backgroundi {
+	const char*	id;
+	char		level; // Add additional levels
+	statblock	stats;
+};
 static monsteri monsters[] = {
 	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Literacy, Religion, Haggling, Woodcutting, Woodcutting}},
 	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Literacy, PoisonResistance, Mining}},
@@ -101,6 +106,14 @@ static monsteri monsters[] = {
 	{"YoungGirlCute", 1, Human, 10, 13, 11, BloodyRemains, "375", {Female}},
 };
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
+static backgroundi backgrounds[] = {
+	{"Commoner"},
+	{"Fighter", 2, {Strenght, ShortSword, ChainMail, ShieldMedium, Riding}},
+	{"Rogue", 2, {Dexterity, ShortSword, LeatherArmor, Stealth, Thievery, Thievery}},
+	{"Cleric", 3, {Wits, Mace, ScaleMail, ShieldMedium, Religion, CureLightWounds, CureDisease}},
+	{"Mage", 5, {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, Sleep, Web, BurningHands}},
+};
+static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
 
 monstern get_race(monstern type) {
 	if(type <= LastMonster)
@@ -126,8 +139,11 @@ monstern get_minions(monstern type) {
 
 static void raise_ability(abilityn v) {
 	switch(v) {
-	case Level: case Strenght: case Dexterity: case Wits:
+	case Level:
 		break; // Already raised in statistic
+	case Strenght: case Dexterity: case Wits:
+		player->basic.abilities[v] += 2;
+		break;
 	case DamageMelee: case DamageRanged: case DamageThrown:
 	case Armor: case Block: case BlockRanged:
 		player->basic.abilities[v]++; // This ability raise only per one points
@@ -183,4 +199,18 @@ void apply_monster(monstern type) {
 		for(auto i = 0; i < 3; i++) // Additional random skills that have any hero
 			raise_ability(maprnd(random_hero_skills));
 	}
+}
+
+void apply_monster(backgroundn type) {
+	auto& e = backgrounds[type];
+	// Basic ability by template
+	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i + 1)) {
+		for(auto n = e.stats.abilities[i]; n > 0; n--)
+			raise_ability(i);
+	}
+	// Feats by template
+	player->featable::add(e.stats);
+	// Items equip by template
+	for(auto v : e.stats.items)
+		add_equipment(v);
 }
