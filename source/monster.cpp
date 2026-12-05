@@ -42,7 +42,7 @@ struct monsteri {
 	monstern	minions;
 };
 static monsteri monsters[] = {
-	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Literacy, Religion, Haggling, Gemcutting, Gemcutting}},
+	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Literacy, Religion, Haggling, Woodcutting, Woodcutting}},
 	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Literacy, PoisonResistance, Mining}},
 	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Literacy, Alertness, Stealth}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},

@@ -1307,8 +1307,7 @@ void creature::kill() {
 }
 
 void creature::look(directionn d) {
-	if(ishuman())
-		game.sight = d;
+	sight = d;
 	switch(d) {
 	case NorthWest:
 	case West:

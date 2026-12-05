@@ -84,13 +84,14 @@ static void apply_targets(variantn target, void* object, fnevent effect) {
 	case Monster:
 		opponent = player;
 		player = (creature*)object;
-		opponent->sight = area_look(opponent->index, player->index);
+		opponent->look(area_look(opponent->index, player->index));
 		effect();
 		break;
 	case Feature:
 	case Tile:
 		last_index = p2i((unsigned char*)object);
-		player->sight = area_look(player->index, last_index);
+		player->look(area_look(player->index, last_index));
+		player->fixact(player->sight);
 		effect();
 		break;
 	case Item:
@@ -204,10 +205,8 @@ static bool make_action_by_tool(const actioni& e, short unsigned index, directio
 	auto object = i2p(index);
 	if(!e.filter(object))
 		return false;
-	if(run) {
-		player->fixact(d);
+	if(run)
 		e.apply(object);
-	}
 	return true;
 }
 

@@ -185,7 +185,7 @@ static bool match_sight(point p1, point p2, directionn d) {
 }
 
 static bool is_area_human_sight(short unsigned v) {
-	return match_sight(i2s(human->index), i2s(v), game.sight);
+	return match_sight(i2s(human->index), i2s(v), human->sight);
 }
 
 static void check_road_encounter() {
