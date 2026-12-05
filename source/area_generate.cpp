@@ -25,7 +25,7 @@ static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tave
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
-		create_npc(RandomNPC, chance(50));
+		create_creature(RandomNPC, RandomBackground, chance(50), xrand(3, 6));
 }
 
 bool sitei::ismarkable() const {

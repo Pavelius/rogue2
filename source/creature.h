@@ -123,6 +123,7 @@ struct formulai {
 extern const stringset game_tips[];
 extern char levelup_skills[Experience + 1];
 extern const char* ability_info[];
+extern const char* background_names[LastBackground + 1];
 extern const char* creature_names[4 * 50];
 extern formulai formulas[];
 
@@ -238,16 +239,17 @@ monstern get_race(monstern type);
 
 point i2s(short unsigned i);
 
-int getv(monstern v, abilityn a);
+int get_experience_need(int level);
 
 void add_equipment(itemn type);
-void apply_monster(monstern type);
-void apply_monster(backgroundn type);
+void player_apply(monstern type);
+void player_apply(backgroundn type);
 void check_human_turn();
 void check_level_up();
+void create_creature(monstern type);
+void create_creature(monstern race, backgroundn background, bool female, int level);
 void create_creature(short unsigned index_position, monstern type);
 void create_monster(short unsigned index_position, monstern type, bool enemy = true);
-void create_npc(monstern type, bool female);
 void creature_every_minute();
 void creature_every_10_minutes();
 bool is_present(short unsigned i, int radius, monstern type);

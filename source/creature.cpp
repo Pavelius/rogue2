@@ -119,7 +119,7 @@ static int get_bonus(magicn v) {
 	return 0;
 }
 
-static int get_experience_need(int level) {
+int get_experience_need(int level) {
 	return (level * (level - 1) / 2) * 1000;
 }
 
@@ -308,46 +308,42 @@ bool is_free_no_creature(short unsigned index) {
 	return true;
 }
 
-void create_creature(short unsigned index_position, monstern type) {
-	player = 0;
-	type = random(type);
-	index_position = area_free(index_position, is_free_no_creature);
-	if(index_position == 0xFFFF)
-		return;
+void create_creature(monstern type) {
 	player = bsdata<creature>::addz();
 	if(!player)
 		return; // Creature's don't create anymore. Reaching limit. This is correct.
 	player->clear();
-	player->type = type;
-	player->render = RenderCreature;
-	player->priority = 10;
-	player->setindex(index_position);
-	apply_monster(type);
-	update_player();
-	create_finish();
-	if(player->ischaracter())
-		random_name();
-}
-
-void create_npc(monstern type, bool female) {
-	type = random(type);
-	player = bsdata<creature>::addz();
-	if(!player)
-		return; // Creature's don't create anymore. Reaching limit. This is correct.
-	player->clear();
-	player->type = type;
+	player->type = random(type);
 	player->render = RenderCreature;
 	player->priority = 10;
 	player->area_index = current_area;
 	player->index = Blocked;
-	player->background = random(RandomBackground);
-	apply_monster(type);
-	apply_monster(type);
-	if(female)
-		player->set(Female);
+	player_apply(player->type);
 	update_player();
 	create_finish();
+}
+
+void create_creature(monstern race, backgroundn background, bool female, int level) {
+	create_creature(race);
+	if(!player)
+		return;
+	player_apply(background);
+	update_player_full_hits();
+	if(female)
+		player->set(Female);
 	random_name();
+	player->experience = get_experience_need(level);
+	check_level_up();
+}
+
+void create_creature(short unsigned index_position, monstern type) {
+	index_position = area_free(index_position, is_free_no_creature);
+	if(index_position == 0xFFFF)
+		return;
+	create_creature(type);
+	if(!player)
+		return;
+	player->setindex(index_position);
 }
 
 void create_monster(short unsigned index, monstern type, bool enemy) {

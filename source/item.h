@@ -16,7 +16,6 @@
 
 #pragma once
 
-#include "flagable.h"
 #include "variant.h"
 
 struct creature;
@@ -79,14 +78,21 @@ enum featn : unsigned char {
 extern const char* power_names[];
 extern const char* item_state_names[4 * 2]; // Status: used and damaged
 
-typedef flagable<1 + LastFeat / 32, unsigned> featable;
-
+struct featable {
+	unsigned data[1 + LastFeat / 32] = {};
+	featable() = default;
+	template<typename... Ts> constexpr featable(featn v, Ts... args) : featable(args...) { set(v); }
+	constexpr void add(const featable& e) { for(unsigned i = 0; i < sizeof(data) / sizeof(data[0]); i++) data[i] |= e.data[i]; }
+	constexpr void clear() { for(unsigned i = 0; i < sizeof(data) / sizeof(data[0]); i++) data[i] = 0; }
+	constexpr bool is(featn v) const { return (data[v / 32] & (1 << (v % 32))) != 0; }
+	constexpr void remove(featn v) { data[v / 32] &= ~(1 << (v % 32)); }
+	constexpr void set(featn v) { data[v / 32] |= (1 << (v % 32)); }
+};
 struct attacki {
 	featn		type; // This is resistance feat.
 	char		attack, damage, speed, dodge, armor, block;
 	itemn		ammo;
 };
-
 struct itemi {
 	wearn		wear;
 	itemn		basic; // Basic item type
@@ -97,7 +103,6 @@ struct itemi {
 	variant*	powers;
 };
 extern itemi item_data[LastItem + 1];
-
 struct item {
 	itemn		type;
 	union {
@@ -121,7 +126,7 @@ struct item {
 	constexpr int block() const { return geti().combat.block; }
 	constexpr int cost() const { return geti().cost * getcount(); }
 	constexpr int damage() const { return geti().combat.damage; }
-	constexpr int dodge() const { return geti().combat.dodge*5; }
+	constexpr int dodge() const { return geti().combat.dodge * 5; }
 	constexpr int speed() const { return geti().combat.speed; }
 	constexpr int weight() const { return geti().weight * getcount(); }
 	constexpr int getcount() const { return countable() ? count : 1; }
@@ -139,7 +144,7 @@ struct item {
 	bool is(magicn v) const { return magic == v; }
 	bool is(wearn v) const;
 	bool is(featn v) const;
-	bool is(itemn v) const { return type == v || item_data[type].basic==v; }
+	bool is(itemn v) const { return type == v || item_data[type].basic == v; }
 	bool iscoins() const { return type >= CP && type <= GP; }
 	bool ismagical() const;
 	bool isnatural() const { return type <= Slam; }

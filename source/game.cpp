@@ -673,18 +673,14 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(apos(4, 3), Human);
-	add_equipment(Axe);
-	add_equipment(LeatherArmor);
+	create_creature(Human, Fighter, true, 1);
 	add_equipment(LeatherBoots);
-	add_equipment(ShortBow);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
 	player->additem(item(WhiteGem, 5));
-	player->update();
 	human = player;
 	player->experience += 950;
-	game.minutes += 6 * 60;
+	game.minutes += 10 * 60;
 }
 
 static void start_game() {

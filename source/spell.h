@@ -16,6 +16,7 @@ extern const char* spell_power_names[LastSpell + 1];
 
 struct spellable {
 	unsigned spells = 0;
+	constexpr void add(const spellable& v) { spells |= v.spells; }
 	constexpr bool is(spelln v) const { return (spells & (1 << v)) != 0; }
 	constexpr void set(spelln v) { spells |= (1 << v); }
 	constexpr void remove(spelln v) { spells &= ~(1 << v); }

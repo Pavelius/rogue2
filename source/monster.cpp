@@ -21,11 +21,12 @@
 #include "rand.h"
 #include "slice.h"
 
+static abilityn random_hero_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
+
 struct statblock : featable, statable, spellable {
 	adat<itemn, 8> items;
-	constexpr statblock() : featable(), statable(), items{} {}
-	template<typename T, typename... Ts>
-	constexpr statblock(T v, Ts... args) : statblock(args...) { set(v); }
+	constexpr statblock() = default;
+	template<typename... Ts> constexpr statblock(Ts... args) { (set(args), ...); }
 	constexpr void set(featn v) { featable::set(v); }
 	constexpr void set(spelln v) { spellable::set(v); }
 	constexpr void set(abilityn v) { abilities[v]++; }
@@ -43,11 +44,10 @@ struct monsteri {
 };
 struct backgroundi {
 	const char*	id;
-	char		level; // Add additional levels
 	statblock	stats;
 };
 static monsteri monsters[] = {
-	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Literacy, Religion, Haggling, Woodcutting, Woodcutting}},
+	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Literacy, Religion, Haggling}},
 	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Literacy, PoisonResistance, Mining}},
 	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Literacy, Alertness, Stealth}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
@@ -108,10 +108,10 @@ static monsteri monsters[] = {
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 static backgroundi backgrounds[] = {
 	{"Commoner"},
-	{"Fighter", 2, {Strenght, ShortSword, ChainMail, ShieldMedium, Riding}},
-	{"Rogue", 2, {Dexterity, ShortSword, LeatherArmor, Stealth, Thievery, Thievery}},
-	{"Cleric", 3, {Wits, Mace, ScaleMail, ShieldMedium, Religion, CureLightWounds, CureDisease}},
-	{"Mage", 5, {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, Sleep, Web, BurningHands}},
+	{"Fighter", {Strenght, ShortSword, ChainMail, ShieldMedium, Riding}},
+	{"Rogue", {Dexterity, Dagger, LeatherArmor, Stealth, Thievery, Thievery}},
+	{"Cleric", {Wits, Mace, ScaleMail, ShieldMedium, Religion, CureLightWounds, CureDisease}},
+	{"Mage", {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, Sleep, Web, BurningHands}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
 
@@ -159,7 +159,22 @@ static void raise_ability(abilityn v) {
 	}
 }
 
-void apply_monster(monstern type) {
+static void apply_stats(const statblock& e) {
+	// Additional skills and ability from template
+	for(abilityn i = (abilityn)0; i < lenghtof(e.abilities); i = (abilityn)(i + 1)) {
+		for(auto n = e.abilities[i]; n > 0; n--)
+			raise_ability(i);
+	}
+	// Feats by template
+	player->featable::add(e);
+	// Spells by template
+	player->spellable::add(e);
+	// Items equip by template
+	for(auto v : e.items)
+		add_equipment(v);
+}
+
+void player_apply(monstern type) {
 	auto& e = monsters[type];
 	player->abilities[Level] += e.level;
 	if(!player->abilities[Level])
@@ -168,18 +183,7 @@ void apply_monster(monstern type) {
 	player->basic.abilities[Strenght] += e.strenght;
 	player->basic.abilities[Dexterity] += e.dexterity;
 	player->basic.abilities[Wits] += e.wits;
-	// Additional skills and ability from template
-	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i + 1)) {
-		for(auto n = e.stats.abilities[i]; n > 0; n--)
-			raise_ability(i);
-	}
-	// Feats by template
-	player->featable::add(e.stats);
-	// Spells by template
-	player->spells = e.stats.spells;
-	// Items equip by template
-	for(auto v : e.stats.items)
-		add_equipment(v);
+	apply_stats(e.stats);
 	// Separate known skill progress
 	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 		if(player->basic.abilities[v])
@@ -192,25 +196,15 @@ void apply_monster(monstern type) {
 		if(player->basic.abilities[Wits] >= 20)
 			player->money += xrand(3 * e.level, 18 * e.level);
 	} else {
-		static abilityn random_hero_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
-		player->basic.abilities[WeaponSkill] += 40;
-		player->basic.abilities[BalisticSkill] += 40;
+		player->basic.abilities[WeaponSkill] += 35;
+		player->basic.abilities[BalisticSkill] += 35;
 		player->basic.abilities[Hits] += 10; // Heroic hit points
-		for(auto i = 0; i < 3; i++) // Additional random skills that have any hero
+		for(auto i = 0; i < 2; i++) // Additional random skills that have any hero
 			raise_ability(maprnd(random_hero_skills));
 	}
 }
 
-void apply_monster(backgroundn type) {
-	auto& e = backgrounds[type];
-	// Basic ability by template
-	for(abilityn i = (abilityn)0; i < lenghtof(e.stats.abilities); i = (abilityn)(i + 1)) {
-		for(auto n = e.stats.abilities[i]; n > 0; n--)
-			raise_ability(i);
-	}
-	// Feats by template
-	player->featable::add(e.stats);
-	// Items equip by template
-	for(auto v : e.stats.items)
-		add_equipment(v);
+void player_apply(backgroundn type) {
+	player->background = random(type);
+	apply_stats(backgrounds[player->background].stats);
 }

@@ -11,7 +11,6 @@
 //  Unless required by applicable law or agreed to in writing, software
 //  distributed under the License is distributed on an "AS IS" BASIS,
 //  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-//  See the License for the specific language governing permissions and
 //  limitations under the License.
 
 #include "action.h"
@@ -1142,6 +1141,7 @@ static void paint_separator() {
 static void paint_player_status() {
 	paint_field(player->name());
 	paint_field(getnm(player->type));
+	paint_field(getnm(player->background));
 	paint_separator();
 	paint_field(Strenght);
 	paint_field(Dexterity);
@@ -1157,7 +1157,6 @@ static void paint_player_status() {
 	paint_separator();
 	paint_field(Experience);
 	paint_field(getnm(Coins), str("%1i", player->money));
-	// paint_field(getnm(Rounds), str("%1i", game.minutes));
 	paint_field(getnm(Time), str("%Time"));
 }
 
