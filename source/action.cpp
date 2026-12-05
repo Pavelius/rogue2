@@ -140,8 +140,8 @@ static bool is_tree(const void* object) {
 
 static void cut_tree() {
 	area->features[last_index] = NoFeature;
-//	if(player->roll(ChanceCutTree))
-//		drop_item(last_index, Lag);
+	if(player->roll(ChanceGetLags))
+		drop_item(last_index, Lag);
 }
 
 BSDATA(actioni) = {

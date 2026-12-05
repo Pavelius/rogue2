@@ -54,6 +54,7 @@ static variant green_rod[mp] = {Sleep, Entaglement, MageArmor, Web};
 static variant red_rod[mp] = {BurningHands, FireBolt};
 
 static itemn random_coins[] = {CP, CP, CP, CP, SP, SP, SP, GP};
+static itemn random_lags[] = {Lag, Lag, Lag, Lag, LagBig};
 static itemn random_gems[] = {
 	WhiteGem, WhiteGem, WhiteGem, WhiteGem,
 	WhiteGem, WhiteGem, WhiteGem, WhiteGem,
@@ -132,6 +133,8 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, BloodyRemains, 1 * lb, 10 * gp, "item103"},
 	{Ammunition, Arrow, 1 * lb, 10 * gp, "item51"},
 	{Ammunition, Bolt, 1 * lb, 10 * gp, "item34"},
+	{Backpack, Lag, 5 * lb, 5 * sp, "item452"},
+	{Backpack, Lag, 20 * lb, 25 * sp, "item467"},
 	{Backpack, WhiteGem, gmw, 5 * gp, "item404"},
 	{Backpack, YellowGem, gmw, 15 * gp, "item402"},
 	{Backpack, BlueGem, gmw, 30 * gp, "item406"},
@@ -175,6 +178,7 @@ itemn random(itemn v) {
 	case RandomBladesSmall: return random(maprnd(random_small_blades));
 	case RandomCoins: return random(maprnd(random_coins));
 	case RandomGems: return random(maprnd(random_gems));
+	case RandomLag: return random(maprnd(random_lags));
 	case RandomMartialWeapon: return random(maprnd(random_martial_weapons));
 	case RandomMissileWeapon: return random(maprnd(random_missile_weapons));
 	case RandomTreasure: return random(maprnd(random_treasure));

@@ -48,6 +48,7 @@ enum itemn : unsigned char {
 	// Countable items start here
 	Ration, Apple, Bread, Meat, Shell, Bones, BloodyRemains,
 	Arrow, Bolt,
+	Lag, LagBig,
 	WhiteGem, YellowGem, BlueGem, GreenGem, RedGem, // Not identified gems (mostly found in dungeons)
 	RockCrystal, MilkyQuartz, WhiteAgate, Moonstone, WhiteOpal, // White gems
 	YellowJasper, Citrine, YellowGarnet, GoldenTopaz, Heliodor, // Yellow gems
@@ -59,7 +60,7 @@ enum itemn : unsigned char {
 	// Random items set
 	RandomTreasure, RandomCoins, RandomGems,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
-	RandomArmor, RandomWeapon, RandomFood
+	RandomArmor, RandomWeapon, RandomFood, RandomLag,
 };
 enum featn : unsigned char {
 	Female, DarkVision, Large,

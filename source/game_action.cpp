@@ -8,6 +8,14 @@
 #include "rand.h"
 #include "stringbuilder.h"
 
+static void consume_tool(itemn type, int chance_degrade = 15) {
+	if(chance(chance_degrade)) {
+		auto wear = item_data[type].wear;
+		if(player->wears[wear])
+			player->wears[wear].consume();
+	}
+}
+
 static void choose_target_creatures(int range, fnvisible proc) {
 	for(auto p : parcipants) {
 		if(p == player)
@@ -181,6 +189,8 @@ void actioni::apply() const {
 		apply_targets(target, object, success);
 	else
 		apply_targets(target, object, fail);
+	if(tool) // In any case tool be consumed
+		consume_tool(tool);
 }
 
 bool actioni::iskickable() const {
