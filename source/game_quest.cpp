@@ -1,10 +1,13 @@
+#include "area.h"
 #include "bsdata.h"
+#include "collectiona.h"
+#include "creature.h"
+#include "game.h"
 #include "quest.h"
+#include "rand.h"
 #include "slice.h"
 
 BSDATAC(job, 200)
-
-job* last_job;
 
 void job::clear() {
 	memset(this, 0, sizeof(*this));
@@ -22,10 +25,50 @@ job* find_job(short unsigned owner) {
 	return 0;
 }
 
-void create_job(questn type, short unsigned owner) {
-	last_job = bsdata<job>::addz();
-	if(!last_job)
-		return;
-	last_job->clear();
-	last_job->type = type;
+static questi* find_creature_quest(short unsigned owner) {
+	auto p = bsdata<creature>::ptr(owner);
+	collectiona source;
+	for(auto& e : quests) {
+		if(e.owner && !p->is(e.owner))
+			continue;
+		source.add(&e);
+	}
+	return (questi*)source.random();
+}
+
+static job* create_job(questn type, short unsigned owner) {
+	auto p = bsdata<job>::addz();
+	if(!p)
+		return p;
+	auto& e = quests[type];
+	p->clear();
+	p->type = type;
+	p->owner = owner;
+	p->counter = e.counter;
+	p->deadline = game.minutes + xrand(20, 45) * Day;
+	if(e.range)
+		p->counter += xrand() % e.range;
+	return p;
+}
+
+static sitei* find_site(short unsigned owner) {
+	for(auto& e : bsdata<sitei>()) {
+		if(e && e.owner == owner)
+			return &e;
+	}
+	return 0;
+}
+
+static job* create_job(short unsigned owner) {
+	auto pq = find_creature_quest(owner);
+	if(!pq)
+		return 0;
+	return create_job(pq->type, owner);
+}
+
+job* find_create_job(short unsigned owner) {
+	auto p = find_job(owner);
+	if(p)
+		return p;
+	return create_job(owner);
 }

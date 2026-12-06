@@ -46,7 +46,7 @@ char levelup_skills[Experience + 1];
 static collection allowed_spells;
 static short unsigned compare_index;
 
-static monstern random(monstern v) {
+static slice<monstern> random_data(monstern v) {
 	static monstern random_npc[] = {Human, Human, Dwarf, Elf};
 	static monstern random_beggar[] = {Beggar, Beggar, BeggarFemale};
 	static monstern random_peasant[] = {PeasantMale, PeasantMale, PeasantFemale};
@@ -54,14 +54,34 @@ static monstern random(monstern v) {
 	static monstern random_villager[] = {RandomPeasant, RandomChild, RandomBeggar};
 	static monstern random_undead_low[] = {Skeleton, Skeleton, Skeleton, Zombie, Zombie, Ghoul};
 	switch(v) {
-	case RandomBeggar: return random(maprnd(random_beggar));
-	case RandomChild: return random(maprnd(random_child));
-	case RandomFamily: case RandomPeasant: return random(maprnd(random_peasant));
-	case RandomVillager: return random(maprnd(random_villager));
-	case RandomNPC: return random(maprnd(random_npc));
-	case RandomUndeadLow: return random(maprnd(random_undead_low));
-	default: return v;
+	case RandomBeggar: return random_beggar;
+	case RandomChild: return random_child;
+	case RandomFamily: case RandomPeasant: random_peasant;
+	case RandomVillager: return random_villager;
+	case RandomNPC: return random_npc;
+	case RandomUndeadLow: return random_undead_low;
+	default: return {};
 	}
+}
+
+static monstern random(monstern v) {
+	auto e = random_data(v);
+	while(e) {
+		v = e.data[xrand() % e.count];
+		e = random_data(v);
+	}
+	return v;
+}
+
+static bool monster_inside(monstern value, monstern records) {
+	auto e = random_data(records);
+	while(e) {
+		for(auto v : e) {
+			if(monster_inside(value, v))
+				return true;
+		}
+	}
+	return value == records;
 }
 
 formulai formulas[] = {
@@ -1606,6 +1626,16 @@ void creature::say(const char* format) const {
 
 void creature::say(speechn v) const {
 	say(getnm(speechn(v * 3 + xrand() % 3)));
+}
+
+bool creature::is(monstern v) const {
+	if(type == v)
+		return true;
+	if(get_race(type) == v)
+		return true;
+	if(v >= FirstRandomMonster)
+		return monster_inside(type, v);
+	return false;
 }
 
 bool creature::isanimal() const {

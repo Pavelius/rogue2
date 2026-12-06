@@ -22,7 +22,7 @@ struct questi {
 	short unsigned	reward; // This is a basic value of coins rewarded for this job.
 	fnevent			success, fail; // When quest failed and when quest is success.
 };
-extern questi quests[LastQuest];
+extern questi quests[LastQuest + 1];
 
 struct job {
 	questn			type; // Type of this quest
@@ -41,8 +41,6 @@ struct job {
 	creature* getowner() const;
 	void clear();
 };
-extern job* last_job;
 
 job* find_job(short unsigned owner);
-
-void create_job(questn type, short unsigned owner);
+job* find_create_job(short unsigned owner);

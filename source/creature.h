@@ -91,6 +91,7 @@ enum monstern : unsigned char {
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
 	RandomUndeadLow,
 	RandomFamily, RandomNPC,
+	FirstRandomMonster = RandomPeasant,
 };
 enum backgroundn : unsigned char {
 	Commoner,
@@ -194,6 +195,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool is(featn v) const { return featable::is(v); }
 	bool is(featn v, const item& m) const { return featable::is(v) || m.is(v) || m.ispower(v); }
 	bool is(spelln v) const { return spellable::is(v); }
+	bool is(monstern v) const;
 	bool isanimal() const;
 	bool ischaracter() const { return type <= Elf; }
 	bool isenemy(const creature* p) const { return p->is(Enemy) != is(Enemy); }

@@ -43,6 +43,10 @@ void sitei::wait() {
 	refresh += xrand(4 * 60, 8 * 60);
 }
 
+creature* sitei::getowner() const {
+	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
+}
+
 siten random(siten v) {
 	switch(v) {
 	case RandomHouse: return maprnd(random_house);

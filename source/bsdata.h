@@ -27,6 +27,7 @@ struct bsdata {
 	static T* get(const void* p) { return have(p) ? elements + indexof(p) : 0; }
 	static T* begin() { return elements; }
 	static T* end() { return elements + count; }
+	static T* ptr(unsigned short i) { return elements + i; }
 	static void clear() { count = 0; }
 	static bool have(const void* p) { return p >= elements && p < elements + count; }
 	static void shrinkall() { auto ps = elements, pe = end(); for(auto pb = elements; pb < pe; pb++) if(*pb) *ps++ = *pb; count = ps - elements; }

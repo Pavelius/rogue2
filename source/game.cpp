@@ -18,6 +18,7 @@
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
+#include "collection.h"
 #include "creature.h"
 #include "creaturea.h"
 #include "draw.h"
@@ -28,6 +29,7 @@
 #include "indexa.h"
 #include "print.h"
 #include "pushvalue.h"
+#include "quest.h"
 #include "rand.h"
 #include "stringbuilder.h"
 #include "stringvar.h"
@@ -233,6 +235,9 @@ void check_human_turn() {
 }
 
 static void update_site(sitei& e) {
+	if(e.owner != 0xFFFF) {
+		auto p = find_job(e.owner);
+	}
 }
 
 static void update_all_sites() {

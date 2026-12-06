@@ -130,6 +130,7 @@ struct sitei : abox {
 	short unsigned	area_index;
 	short unsigned	owner; // Creature owner
 	unsigned		refresh; // Wait to this time until next spam
+	creature*		getowner() const;
 	bool			ispresent() const { return area_index == current_area; }
 	bool			ismarkable() const;
 	void			wait();
