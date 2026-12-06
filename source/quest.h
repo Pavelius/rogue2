@@ -17,14 +17,14 @@ enum questfn : unsigned char {
 struct creature;
 
 struct questfc {
-	unsigned data = 0;
+	unsigned char data = 0;
 	questfc() = default;
-	//template<typename... Ts> constexpr questfc(questn v, Ts... args) : questfc(args...) { set(v); }
 	template<typename... Ts> constexpr questfc(Ts... args) { (set(args), ...); }
 	constexpr void clear() { data = 0; }
 	constexpr bool is(questfn v) const { return (data & (1 << v)) != 0; }
 	constexpr void set(questfn v) { data |= (1 << v); }
 };
+
 struct questi {
 	questn			type;
 	monstern		owner; // Possible quest giver.
@@ -56,5 +56,16 @@ struct job {
 	bool is(questfn v) const { return flags.is(v); }
 };
 
+struct historyi {
+	unsigned		date;
+	questn			type;
+	unsigned short	owner;
+	unsigned short	character; // 0xFFFF quest was failed
+	unsigned char	owner_name;
+	unsigned char	character_name;
+};
+
 job* find_job(short unsigned owner);
 job* find_create_job(short unsigned owner);
+
+void mark_history(questn type, unsigned short owner, unsigned short character);

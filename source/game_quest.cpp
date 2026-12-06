@@ -8,6 +8,7 @@
 #include "slice.h"
 
 BSDATAC(job, 200)
+BSDATAC(historyi, 1024 * 4)
 
 void job::clear() {
 	memset(this, 0, sizeof(*this));

@@ -196,8 +196,8 @@ static void quest_success() {
 	auto p = find_job(getbsi(player));
 	if(!p)
 		player->say(NoQuestForYou);
-	else if(p->is(QuestKnown))
-		player->say(YouReturnInQuest);
+//	else if(p->is(QuestKnown))
+//		player->say(YouReturnInQuest);
 	else {
 		player->say(quest_intro[p->type], p->counter, p->reward);
 		p->flags.set(QuestKnown);
