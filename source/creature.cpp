@@ -400,6 +400,17 @@ void update_creatures() {
 	}
 }
 
+void select_heroes(collectiona& source) {
+	for(auto& e : bsdata<creature>()) {
+		if(e && e.ispresent() && !e.is(Local) && !e.isowner() && !e.ishuman())
+			source.add(&e);
+	}
+}
+
+bool is_creature_hidden(const void* object) {
+	return ((creature*)object)->index == Blocked;
+}
+
 bool is_present(short unsigned i, int radius, monstern type) {
 	update_creatures();
 	for(auto p : creatures) {
