@@ -75,3 +75,21 @@ job* find_create_job(short unsigned owner) {
 		return p;
 	return create_job(owner);
 }
+
+void mark_history(questn type, unsigned short owner, unsigned short character) {
+	auto p = bsdata<historyi>::add();
+	if(!p)
+		return;
+	p->type = type;
+	p->date = game.minutes;
+	p->character = character;
+	p->owner = owner;
+	if(p->character != 0xFFFF)
+		p->character_name = bsdata<creature>::ptr(p->character)->custom_name;
+	else
+		p->character_name = NoName;
+	if(p->owner != 0xFFFF)
+		p->owner_name = bsdata<creature>::ptr(p->owner)->custom_name;
+	else
+		p->owner_name = NoName;
+}
