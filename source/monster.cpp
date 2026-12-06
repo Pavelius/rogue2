@@ -149,7 +149,7 @@ static void raise_ability(abilityn v) {
 		player->basic.abilities[v]++; // This ability raise only per one points
 		break;
 	default:
-		if(v >= FirstSkill && v <= LastSkill) {
+		if((v >= FirstSkill && v <= LastSkill) || (v>=WeaponSkill && v<=BalisticSkill)) {
 			if(player->basic.abilities[v])
 				player->basic.abilities[v] += 5;
 			else

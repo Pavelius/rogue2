@@ -337,6 +337,7 @@ void create_creature(monstern race, backgroundn background, bool female, int lev
 }
 
 void create_creature(short unsigned index_position, monstern type) {
+	player = 0;
 	index_position = area_free(index_position, is_free_no_creature);
 	if(index_position == 0xFFFF)
 		return;
@@ -1068,6 +1069,8 @@ static void initialize_levelup_skills() {
 	for(auto i = Strenght; i <= Mana; i = (abilityn)(i + 1)) {
 		if(i >= DamageMelee && i <= EnemyAttacks)
 			continue;
+		if(!player->basic.abilities[i])
+			continue;
 		if((i >= FirstSkill && i <= LastSkill) || i == Mana || i == Hits)
 			levelup_skills[i] = xrand(1, 4);
 		else
@@ -1078,8 +1081,12 @@ static void initialize_levelup_skills() {
 static abilityn maximum_levelup_skill() {
 	abilityn r = Strenght;
 	auto v = 0;
-	for(auto n = Strenght; n <= LastSkill; n = (abilityn)(n + 1)) {
-		if(levelup_skills[n] > v) {
+	for(auto n = Strenght; n <= Mana; n = (abilityn)(n + 1)) {
+		if(!levelup_skills[n])
+			continue;
+		if(levelup_skills[n] >= v) {
+			if(levelup_skills[n] == v && chance(50))
+				continue; // Get some random choice if equal values
 			r = n;
 			v = levelup_skills[n];
 		}
@@ -1564,7 +1571,7 @@ void creature::say(const char* format) const {
 	if(!isvisible())
 		return;
 	println("[%1:] \"", name());
-	print(format);
+	printv(0, format, 0);
 	print("\"");
 }
 
