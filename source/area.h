@@ -128,9 +128,11 @@ struct abox : apos {
 struct sitei : abox {
 	siten			type;
 	short unsigned	area_index;
-	short unsigned	owner_id; // Creature owner
+	short unsigned	owner; // Creature owner
+	unsigned		refresh; // Wait to this time until next spam
 	bool			ispresent() const { return area_index == current_area; }
 	bool			ismarkable() const;
+	void			wait();
 };
 extern sitei* last_site;
 struct areai {

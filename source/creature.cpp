@@ -1616,7 +1616,7 @@ bool creature::isanimal() const {
 bool creature::isowner() const {
 	if(site_id == 0xFFFF)
 		return false;
-	return bsdata<sitei>::elements[site_id].owner_id == getbsi(this);
+	return bsdata<sitei>::elements[site_id].owner == getbsi(this);
 }
 
 static bool drink_potion(item& v, bool run) {

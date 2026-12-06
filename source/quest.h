@@ -43,4 +43,6 @@ struct job {
 };
 extern job* last_job;
 
-void create_job(questn type);
+job* find_job(short unsigned owner);
+
+void create_job(questn type, short unsigned owner);

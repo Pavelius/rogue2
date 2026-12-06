@@ -39,6 +39,10 @@ bool sitei::ismarkable() const {
 	}
 }
 
+void sitei::wait() {
+	refresh += xrand(4 * 60, 8 * 60);
+}
+
 siten random(siten v) {
 	switch(v) {
 	case RandomHouse: return maprnd(random_house);
@@ -206,7 +210,7 @@ static void place_house(const abox& rc) {
 }
 
 static void set_owner() {
-	last_site->owner_id = getbsi(player);
+	last_site->owner = getbsi(player);
 	player->set(PlaceOwner);
 	random_name();
 }
@@ -350,7 +354,7 @@ void create_site(siten type) {
 	last_site->set(locations.data[current_box_index++]);
 	last_site->area_index = current_area;
 	last_site->type = type;
-	last_site->owner_id = 0xFFFF;
+	last_site->owner = 0xFFFF;
 	create_content(*last_site, last_site->type);
 #ifdef DEBUG_SHOW_SITE
 	explore_all_area();

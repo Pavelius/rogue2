@@ -232,10 +232,16 @@ void check_human_turn() {
 	check_monster_encounters();
 }
 
-static void monsters_spawning() {
+static void update_site(sitei& e) {
 }
 
-static void update_need() {
+static void update_all_sites() {
+	for(auto& e : bsdata<sitei>()) {
+		if(e.refresh > game.minutes)
+			continue;
+		update_site(e);
+		e.wait();
+	}
 }
 
 static void update_every_serveral_days() {
@@ -489,12 +495,11 @@ static void pass_minute() {
 	}
 	while(game.restore_turn < game.minutes) {
 		all(creature_every_10_minutes);
-		monsters_spawning();
 		game.restore_turn += 10;
 	}
 	while(game.restore_hour < game.minutes) {
 		game.restore_hour = (game.restore_hour / Hour + 1) * Hour + xrand(Hour);
-		update_need();
+		update_all_sites();
 	}
 	while(game.restore_day_part < game.minutes) {
 		all(creature_every_day_part);

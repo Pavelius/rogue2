@@ -14,7 +14,15 @@ void job::clear() {
 	site = 0xFFFF;
 }
 
-void create_job(questn type) {
+job* find_job(short unsigned owner) {
+	for(auto& e : bsdata<job>()) {
+		if(e && e.owner == owner)
+			return &e;
+	}
+	return 0;
+}
+
+void create_job(questn type, short unsigned owner) {
 	last_job = bsdata<job>::addz();
 	if(!last_job)
 		return;
