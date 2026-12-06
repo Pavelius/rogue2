@@ -44,7 +44,7 @@ enum abilityn : unsigned char {
 	Armor, Block, BlockRanged,
 	ChanceFailSpell, EnemyAttacks,
 	Alchemy, Alertness, Gemcutting, Riding, Dodge, Thievery, Literacy, Metallurgy, Mining,
-	Stealth, Survival, Haggling, History, Religion, Woodcutting,
+	Stealth, Survival, Haggling, History, Hunting, Religion, Woodcutting,
 	CarryCapacity,
 	Hits, Mana, Faith, Mood, Reputation,
 	Poison, Illness, Corrosion, Burning, Freezing, Drunk,
@@ -55,6 +55,7 @@ enum abilityn : unsigned char {
 enum formulan : unsigned char {
 	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
+	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,
 	ChanceFreeMovement,
 	ChanceGatherInformation,
 	ChanceStealMoney, PenaltyTheivery,
@@ -187,6 +188,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool is(featn v) const { return featable::is(v); }
 	bool is(featn v, const item& m) const { return featable::is(v) || m.is(v) || m.ispower(v); }
 	bool is(spelln v) const { return spellable::is(v); }
+	bool isanimal() const;
 	bool ischaracter() const { return type <= Elf; }
 	bool isenemy(const creature* p) const { return p->is(Enemy) != is(Enemy); }
 	bool isfemale() const { return is(Female); }

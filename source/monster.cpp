@@ -108,10 +108,10 @@ static monsteri monsters[] = {
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 static backgroundi backgrounds[] = {
 	{"Commoner"},
-	{"Fighter", {Strenght, ShortSword, ChainMail, ShieldMedium, Riding}},
+	{"Fighter", {Strenght, Riding, Survival, LongSword, ChainMail, ShieldMedium}},
 	{"Rogue", {Dexterity, Dagger, LeatherArmor, Stealth, Thievery, Thievery}},
 	{"Cleric", {Wits, Mace, ScaleMail, ShieldMedium, Religion, CureLightWounds, CureDisease}},
-	{"Mage", {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, Sleep, Web, BurningHands}},
+	{"Mage", {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, BurningHands}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
 
@@ -142,19 +142,20 @@ static void raise_ability(abilityn v) {
 	case Level:
 		break; // Already raised in statistic
 	case Strenght: case Dexterity: case Wits:
-		player->basic.abilities[v] += 2;
+		player->basic.abilities[v] += xrand(3, 5);
+		break;
+	case Hits: case Mana:
+		player->basic.abilities[v] += xrand(4, 8);
 		break;
 	case DamageMelee: case DamageRanged: case DamageThrown:
 	case Armor: case Block: case BlockRanged:
 		player->basic.abilities[v]++; // This ability raise only per one points
 		break;
 	default:
-		if((v >= FirstSkill && v <= LastSkill) || (v>=WeaponSkill && v<=BalisticSkill)) {
-			if(player->basic.abilities[v])
-				player->basic.abilities[v] += 5;
-			else
-				player->basic.abilities[v] += 10 + xrand(2, 12);
-		}
+		if(player->basic.abilities[v])
+			player->basic.abilities[v] += 5;
+		else
+			player->basic.abilities[v] += 10 + xrand(2, 12);
 		break;
 	}
 }

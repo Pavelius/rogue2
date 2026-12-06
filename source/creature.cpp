@@ -72,6 +72,9 @@ formulai formulas[] = {
 	{AdditionalHitPoints, Strenght, 1, 3},
 	{BaseManaPoints, Wits, 1, 2},
 	{AdditionalManaPoints, Level},
+	{BonusAttackAnimals, Hunting, 1, 3},
+	{BonusDamageAnimals, Hunting, 1, 10},
+	{ChanceGainHuntingTrophy, Hunting},
 	{ChanceFreeMovement, Strenght},
 	{ChanceGatherInformation, Wits},
 	{ChanceStealMoney, Thievery},
@@ -670,6 +673,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;
+	// Hunting bonus
+	if(player->istrain(Hunting) && opponent->isanimal())
+		attack_skill += player->get(BonusAttackAnimals);
 	// Roll how match damage make
 	auto roll_result = d100();
 	if(roll_result > attack_skill)
@@ -1577,6 +1583,11 @@ void creature::say(const char* format) const {
 
 void creature::say(speechn v) const {
 	say(getnm(speechn(v * 3 + xrand() % 3)));
+}
+
+bool creature::isanimal() const {
+	auto t = get_race(type);
+	return t == Wolf || t == Boar || t == Bear || t == Racoon || t==Rabbit;
 }
 
 bool creature::isowner() const {
