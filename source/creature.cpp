@@ -240,6 +240,8 @@ static abilityn get_skill_base(abilityn v) {
 }
 
 static void update_skills() {
+	add_value(WeaponSkill, player->get(BaseDexteritySkill));
+	add_value(BalisticSkill, player->get(BaseDexteritySkill));
 	for(auto i = FirstSkill; i <= LastSkill; i = (abilityn)(i + 1)) {
 		if(player->basic.abilities[i]) {
 			auto base = get_skill_base(i);
@@ -418,6 +420,16 @@ creature* find_hidden_creature() {
 	return 0;
 }
 
+int get_heroes_count() {
+	update_creatures();
+	auto result = 0;
+	for(auto& e : bsdata<creature>()) {
+		if(e.area_index == current_area && !e.is(Local) && !e.isowner() && !e.ishuman())
+			result++;
+	}
+	return result;
+}
+
 creature* find_creature(short unsigned i) {
 	update_creatures();
 	for(auto p : creatures) {
@@ -482,7 +494,7 @@ static void pay_action() {
 }
 
 static void pay_movement() {
-	auto cost = 150 - player->get(Dexterity);
+	auto cost = 150 - player->get(Dexterity) - (player->wears[Torso].speed() + player->wears[Legs].speed()) * 5;
 	if(!player->is(Fly))
 		cost = cost * get_move_cost(area->features[player->index]) / 100;
 	if(player->is(FastMove))

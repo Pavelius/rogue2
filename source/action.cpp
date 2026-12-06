@@ -3,6 +3,7 @@
 #include "bsdata.h"
 #include "creature.h"
 #include "creaturea.h"
+#include "collection.h"
 #include "game.h"
 #include "rand.h"
 #include "stringbuilder.h"
@@ -43,6 +44,43 @@ static void speak(tipn v) {
 	player->say(pn->names[xrand() % pn->count]);
 }
 
+static bool speech_help(helpn type, bool run) {
+	collectionv<creature> source;
+	for(auto& e : bsdata<creature>()) {
+		if(e && e.ispresent() && !e.is(Local) && !e.isowner())
+			source.add(&e);
+	}
+	if(!source)
+		return false;
+	switch(type) {
+	case HelpHeroesCount:
+		if(run)
+			player->say(str(getnm(type), source.count));
+		break;
+	case HelpHeroRecognize:
+		if(run) {
+			auto p = (creature*)source.random();
+			player->say(str(getnm(type), p->name(), getnm(get_race(p->type)), getnm(p->background)));
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+static bool speech_help() {
+	collection source;
+	for(auto n = (helpn)0; n <= LastHelp; n = helpn(n + 1)) {
+		if(speech_help(n, false))
+			source.add(n);
+	}
+	if(!source)
+		return false;
+	auto n = (helpn)source.random();
+	return speech_help(n, true);
+}
+
 static void chat_success() {
 	static tipn dwarven_smith_tips[] = {TipsArmor, TipsWeapon};
 	if(player->isunaware())
@@ -51,8 +89,11 @@ static void chat_success() {
 		player->say(SayNothingToSay);
 	else if(player->type == DwarfSmith)
 		speak(maprnd(dwarven_smith_tips));
-	else
+	else {
+		if(chance(40) && speech_help())
+			return;
 		player->say(SayHello);
+	}
 }
 
 static void chat_fail() {

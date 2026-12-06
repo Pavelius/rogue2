@@ -1096,6 +1096,16 @@ static void paint_field(const char* value) {
 	caret.y += texth();
 }
 
+static void paint_grayed(const char* value, const char* grayed) {
+	auto push_caret = caret;
+	text(value);
+	caret.x = text_next.x + textw(' ');
+	pushfore push(fore.mix(colors::form, 128));
+	text(grayed);
+	caret.x = push_caret.x;
+	caret.y += texth();
+}
+
 static void paint_field(abilityn v) {
 	switch(v) {
 	case WeaponSkill:
@@ -1141,7 +1151,7 @@ static void paint_separator() {
 static void paint_player_status() {
 	paint_field(player->name());
 	paint_field(getnm(player->type));
-	paint_field(getnm(player->background));
+	paint_grayed(getnm(player->background), str("%-1 %2i", getnm(Level), player->abilities[Level]));
 	paint_separator();
 	paint_field(Strenght);
 	paint_field(Dexterity);

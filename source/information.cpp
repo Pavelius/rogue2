@@ -38,6 +38,10 @@ static void item_name(stringbuilder& sb) {
 	sb.add(last_item->name());
 }
 
+static void heroes_count(stringbuilder& sb) {
+	sb.add("%1i", get_heroes_count());
+}
+
 static void addv(stringbuilder& sb, const char* header, int value) {
 	sb.addn("%1: %2i", header, value);
 }
@@ -48,6 +52,7 @@ static void addv(stringbuilder& sb, abilityn id) {
 
 BSDATA(stringvari) = {
 	{"Item", item_name},
+	{"HeroesCount", heroes_count},
 	{"Player", player_name},
 	{"Time", print_time},
 };

@@ -30,6 +30,7 @@ const int refresh_per_move = 25;
 const int moves_per_minute = 5 * 4;
 
 enum messagen : unsigned char;
+enum helpn : unsigned char;
 enum visualn : unsigned char;
 
 struct creature;
@@ -107,6 +108,10 @@ enum speechn : unsigned char {
 };
 enum tipn : unsigned char {
 	TipsArmor, TipsBrewing, TipsWeapon
+};
+enum helpn : unsigned char {
+	HelpHeroRecognize, HelpHeroesCount,
+	LastHelp = HelpHeroesCount,
 };
 
 struct statable {
@@ -242,6 +247,7 @@ monstern get_race(monstern type);
 point i2s(short unsigned i);
 
 int get_experience_need(int level);
+int get_heroes_count();
 
 void add_equipment(itemn type);
 void player_apply(monstern type);
