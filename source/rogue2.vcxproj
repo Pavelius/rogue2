@@ -67,6 +67,7 @@
     </ClCompile>
     <ClCompile Include="game.cpp" />
     <ClCompile Include="game_action.cpp" />
+    <ClCompile Include="game_quest.cpp" />
     <ClCompile Include="indexa.cpp" />
     <ClCompile Include="information.cpp" />
     <ClCompile Include="interface_debug.cpp" />

@@ -1,13 +1,16 @@
 #include "bsdata.h"
+#include "creature.h"
 #include "quest.h"
 
-BSDATAC(job, 200)
-
-job* last_job;
-
-void create_job(questn type) {
-	last_job = bsdata<job>::addz();
-	if(!last_job)
-		return;
-	last_job->type = type;
+static void longer_supply() {
 }
+
+static void faster_supply() {
+}
+
+BSDATA(questi) = {
+	{SmithNeedSupply, DwarfSmith, 20, 0, 100, faster_supply, longer_supply},
+	{SmithNeedWeapon, DwarfSmith, 10, 5, 300, faster_supply, longer_supply},
+};
+BSDATAF(questi)
+BSDATATC(questi, LastQuest+1)

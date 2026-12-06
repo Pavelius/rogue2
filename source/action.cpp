@@ -44,22 +44,29 @@ static void speak(tipn v) {
 	player->say(pn->names[xrand() % pn->count]);
 }
 
-static bool speech_help(helpn type, bool run) {
-	collectionv<creature> source;
+static void select_heroes(collectionv<creature>& source) {
 	for(auto& e : bsdata<creature>()) {
 		if(e && e.ispresent() && !e.is(Local) && !e.isowner())
 			source.add(&e);
 	}
-	if(!source)
-		return false;
+}
+
+static bool speech_help(helpn type, bool run) {
+	collectionv<creature> heroes;
 	switch(type) {
 	case HelpHeroesCount:
+		select_heroes(heroes);
+		if(!heroes)
+			return false;
 		if(run)
-			player->say(str(getnm(type), source.count));
+			player->say(str(getnm(type), heroes.count));
 		break;
 	case HelpHeroRecognize:
+		select_heroes(heroes);
+		if(!heroes)
+			return false;
 		if(run) {
-			auto p = (creature*)source.random();
+			auto p = (creature*)heroes.random();
 			player->say(str(getnm(type), p->name(), getnm(get_race(p->type)), getnm(p->background)));
 		}
 		break;

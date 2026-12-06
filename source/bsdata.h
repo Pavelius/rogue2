@@ -38,6 +38,7 @@ template<typename T> short unsigned getbsi(const T* v) { return (short unsigned)
 #define BSDATAD1(T) template<> const unsigned bsdata<T>::count_max = sizeof(bsdata<T>::elements) / sizeof(bsdata<T>::elements[0]);
 #define BSDATAD2(T, N) template<> unsigned bsdata<T>::count = N;
 
+#define BSDATATC(T, N) static_assert(sizeof(bsdata<T>::elements)/ sizeof(bsdata<T>::elements[0]) == N, "Invalid count of " #T " elements");
 #define BSDATA(T) template<> T bsdata<T>::elements[]
-#define BSDATAF(T) BSDATAD1(T); BSDATAD2(T, sizeof(bsdata<T>::elements) / sizeof(bsdata<T>::elements[0]))
+#define BSDATAF(T) BSDATAD1(T); BSDATAD2(T, sizeof(bsdata<T>::elements) / sizeof(bsdata<T>::elements[0]));
 #define BSDATAC(T, N) template<> T bsdata<T>::elements[N] = {}; BSDATAD1(T); BSDATAD2(T, 0);

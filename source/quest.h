@@ -6,7 +6,7 @@ enum itemn : unsigned char;
 enum monstern : unsigned char;
 
 enum questn : unsigned char {
-	SmithNeedSupply, SmithNeedWeapon,
+	SmithNeedSupply, SmithNeedWeapon, CaptainNeedKill,
 	LastQuest = SmithNeedWeapon,
 };
 enum questfn : unsigned char {
@@ -29,12 +29,17 @@ struct job {
 	monstern		monster; // Some monster type linked to quest.
 	itemn			item; // This item must be gained to complete quest.
 	short unsigned	owner; // Character who give quest. Can't be a Local.
+	short unsigned	site; // Site where quest finale is located.
 	short unsigned	ally, enemy; // Possible enemy or ally character.
 	short unsigned	reward; // This is value of coins rewarded for this job.
 	short unsigned	counter; // Count of problem must be fixed.
-	unsigned		deadline; // This is quest.
+	unsigned		deadline; // Almost every quest have deadline. Month, two, or maybe half year is correct. Some events set deadline shorter.
 	constexpr explicit operator bool() const { return counter != 0; }
 	const questi& geti() const { return quests[type]; }
+	creature* getally() const;
+	creature* getenemy() const;
+	creature* getowner() const;
+	void clear();
 };
 extern job* last_job;
 
