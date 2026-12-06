@@ -1011,7 +1011,7 @@ static void check_recovery(short& result, short maximum) {
 }
 
 static void detect_hidden_objects() {
-	if(!last_site)
+	if(!site)
 		return;
 	indexa source;
 	source.select(player->index, imin(player->getlos(), 2));
@@ -1196,7 +1196,7 @@ void make_move() {
 		return;
 	}
 	pushvalue push_opponent(opponent, (creature*)0);
-	pushvalue push_site(last_site, player->getsite());
+	pushvalue push_site(site, player->getsite());
 	player->set(EnemyAttacks, 0);
 	player->update();
 	nullify_elements();
@@ -1616,11 +1616,12 @@ void creature::damage(int v) {
 		kill();
 }
 
-void creature::say(const char* format) const {
+void creature::say(const char* format, ...) const {
 	if(!isvisible())
 		return;
+	XVA_FORMAT(format)
 	println("[%1:] \"", name());
-	printv(0, format, 0);
+	printv(0, format, format_param);
 	print("\"");
 }
 

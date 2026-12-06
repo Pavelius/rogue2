@@ -105,7 +105,7 @@ enum namen : unsigned char {
 enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
 	SayPickPockets, SayCatchTheives, SayThisIsStupid,
-	DontPushMePlaceOwner, DontPushMe,
+	NoQuestForYou, YouReturnInQuest, DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
 enum tipn : unsigned char {
@@ -222,7 +222,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool roll(formulan v) const;
 	bool roll(formulan v, int bonus) const;
 	void say(speechn v) const;
-	void say(const char* format) const;
+	void say(const char* format, ...) const;
 	void set(abilityn v, int i) { if(v <= Drunk) abilities[v] = (char)i; }
 	void set(featn v) { featable::set(v); }
 	void setindex(short unsigned i);

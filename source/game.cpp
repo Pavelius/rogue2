@@ -234,17 +234,16 @@ void check_human_turn() {
 	check_monster_encounters();
 }
 
-static void update_site(sitei& e) {
-	if(e.owner != 0xFFFF) {
-		auto p = find_job(e.owner);
-	}
+void sitei::update() {
+	if(owner != 0xFFFF)
+		find_create_job(owner);
 }
 
 static void update_all_sites() {
 	for(auto& e : bsdata<sitei>()) {
 		if(e.refresh > game.minutes)
 			continue;
-		update_site(e);
+		e.update();
 		e.wait();
 	}
 }

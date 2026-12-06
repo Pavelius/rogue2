@@ -2,6 +2,7 @@
 #include "creature.h"
 #include "item.h"
 #include "stringbuilder.h"
+#include "quest.h"
 
 #ifdef _WIN32
 
@@ -28,6 +29,9 @@ static_assert(test2.count == 3, "Test of `adat` failed. Wrong count initialize")
 static_assert(test2[0] == Strenght, "Test of `adat` failed. Wrong order of `Strenght`");
 static_assert(test2[1] == Dexterity, "Test of `adat` failed. Wrong order of `Dexterity`");
 static_assert(test2[2] == Wits, "Test of `adat` failed. Wrong order of `Wits`");
+
+// Constexpr test of quest
+static_assert(questfc({ExistOnlyOne, QuestKnown}).is(QuestKnown), "Test of `questfc` failed. Value not set");
 
 const char* test_stringset();
 

@@ -48,6 +48,8 @@ static job* create_job(questn type, short unsigned owner) {
 	p->deadline = game.minutes + xrand(20, 45) * Day;
 	if(e.range)
 		p->counter += xrand() % e.range;
+	p->reward = e.reward * p->counter / e.counter;
+	p->flags = e.flags;
 	return p;
 }
 

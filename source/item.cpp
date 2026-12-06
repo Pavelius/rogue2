@@ -26,9 +26,8 @@
 #include "stringbuilder.h"
 #include "variant.h"
 
-const int cp = 1;
-const int sp = 10;
-const int gp = 100;
+const int sp = 1;
+const int gp = 10;
 
 const int lb = 50;
 
@@ -68,7 +67,7 @@ static itemn random_blue_gem[] = {Sodalite, Sodalite, Sodalite, Sodalite, LapisL
 static itemn random_green_gem[] = {GreenAventurine, GreenAventurine, GreenAventurine, GreenAventurine, Malachite, Malachite, Malachite, Peridot, Peridot, Jadeite, Emerald};
 static itemn random_red_gems[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian, RedGarnet, RedGarnet, RedSpinel, Ruby};
 
-static itemn random_coins[] = {CP, CP, CP, CP, SP, SP, SP, GP};
+static itemn random_coins[] = {SP, SP, SP, GP};
 static itemn random_lags[] = {Lag, Lag, Lag, Lag, LagBig};
 static itemn random_treasure[] = {RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomGems};
 static itemn random_small_blades[] = {Dagger, Dagger, ShortSword, Scimitar};
@@ -169,9 +168,8 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, RedGem, gmw, 300 * gp, "item392"},
 	{Backpack, RedGem, gmw, 500 * gp, "item392"},
 	// Coins
-	{Backpack, CP, 1 * lb, 1 * cp, "items37"},
-	{Backpack, CP, 1 * lb, 1 * sp, "items37"},
-	{Backpack, CP, 1 * lb, 1 * gp, "items37"},
+	{Backpack, SP, 1 * lb, 1 * sp, "items37"},
+	{Backpack, SP, 1 * lb, 1 * gp, "items37"},
 };
 
 itemn random(itemn v) {
@@ -559,7 +557,7 @@ void item::loot() {
 	case Arrow: case Bolt:
 		count = xrand(3, 18);
 		break;
-	case CP: case GP: case SP:
+	case GP: case SP:
 		count = xrand(4, 24);
 		break;
 	default:

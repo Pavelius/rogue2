@@ -214,7 +214,7 @@ static void place_house(const abox& rc) {
 }
 
 static void set_owner() {
-	last_site->owner = getbsi(player);
+	site->owner = getbsi(player);
 	player->set(PlaceOwner);
 	random_name();
 }
@@ -351,15 +351,16 @@ static void area_landscape(landscapen type) {
 void create_site(siten type) {
 	if(current_box_index >= locations.count)
 		return; // Overflow locations.
-	type = random(type);
-	last_site = bsdata<sitei>::add();
-	if(!last_site)
+	site = bsdata<sitei>::add();
+	if(!site)
 		return; // Memory overflow. Not create site.
-	last_site->set(locations.data[current_box_index++]);
-	last_site->area_index = current_area;
-	last_site->type = type;
-	last_site->owner = 0xFFFF;
-	create_content(*last_site, last_site->type);
+	site->set(locations.data[current_box_index++]);
+	site->area_index = current_area;
+	site->type = random(type);
+	site->owner = 0xFFFF;
+	create_content(*site, site->type);
+	site->update();
+	site->wait();
 #ifdef DEBUG_SHOW_SITE
 	explore_all_area();
 	show_area_map();

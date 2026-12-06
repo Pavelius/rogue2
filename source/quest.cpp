@@ -10,4 +10,6 @@ static void faster_supply() {
 questi quests[] = {
 	{SmithNeedSupply, DwarfSmith, 20, 0, 100, faster_supply, longer_supply},
 	{SmithNeedWeapon, DwarfSmith, 10, 5, 300, faster_supply, longer_supply},
-}; static_assert(sizeof(quests) / sizeof(quests[0]) == LastQuest + 1, "Invalid quests count");
+	{JewellerNeedStones, DwarfJeweller, 5, 5, 150, faster_supply, longer_supply},
+	{ShopKeeperNeedMeet, Trader, 10, 10, 100, faster_supply, longer_supply},
+};

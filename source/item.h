@@ -54,7 +54,7 @@ enum itemn : unsigned char {
 	Sodalite, LapisLazuli, Aquamarine, Tanzanite, BlueSapphire, // Blue gems
 	GreenAventurine, Malachite, Peridot, Jadeite, Emerald, // Green gems
 	RedJasper, Carnelian, RedGarnet, RedSpinel, Ruby, // Red gems
-	CP, SP, GP,
+	SP, GP,
 	LastItem = GP,
 	// Random items set
 	RandomTreasure, RandomCoins,
@@ -145,7 +145,7 @@ struct item {
 	bool is(wearn v) const;
 	bool is(featn v) const;
 	bool is(itemn v) const { return type == v || item_data[type].basic == v; }
-	bool iscoins() const { return type >= CP && type <= GP; }
+	bool iscoins() const { return type >= SP && type <= GP; }
 	bool ismagical() const;
 	bool isnatural() const { return type <= Slam; }
 	bool ispower(variant v) const;

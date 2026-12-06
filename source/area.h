@@ -133,9 +133,10 @@ struct sitei : abox {
 	creature*		getowner() const;
 	bool			ispresent() const { return area_index == current_area; }
 	bool			ismarkable() const;
+	void			update();
 	void			wait();
 };
-extern sitei* last_site;
+extern sitei* site;
 struct areai {
 	short unsigned	index; // Position on world map
 	landscapen		type; // Original landscape type of area

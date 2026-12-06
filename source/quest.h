@@ -6,23 +6,35 @@ enum itemn : unsigned char;
 enum monstern : unsigned char;
 
 enum questn : unsigned char {
-	SmithNeedSupply, SmithNeedWeapon, CaptainNeedKill,
-	LastQuest = SmithNeedWeapon,
+	SmithNeedSupply, SmithNeedWeapon, JewellerNeedStones, ShopKeeperNeedMeet,
+	CaptainNeedKill,
+	LastQuest = ShopKeeperNeedMeet,
 };
 enum questfn : unsigned char {
-	ExistOnlyOne,
+	QuestKnown, ExistOnlyOne,
 };
 
 struct creature;
 
+struct questfc {
+	unsigned data = 0;
+	questfc() = default;
+	//template<typename... Ts> constexpr questfc(questn v, Ts... args) : questfc(args...) { set(v); }
+	template<typename... Ts> constexpr questfc(Ts... args) { (set(args), ...); }
+	constexpr void clear() { data = 0; }
+	constexpr bool is(questfn v) const { return (data & (1 << v)) != 0; }
+	constexpr void set(questfn v) { data |= (1 << v); }
+};
 struct questi {
 	questn			type;
 	monstern		owner; // Possible quest giver.
 	short unsigned	counter, range; // Start counter of problem and possible counter range.
 	short unsigned	reward; // This is a basic value of coins rewarded for this job.
 	fnevent			success, fail; // When quest failed and when quest is success.
+	questfc			flags;
 };
 extern questi quests[LastQuest + 1];
+extern const char* quest_intro[];
 
 struct job {
 	questn			type; // Type of this quest
@@ -32,14 +44,16 @@ struct job {
 	short unsigned	site; // Site where quest finale is located.
 	short unsigned	ally, enemy; // Possible enemy or ally character.
 	short unsigned	reward; // This is value of coins rewarded for this job.
-	short unsigned	counter; // Count of problem must be fixed.
+	short unsigned	counter, passed; // Count of problem must be fixed.
 	unsigned		deadline; // Almost every quest have deadline. Month, two, or maybe half year is correct. Some events set deadline shorter.
+	questfc			flags;
 	constexpr explicit operator bool() const { return counter != 0; }
 	const questi& geti() const { return quests[type]; }
 	creature* getally() const;
 	creature* getenemy() const;
 	creature* getowner() const;
 	void clear();
+	bool is(questfn v) const { return flags.is(v); }
 };
 
 job* find_job(short unsigned owner);

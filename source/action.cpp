@@ -5,6 +5,7 @@
 #include "creaturea.h"
 #include "collection.h"
 #include "game.h"
+#include "quest.h"
 #include "rand.h"
 #include "stringbuilder.h"
 #include "stringset.h"
@@ -29,6 +30,11 @@ static bool near_altar(const void* object) {
 
 static bool chat_allow(const void* object) {
 	return ((creature*)object)->canspeak();
+}
+
+static bool quest_allow(const void* object) {
+	auto p = (creature*)object;
+	return chat_allow(object) && p->isowner();
 }
 
 static bool human_character(const void* object) {
@@ -186,6 +192,18 @@ static void cut_tree() {
 		drop_item(last_index, Lag);
 }
 
+static void quest_success() {
+	auto p = find_job(getbsi(player));
+	if(!p)
+		player->say(NoQuestForYou);
+	else if(p->is(QuestKnown))
+		player->say(YouReturnInQuest);
+	else {
+		player->say(quest_intro[p->type], p->counter, p->reward);
+		p->flags.set(QuestKnown);
+	}
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, {}, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_repair},
@@ -194,6 +212,7 @@ BSDATA(actioni) = {
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired}, 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
+	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, {NpcOnly}, 0, human_character, npc_see_player, 0},
-}; static_assert(lenghtof(bsdata<actioni>::elements) == ActionTalkNpc + 1, "Incorect count of actioni elements.");
+}; BSDATATC(actioni, ActionTalkNpc + 1);
 BSDATAF(actioni)

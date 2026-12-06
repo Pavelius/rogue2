@@ -28,7 +28,7 @@
 unsigned short current_area;
 short unsigned last_index;
 areai* area;
-sitei* last_site;
+sitei* site;
 
 short unsigned movement_rate[mps * mps];
 static short unsigned stack[128 * 128];
