@@ -99,9 +99,6 @@
     <ClCompile Include="color.cpp">
       <Filter>Support</Filter>
     </ClCompile>
-    <ClCompile Include="dice.cpp">
-      <Filter>Support</Filter>
-    </ClCompile>
     <ClCompile Include="stream.cpp">
       <Filter>Support</Filter>
     </ClCompile>

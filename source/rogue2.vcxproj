@@ -50,7 +50,6 @@
     <ClCompile Include="collectiona.cpp" />
     <ClCompile Include="color.cpp" />
     <ClCompile Include="creature.cpp" />
-    <ClCompile Include="dice.cpp" />
     <ClCompile Include="direction.cpp" />
     <ClCompile Include="draw.cpp" />
     <ClCompile Include="draw_effect.cpp" />

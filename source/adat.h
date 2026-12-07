@@ -55,6 +55,6 @@ struct adat {
 	bool have(const void* e) const { return e >= data && e < (data + count); }
 	void remove(size_t index) { if(index >= count) return; if(index < count - 1) memmove(data + index, data + index + 1, sizeof(data[0]) * (count - index - 1)); count--; }
 	void sort(fncompare proc) { qsort(data, count, sizeof(data[0]), proc); }
-	void top(unsigned v) { if(count > v) count = v; }
+	void top(size_t v) { if(count > v) count = v; }
 	T random() const { if(!count) return {}; return data[xrand() % count]; }
 };

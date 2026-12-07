@@ -23,5 +23,14 @@ struct dice {
 	constexpr explicit operator bool() const { return c != 0; }
 	constexpr int maximum() const { return d ? c * d + b : c; }
 	constexpr int minimum() const { return d ? c * 1 + b : c; }
-	int	roll() const;
+	int	roll() const {
+		if(!d)
+			return c;
+		int r = b;
+		for(auto i = c; i > 0; i--)
+			r += 1 + xrand() % d;
+		if(m)
+			r *= m;
+		return r;
+	}
 };
