@@ -135,6 +135,7 @@ struct item {
 	wearn equiped() const;
 	const char* description() const;
 	const char* name() const;
+	const char* namefull() const;
 	variant getpower() const;
 	void act(messagen v, glown glow) const;
 	bool apply(spelln v, bool run = true);

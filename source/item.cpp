@@ -435,6 +435,10 @@ const char* item::description() const {
 }
 
 const char* item::name() const {
+	return getnm(type);
+}
+
+const char* item::namefull() const {
 	static char temp[160];
 	stringbuilder sb(temp);
 	auto pn = getnm(type);

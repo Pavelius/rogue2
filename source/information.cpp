@@ -35,6 +35,10 @@ static void player_name(stringbuilder& sb) {
 }
 
 static void item_name(stringbuilder& sb) {
+	sb.add(last_item->namefull());
+}
+
+static void item_short_name(stringbuilder& sb) {
 	sb.add(last_item->name());
 }
 
@@ -51,9 +55,10 @@ static void addv(stringbuilder& sb, abilityn id) {
 }
 
 BSDATA(stringvari) = {
-	{"Item", item_name},
-	{"HeroesCount", heroes_count},
-	{"Player", player_name},
-	{"Time", print_time},
+	{ "Item", item_name },
+	{ "ItemSN", item_short_name },
+	{ "HeroesCount", heroes_count },
+	{ "Player", player_name },
+	{ "Time", print_time },
 };
 BSDATAF(stringvari)

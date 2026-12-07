@@ -885,7 +885,7 @@ static void player_examine_items() {
 			else
 				printv(0, ", ", 0);
 		}
-		print(p->name());
+		print(p->namefull());
 		index++;
 	}
 	printv(0, ".", 0);

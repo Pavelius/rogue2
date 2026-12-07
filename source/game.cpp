@@ -291,7 +291,7 @@ static const char* inventory_item(int index, long value, const char* format) {
 	auto p = (item*)value;
 	set_item_color(*p);
 	if(*p) {
-		text(p->name());
+		text(p->namefull());
 		caret.x = text_next.x + 4;
 		auto p = (item*)value;
 		fore = colors::gray;
@@ -386,7 +386,7 @@ void add_answer_items(short unsigned area_index, short unsigned index, fnvisible
 		if(e && e.area_index == area_index && e.index == index) {
 			if(filter && !filter(&e))
 				continue;
-			an.add((long)&e, e.name());
+			an.add((long)&e, e.namefull());
 		}
 	}
 }
