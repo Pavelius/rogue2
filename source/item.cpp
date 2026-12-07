@@ -519,6 +519,16 @@ void update_items() {
 	}
 }
 
+int area_count(short unsigned area_index, short unsigned index, itemn type) {
+	auto result = 0;
+	for(auto& e : bsdata<itemlay>()) {
+		if(!e || e.area_index != area_index || e.index != index || e.type != type)
+			continue;
+		result += e.getcount();
+	}
+	return result;
+}
+
 bool item::unequip() {
 	auto p = owner();
 	if(!p)

@@ -54,6 +54,7 @@ struct job {
 	creature* getowner() const;
 	void clear();
 	bool is(questfn v) const { return flags.is(v); }
+	bool pass(short unsigned pretender, bool run);
 };
 
 struct historyi {

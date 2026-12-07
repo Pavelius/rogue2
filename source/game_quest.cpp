@@ -76,6 +76,16 @@ job* find_create_job(short unsigned owner) {
 	return create_job(owner);
 }
 
+bool job::pass(short unsigned pretender, bool run) {
+	auto have = area_count(0xFFFF, pretender, item);
+	if(have < counter)
+		return false;
+	if(run) {
+
+	}
+	return true;
+}
+
 void mark_history(questn type, unsigned short owner, unsigned short character) {
 	auto p = bsdata<historyi>::add();
 	if(!p)

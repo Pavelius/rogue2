@@ -194,11 +194,16 @@ static void cut_tree() {
 
 static void quest_success() {
 	auto p = find_job(getbsi(player));
+	auto pretender = getbsi(opponent);
+	auto& e = quests[p->type];
 	if(!p)
 		player->say(NoQuestForYou);
-//	else if(p->is(QuestKnown))
-//		player->say(YouReturnInQuest);
-	else {
+	else if(p->is(QuestKnown) && p->pass(pretender, true)) {
+		if(e.success)
+			e.success();
+		mark_history(p->type, p->owner, pretender);
+		p->clear();
+	} else {
 		player->say(quest_intro[p->type], p->counter, p->reward);
 		p->flags.set(QuestKnown);
 	}

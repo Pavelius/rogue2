@@ -185,6 +185,7 @@ item* choose_inventory();
 item* next_item(item* previous, creature* owner);
 
 int decoy_chance(itemn v);
+int area_count(short unsigned area_index, short unsigned index, itemn type);
 
 void add_item(short unsigned area_index, short unsigned index, item& v);
 void add_item(creature* p, item& v);
