@@ -51,6 +51,7 @@ static job* create_job(questn type, short unsigned owner) {
 		p->counter += xrand() % e.range;
 	p->reward = e.reward * p->counter / e.counter;
 	p->flags = e.flags;
+	p->item = e.item;
 	return p;
 }
 
@@ -81,7 +82,9 @@ bool job::pass(short unsigned pretender, bool run) {
 	if(have < counter)
 		return false;
 	if(run) {
-
+		area_use(0xFFFF, pretender, item, counter);
+		player->money += reward;
+		player->experience += reward;
 	}
 	return true;
 }

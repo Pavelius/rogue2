@@ -1786,6 +1786,26 @@ bool item::use(bool run) {
 	}
 }
 
+bool item::use(itemn type, int& need_count) {
+	if(need_count <= 0)
+		return false;
+	if(!is(type))
+		return false;
+	if(countable()) {
+		if(count <= need_count) {
+			need_count -= count;
+			clear();
+		} else {
+			count -= need_count;
+			need_count = 0;
+		}
+	} else {
+		need_count--;
+		clear();
+	}
+	return true;
+}
+
 void creature::enchant(spelln spell, unsigned duration) {
 	fixmsg(getnm(spell), 0, GlowGreen);
 	add_enchant(getbsi(this), spell, game.minutes + duration);

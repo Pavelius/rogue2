@@ -210,6 +210,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void kill();
 	void logn(messagen v) const {}
 	void look(directionn d);
+	bool lose(itemn type, int count, bool run);
 	bool move(directionn d);
 	bool moveto(short unsigned ni);
 	bool moveaway(short unsigned ni);

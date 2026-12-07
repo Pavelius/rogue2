@@ -31,10 +31,12 @@ struct questi {
 	short unsigned	counter, range; // Start counter of problem and possible counter range.
 	short unsigned	reward; // This is a basic value of coins rewarded for this job.
 	fnevent			success, fail; // When quest failed and when quest is success.
+	itemn			item;
 	questfc			flags;
 };
 extern questi quests[LastQuest + 1];
 extern const char* quest_intro[];
+extern const char* quest_finish[];
 
 struct job {
 	questn			type; // Type of this quest

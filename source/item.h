@@ -156,6 +156,7 @@ struct item {
 	bool setpower(variant v);
 	bool unequip();
 	bool use(bool run);
+	bool use(itemn type, int& count);
 };
 extern item* last_item;
 
@@ -189,6 +190,7 @@ int area_count(short unsigned area_index, short unsigned index, itemn type);
 
 void add_item(short unsigned area_index, short unsigned index, item& v);
 void add_item(creature* p, item& v);
+void area_use(short unsigned area_index, short unsigned index, itemn type, int need_count);
 void drop_item(short unsigned index, item& v);
 void drop_item(short unsigned index, itemn v);
 void set_item_color(const item& it);
