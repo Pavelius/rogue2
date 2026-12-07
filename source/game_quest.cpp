@@ -46,7 +46,7 @@ static job* create_job(questn type, short unsigned owner) {
 	p->type = type;
 	p->owner = owner;
 	p->counter = e.counter;
-	p->deadline = game.minutes + xrand(20, 45) * Day;
+	p->deadline = game.minutes + xrand(4, 8) * Day;
 	if(e.range)
 		p->counter += xrand() % e.range;
 	p->reward = e.reward * p->counter / e.counter;
@@ -82,9 +82,10 @@ bool job::pass(short unsigned pretender, bool run) {
 	if(have < counter)
 		return false;
 	if(run) {
+		auto p = bsdata<creature>::ptr(pretender);
 		area_use(0xFFFF, pretender, item, counter);
-		player->money += reward;
-		player->experience += reward;
+		p->money += reward;
+		p->experience += reward;
 	}
 	return true;
 }
