@@ -31,11 +31,11 @@ template<class T, size_t count_max = 128>
 struct adat {
 	typedef T data_type;
 	size_t count = 0;
-	T data[count_max] = {};
+	T data[count_max];
 	constexpr adat() = default;
-	template<typename... Ts> constexpr adat(Ts... args) {
+	template<typename... Ts> constexpr adat(Ts... args) : count(sizeof...(args)), data{static_cast<T>(args)...} {
 		static_assert(sizeof...(args) <= count_max, "Too many adat initializer values");
-		((data[count++] = static_cast<T>(args)), ...); }
+	}
 	constexpr const T& operator[](size_t index) const { return data[index]; }
 	constexpr T& operator[](size_t index) { return data[index]; }
 	constexpr explicit operator bool() const { return count != 0; }
