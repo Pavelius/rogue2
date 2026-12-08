@@ -85,9 +85,10 @@ static void choose_action_targets(variantn target, fnvisible filter) {
 static void apply_targets(variantn target, void* object, fnevent effect) {
 	if(!effect)
 		return;
-	pushvalue push_item(last_item);
-	pushvalue push_player(player), push_opponent(opponent);
-	pushvalue push_index(last_index);
+	pushvalue<last_item> push_item;
+	pushvalue<player> push_player;
+	pushvalue<opponent> push_opponent;
+	pushvalue<last_index> push_index;
 	switch(target) {
 	case Monster:
 		opponent = player;

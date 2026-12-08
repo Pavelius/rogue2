@@ -374,7 +374,7 @@ static bool iswall(short unsigned i, directionn d) {
 
 static void fillwalls() {
 	pushrect push;
-	pushvalue push_fore(fore);
+	pushfore push_fore;
 	caret.x -= tsx / 2; caret.y -= tsy / 2;
 	width = tsx; height = tsy;
 	fore = color(39, 45, 47);
@@ -383,8 +383,8 @@ static void fillwalls() {
 
 static void filllos() {
 	pushrect push;
-	pushvalue push_fore(fore);
-	pushvalue push_alpha(alpha, (unsigned char)64);
+	pushfore push_fore;
+	pushvalue<alpha> push_alpha(64);
 	caret.x -= tsx / 2; caret.y -= tsy / 2;
 	width = tsx; height = tsy;
 	fore = color(0, 0, 0);
@@ -393,7 +393,7 @@ static void filllos() {
 
 static void fillfow() {
 	pushrect push;
-	pushvalue push_fore(fore);
+	pushfore push_fore;
 	caret.x -= tsx / 2; caret.y -= tsy / 2;
 	width = tsx; height = tsy;
 	fore = color(11, 12, 11);
@@ -997,7 +997,7 @@ static void set_minimap_caret(point origin, short unsigned i) {
 
 static void paint_area(point origin, int z) {
 	pushrect push;
-	pushvalue push_fore(fore);
+	pushfore push_fore;
 	height = width = z;
 	for(short unsigned i = 0; i < mps * mps; i++) {
 		auto t = area->tiles[i];
@@ -1023,7 +1023,7 @@ static void paint_area_screen(point origin, int z) {
 	// auto pc = point(player->index % mps, player->index / mps);
 	auto s1 = point(camera.x / tsx, camera.y / tsy);
 	pushrect push;
-	pushvalue push_fore(fore);
+	pushfore push_fore;
 	caret.x = origin.x + s1.x * z;
 	caret.y = origin.y + s1.y * z;
 	width = ((getwidth() - panel_width) / tsx + 2) * z;
@@ -1496,7 +1496,7 @@ static void paint_area_cursor(short unsigned i) {
 }
 
 static void paint_skills_block() {
-	pushvalue push(width, panel_width + 32);
+	pushvalue<width> push(panel_width + 32);
 	for(auto v = FirstSkill; v <= LastSkill; v = abilityn(v + 1)) {
 		if(!player->istrain(v))
 			continue;

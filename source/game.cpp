@@ -107,7 +107,7 @@ static void place_hidden_npc(short unsigned index) {
 }
 
 static void all(fnevent proc) {
-	pushvalue push(player);
+	pushvalue<player> push;
 	update_creatures();
 	for(auto p : creatures) {
 		player = p;
@@ -116,7 +116,7 @@ static void all(fnevent proc) {
 }
 
 static void all_next(fnevent proc) {
-	pushvalue push(player);
+	pushvalue<player> push;
 	update_creatures();
 	for(auto p : creatures) {
 		player = p;
@@ -341,8 +341,8 @@ static drawcolumn inventory_columns[] = {
 	{} };
 
 item* choose_inventory() {
-	pushvalue push(answers::header, getnm(Inventory));
-	pushvalue push_columns(last_columns, inventory_columns);
+	pushvalue<answers::header> push(getnm(Inventory));
+	pushvalue<last_columns> push_columns(inventory_columns);
 	for(auto v = MeleeWeapon; v < Backpack; v = (wearn)(v + 1))
 		an.add((long)(player->wears + v), getnm(v));
 	char footer[260]; stringbuilder sb(footer); sb.clear();
@@ -356,8 +356,8 @@ abilityn choose_levelup_skill(int times) {
 		{ levelup_current, 32, 0 },
 		{ levelup_add, 32, 0 },
 		{} };
-	pushvalue push(answers::header, getnm(LevelUp));
-	pushvalue push_columns(last_columns, columns);
+	pushvalue<answers::header> push(getnm(LevelUp));
+	pushvalue<last_columns> push_columns(columns);
 	an.add(Strenght, getnm(Strenght));
 	an.add(Dexterity, getnm(Dexterity));
 	an.add(Wits, getnm(Wits));
@@ -394,23 +394,23 @@ static bool filter_wear(const void* object) {
 }
 
 item* choose_backpack(wearn wear) {
-	pushvalue push(answers::header, getnm(wear));
-	pushvalue push_columns(last_columns, backpack_columns);
+	pushvalue<answers::header> push(getnm(wear));
+	pushvalue<last_columns> push_columns(backpack_columns);
 	last_wear = wear;
 	add_answer_items(0xFFFF, player - bsdata<creature>::elements, filter_wear);
 	return (item*)choose_menu(getnm(Cancel), 0);
 }
 
 item* choose_backpack(const char* header) {
-	pushvalue push(answers::header, header);
-	pushvalue push_columns(last_columns, backpack_columns);
+	pushvalue<answers::header> push(header);
+	pushvalue<last_columns> push_columns(backpack_columns);
 	add_answer_items(0xFFFF, player - bsdata<creature>::elements, 0);
 	return (item*)choose_menu(getnm(Cancel), 0);
 }
 
 item* choose_ground() {
-	pushvalue push(answers::header, getnm(PickUp));
-	pushvalue push_columns(last_columns, backpack_columns);
+	pushvalue<answers::header> push(getnm(PickUp));
+	pushvalue<last_columns> push_columns(backpack_columns);
 	add_answer_items(current_area, player->index, 0);
 	if(!an)
 		return 0;
@@ -438,7 +438,7 @@ void open_inventory() {
 }
 
 void open_backpack() {
-	pushvalue push(last_item);
+	pushvalue<last_item> push;
 	last_item = choose_backpack(getnm(Backpack));
 	if(last_item)
 		last_item->use(true);
@@ -472,7 +472,7 @@ static bool confirm_buy(const item& it) {
 }
 
 void open_ground() {
-	pushvalue push(last_item);
+	pushvalue<last_item> push;
 	last_item = choose_ground();
 	if(!last_item)
 		return;

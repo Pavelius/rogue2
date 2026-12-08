@@ -238,7 +238,7 @@ static bool match_close(const void* object) {
 }
 
 void choose_spell_targets(spelln spell) {
-	pushvalue push_start(start_index, player->index);
+	pushvalue<start_index> push_start(player->index);
 	auto close_range = is_close(spell);
 	auto target = get_target(spell);
 	targets.clear();
@@ -278,7 +278,7 @@ void choose_spell_targets(spelln spell) {
 }
 
 bool creature::cast(spelln spell, int mana_cost, bool run) {
-	pushvalue push(player, this);
+	pushvalue<player> push(this);
 	if(mana_cost > 0) {
 		if(mana < mana_cost)
 			return false;

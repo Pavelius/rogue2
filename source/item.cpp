@@ -539,7 +539,7 @@ bool item::unequip() {
 }
 
 void item::act(messagen v, glown glow) const {
-	pushvalue push(last_item, const_cast<item*>(this));
+	pushvalue<last_item> push(const_cast<item*>(this));
 	player->act(' ', getnm(v), getnm(glow));
 }
 

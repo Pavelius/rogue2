@@ -785,7 +785,7 @@ static bool player_interact(short unsigned i, directionn d) {
 	auto p = find_creature(i);
 	if(!p)
 		return false;
-	pushvar<opponent> push(p);
+	pushvalue<opponent> push(p);
 	if(opponent->isenemy(player)) {
 		player->fixact(d);
 		make_attack(player->wears[MeleeWeapon], 0, 100);
@@ -1187,8 +1187,8 @@ void make_move() {
 		player->wait_refresh -= 25;
 		return;
 	}
-	pushvalue push_opponent(opponent, (creature*)0);
-	pushvalue push_site(site, player->getsite());
+	pushvalue<opponent> push_opponent(0);
+	pushvalue<site> push_site(player->getsite());
 	player->set(EnemyAttacks, 0);
 	player->update();
 	nullify_elements();
@@ -1568,7 +1568,7 @@ bool creature::moveto(short unsigned ni) {
 	auto d = move_lower(index, ni);
 	if(d == Center)
 		return false;
-	pushvalue push(player, this);
+	pushvalue<player> push(this);
 	player_move(d);
 	return true;
 }
@@ -1582,7 +1582,7 @@ bool creature::moveaway(short unsigned ni) {
 	auto d = move_greater(index, ni);
 	if(d == Center)
 		return false;
-	pushvalue push(player, this);
+	pushvalue<player> push(this);
 	player_move(d);
 	return true;
 }
@@ -1763,7 +1763,7 @@ static bool rod_use(item& it, bool run) {
 }
 
 bool item::use(bool run) {
-	pushvalue push(last_item, this);
+	pushvalue<last_item> push(this);
 	switch(type) {
 	case RedPotion: case BluePotion: case GreenPotion:
 		return drink_potion(*this, run);

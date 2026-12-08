@@ -140,7 +140,7 @@ void set_srceen_area(int offset) {
 
 void paint_objects() {
 	pushrect push;
-	pushvalue push_last(last_object);
+	pushvalue<last_object> push_last;
 	for(auto p : objects) {
 		last_object = p;
 		caret = p->position - camera;
@@ -150,7 +150,7 @@ void paint_objects() {
 
 void for_each_object(fnevent proc) {
 	pushrect push;
-	pushvalue push_last(last_object);
+	pushvalue<last_object> push_last;
 	for(auto p : objects) {
 		last_object = p;
 		caret = p->position - camera;
