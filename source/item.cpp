@@ -274,21 +274,6 @@ int decoy_chance(itemn v) {
 	}
 }
 
-/*
-static int get_weapon_speed(itemn v) {
-	switch(v) {
-	case LongSword: return 7;
-	case ShortSword: return 8;
-	case Dagger: return 9;
-	case GreatAxe: return 1;
-	case GreatSword: return 1;
-	case Mace: return 6;
-	case Staff: return 5;
-	case Axe: return 6;
-	default: return 10;
-	}
-}*/
-
 bool item::ismagical() const {
 	// Item is magical if is not mudane, if power filled and if power zero and no empty power.
 	if(magic != Mundane)

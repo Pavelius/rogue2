@@ -462,9 +462,13 @@ static bool confirm_buy(const item& it) {
 	auto owner = shop->getowner();
 	if(!owner)
 		return true;
-	auto price = it.price(player->get(Haggling), owner->get(Haggling));
+	auto price = it.price(player->get(Haggling), owner->get(Haggling)) * it.getcount();
 	if(!price)
 		return true;
+	char temp[260]; stringbuilder sb(temp);
+	sb.add(getnm(ConfirmBuy), price);
+	owner->say(temp);
+	return confirm(temp);
 }
 
 void open_ground() {
