@@ -83,6 +83,7 @@ enum monstern : unsigned char {
 	Rabbit, RabbitFemale, Racoon, Rat,
 	Skeleton, Zombie, Ghoul, GhoulFemale,
 	PriestOfGod, DwarfSmith, DwarfBartender, DwarfJeweller, Trader, Druid, Elder, Beggar, BeggarFemale,
+	MilitiaLeader, Milita, MilitiaFemale,
 	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirlCute,
 	FirstRace = Human, LastRace = Elf,
