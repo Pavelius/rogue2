@@ -164,8 +164,6 @@ short unsigned area_border(short unsigned index, directionn d);
 short unsigned area_free(short unsigned index, fnareais test_free, int max_radius = 5);
 short unsigned area_nearest(short unsigned center, featuren v, int max_radius = 1);
 
-siten random(siten v);
-
 apos random_pos(const abox& v);
 
 int area_get_monsters(short unsigned i1, int radius);

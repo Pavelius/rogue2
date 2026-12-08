@@ -413,6 +413,9 @@
     <ClInclude Include="quest.h">
       <Filter>Logic</Filter>
     </ClInclude>
+    <ClInclude Include="generate.h">
+      <Filter>Support</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\help\combat.md">

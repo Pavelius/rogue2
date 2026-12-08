@@ -23,6 +23,7 @@
 #include "draw_floatinfo.h"
 #include "draw_move.h"
 #include "enchant.h"
+#include "generate.h"
 #include "itemlay.h"
 #include "indexa.h"
 #include "game.h"
@@ -46,7 +47,7 @@ char levelup_skills[Experience + 1];
 static collection allowed_spells;
 static short unsigned compare_index;
 
-static slice<monstern> random_data(monstern v) {
+template<> slice<monstern> random_group(monstern v) {
 	static monstern random_npc[] = {Human, Human, Dwarf, Elf};
 	static monstern random_beggar[] = {Beggar, Beggar, BeggarFemale};
 	static monstern random_peasant[] = {PeasantMale, PeasantMale, PeasantFemale};
@@ -64,17 +65,8 @@ static slice<monstern> random_data(monstern v) {
 	}
 }
 
-static monstern random(monstern v) {
-	auto e = random_data(v);
-	while(e) {
-		v = e.data[xrand() % e.count];
-		e = random_data(v);
-	}
-	return v;
-}
-
 static bool monster_inside(monstern value, monstern records) {
-	auto e = random_data(records);
+	auto e = random_group(records);
 	while(e) {
 		for(auto v : e) {
 			if(monster_inside(value, v))

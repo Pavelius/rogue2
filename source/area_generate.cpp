@@ -1,12 +1,13 @@
 #include "adat.h"
 #include "area.h"
-#include "creature.h"
 #include "bsdata.h"
+#include "creature.h"
 #include "direction.h"
 #include "draw.h"
 #include "draw_object.h"
 #include "item.h"
 #include "game.h"
+#include "generate.h"
 #include "pushvalue.h"
 #include "rand.h"
 
@@ -25,9 +26,6 @@ static directionn strait_direction[] = {North, South, West, East};
 //	adat<siten, 16>	sites; // Possible sites present here
 //	monstern		animals; // Possible animals encountered
 //};
-
-static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
-static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
@@ -53,11 +51,13 @@ creature* sitei::getowner() const {
 	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
 }
 
-siten random(siten v) {
+template<> slice<siten> random_group<siten>(siten v) {
+	static siten random_house[] = { PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse };
+	static siten random_building[] = { WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop };
 	switch(v) {
-	case RandomHouse: return maprnd(random_house);
-	case RandomBuilding: return maprnd(random_building);
-	default: return v;
+	case RandomHouse: return random_house;
+	case RandomBuilding: return random_building;
+	default: return {};
 	}
 }
 

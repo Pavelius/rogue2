@@ -48,7 +48,7 @@ extern "C" void* realloc(void *ptr, size_t size);
 
 extern "C" int memcmp(const void* p1, const void* p2, size_t size) noexcept(true);
 
-template<class T>
+template<typename T>
 struct slice {
 	T* data = 0;
 	size_t count = 0;

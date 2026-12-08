@@ -147,6 +147,7 @@
     <ClInclude Include="game.h" />
     <ClInclude Include="indexa.h" />
     <ClInclude Include="quest.h" />
+    <ClInclude Include="generate.h" />
     <ClInclude Include="stream.h" />
     <ClInclude Include="item.h" />
     <ClInclude Include="itemlay.h" />

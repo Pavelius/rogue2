@@ -178,8 +178,6 @@ struct wearable {
 
 item citem(itemn v);
 
-itemn random(itemn v);
-
 item* choose_backpack();
 item* choose_backpack(wearn wear);
 item* choose_ground();
