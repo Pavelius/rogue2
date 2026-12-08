@@ -130,10 +130,9 @@ static monstern random_encounter(siten v) {
 	switch(v) {
 	case PeasantHouse: return RandomFamily;
 	case RatFilledHouse: return Rat;
-	case Tavern: case Temple:
-	case Shop: case ArmoryShop: case WeaponSmith:
-	case Blacksmith:
-		return RandomNPC;
+	case Tavern: case Temple: case GeneralShop: case ArmoryShop: case WeaponSmith: case Blacksmith: return RandomNPC;
+	case HerdAnimals: return Rabbit;
+	case PredatorsAnimals: return Wolf;
 	default: return (monstern)0;
 	}
 }
@@ -344,7 +343,6 @@ static drawcolumn inventory_columns[] = {
 item* choose_inventory() {
 	pushvalue push(answers::header, getnm(Inventory));
 	pushvalue push_columns(last_columns, inventory_columns);
-	an.clear();
 	for(auto v = MeleeWeapon; v < Backpack; v = (wearn)(v + 1))
 		an.add((long)(player->wears + v), getnm(v));
 	char footer[260]; stringbuilder sb(footer); sb.clear();
@@ -398,7 +396,6 @@ static bool filter_wear(const void* object) {
 item* choose_backpack(wearn wear) {
 	pushvalue push(answers::header, getnm(wear));
 	pushvalue push_columns(last_columns, backpack_columns);
-	an.clear();
 	last_wear = wear;
 	add_answer_items(0xFFFF, player - bsdata<creature>::elements, filter_wear);
 	return (item*)choose_menu(getnm(Cancel), 0);
@@ -407,7 +404,6 @@ item* choose_backpack(wearn wear) {
 item* choose_backpack(const char* header) {
 	pushvalue push(answers::header, header);
 	pushvalue push_columns(last_columns, backpack_columns);
-	an.clear();
 	add_answer_items(0xFFFF, player - bsdata<creature>::elements, 0);
 	return (item*)choose_menu(getnm(Cancel), 0);
 }
@@ -415,12 +411,12 @@ item* choose_backpack(const char* header) {
 item* choose_ground() {
 	pushvalue push(answers::header, getnm(PickUp));
 	pushvalue push_columns(last_columns, backpack_columns);
-	an.clear();
 	add_answer_items(current_area, player->index, 0);
 	if(!an)
 		return 0;
+	item* result = 0;
 	if(an.elements.count == 1)
-		return (item*)an.elements[0].value;
+		result = (item*)an.elements[0].value;
 	return (item*)choose_menu(getnm(Cancel), 0);
 }
 

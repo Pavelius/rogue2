@@ -1641,7 +1641,16 @@ void choose_player_move() {
 	}
 }
 
-long choose_menu(const char* cancel, const char* footer, int menu_width, int menu_height) {
+long choose_menu(const char* cancel, const char* footer, int menu_width, int menu_height, bool auto_choose) {
+	if(auto_choose) {
+		if(!an)
+			return 0;
+		else if(an.getcount() == 1) {
+			auto result = an.elements[0].value;
+			an.clear();
+			return result;
+		}
+	}
 	pushrect push;
 	while(ismodal()) {
 		paint_status();

@@ -20,8 +20,14 @@ static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
+//struct landscapei {
+//	landscapen		index;
+//	adat<siten, 16>	sites; // Possible sites present here
+//	monstern		animals; // Possible animals encountered
+//};
+
 static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
-static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, WeaponSmith, Shop, JewellerShop};
+static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
@@ -253,7 +259,7 @@ static void create_content(const abox& rc, siten v) {
 		create_creature(center, DwarfBartender);
 		set_owner();
 		break;
-	case Shop:
+	case GeneralShop:
 		place_house(rc);
 		area_set(rc.resize(1, 1), RandomFood, xrand(3, 12));
 		create_creature(center, Trader);
@@ -300,6 +306,9 @@ static void create_content(const abox& rc, siten v) {
 		place_house(rc);
 		// Lock doors. Get one item in center. Book or armor.
 		break;
+	case PredatorsAnimals:
+		area_set(rc.resize(1, 1), Blood, 3);
+		break;
 	default:
 		break;
 	}
@@ -314,10 +323,11 @@ static void area_landscape(landscapen type) {
 		place(Tree, 2);
 		create_overland_level(crcm, 0);
 		locations.sort(compare_location);
-		create_site(HerbsPlace);
-		create_site(HerbsPlace);
-		create_site(ThornedArea);
-		create_site(DeepTreeArea);
+		create_site(HerbsPlace, xrand(1, 3));
+		create_site(HerdAnimals);
+		create_site(PredatorsAnimals);
+		if(chance(50))
+			create_site(DeepTreeArea);
 		break;
 	case Forest:
 		place(Grass);
