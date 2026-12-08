@@ -453,10 +453,26 @@ void open_drop_item() {
 	update_player();
 }
 
+static bool confirm_buy(const item& it) {
+	if(!player)
+		return true;
+	auto shop = player->getsite();
+	if(!shop)
+		return true;
+	auto owner = shop->getowner();
+	if(!owner)
+		return true;
+	auto price = it.price(player->get(Haggling), owner->get(Haggling));
+	if(!price)
+		return true;
+}
+
 void open_ground() {
 	pushvalue push(last_item);
 	last_item = choose_ground();
 	if(!last_item)
+		return;
+	if(!confirm_buy(*last_item))
 		return;
 	player->actn(PlayerPickUpItem);
 	player->additem(*last_item);

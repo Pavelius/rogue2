@@ -20,7 +20,7 @@ const char* test_random() {
 	for(auto i = (T)t1; i <= (T)t2; i = (T)(i + 1)) {
 		auto source = random_group(i);
 		if(!source)
-			return "Not identified random group declaration.";
+			return "Not identified random group elements.";
 	}
 	return 0;
 }

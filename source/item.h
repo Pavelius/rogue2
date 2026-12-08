@@ -127,10 +127,12 @@ struct item {
 	constexpr int cost() const { return geti().cost * getcount(); }
 	constexpr int damage() const { return geti().combat.damage; }
 	constexpr int dodge() const { return geti().combat.dodge * 5; }
+	constexpr int price() const { return geti().cost; }
 	constexpr int speed() const { return geti().combat.speed; }
 	constexpr int weight() const { return geti().weight * getcount(); }
 	constexpr int getcount() const { return countable() ? count : 1; }
 	constexpr variant* powers() const { return geti().powers; }
+	int price(int skill, int shop_owner_skill) const;
 	creature* owner() const;
 	wearn equiped() const;
 	const char* description() const;

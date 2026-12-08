@@ -586,6 +586,10 @@ void item::loot() {
 	}
 }
 
+int item::price(int skill, int shop_skill) const {
+	return price() * (160 + shop_skill - skill) / 100;
+}
+
 item citem(itemn type) {
 	item it(random(type));
 	it.loot();
