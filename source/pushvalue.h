@@ -17,6 +17,16 @@
 #pragma once
 
 template<typename T>
+struct remove_reference {
+	using type = T;
+};
+
+template<typename T>
+struct remove_reference<T&> {
+	using type = T;
+};
+
+template<typename T>
 class pushvalue {
 	T&	ref;
 public:
@@ -24,4 +34,16 @@ public:
 	pushvalue(T& ref) : ref(ref), value(ref) {}
 	pushvalue(T& ref, T nv) : ref(ref), value(ref) { ref = nv; }
 	~pushvalue() { ref = value; }
+};
+
+template<auto& V>
+class pushvar {
+	using T = typename remove_reference<decltype(V)>::type;
+	T old;
+public:
+	pushvar() : old(V) {}
+	pushvar(const T& value) : old(V) { V = value; }
+	pushvar(const pushvar&) = delete;
+	pushvar& operator=(const pushvar&) = delete;
+	~pushvar() { V = old; }
 };

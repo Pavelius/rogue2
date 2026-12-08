@@ -785,7 +785,7 @@ static bool player_interact(short unsigned i, directionn d) {
 	auto p = find_creature(i);
 	if(!p)
 		return false;
-	pushvalue push(opponent, p);
+	pushvar<opponent> push(p);
 	if(opponent->isenemy(player)) {
 		player->fixact(d);
 		make_attack(player->wears[MeleeWeapon], 0, 100);
