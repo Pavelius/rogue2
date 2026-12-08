@@ -275,7 +275,7 @@ static void create_content(const abox& rc, siten v) {
 		break;
 	case Barracs:
 		place_house(rc);
-		area_set(rc.resize(1, 1), RandomWeapon, xrand(2, 8));
+		area_set(rc.resize(1, 1), RandomWeapon, xrand(2, 4));
 		create_creature(center, MilitiaLeader);
 		set_owner();
 		break;
