@@ -46,7 +46,6 @@ BSDATAC(sitei, 2048)
 
 collectionv<actioni> actions;
 
-gamei game;
 static wearn last_wear;
 static short unsigned enter_world_index;
 static short unsigned enter_area_start;
@@ -453,6 +452,15 @@ void open_drop_item() {
 	update_player();
 }
 
+static void add_answer(long param, speechn v, ...) {
+	XVA_FORMAT(v);
+	char temp[512]; stringbuilder sb(temp);
+	sb.add("\"");
+	sb.addv(getnm(speechn(v * 3 + xrand() % 3)), format_param);
+	sb.add("\"");
+	an.addv(param, temp, 0);
+}
+
 static bool confirm_buy(const item& it) {
 	if(!player)
 		return true;
@@ -462,13 +470,13 @@ static bool confirm_buy(const item& it) {
 	auto owner = shop->getowner();
 	if(!owner)
 		return true;
-	auto price = it.price(player->get(Haggling), owner->get(Haggling)) * it.getcount();
-	if(!price)
+	auto total = it.price(player->get(Haggling), owner->get(Haggling)) * it.getcount();
+	if(!total)
 		return true;
-	char temp[260]; stringbuilder sb(temp);
-	sb.add(getnm(ConfirmBuy), price);
-	owner->say(temp);
-	return confirm(temp);
+	console_clear();
+	owner->say(getnm(ConfirmBuy), it.name(), total);
+	add_answer(0, SayRefuseBuy);
+	return choose_answers();
 }
 
 void open_ground() {

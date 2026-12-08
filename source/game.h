@@ -65,8 +65,7 @@ struct gamei {
 	unsigned		restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
 	unsigned		minutes; // Current turn counter
 };
-
-extern gamei game;
+inline gamei game;
 extern sprite* resid_data[];
 extern bool interactive;
 
@@ -83,6 +82,7 @@ void add_answer_items(short unsigned area_index, short unsigned index, fnvisible
 void choose_player_move();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280, bool auto_choose = true);
 bool confirm(const char* format);
+void console_clear();
 void debug_keys();
 void end_game();
 void initialize_gui();

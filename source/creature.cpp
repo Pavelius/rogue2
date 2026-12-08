@@ -1614,7 +1614,7 @@ void creature::say(const char* format, ...) const {
 	XVA_FORMAT(format)
 	println("[%1:] \"", name());
 	printv(0, format, format_param);
-	print("\"");
+	printv(0, "\"", 0);
 }
 
 void creature::say(speechn v) const {

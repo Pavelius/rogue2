@@ -974,6 +974,10 @@ long choose_answers() {
 	return getresult();
 }
 
+void console_clear() {
+	console.clear();
+}
+
 static void paint_answer_footer(const char* footer, const char* cancel) {
 	auto push_caret = caret;
 	caret.x += 2; width -= 2;
