@@ -33,31 +33,33 @@ typedef bool(*fnvisible)(const void* object);
 typedef const char*(*fngetname)(const void* object);
 
 extern "C" int atexit(void(*)());
+
 extern "C" void exit(int exit_code) noexcept(true);
+extern "C" void	free(void* pointer);
+extern "C" void	qsort(void* base, size_t num, size_t size, fncompare proc) noexcept(true);
+
 extern "C" void* bsearch(const void* key, const void* base, size_t num, size_t size, fncompare proc) noexcept(true);
-extern "C" void* memchr(const void* ptr, int value, long unsigned num) noexcept(true);
+extern "C" void* malloc(size_t size);
+extern "C" void* memchr(const void* ptr, int value, size_t num) noexcept(true);
 extern "C" void* memcpy(void* destination, const void* source, size_t size) noexcept(true);
 extern "C" void* memmove(void* destination, const void* source, size_t size) noexcept(true);
 extern "C" void* memset(void* destination, int value, size_t size) noexcept(true);
-extern "C" void	qsort(void* base, size_t num, size_t size, fncompare proc) noexcept(true);
-extern "C" void* malloc(long unsigned size);
-extern "C" void* realloc(void *ptr, long unsigned size);
-extern "C" void	free(void* pointer);
+extern "C" void* realloc(void *ptr, size_t size);
 
 extern "C" int memcmp(const void* p1, const void* p2, size_t size) noexcept(true);
 
 template<class T>
 struct slice {
-	T* data;
-	size_t count;
+	T* data = 0;
+	size_t count = 0;
 	typedef T data_type;
-	constexpr slice() : data(0), count(0) {}
+	constexpr slice() = default;
 	template<size_t N> constexpr slice(T(&v)[N]) : data(v), count(N) {}
-	constexpr slice(T* data, unsigned count) : data(data), count(count) {}
-	constexpr slice(T* p1, const T* p2) : data(p1), count(p2 - p1) {}
+	constexpr slice(T* data, size_t count) : data(data), count(count) {}
+	constexpr slice(T* data, const T* data_end) : data(data), count(data_end - data) {}
 	constexpr explicit operator bool() const { return count != 0; }
 	constexpr T* begin() const { return data; }
-	constexpr T* end() const { return data + count; }
+	constexpr const T* end() const { return data + count; }
 	constexpr T& operator[](int n) const { return data[n]; }
-	constexpr unsigned size() const { return count; }
+	constexpr size_t size() const { return count; }
 };
