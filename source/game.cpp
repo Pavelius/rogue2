@@ -470,7 +470,7 @@ static bool confirm_buy(item& it) {
 	auto owner = shop->getowner();
 	if(!owner)
 		return true;
-	auto total = it.price(player->get(Haggling), owner->get(Haggling)) * it.getcount();
+	auto total = it.price() * player->buyprice(owner->get(Haggling)) / 100;
 	if(!total)
 		return true;
 	console_clear();
