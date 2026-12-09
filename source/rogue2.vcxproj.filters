@@ -326,9 +326,6 @@
     <ClInclude Include="drawable.h">
       <Filter>Support</Filter>
     </ClInclude>
-    <ClInclude Include="flagable.h">
-      <Filter>Support</Filter>
-    </ClInclude>
     <ClInclude Include="stream.h">
       <Filter>Support</Filter>
     </ClInclude>
