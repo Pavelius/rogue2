@@ -255,13 +255,11 @@ static void update_skills() {
 	add_value(WeaponSkill, player->get(BaseDexteritySkill));
 	add_value(BalisticSkill, player->get(BaseDexteritySkill));
 	for(auto i = FirstSkill; i <= LastSkill; i = (abilityn)(i + 1)) {
-		if(player->basic.abilities[i]) {
-			auto base = get_skill_base(i);
-			if(base == Wits)
-				add_value(i, player->get(BaseWitsSkill));
-			else
-				add_value(i, player->get(BaseDexteritySkill));
-		}
+		auto base = get_skill_base(i);
+		if(base == Wits)
+			add_value(i, player->get(BaseWitsSkill));
+		else
+			add_value(i, player->get(BaseDexteritySkill));
 	}
 }
 

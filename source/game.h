@@ -20,6 +20,7 @@ typedef void(*fnevent)(); // Callback function of any command executing
 typedef bool(*fnvisible)(const void* object);
 
 enum directionn : unsigned char;
+enum speechn : unsigned char;
 
 enum resid : unsigned char {
 	FontT, Font1, Font2, Font3,
@@ -78,6 +79,7 @@ short unsigned choose_indecies(const char* header, bool can_cancel = true);
 
 inline sprite* gres(resid id) { return resid_data[id]; }
 
+void answer(long param, speechn v, ...);
 void add_answer_items(short unsigned area_index, short unsigned index, fnvisible filter);
 void choose_player_move();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280, bool auto_choose = true);

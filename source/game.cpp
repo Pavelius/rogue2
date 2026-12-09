@@ -452,7 +452,7 @@ void open_drop_item() {
 	update_player();
 }
 
-static void add_answer(long param, speechn v, ...) {
+void answer(long param, speechn v, ...) {
 	XVA_FORMAT(v);
 	char temp[512]; stringbuilder sb(temp);
 	sb.add("\"");
@@ -475,9 +475,9 @@ static bool confirm_buy(item& it) {
 		return true;
 	console_clear();
 	owner->say(getnm(ConfirmBuy), it.name(), total);
-	add_answer(0, SayRefuseBuy);
+	answer(0, SayRefuseBuy);
 	if(player->money >= total)
-		add_answer(1, SayConfirmBuy);
+		answer(1, SayConfirmBuy);
 	auto r = choose_answers();
 	if(r == 1) {
 		player->money -= total;
