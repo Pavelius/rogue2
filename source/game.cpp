@@ -49,8 +49,10 @@ collectionv<actioni> actions;
 static wearn last_wear;
 static short unsigned enter_world_index;
 static short unsigned enter_area_start;
-static landscapen last_area_landscape;
+static short unsigned enter_travel_hours;
 static unsigned char enter_world_level;
+
+static landscapen last_area_landscape;
 
 int get_hour() {
 	return (game.minutes / 60) % 24;
@@ -632,8 +634,10 @@ static void remove_all_locals() {
 }
 
 static void pass_travel_time() {
+	if(!enter_travel_hours)
+		return;
 	auto percent = (get_overland_move_cost(last_area_landscape) + get_overland_move_cost(area->type)) / 2;
-	auto rounds = 60 * 8 * 100 * 6 * percent / 100;
+	auto rounds = 60 * enter_travel_hours * 100 * 6 * percent / 100;
 	if(!player->roll(ChanceRideSafe)) {
 		// Test riding for get longer
 		rounds += rounds * xrand(20, 50) / 100;
@@ -677,10 +681,11 @@ static void continue_enter_scene() {
 void end_game() {
 }
 
-void area_enter(short unsigned index, unsigned char level, short unsigned start) {
+void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours) {
 	enter_world_index = index;
 	enter_world_level = level;
 	enter_area_start = start;
+	enter_travel_hours = travel_hours;
 	if(area)
 		last_area_landscape = area->type;
 	else
@@ -753,7 +758,7 @@ static void start_game() {
 	world_set(start_area, Village);
 	area_generate(start_area, 0);
 	test_player();
-	area_enter(start_area, 0, bsdata<sitei>::elements[0].center()); //area_index m2i(mps / 2, mps - 1));
+	area_enter(start_area, 0, bsdata<sitei>::elements[0].center(), 0); //area_index m2i(mps / 2, mps - 1));
 }
 
 int main(int argc, char* argv[]) {

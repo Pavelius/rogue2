@@ -1,18 +1,18 @@
-///////////////////////////////////////////////////////////////////////////
-//
-//  Copyright 2026 by Pavel Chistyakov
-//
-//  Licensed under the Apache License, Version 2.0 (the "License");
-//  you may not use this file except in compliance with the License.
-//  You may obtain a copy of the License at
-//
-//  http ://www.apache.org/licenses/LICENSE-2.0
-//
-//  Unless required by applicable law or agreed to in writing, software
-//  distributed under the License is distributed on an "AS IS" BASIS,
-//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-//  See the License for the specific language governing permissions and
-//  limitations under the License.
+/*
+	Copyright 2026 by Pavel Chistyakov
+
+	Licensed under the Apache License, Version 2.0 (the "License");
+	you may not use this file except in compliance with the License.
+	You may obtain a copy of the License at
+
+	http://www.apache.org/licenses/LICENSE-2.0
+
+	Unless required by applicable law or agreed to in writing, software
+	distributed under the License is distributed on an "AS IS" BASIS,
+	WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+	See the License for the specific language governing permissions and
+	limitations under the License.
+*/
 
 #pragma once
 
@@ -174,7 +174,7 @@ int get_overland_move_cost(landscapen v);
 directionn area_border(apos v);
 
 void area_change(tilen t1, tilen t2);
-void area_enter(short unsigned index, unsigned char level, short unsigned start);
+void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours = 8);
 void area_generate(landscapen type, short unsigned index, unsigned char level);
 bool area_is(short unsigned i, areafn f);
 bool area_iswall(short unsigned i);
