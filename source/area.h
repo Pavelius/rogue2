@@ -67,7 +67,7 @@ enum siten : unsigned char {
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
-	PeasantHouse, ElderHouse,
+	CharacterHouse, PeasantHouse, ElderHouse,
 	RatFilledHouse, LockedHouse,
 	PredatorsAnimals, HerdAnimals,
 	LastSite = HerdAnimals,

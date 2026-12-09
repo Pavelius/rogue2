@@ -74,13 +74,8 @@ private:
 	void*				handle;
 };
 
-unsigned szget(const char** input, codepage code = codepage::W1251);
-
-char* szput(char* output, unsigned value, codepage code = codepage::W1251);
 char* loadt(const char* url, int* size = 0); // Load text file and decode it to system codepage.
-
 void* loadb(const char* url, int* size = 0, int additional_bytes_alloated = 0); // Load binary file.
-void szencode(char* output, int output_count, codepage output_code, const char* input, int input_count, codepage input_code);
 
 const char* szext(const char* path);
 const char* szfname(const char* path);

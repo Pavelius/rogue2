@@ -20,7 +20,7 @@ enum actionn : unsigned char {
 struct actionfc {
 	unsigned data = 0;
 	actionfc() = default;
-	template<typename... Ts> constexpr actionfc(actionf v, Ts... args) : actionfc(args...) { set(v); }
+	template<typename... Ts> constexpr actionfc(Ts... args) { (set(args), ...); }
 	constexpr void clear() { data = 0; }
 	constexpr bool is(actionf v) const { return (data & (1 << v)) != 0; }
 	constexpr void set(actionf v) { data |= (1 << v); }

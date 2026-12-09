@@ -306,6 +306,9 @@ static void create_content(const abox& rc, siten v) {
 		create_creature(center, Elder);
 		set_owner();
 		break;
+	case CharacterHouse:
+		place_house(rc);
+		break;
 	case LockedHouse:
 		place_house(rc);
 		// Lock doors. Get one item in center. Book or armor.
@@ -352,6 +355,7 @@ static void area_landscape(landscapen type) {
 		place(Tree, 2);
 		create_city_level(crcm, 0);
 		locations.sort(compare_location);
+		create_site(CharacterHouse);
 		create_site(ElderHouse);
 		create_site(RandomBuilding, xrand(4, 8));
 		create_site(RandomHouse, 25);

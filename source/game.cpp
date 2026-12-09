@@ -753,7 +753,7 @@ static void start_game() {
 	world_set(start_area, Village);
 	area_generate(start_area, 0);
 	test_player();
-	area_enter(start_area, 0, m2i(mps / 2, mps - 1));
+	area_enter(start_area, 0, bsdata<sitei>::elements[0].center()); //area_index m2i(mps / 2, mps - 1));
 }
 
 int main(int argc, char* argv[]) {

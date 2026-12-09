@@ -28,7 +28,7 @@ struct point {
 	point() = default;
 	constexpr point(int x, int y) : x((short)x), y((short)y) {}
 	constexpr point(unsigned u) : u(u) {}
-	constexpr operator long() const { return u; }
+	constexpr operator unsigned() const { return u; }
 	constexpr explicit operator bool() const { return x >= 0; }
 	bool operator!=(const point pt) const { return pt.x != x || pt.y != y; }
 	bool operator==(const point pt) const { return pt.x == x && pt.y == y; }
