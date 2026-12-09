@@ -47,7 +47,7 @@ enum abilityn : unsigned char {
 	Armor, Block, BlockRanged,
 	ChanceFailSpell, EnemyAttacks,
 	Alchemy, Alertness, Gemcutting, Riding, Dodge, Thievery, Literacy, Metallurgy, Mining,
-	Stealth, Survival, Haggling, History, Hunting, Religion, Woodcutting,
+	Stealth, Survival, Haggling, Herbalism, History, Hunting, Religion, Woodcutting,
 	CarryCapacity,
 	Hits, Mana, Faith, Mood, Reputation,
 	Poison, Illness, Corrosion, Burning, Freezing, Drunk,
@@ -69,6 +69,7 @@ enum formulan : unsigned char {
 	ChanceRideSafe, ChanceRideGood,
 	FaithMaximum, ChanceGodBlessing,
 	ChanceGemCutting, ChanceCutTree, ChanceGetLags,
+	ChanceGainHerb,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };

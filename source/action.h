@@ -13,7 +13,7 @@ enum actionf : unsigned char {
 };
 enum actionn : unsigned char {
 	ActionStealCoins, ActionRepairWeapon, ActionCraftWeapon,
-	ActionDonate, ActionGemCutting, ActionCutWoods,
+	ActionDonate, ActionGemCutting, ActionCutWoods, ActionGainHerbs,
 	ActionTalk, ActionQuest, ActionTalkNpc,
 };
 

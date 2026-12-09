@@ -51,7 +51,7 @@ enum featuren : unsigned char {
 	Tree, TreePalm, DeadTree,
 	ThornBush, FootMud, FootHill, Grave,
 	Statue, HiveHole, Hive, Hole,
-	Plant, Herbs,
+	Plant, HerbsEmpty, HerbsFew, HerbsMany,
 	AltarGood, AltarNeutral, AltarEvil,
 	Pit, AcidTrap,
 	Door, OpenedDoor, HiddenDoor, LockedDoor, StuckDoor,

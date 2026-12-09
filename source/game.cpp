@@ -249,18 +249,22 @@ static void update_all_sites() {
 	}
 }
 
-static bool is_herbs(short unsigned i) {
-	return area->is(i, Herbs);
-}
-
 static void regrow_herbs() {
-	indexa source;
-	source.select(is_herbs, true);
-	source.shuffle();
-	source.top(xrand(2, 4));
-	for(auto i : source) {
-		item v = random(RandomHerbs);
-		add_item(current_area, i, v);
+	for(short unsigned i = 0; i < mps * mps; i++) {
+		switch(area->features[i]) {
+		case HerbsEmpty:
+			area->features[i] = HerbsFew;
+			break;
+		case HerbsFew:
+			if(chance(70))
+				area->features[i] = HerbsMany;
+			break;
+		case HerbsMany:
+			area->features[i] = HerbsMany;
+			break;
+		default:
+			break;
+		}
 	}
 }
 
@@ -543,7 +547,7 @@ void drop_item(short unsigned index, item& v) {
 }
 
 void drop_item(short unsigned index, itemn v) {
-	item it(v); it.create();
+	item it(random(v)); it.create();
 	add_item(current_area, index, it);
 }
 

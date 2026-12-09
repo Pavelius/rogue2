@@ -181,8 +181,7 @@ static void gem_cutting() {
 }
 
 static bool is_tree(const void* object) {
-	auto index = p2i(object);
-	auto t = area->features[index];
+	auto t = area->features[p2i(object)];
 	return t == Tree || t == TreePalm;
 }
 
@@ -190,6 +189,28 @@ static void cut_tree() {
 	area->features[last_index] = NoFeature;
 	if(player->roll(ChanceGetLags))
 		drop_item(last_index, Lag);
+}
+
+static bool is_herb(const void* object) {
+	auto v = area->features[p2i(object)];
+	return v == HerbsFew || v==HerbsMany;
+}
+
+static void gain_herb_pass() {
+	pass_few_minutes();
+	area->features[last_index] = HerbsEmpty;
+}
+
+static void gain_herb() {
+	if(area->features[last_index]==HerbsFew)
+		drop_item(last_index, RandomHerbs);
+	else {
+		drop_item(last_index, RandomHerbs);
+		if(chance(60))
+			drop_item(last_index, RandomHerbs);
+	}
+	player->experience += 10;
+	gain_herb_pass();
 }
 
 static void quest_success() {
@@ -217,6 +238,7 @@ BSDATA(actioni) = {
 	{ActionDonate, Feature, ChanceRepairWeapon, {}, near_altar, 0, weapon_craft},
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired}, 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
+	{ActionGainHerbs, Feature, ChanceGainHerb, {LongTimeAction}, 0, is_herb, gain_herb, gain_herb_pass},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, {NpcOnly}, 0, human_character, npc_see_player, 0},

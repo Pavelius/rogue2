@@ -189,7 +189,12 @@ static int compare_location(const void* v1, const void* v2) {
 }
 
 static void set_herbs(short unsigned i) {
-	area_set(i, Herbs);
+	if(chance(50))
+		area_set(i, HerbsEmpty);
+	else if(chance(50))
+		area_set(i, HerbsFew);
+	else
+		area_set(i, HerbsMany);
 }
 
 static apos side(const abox& rc, directionn dir) {

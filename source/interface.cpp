@@ -100,7 +100,9 @@ static tilei feature_frames[] = {
 	{10, {19, 1}, {}}, // Hive
 	{10, {20, 1}, {}}, // Hole
 	{10, {21, 3}, {}, color(77, 111, 62)}, // Plant power(2)
-	{6, {24, 3}, {}, color(77, 111, 62)}, // Herbs
+	{6, {24, 1}, {}, color(77, 111, 62)}, // Herbs (none)
+	{6, {25, 1}, {}, color(77, 111, 62)}, // Herbs (few)
+	{6, {26, 1}, {}, color(77, 111, 62)}, // Herbs (many)
 	{6, {56, 1}, {}}, // AltarGood
 	{6, {57, 1}, {}}, // AltarNeutral
 	{6, {58, 1}, {}}, // AltarEvil
