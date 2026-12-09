@@ -118,11 +118,11 @@ static int compare_distace(const void* v1, const void* v2) {
 	return d1 - d2;
 }
 
-backgroundn random(backgroundn v) {
+template<> slice<backgroundn> random_group<backgroundn>(backgroundn v) {
 	static backgroundn random_background[] = {Fighter, Mage, Cleric, Rogue};
 	switch(v) {
-	case RandomBackground: return random(maprnd(random_background));
-	default: return v;
+	case RandomBackground: return random_background;
+	default: return {};
 	}
 }
 

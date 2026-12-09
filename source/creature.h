@@ -248,8 +248,6 @@ const char* get_avatar(monstern v);
 
 itemn get_remains(monstern type);
 
-backgroundn random(backgroundn v);
-
 monstern get_minions(monstern type);
 monstern get_race(monstern type);
 

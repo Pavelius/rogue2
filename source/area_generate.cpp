@@ -402,4 +402,5 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	locations.clear();
 	current_box_index = 0;
 	area_landscape(type);
+	update_every_serveral_days();
 }

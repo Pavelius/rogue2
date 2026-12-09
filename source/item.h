@@ -48,18 +48,26 @@ enum itemn : unsigned char {
 	Ration, Apple, Bread, Meat, Shell, Bones, BloodyRemains,
 	Arrow, Bolt,
 	Lag, LagBig,
+	// Herbs
+	AlrauniaAntidote, BurbRoot, CurariaMancox, DemonDaisy, DevilsRose,
+	MorgiaRoot, MossOfMareilon, PepperPetal, Spenseweed, Stomacemptia,
+	Stomafillia,
+	FirstHerb = AlrauniaAntidote, LastHerb = Stomafillia,
+	// Gems
 	WhiteGem, YellowGem, BlueGem, GreenGem, RedGem, // Not identified gems (mostly found in dungeons)
 	RockCrystal, MilkyQuartz, WhiteAgate, Moonstone, WhiteOpal, // White gems
 	YellowJasper, Citrine, YellowGarnet, GoldenTopaz, Heliodor, // Yellow gems
 	Sodalite, LapisLazuli, Aquamarine, Tanzanite, BlueSapphire, // Blue gems
 	GreenAventurine, Malachite, Peridot, Jadeite, Emerald, // Green gems
 	RedJasper, Carnelian, RedGarnet, RedSpinel, Ruby, // Red gems
+	// Coins
 	SP, GP,
 	LastItem = GP,
 	// Random items set
 	RandomTreasure, RandomCoins,
 	RandomGems, RandomWhiteGem, RandomYellowGem, RandomBlueGem, RandomGreenGem, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
+	RandomHerbs, CommonHerbs, UncommonHerbs, RareHerbs,
 	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag,
 	LastRandomItem = RandomLag,
 };
@@ -149,6 +157,7 @@ struct item {
 	bool is(featn v) const;
 	bool is(itemn v) const { return type == v || item_data[type].basic == v; }
 	bool iscoins() const { return type >= SP && type <= GP; }
+	bool isherb() const { return type >= FirstHerb && type <= LastHerb; }
 	bool ismagical() const;
 	bool isnatural() const { return type <= Slam; }
 	bool ispower(variant v) const;

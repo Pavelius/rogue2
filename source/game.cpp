@@ -25,6 +25,7 @@
 #include "draw_column.h"
 #include "enchant.h"
 #include "game.h"
+#include "generate.h"
 #include "itemlay.h"
 #include "indexa.h"
 #include "print.h"
@@ -248,7 +249,23 @@ static void update_all_sites() {
 	}
 }
 
-static void update_every_serveral_days() {
+static bool is_herbs(short unsigned i) {
+	return area->is(i, Herbs);
+}
+
+static void regrow_herbs() {
+	indexa source;
+	source.select(is_herbs, true);
+	source.shuffle();
+	source.top(xrand(2, 4));
+	for(auto i : source) {
+		item v = random(RandomHerbs);
+		add_item(current_area, i, v);
+	}
+}
+
+void update_every_serveral_days() {
+	regrow_herbs();
 }
 
 static void creature_every_day_part() {
@@ -764,7 +781,7 @@ static void start_game() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	// main_util();
+	main_util();
 	if(!pass_all_test())
 		return -1;
 	xrand_origin_seed = 1796320113;

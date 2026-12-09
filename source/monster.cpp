@@ -17,6 +17,7 @@
 #include "adat.h"
 #include "bsdata.h"
 #include "creature.h"
+#include "generate.h"
 #include "math.h"
 #include "rand.h"
 #include "slice.h"

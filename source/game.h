@@ -102,4 +102,5 @@ void set_disabled_fore();
 void show_area_map();
 void show_message(const char* header, const char* subheader, const char* message, const char* cancel);
 void show_scene(fnevent proc, const char* header, const char* cancel);
+void update_every_serveral_days();
 void wait_all();
