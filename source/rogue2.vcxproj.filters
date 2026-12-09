@@ -252,12 +252,6 @@
     <ClCompile Include="testing.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
-    <ClCompile Include="bin_wmp_plains.cpp">
-      <Filter>Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="bin_wmp_tmount.cpp">
-      <Filter>Resources</Filter>
-    </ClCompile>
     <ClCompile Include="world.cpp">
       <Filter>Logic</Filter>
     </ClCompile>

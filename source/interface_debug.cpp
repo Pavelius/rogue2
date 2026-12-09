@@ -112,6 +112,7 @@ static void debug_possession() {
 	human = p;
 }
 
+/*
 static void paint_world_map() {
 	const int wmp_ex = 64;
 	const int wmp_ey = 49;
@@ -131,14 +132,14 @@ static void debug_world() {
 	world_set(wm2i(0, 0), Peaks, wms, 1);
 	world_set(wm2i(0, 0), Peaks, 1, wms);
 	scene(paint_world_map);
-}
+}*/
 
 void debug_keys() {
 	switch(hkey) {
 	case Ctrl + 'I': execute(choose_images); break;
 	case Ctrl + 'D': execute(debug_information); break;
 	case Ctrl + 'P': execute(debug_possession); break;
-	case Ctrl + 'W': execute(debug_world); break;
+	// case Ctrl + 'W': execute(debug_world); break;
 	case Ctrl + 'E': execute(explore_all_area); break;
 	default: break;
 	}
