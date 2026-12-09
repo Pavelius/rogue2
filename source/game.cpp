@@ -461,7 +461,7 @@ static void add_answer(long param, speechn v, ...) {
 	an.addv(param, temp, 0);
 }
 
-static bool confirm_buy(const item& it) {
+static bool confirm_buy(item& it) {
 	if(!player)
 		return true;
 	auto shop = player->getsite();
@@ -476,7 +476,15 @@ static bool confirm_buy(const item& it) {
 	console_clear();
 	owner->say(getnm(ConfirmBuy), it.name(), total);
 	add_answer(0, SayRefuseBuy);
-	return choose_answers();
+	if(player->money >= total)
+		add_answer(1, SayConfirmBuy);
+	auto r = choose_answers();
+	if(r == 1) {
+		player->money -= total;
+		owner->money += total;
+		player->additem(it);
+	}
+	return false;
 }
 
 void open_ground() {
@@ -715,6 +723,7 @@ static void test_player() {
 	update_player();
 	human = player;
 	player->experience += 950;
+	player->money += 2000;
 	game.minutes += 10 * 60;
 }
 

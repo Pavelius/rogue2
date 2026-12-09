@@ -106,7 +106,7 @@ enum namen : unsigned char {
 enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
 	SayPickPockets, SayCatchTheives, SayThisIsStupid,
-	SayRefuseBuy,
+	SayRefuseBuy, SayConfirmBuy,
 	NoQuestForYou, YouReturnInQuest, DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };

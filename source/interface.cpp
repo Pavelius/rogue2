@@ -863,7 +863,7 @@ static void answer_paint_cell_small(int index, long value, const char* format, f
 	} else
 		textf(format);
 	if(button_executed)
-		execute(proc, value);
+		execute(proc, value, index, format);
 	caret = push_caret;
 	caret.y += texth() + 2;
 	width = push_width;
