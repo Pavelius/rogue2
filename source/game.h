@@ -54,7 +54,7 @@ enum messagen : unsigned char {
 	PlayerPickUpItem, PlayerDropItem,
 	PlayerUseLastRodCharge, PlayerUseLastAmmo,
 	MsgSkillFooter, PassedTravelTime,
-	ConfirmLeaveArea, ConfirmBuy,
+	ConfirmLeaveArea, ConfirmBuy, ConfirmSell,
 	ItemLayHere,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemCrumbleToDust, ItemCrushingOut,

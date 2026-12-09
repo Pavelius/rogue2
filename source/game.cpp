@@ -443,15 +443,6 @@ void open_backpack() {
 		last_item->use(true);
 }
 
-void open_drop_item() {
-	auto p = choose_backpack(getnm(DropDown));
-	if(!p)
-		return;
-	add_item(current_area, player->index, *p);
-	player->actn(PlayerDropItem);
-	update_player();
-}
-
 void answer(long param, speechn v, ...) {
 	XVA_FORMAT(v);
 	char temp[512]; stringbuilder sb(temp);
@@ -483,8 +474,37 @@ static bool confirm_buy(item& it) {
 		player->money -= total;
 		owner->money += total;
 		player->additem(it);
+		update_player();
 	}
 	return false;
+}
+
+static bool confirm_sell(item& it) {
+	if(!player)
+		return true;
+	auto shop = player->getsite();
+	if(!shop)
+		return true;
+	auto owner = shop->getowner();
+	if(!owner)
+		return true;
+	auto total = it.price() * player->sellprice(owner->get(Haggling)) / 100;
+	if(!total)
+		return true;
+	console_clear();
+	owner->say(getnm(ConfirmSell), it.name(), total);
+	return false;
+}
+
+void open_drop_item() {
+	auto p = choose_backpack(getnm(DropDown));
+	if(!p)
+		return;
+	if(!confirm_sell(*p))
+		return;
+	add_item(current_area, player->index, *p);
+	player->actn(PlayerDropItem);
+	update_player();
 }
 
 void open_ground() {

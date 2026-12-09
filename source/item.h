@@ -81,7 +81,7 @@ extern const char* item_state_names[4 * 2]; // Status: used and damaged
 struct featable {
 	unsigned data[1 + LastFeat / 32] = {};
 	featable() = default;
-	template<typename... Ts> constexpr featable(featn v, Ts... args) : featable(args...) { set(v); }
+	template<typename... Ts> constexpr featable(Ts... args) { (set(args), ...); }
 	constexpr void add(const featable& e) { for(unsigned i = 0; i < sizeof(data) / sizeof(data[0]); i++) data[i] |= e.data[i]; }
 	constexpr void clear() { for(unsigned i = 0; i < sizeof(data) / sizeof(data[0]); i++) data[i] = 0; }
 	constexpr bool is(featn v) const { return (data[v / 32] & (1 << (v % 32))) != 0; }
