@@ -74,6 +74,7 @@ enum itemn : unsigned char {
 	RandomGems, RandomWhiteGem, RandomYellowGem, RandomBlueGem, RandomGreenGem, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
 	RandomHerbs, CommonHerbs, UncommonHerbs, RareHerbs,
+	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
 	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag,
 	LastRandomItem = RandomLag,
 };

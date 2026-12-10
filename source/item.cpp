@@ -206,6 +206,9 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	static itemn uncommon_herbs[] = {AlrauniaAntidote, MorgiaRoot, MossOfMareilon, Spenseweed};
 	static itemn rare_herbs[] = {CurariaMancox, DemonDaisy, DevilsRose};
 	static itemn random_herbs[] = {CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, UncommonHerbs, UncommonHerbs, UncommonHerbs, RareHerbs};
+	static itemn random_mushroom[] = {RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomRareMushroom};
+	static itemn random_common_mushroom[] = { FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind };
+	static itemn random_rare_mushroom[] = { MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight };
 	switch(v) {
 	case RandomArmor: return random_armors;
 	case RandomArmorOrShield: return random_armor_or_shield;
@@ -229,6 +232,9 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case UncommonHerbs: return uncommon_herbs;
 	case RareHerbs: return rare_herbs;
 	case RandomHerbs: return random_herbs;
+	case RandomMushroom: return random_mushroom;
+	case RandomCommonMushroom: return random_common_mushroom;
+	case RandomRareMushroom: return random_rare_mushroom;
 	default: return {};
 	}
 }
