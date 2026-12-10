@@ -107,6 +107,7 @@ formulai formulas[] = {
 	{ChanceCutTree, Woodcutting},
 	{ChanceGetLags, Woodcutting, 1, 2},
 	{ChanceGainHerb, Herbalism},
+	{ChanceCorrectlyUseHerb, Herbalism},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
@@ -1611,7 +1612,7 @@ void creature::say(const char* format, ...) const {
 	if(!isvisible())
 		return;
 	XVA_FORMAT(format)
-	println("[%1:] \"", name());
+		println("[%1:] \"", name());
 	printv(0, format, format_param);
 	printv(0, "\"", 0);
 }
@@ -1632,7 +1633,7 @@ bool creature::is(monstern v) const {
 
 bool creature::isanimal() const {
 	auto t = get_race(type);
-	return t == Wolf || t == Boar || t == Bear || t == Racoon || t==Rabbit;
+	return t == Wolf || t == Boar || t == Bear || t == Racoon || t == Rabbit;
 }
 
 bool creature::isowner() const {
@@ -1740,6 +1741,62 @@ static bool eat_edible(item& v, bool run) {
 	player->addhits(add_hits);
 	v.clear();
 	return true;
+}
+
+static bool apply_minor(messagen effect, bool run) {
+	if(run)
+		player->act(effect);
+	switch(effect) {
+	case PlayerFeelConfused:
+		if(run) {
+			player->mana -= xrand(1, 6);
+			if(player->mana < 0)
+				player->mana = 0;
+		}
+		break;
+	case PlayerFeelPain:
+		if(run)
+			player->damage(xrand(1, 3));
+		break;
+	case PlayerFeelPoison:
+		if(run)
+			player->add(Poison, xrand(1, 6));
+		break;
+	case PlayerFeelSick:
+		if(run)
+			player->add(Illness, 1);
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+static messagen get_effect(itemn v) {
+	switch(v) {
+	case AlrauniaAntidote: return PlayerFeelCurePoison;
+	case CurariaMancox: return PlayerFeelCureIllness;
+	case PepperPetal: case Spenseweed: return PlayerFeelCure;
+	default: return PlayerFeelClearThink;
+	}
+}
+
+static void use_herb_effect(itemn v) {
+	if(player->roll(ChanceCorrectlyUseHerb)) {
+		apply_minor(get_effect(v), true);
+	} else if(chance(50)) {
+		// Bad effect is random
+		static messagen effects[] = {PlayerFeelConfused, PlayerFeelConfused, PlayerFeelPain, PlayerFeelPain, PlayerFeelPoison, PlayerFeelSick};
+		apply_minor(maprnd(effects), true);
+	} else
+		apply_minor(PlayerFeelNothingSpecial, true);
+}
+
+static bool eat_herb(item& v, bool run) {
+	if(!apply_minor(get_effect(v.type), false))
+		return false;
+	if(run)
+		use_herb_effect(v.type);
 }
 
 static bool rod_use(item& it, bool run) {

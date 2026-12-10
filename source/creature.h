@@ -69,7 +69,7 @@ enum formulan : unsigned char {
 	ChanceRideSafe, ChanceRideGood,
 	FaithMaximum, ChanceGodBlessing,
 	ChanceGemCutting, ChanceCutTree, ChanceGetLags,
-	ChanceGainHerb,
+	ChanceGainHerb, ChanceCorrectlyUseHerb,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };

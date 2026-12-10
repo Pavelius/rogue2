@@ -17,15 +17,24 @@ const int minimal_size = 10;
 
 static unsigned char current_box_index;
 static adat<abox> locations;
-static abox crc = {0, 0, mps, mps};
-static abox crcm = {0, 0, mps - 1, mps - 1};
-static directionn strait_direction[] = {North, South, West, East};
+static abox crc = { 0, 0, mps, mps };
+static abox crcm = { 0, 0, mps - 1, mps - 1 };
+static directionn strait_direction[] = { North, South, West, East };
 
-//struct landscapei {
-//	landscapen		index;
-//	adat<siten, 16>	sites; // Possible sites present here
-//	monstern		animals; // Possible animals encountered
-//};
+struct landscapei {
+	landscapen		index;
+	adat<siten, 16>	fixed, random; // Possible sites present here
+};
+static landscapei landscapes[] = {
+	{ Plains },
+	{ Forest },
+	{ DeepForest },
+	{ Swamp },
+	{ Hills },
+	{ Mountains },
+	{ Peaks },
+	{ Village,{ ElderHouse, GeneralShop },{ ArmoryShop, WeaponSmith, Temple, Barracs } },
+};
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
@@ -148,7 +157,7 @@ static void create_city_level(const abox& rc, int level) {
 			w = max_building_size;
 		if(w != rc.w)
 			x1 += xrand(rc.w - w);
-		locations.add({x1 + 1, y1 + 1, w - 1, h - 1});
+		locations.add({ x1 + 1, y1 + 1, w - 1, h - 1 });
 		// show_locations();
 		return;
 	}
@@ -167,18 +176,18 @@ static void create_city_level(const abox& rc, int level) {
 		auto w1 = (w * m) / 100; // horizontal
 		if(w1 < min_building_size)
 			w1 = min_building_size;
-		create_city_level({rc.x, rc.y, w1 - rd - 1, h}, level + 1);
-		create_city_level({rc.x + w1, rc.y, w - w1, h}, level + 1);
+		create_city_level({ rc.x, rc.y, w1 - rd - 1, h }, level + 1);
+		create_city_level({ rc.x + w1, rc.y, w - w1, h }, level + 1);
 		if(rd)
-			create_road({rc.x + w1 - rd, rc.y, rd, h + 1});
+			create_road({ rc.x + w1 - rd, rc.y, rd, h + 1 });
 	} else {
 		auto h1 = (h * m) / 100; // vertial
 		if(h1 < min_building_size)
 			h1 = min_building_size;
-		create_city_level({rc.x, rc.y, w, h1 - rd - 1}, level + 1);
-		create_city_level({rc.x, rc.y + h1, w, h - h1}, level + 1);
+		create_city_level({ rc.x, rc.y, w, h1 - rd - 1 }, level + 1);
+		create_city_level({ rc.x, rc.y + h1, w, h - h1 }, level + 1);
 		if(rd)
-			create_road({rc.x, rc.y + h1 - rd, w + 1, rd});
+			create_road({ rc.x, rc.y + h1 - rd, w + 1, rd });
 	}
 }
 
