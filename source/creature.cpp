@@ -47,6 +47,14 @@ char levelup_skills[Experience + 1];
 static collection allowed_spells;
 static short unsigned compare_index;
 
+template<> slice<backgroundn> random_group<backgroundn>(backgroundn v) {
+	static backgroundn random_background[] = {Fighter, Mage, Cleric, Rogue};
+	switch(v) {
+	case RandomBackground: return random_background;
+	default: return {};
+	}
+}
+
 template<> slice<monstern> random_group(monstern v) {
 	static monstern random_npc[] = {Human, Human, Dwarf, Elf};
 	static monstern random_beggar[] = {Beggar, Beggar, BeggarFemale};
@@ -121,14 +129,6 @@ static int compare_distace(const void* v1, const void* v2) {
 	auto d1 = area_range(p1, compare_index);
 	auto d2 = area_range(p2, compare_index);
 	return d1 - d2;
-}
-
-template<> slice<backgroundn> random_group<backgroundn>(backgroundn v) {
-	static backgroundn random_background[] = {Fighter, Mage, Cleric, Rogue};
-	switch(v) {
-	case RandomBackground: return random_background;
-	default: return {};
-	}
 }
 
 bool is_skill(unsigned char v) {

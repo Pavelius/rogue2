@@ -77,7 +77,7 @@ enum shapen : unsigned char {
 	ShapeCave,
 };
 enum sitef : unsigned char {
-	SiteSearched, MarkMap, EncounterNPC,
+	SiteSearched, MarkMap, EncounterNPC, TradeGoods
 };
 enum itemn : unsigned char;
 
@@ -101,6 +101,7 @@ struct sitefc {
 	constexpr bool is(sitef v) const { return (data & (1 << v)) != 0; }
 	constexpr void set(sitef v) { data |= (1 << v); }
 };
+
 struct apos {
 	unsigned char x, y;
 	constexpr apos() : x(0xFF), y(0xFF) {}
@@ -112,12 +113,14 @@ struct apos {
 	constexpr bool operator!=(apos v) const { return y != v.y || x != v.x; }
 	constexpr apos to(unsigned char dx, unsigned char dy) { return {x + dx, y + dy}; }
 };
+
 struct aframe {
 	unsigned char start, count;
 	constexpr explicit operator bool() const { return count > 0; }
 	short unsigned get(unsigned char r) const { return start + r % count; }
 	short unsigned next() const { return start + count; }
 };
+
 struct abox : apos {
 	unsigned char w, h;
 	constexpr abox() : apos(), w(0), h(0) {}
@@ -136,18 +139,34 @@ struct abox : apos {
 	constexpr abox resize(int dx, int dy) const { return abox(x + dx, y + dy, w - dx * 2, h - dy * 2); }
 	constexpr void set(const abox& v) { x = v.x; y = v.y; h = v.h;  w = v.w; }
 };
+
+struct createsitei {
+	typedef void(*fnsite)(const abox& rc);
+	const char*		id;
+	featuren		feature; // Feature located in center of this site 
+	monstern		owner, encounter; // Encounter monsters
+	sitefc			flags; // Any specific flags
+	itemn			items; // Search item reveal or search items
+	fnsite			additional[4];
+	bool			is(sitef v) const { return flags.is(v); }
+};
+extern createsitei sites[LastSite + 1];
+
 struct sitei : abox {
 	siten			type;
 	short unsigned	area_index;
 	short unsigned	owner; // Creature owner
 	unsigned		refresh; // Wait to this time until next spam
+	sitefc			flags;
 	creature*		getowner() const;
+	bool			is(sitef v) const { return flags.is(v); }
 	bool			ispresent() const { return area_index == current_area; }
-	bool			ismarkable() const;
+	bool			ismarkable() const { return flags.is(MarkMap); }
 	void			update();
 	void			wait();
 };
 extern sitei* site;
+
 struct areai {
 	short unsigned	index; // Position on world map
 	landscapen		type; // Original landscape type of area
@@ -167,6 +186,8 @@ extern short unsigned last_index;
 directionn move_lower(short unsigned start, short unsigned goal);
 directionn move_greater(short unsigned start, short unsigned goal);
 directionn area_look(apos s, apos d);
+
+monstern random_encounter(siten v);
 
 inline apos i2m(short unsigned v) { return {(unsigned char)(v % mps), (unsigned char)(v / mps)}; }
 inline short unsigned p2i(const void* v) { return (tilen*)v - area->tiles; }

@@ -128,17 +128,6 @@ static void all_next(fnevent proc) {
 	}
 }
 
-static monstern random_encounter(siten v) {
-	switch(v) {
-	case PeasantHouse: return RandomFamily;
-	case RatFilledHouse: return Rat;
-	case Tavern: case Temple: case GeneralShop: case ArmoryShop: case WeaponSmith: case Blacksmith: return RandomNPC;
-	case HerdAnimals: return Rabbit;
-	case PredatorsAnimals: return Wolf;
-	default: return (monstern)0;
-	}
-}
-
 static monstern random_road_encounter(landscapen v) {
 	switch(v) {
 	case Village: return RandomVillager;
@@ -190,6 +179,8 @@ static void check_monster_encounters() {
 		auto range = area_range(human->index, center);
 		if(range != locale_remove_range - 2)
 			continue;
+		if(e.is(EncounterNPC))
+			random_monster(center, RandomNPC);
 		auto monster = random_encounter(e.type);
 		if(monster)
 			random_monster(center, monster);
@@ -423,7 +414,7 @@ item* choose_backpack(wearn wear) {
 	return (item*)choose_menu(getnm(Cancel), 0);
 }
 
-item* choose_backpack(const char* header) {
+static item* choose_backpack(const char* header) {
 	pushvalue<answers::header> push(header);
 	pushvalue<last_columns> push_columns(backpack_columns);
 	add_answer_items(0xFFFF, player - bsdata<creature>::elements, 0);

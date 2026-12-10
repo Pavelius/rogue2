@@ -21,16 +21,6 @@ static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
-struct areasitei {
-	typedef void(*fnsite)(const abox& rc);
-	siten		index;
-	featuren	feature; // Feature located in center of this site 
-	monstern	owner, encounter; // Encounter monsters
-	sitefc		flags; // Any specific flags
-	itemn		items; // Search item reveal or search items
-	fnsite		additional[4];
-};
-extern areasitei sites[];
 struct landscapei {
 	landscapen		index;
 	adat<siten, 16>	fixed; // Fixed sites present here
@@ -47,30 +37,6 @@ static landscapei landscapes[] = {
 	{Village, {ElderHouse, GeneralShop}},
 };
 
-static void generate_random_npc() {
-	for(auto i = xrand(2, 4); i > 0; i--)
-		create_creature(RandomNPC, RandomBackground, chance(50), xrand(3, 6));
-}
-
-bool sitei::ismarkable() const {
-	switch(type) {
-	case RandomHouse:
-	case PeasantHouse:
-	case RatFilledHouse:
-		return false;
-	default:
-		return true;
-	}
-}
-
-void sitei::wait() {
-	refresh += xrand(4 * 60, 8 * 60);
-}
-
-creature* sitei::getowner() const {
-	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
-}
-
 template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
@@ -79,6 +45,23 @@ template<> slice<siten> random_group<siten>(siten v) {
 	case RandomBuilding: return random_building;
 	default: return {};
 	}
+}
+
+monstern random_encounter(siten v) {
+	return sites[v].encounter;
+}
+
+static void generate_random_npc() {
+	for(auto i = xrand(2, 4); i > 0; i--)
+		create_creature(RandomNPC, RandomBackground, chance(50), xrand(3, 6));
+}
+
+void sitei::wait() {
+	refresh += xrand(4 * 60, 8 * 60);
+}
+
+creature* sitei::getowner() const {
+	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
 }
 
 static abox random(abox e) {
@@ -254,6 +237,10 @@ static void some_herbs(const abox& rc) {
 	area_set(rc, set_herbs, xrand(2, 4));
 }
 
+static void some_thorns(const abox& rc) {
+	area_set(rc, ThornBush, 15);
+}
+
 static void some_treasures(const abox& rc) {
 	area_set(rc, RandomTreasure, xrand(3, 8));
 }
@@ -272,106 +259,6 @@ static void some_trees(const abox& rc) {
 
 static void many_trees(const abox& rc) {
 	area_set(rc, Tree, 20);
-}
-
-static void trade_goods(const abox& rc) {
-	area_set(rc, sites[site->type].items, xrand(3, 8));
-}
-
-static void create_content(const abox& rc, siten v) {
-	auto center = rc.center();
-	switch(v) {
-	case MonstersLair:
-		area_set(center, Statue);
-		break;
-	case HerbsPlace:
-		area_set(rc, set_herbs, xrand(2, 4));
-		break;
-	case TreasureRoom:
-		area_set(rc, RandomTreasure, xrand(3, 8));
-		break;
-	case ThornedArea:
-		area_set(rc, ThornBush, 15);
-		break;
-	case DeepTreeArea:
-		area_set(rc, Tree, 20);
-		break;
-	case LightTreeArea:
-		area_set(rc, Tree, 10);
-		break;
-	case ArmoryShop:
-		place_house(rc);
-		area_set(rc, RandomArmorOrShield, xrand(3, 8));
-		break;
-	case WeaponSmith:
-		place_house(rc);
-		area_set(rc, RandomWeapon, xrand(3, 8));
-		create_creature(center, DwarfSmith);
-		set_owner();
-		break;
-	case Tavern:
-		place_house(rc);
-		create_creature(center, DwarfBartender);
-		set_owner();
-		break;
-	case GeneralShop:
-		place_house(rc);
-		area_set(rc.resize(1, 1), RandomFood, xrand(3, 12));
-		create_creature(center, Trader);
-		set_owner();
-		break;
-	case JewellerShop:
-		place_house(rc);
-		area_set(rc.resize(1, 1), RandomJewelry, xrand(3, 18));
-		create_creature(center, DwarfJeweller);
-		set_owner();
-		break;
-	case Barracs:
-		place_house(rc);
-		area_set(rc.resize(1, 1), RandomWeapon, xrand(2, 4));
-		create_creature(center, MilitiaLeader);
-		set_owner();
-		break;
-	case Temple:
-		place_house(rc);
-		if(chance(70))
-			area_set(center, AltarGood);
-		else
-			area_set(center, Statue);
-		create_creature(center, PriestOfGod);
-		set_owner();
-		break;
-	case Blacksmith:
-		place_house(rc);
-		area_set(center, Furnance);
-		create_creature(center, DwarfSmith);
-		set_owner();
-		break;
-	case PeasantHouse:
-		place_house(rc);
-		break;
-	case RatFilledHouse:
-		place_house(rc);
-		area_set(rc.resize(1, 1), Webbed, 20);
-		break;
-	case ElderHouse:
-		place_house(rc);
-		create_creature(center, Elder);
-		set_owner();
-		break;
-	case CharacterHouse:
-		place_house(rc);
-		break;
-	case LockedHouse:
-		place_house(rc);
-		// Lock doors. Get one item in center. Book or armor.
-		break;
-	case PredatorsAnimals:
-		area_set(rc.resize(1, 1), Blood, 3);
-		break;
-	default:
-		break;
-	}
 }
 
 static void area_landscape(landscapen type) {
@@ -429,7 +316,22 @@ void create_site(siten type) {
 	site->area_index = current_area;
 	site->type = random(type);
 	site->owner = 0xFFFF;
-	create_content(*site, site->type);
+	auto& e = sites[site->type];
+	site->flags = e.flags;
+	for(auto proc : e.additional) {
+		if(!proc)
+			break;
+		proc(*site);
+	}
+	if(site->is(TradeGoods))
+		area_set(*site, sites[site->type].items, xrand(3, 8));
+	auto center = site->center();
+	if(e.owner) {
+		create_creature(center, e.owner);
+		set_owner();
+	}
+	if(e.feature)
+		area_set(center, e.feature);
 	site->update();
 	site->wait();
 #ifdef DEBUG_SHOW_SITE
@@ -455,32 +357,31 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	locations.clear();
 	current_box_index = 0;
 	area_landscape(type);
-	update_every_serveral_days();
 }
 
-areasitei sites[] = {
-	{EmptyRoom},
-	{MonstersLair, NoFeature, {}, RandomPredators, {}},
-	{CursedGraveyard, NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},
-	{DarkenedRoom, NoFeature, {}, RandomUndeadLow, {MarkMap}, NoItem},
-	{TreasureRoom, NoFeature, {}, {}, {MarkMap}, NoItem},
-	{HerbsPlace, NoFeature, {}, {}, {MarkMap}, NoItem},
-	{ThornedArea, NoFeature, {}, {}, {MarkMap}, NoItem},
-	{LightTreeArea, NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
-	{DeepTreeArea, NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
-	{Blacksmith, Furnance, {}, {}, {MarkMap}, RandomWeapon, {place_house}},
-	{Temple, AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure, {place_house}},
-	{Barracs, NoFeature, {}, {}, {MarkMap}, RandomWeapon, {place_house}},
-	{Tavern, NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
-	{ArmoryShop, NoFeature, {}, {}, {MarkMap}, RandomArmorOrShield, {place_house}},
-	{WeaponSmith, NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC}, RandomWeapon, {place_house}},
-	{GeneralShop, NoFeature, {}, {}, {MarkMap}, RandomFood, {place_house, trade_goods}},
-	{JewellerShop, NoFeature, {}, {}, {MarkMap}, RandomJewelry, {place_house, trade_goods}},
-	{CharacterHouse, NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
-	{PeasantHouse, NoFeature, {}, RandomFamily, {}, NoItem, {place_house}},
-	{ElderHouse, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
-	{RatFilledHouse, NoFeature, {}, Rat, {MarkMap}, RandomTreasure, {place_house}},
-	{LockedHouse, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
-	{PredatorsAnimals, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
-	{HerdAnimals, NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
-}; static_assert(sizeof(sites) / sizeof(sites[0]) == LastSite + 1);
+createsitei sites[LastSite + 1] = {
+	{"EmptyRoom"},
+	{"MonstersLair", NoFeature, {}, RandomPredators, {}},
+	{"CursedGraveyard", NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},
+	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap}, NoItem},
+	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, NoItem},
+	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
+	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
+	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
+	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
+	{"Blacksmith", Furnance, {}, {}, {MarkMap}, RandomWeapon, {place_house}},
+	{"Temple", AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure, {place_house}},
+	{"Barracs", NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon, {place_house}},
+	{"Tavern", NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC}, NoItem, {place_house}},
+	{"ArmoryShop", NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods}, RandomArmorOrShield, {place_house}},
+	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon, {place_house}},
+	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood, {place_house}},
+	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry, {place_house}},
+	{"CharacterHouse", NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
+	{"PeasantHouse", NoFeature, {}, RandomFamily, {}, NoItem, {place_house}},
+	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure, {place_house}},
+	{"RatFilledHouse", NoFeature, {}, Rat, {}, RandomTreasure, {place_house, some_blood}},
+	{"LockedHouse", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
+	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {MarkMap}, RandomTreasure, {place_house, some_blood}},
+	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
+};
