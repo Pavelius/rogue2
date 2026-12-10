@@ -45,14 +45,9 @@ struct answers {
 	int					getcount() const { return elements.lenght(); }
 	const char*			getnm(long v);
 	int					indexof(const void* v) const { return elements.indexof(v); }
-	bool				makeweight();
-	bool				modal(const char* title, const char* cancel) const;
-	void				paintanswers(fnabutton proc, int columns, const char* cancel_text) const;
 	long				random() const;
-	long				randomweight() const;
 	void				remove(int index) { elements.remove(index); }
 	void				sort();
-	int					totalweight() const;
 };
 extern answers an;
 extern bool	interactive;
