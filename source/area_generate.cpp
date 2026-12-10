@@ -37,16 +37,31 @@ static landscapei landscapes[] = {
 	{Village, {ElderHouse, GeneralShop}},
 };
 struct areasitei {
+	struct placeitemi {
+		itemn		item;
+		char		magic, blessed, cursed; // Artifact is blessed / 5
+	};
 	siten			index;
 	featuren		feature; // Feature located in center of this site 
 	monstern		owner, encounter; // Encounter monsters
-	unsigned char	quality[2], find[2]; // Chance to find items blessed
-	itemn			trade, search; // Search item reveal this one (if any)
 	sitefc			flags; // Any specific flags
+	placeitemi		trade, search; // Search item reveal this one (if any)
 };
 static areasitei sites[] = {
-	{WeaponSmith, Furnance, DwarfSmith, {}, {}, {0, 20}, NoItem, NoItem, {MarkMap, VisitNPC}},
-	{Temple, Statue, PriestOfGod, {}, {}, {0, 30}, NoItem, NoItem, {MarkMap, VisitNPC}},
+	{EmptyRoom},
+	{MonstersLair, NoFeature, {}, RandomPredators, {EncounterMonsters, EncounterAnimals}},
+	{CursedGraveyard, NoFeature, {}, RandomUndeadLow, {EncounterNPC}},
+	{DarkenedRoom, NoFeature, {}, RandomUndeadLow, {}},
+	{TreasureRoom, NoFeature, {}, RandomUndeadLow, {}},
+	//, , , , HerbsPlace,
+	//ThornedArea, LightTreeArea, DeepTreeArea,
+	//Blacksmith, Temple, Barracs, Tavern,
+	//ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
+	//CharacterHouse, PeasantHouse, ElderHouse,
+	//RatFilledHouse, LockedHouse,
+	//PredatorsAnimals, HerdAnimals,
+	{WeaponSmith, Furnance, DwarfSmith, {}, {MarkMap, EncounterNPC}},
+	{Temple, Statue, PriestOfGod, {}, {MarkMap, EncounterNPC}},
 };
 
 static void generate_random_npc() {

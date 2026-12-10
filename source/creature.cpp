@@ -54,11 +54,13 @@ template<> slice<monstern> random_group(monstern v) {
 	static monstern random_child[] = {YoungBoy, YoungGirl, YoungGirlCute};
 	static monstern random_villager[] = {RandomPeasant, RandomChild, RandomBeggar};
 	static monstern random_undead_low[] = {Skeleton, Skeleton, Skeleton, Zombie, Zombie, Ghoul};
+	static monstern random_predators[] = {Wolf, Bear, Boar};
 	switch(v) {
 	case RandomBeggar: return random_beggar;
 	case RandomChild: return random_child;
 	case RandomFamily: case RandomPeasant: random_peasant;
 	case RandomVillager: return random_villager;
+	case RandomPredators: return random_predators;
 	case RandomNPC: return random_npc;
 	case RandomUndeadLow: return random_undead_low;
 	default: return {};

@@ -94,8 +94,8 @@ enum monstern : unsigned char {
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
 	RandomUndeadLow,
-	RandomFamily, RandomNPC,
-	FirstRandomMonster = RandomPeasant, LastRandomMonster = RandomNPC
+	RandomFamily, RandomNPC, RandomPredators,
+	FirstRandomMonster = RandomPeasant, LastRandomMonster = RandomPredators
 };
 enum backgroundn : unsigned char {
 	Commoner,
