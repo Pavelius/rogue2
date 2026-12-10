@@ -23,7 +23,7 @@ static directionn strait_direction[] = {North, South, West, East};
 
 struct landscapei {
 	landscapen		index;
-	adat<siten, 16>	fixed; // Possible sites present here
+	adat<siten, 16>	fixed; // Fixed sites present here
 	siten			random; // Group of random sites.
 };
 static landscapei landscapes[] = {
@@ -37,32 +37,44 @@ static landscapei landscapes[] = {
 	{Village, {ElderHouse, GeneralShop}},
 };
 struct areasitei {
+	typedef void(*fnsite)(const abox& rc);
 	struct placeitemi {
-		itemn		item;
-		char		magic, blessed, cursed; // Artifact is blessed / 5
+		itemn	item;
+		char	magic, blessed, cursed; // Artifact is blessed / 5
 	};
-	siten			index;
-	featuren		feature; // Feature located in center of this site 
-	monstern		owner, encounter; // Encounter monsters
-	sitefc			flags; // Any specific flags
-	placeitemi		trade, search; // Search item reveal this one (if any)
+	siten		index;
+	featuren	feature; // Feature located in center of this site 
+	monstern	owner, encounter; // Encounter monsters
+	sitefc		flags; // Any specific flags
+	placeitemi	trade, search; // Search item reveal this one (if any)
+	fnsite		additional[4];
 };
 static areasitei sites[] = {
 	{EmptyRoom},
 	{MonstersLair, NoFeature, {}, RandomPredators, {EncounterMonsters, EncounterAnimals}},
-	{CursedGraveyard, NoFeature, {}, RandomUndeadLow, {EncounterNPC}},
-	{DarkenedRoom, NoFeature, {}, RandomUndeadLow, {}},
-	{TreasureRoom, NoFeature, {}, RandomUndeadLow, {}},
-	//, , , , HerbsPlace,
-	//ThornedArea, LightTreeArea, DeepTreeArea,
-	//Blacksmith, Temple, Barracs, Tavern,
-	//ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
-	//CharacterHouse, PeasantHouse, ElderHouse,
-	//RatFilledHouse, LockedHouse,
-	//PredatorsAnimals, HerdAnimals,
-	{WeaponSmith, Furnance, DwarfSmith, {}, {MarkMap, EncounterNPC}},
+	{CursedGraveyard, NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}},
+	{DarkenedRoom, NoFeature, {}, RandomUndeadLow, {MarkMap}},
+	{TreasureRoom, NoFeature, {}, {}, {MarkMap}},
+	{HerbsPlace, NoFeature, {}, {}, {MarkMap}},
+	{ThornedArea, NoFeature, {}, {}, {MarkMap}},
+	{LightTreeArea, NoFeature, {}, {}, {MarkMap}},
+	{DeepTreeArea, NoFeature, {}, {}, {MarkMap}},
+	{Blacksmith, NoFeature, {}, {}, {MarkMap}},
 	{Temple, Statue, PriestOfGod, {}, {MarkMap, EncounterNPC}},
-};
+	{Barracs, NoFeature, {}, {}, {MarkMap}},
+	{Tavern, NoFeature, {}, {}, {MarkMap}},
+	{ArmoryShop, NoFeature, {}, {}, {MarkMap}},
+	{WeaponSmith, Furnance, DwarfSmith, {}, {MarkMap, EncounterNPC}},
+	{GeneralShop, NoFeature, {}, {}, {MarkMap}},
+	{JewellerShop, NoFeature, {}, {}, {MarkMap}},
+	{CharacterHouse, NoFeature, {}, {}, {MarkMap}},
+	{PeasantHouse, NoFeature, {}, RandomFamily},
+	{ElderHouse, NoFeature, {}, {}, {MarkMap}},
+	{RatFilledHouse, {}, {}, Rat, {MarkMap}},
+	{LockedHouse, NoFeature, {}, {}, {MarkMap}},
+	{PredatorsAnimals, NoFeature, {}, {}, {MarkMap}},
+	{HerdAnimals, NoFeature, {}, {}, {MarkMap}},
+}; static_assert(sizeof(sites) / sizeof(sites[0]) == LastSite + 1);
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
@@ -265,6 +277,26 @@ static void set_owner() {
 	site->owner = getbsi(player);
 	player->set(PlaceOwner);
 	random_name();
+}
+
+static void some_herbs(const abox& rc) {
+	area_set(rc, set_herbs, xrand(2, 4));
+}
+
+static void some_treasures(const abox& rc) {
+	area_set(rc, RandomTreasure, xrand(3, 8));
+}
+
+static void tree_light(const abox& rc) {
+	area_set(rc, Tree, 10);
+}
+
+static void tree_deep(const abox& rc) {
+	area_set(rc, Tree, 20);
+}
+
+static void trade_goods(const abox& rc) {
+	area_set(rc, sites[site->type].trade.item, xrand(3, 8));
 }
 
 static void create_content(const abox& rc, siten v) {
