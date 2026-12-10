@@ -108,6 +108,7 @@ formulai formulas[] = {
 	{ChanceGetLags, Woodcutting, 1, 2},
 	{ChanceGainHerb, Herbalism},
 	{ChanceCorrectlyUseHerb, Herbalism},
+	{ChancePreserveFood, FoodReservation},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");

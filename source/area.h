@@ -76,6 +76,9 @@ enum siten : unsigned char {
 enum shapen : unsigned char {
 	ShapeCave,
 };
+enum sitef : unsigned char {
+	SiteSearched,
+};
 enum itemn : unsigned char;
 
 const short mps = 64;
@@ -90,6 +93,14 @@ inline bool right_side(short unsigned i) { return (i % mps) == (mps - 1); }
 inline bool up_side(short unsigned i) { return (i / mps) == 0; }
 inline bool down_side(short unsigned i) { return (i / mps) == (mps - 1); }
 
+struct sitefc {
+	unsigned data = 0;
+	sitefc() = default;
+	template<typename... Ts> constexpr sitefc(Ts... args) { (set(args), ...); }
+	constexpr void clear() { data = 0; }
+	constexpr bool is(sitef v) const { return (data & (1 << v)) != 0; }
+	constexpr void set(sitef v) { data |= (1 << v); }
+};
 struct apos {
 	unsigned char x, y;
 	constexpr apos() : x(0xFF), y(0xFF) {}

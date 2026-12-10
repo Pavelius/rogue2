@@ -46,7 +46,7 @@ enum abilityn : unsigned char {
 	DamageMelee, DamageRanged, DamageThrown,
 	Armor, Block, BlockRanged,
 	ChanceFailSpell, EnemyAttacks,
-	Alchemy, Alertness, Gemcutting, Riding, Dodge, Thievery, Literacy, Metallurgy, Mining,
+	Alchemy, Alertness, Gemcutting, Riding, Dodge, FoodReservation, Thievery, Literacy, Metallurgy, Mining,
 	Stealth, Survival, Haggling, Herbalism, History, Hunting, Religion, Woodcutting,
 	CarryCapacity,
 	Hits, Mana, Faith, Mood, Reputation,
@@ -70,6 +70,7 @@ enum formulan : unsigned char {
 	FaithMaximum, ChanceGodBlessing,
 	ChanceGemCutting, ChanceCutTree, ChanceGetLags,
 	ChanceGainHerb, ChanceCorrectlyUseHerb,
+	ChancePreserveFood,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };

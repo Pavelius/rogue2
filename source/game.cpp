@@ -256,11 +256,11 @@ static void regrow_herbs() {
 			area->features[i] = HerbsFew;
 			break;
 		case HerbsFew:
-			if(chance(70))
-				area->features[i] = HerbsMany;
+			area->features[i] = HerbsMany;
 			break;
 		case HerbsMany:
-			area->features[i] = HerbsMany;
+			if(chance(70))
+				area->features[i] = HerbsEmpty;
 			break;
 		default:
 			break;
@@ -353,14 +353,14 @@ static const char* levelup_add(int index, long value, const char* format) {
 }
 
 static drawcolumn backpack_columns[] = {
-	{ inventory_item, 352, 0 },
-	{ inventory_item_weight, 30, AlignCenter },
-	{} };
+	{inventory_item, 352, 0},
+	{inventory_item_weight, 30, AlignCenter},
+	{}};
 static drawcolumn inventory_columns[] = {
-	{ inventory_wear_name, 72, 0 },
-	{ inventory_item, 280, 0 },
-	{ inventory_item_weight, 30, AlignCenter },
-	{} };
+	{inventory_wear_name, 72, 0},
+	{inventory_item, 280, 0},
+	{inventory_item_weight, 30, AlignCenter},
+	{}};
 
 item* choose_inventory() {
 	pushvalue<answers::header> push(getnm(Inventory));
@@ -374,10 +374,10 @@ item* choose_inventory() {
 
 abilityn choose_levelup_skill(int times) {
 	static drawcolumn columns[] = {
-		{ levelup_name, 140, 0 },
-		{ levelup_current, 32, 0 },
-		{ levelup_add, 32, 0 },
-		{} };
+		{levelup_name, 140, 0},
+		{levelup_current, 32, 0},
+		{levelup_add, 32, 0},
+		{}};
 	pushvalue<answers::header> push(getnm(LevelUp));
 	pushvalue<last_columns> push_columns(columns);
 	an.add(Strenght, getnm(Strenght));
@@ -560,6 +560,13 @@ static void decoy_items() {
 		if(!e)
 			continue;
 		auto percent = decoy_chance(e.type);
+		if(!percent)
+			continue;
+		if(e.area_index == 0xFFFF) {
+			auto owner = bsdata<creature>::elements + e.index;
+			if(owner->roll(ChancePreserveFood))
+				continue;
+		}
 		if(chance(percent))
 			apply_decoy(e);
 	}

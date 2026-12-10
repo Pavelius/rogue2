@@ -17,23 +17,35 @@ const int minimal_size = 10;
 
 static unsigned char current_box_index;
 static adat<abox> locations;
-static abox crc = { 0, 0, mps, mps };
-static abox crcm = { 0, 0, mps - 1, mps - 1 };
-static directionn strait_direction[] = { North, South, West, East };
+static abox crc = {0, 0, mps, mps};
+static abox crcm = {0, 0, mps - 1, mps - 1};
+static directionn strait_direction[] = {North, South, West, East};
 
 struct landscapei {
 	landscapen		index;
-	adat<siten, 16>	fixed, random; // Possible sites present here
+	adat<siten, 16>	fixed; // Possible sites present here
+	siten			random; // Group of random sites.
 };
 static landscapei landscapes[] = {
-	{ Plains },
-	{ Forest },
-	{ DeepForest },
-	{ Swamp },
-	{ Hills },
-	{ Mountains },
-	{ Peaks },
-	{ Village,{ ElderHouse, GeneralShop },{ ArmoryShop, WeaponSmith, Temple, Barracs } },
+	{Plains},
+	{Forest},
+	{DeepForest},
+	{Swamp},
+	{Hills},
+	{Mountains},
+	{Peaks},
+	{Village, {ElderHouse, GeneralShop}},
+};
+struct areasitei {
+	siten			index;
+	featuren		feature; // Feature located in center of this site 
+	monstern		owner, encounter; // Encounter monsters
+	unsigned char	quality[2], find[2]; // Chance to find items blessed
+	itemn			trade, search; // Search item reveal this one (if any)
+	sitefc			flags; // Any specific flags
+};
+static areasitei sites[] = {
+	{WeaponSmith, Furnance, DwarfSmith, {}, {}, {0, 20}},
 };
 
 static void generate_random_npc() {
@@ -61,8 +73,8 @@ creature* sitei::getowner() const {
 }
 
 template<> slice<siten> random_group<siten>(siten v) {
-	static siten random_house[] = { PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse };
-	static siten random_building[] = { WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop };
+	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
+	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
@@ -157,7 +169,7 @@ static void create_city_level(const abox& rc, int level) {
 			w = max_building_size;
 		if(w != rc.w)
 			x1 += xrand(rc.w - w);
-		locations.add({ x1 + 1, y1 + 1, w - 1, h - 1 });
+		locations.add({x1 + 1, y1 + 1, w - 1, h - 1});
 		// show_locations();
 		return;
 	}
@@ -176,18 +188,18 @@ static void create_city_level(const abox& rc, int level) {
 		auto w1 = (w * m) / 100; // horizontal
 		if(w1 < min_building_size)
 			w1 = min_building_size;
-		create_city_level({ rc.x, rc.y, w1 - rd - 1, h }, level + 1);
-		create_city_level({ rc.x + w1, rc.y, w - w1, h }, level + 1);
+		create_city_level({rc.x, rc.y, w1 - rd - 1, h}, level + 1);
+		create_city_level({rc.x + w1, rc.y, w - w1, h}, level + 1);
 		if(rd)
-			create_road({ rc.x + w1 - rd, rc.y, rd, h + 1 });
+			create_road({rc.x + w1 - rd, rc.y, rd, h + 1});
 	} else {
 		auto h1 = (h * m) / 100; // vertial
 		if(h1 < min_building_size)
 			h1 = min_building_size;
-		create_city_level({ rc.x, rc.y, w, h1 - rd - 1 }, level + 1);
-		create_city_level({ rc.x, rc.y + h1, w, h - h1 }, level + 1);
+		create_city_level({rc.x, rc.y, w, h1 - rd - 1}, level + 1);
+		create_city_level({rc.x, rc.y + h1, w, h - h1}, level + 1);
 		if(rd)
-			create_road({ rc.x, rc.y + h1 - rd, w + 1, rd });
+			create_road({rc.x, rc.y + h1 - rd, w + 1, rd});
 	}
 }
 
