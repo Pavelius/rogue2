@@ -77,7 +77,7 @@ enum shapen : unsigned char {
 	ShapeCave,
 };
 enum sitef : unsigned char {
-	SiteSearched, MarkMap, EncounterNPC, EncounterAnimals, EncounterMonsters, EncounterHumanoid,
+	SiteSearched, MarkMap, EncounterNPC,
 };
 enum itemn : unsigned char;
 

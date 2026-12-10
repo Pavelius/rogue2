@@ -21,6 +21,16 @@ static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
+struct areasitei {
+	typedef void(*fnsite)(const abox& rc);
+	siten		index;
+	featuren	feature; // Feature located in center of this site 
+	monstern	owner, encounter; // Encounter monsters
+	sitefc		flags; // Any specific flags
+	itemn		items; // Search item reveal or search items
+	fnsite		additional[4];
+};
+extern areasitei sites[];
 struct landscapei {
 	landscapen		index;
 	adat<siten, 16>	fixed; // Fixed sites present here
@@ -36,45 +46,6 @@ static landscapei landscapes[] = {
 	{Peaks},
 	{Village, {ElderHouse, GeneralShop}},
 };
-struct areasitei {
-	typedef void(*fnsite)(const abox& rc);
-	struct placeitemi {
-		itemn	item;
-		char	magic, blessed, cursed; // Artifact is blessed / 5
-	};
-	siten		index;
-	featuren	feature; // Feature located in center of this site 
-	monstern	owner, encounter; // Encounter monsters
-	sitefc		flags; // Any specific flags
-	placeitemi	trade, search; // Search item reveal this one (if any)
-	fnsite		additional[4];
-};
-static areasitei sites[] = {
-	{EmptyRoom},
-	{MonstersLair, NoFeature, {}, RandomPredators, {EncounterMonsters, EncounterAnimals}},
-	{CursedGraveyard, NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}},
-	{DarkenedRoom, NoFeature, {}, RandomUndeadLow, {MarkMap}},
-	{TreasureRoom, NoFeature, {}, {}, {MarkMap}},
-	{HerbsPlace, NoFeature, {}, {}, {MarkMap}},
-	{ThornedArea, NoFeature, {}, {}, {MarkMap}},
-	{LightTreeArea, NoFeature, {}, {}, {MarkMap}},
-	{DeepTreeArea, NoFeature, {}, {}, {MarkMap}},
-	{Blacksmith, NoFeature, {}, {}, {MarkMap}},
-	{Temple, Statue, PriestOfGod, {}, {MarkMap, EncounterNPC}},
-	{Barracs, NoFeature, {}, {}, {MarkMap}},
-	{Tavern, NoFeature, {}, {}, {MarkMap}},
-	{ArmoryShop, NoFeature, {}, {}, {MarkMap}},
-	{WeaponSmith, Furnance, DwarfSmith, {}, {MarkMap, EncounterNPC}},
-	{GeneralShop, NoFeature, {}, {}, {MarkMap}},
-	{JewellerShop, NoFeature, {}, {}, {MarkMap}},
-	{CharacterHouse, NoFeature, {}, {}, {MarkMap}},
-	{PeasantHouse, NoFeature, {}, RandomFamily},
-	{ElderHouse, NoFeature, {}, {}, {MarkMap}},
-	{RatFilledHouse, {}, {}, Rat, {MarkMap}},
-	{LockedHouse, NoFeature, {}, {}, {MarkMap}},
-	{PredatorsAnimals, NoFeature, {}, {}, {MarkMap}},
-	{HerdAnimals, NoFeature, {}, {}, {MarkMap}},
-}; static_assert(sizeof(sites) / sizeof(sites[0]) == LastSite + 1);
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
@@ -287,16 +258,24 @@ static void some_treasures(const abox& rc) {
 	area_set(rc, RandomTreasure, xrand(3, 8));
 }
 
-static void tree_light(const abox& rc) {
+static void some_blood(const abox& rc) {
+	area_set(rc, Blood, 5);
+}
+
+static void many_web(const abox& rc) {
+	area_set(rc, Webbed, 20);
+}
+
+static void some_trees(const abox& rc) {
 	area_set(rc, Tree, 10);
 }
 
-static void tree_deep(const abox& rc) {
+static void many_trees(const abox& rc) {
 	area_set(rc, Tree, 20);
 }
 
 static void trade_goods(const abox& rc) {
-	area_set(rc, sites[site->type].trade.item, xrand(3, 8));
+	area_set(rc, sites[site->type].items, xrand(3, 8));
 }
 
 static void create_content(const abox& rc, siten v) {
@@ -478,3 +457,30 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area_landscape(type);
 	update_every_serveral_days();
 }
+
+areasitei sites[] = {
+	{EmptyRoom},
+	{MonstersLair, NoFeature, {}, RandomPredators, {}},
+	{CursedGraveyard, NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},
+	{DarkenedRoom, NoFeature, {}, RandomUndeadLow, {MarkMap}, NoItem},
+	{TreasureRoom, NoFeature, {}, {}, {MarkMap}, NoItem},
+	{HerbsPlace, NoFeature, {}, {}, {MarkMap}, NoItem},
+	{ThornedArea, NoFeature, {}, {}, {MarkMap}, NoItem},
+	{LightTreeArea, NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
+	{DeepTreeArea, NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
+	{Blacksmith, Furnance, {}, {}, {MarkMap}, RandomWeapon, {place_house}},
+	{Temple, AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure, {place_house}},
+	{Barracs, NoFeature, {}, {}, {MarkMap}, RandomWeapon, {place_house}},
+	{Tavern, NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
+	{ArmoryShop, NoFeature, {}, {}, {MarkMap}, RandomArmorOrShield, {place_house}},
+	{WeaponSmith, NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC}, RandomWeapon, {place_house}},
+	{GeneralShop, NoFeature, {}, {}, {MarkMap}, RandomFood, {place_house, trade_goods}},
+	{JewellerShop, NoFeature, {}, {}, {MarkMap}, RandomJewelry, {place_house, trade_goods}},
+	{CharacterHouse, NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
+	{PeasantHouse, NoFeature, {}, RandomFamily, {}, NoItem, {place_house}},
+	{ElderHouse, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
+	{RatFilledHouse, NoFeature, {}, Rat, {MarkMap}, RandomTreasure, {place_house}},
+	{LockedHouse, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
+	{PredatorsAnimals, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
+	{HerdAnimals, NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
+}; static_assert(sizeof(sites) / sizeof(sites[0]) == LastSite + 1);
