@@ -53,6 +53,12 @@ enum itemn : unsigned char {
 	MorgiaRoot, MossOfMareilon, PepperPetal, Spenseweed, Stomacemptia,
 	Stomafillia,
 	FirstHerb = AlrauniaAntidote, LastHerb = Stomafillia,
+	// Mushrooms
+	FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts,
+	MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind,
+	MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity,
+	MushroomOfResilience, MushroomOfTheInnerLight,
+	FirstMushroom = FlyMushroom, GreatMushrooms = MuscleMushroom, LastMushroom = MushroomOfTheInnerLight,
 	// Gems
 	WhiteGem, YellowGem, BlueGem, GreenGem, RedGem, // Not identified gems (mostly found in dungeons)
 	RockCrystal, MilkyQuartz, WhiteAgate, Moonstone, WhiteOpal, // White gems
