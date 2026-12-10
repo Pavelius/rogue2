@@ -45,7 +45,8 @@ struct areasitei {
 	sitefc			flags; // Any specific flags
 };
 static areasitei sites[] = {
-	{WeaponSmith, Furnance, DwarfSmith, {}, {}, {0, 20}},
+	{WeaponSmith, Furnance, DwarfSmith, {}, {}, {0, 20}, NoItem, NoItem, {MarkMap, VisitNPC}},
+	{Temple, Statue, PriestOfGod, {}, {}, {0, 30}, NoItem, NoItem, {MarkMap, VisitNPC}},
 };
 
 static void generate_random_npc() {
