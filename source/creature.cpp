@@ -1766,6 +1766,33 @@ static bool apply_minor(messagen effect, bool run) {
 		if(run)
 			player->add(Illness, 1);
 		break;
+	case PlayerFeelCure:
+		if(player->hits >= player->hits_maximum)
+			return false;
+		if(run)
+			player->heal(xrand(1, 3));
+		break;
+	case PlayerFeelClearThink:
+		if(player->mana >= player->mana_maximum)
+			return false;
+		if(run) {
+			player->mana += xrand(3, 5);
+			if(player->mana > player->mana_maximum)
+				player->mana = player->mana_maximum;
+		}
+		break;
+	case PlayerFeelCurePoison:
+		if(player->abilities[Poison] <= 0)
+			return false;
+		if(run)
+			player->add(Poison, -xrand(1, 6));
+		break;
+	case PlayerFeelCureIllness:
+		if(player->abilities[Illness] <= 0)
+			return false;
+		if(run)
+			player->add(Illness, -1);
+		break;
 	default:
 		return false;
 	}
