@@ -1793,6 +1793,18 @@ static bool apply_minor(messagen effect, bool run) {
 		if(run)
 			player->add(Illness, -1);
 		break;
+	case PlayerFeelStronger:
+		if(run)
+			player->basic.add(Strenght, 1);
+		break;
+	case PlayerFeelDexterious:
+		if(run)
+			player->basic.add(Dexterity, 1);
+		break;
+	case PlayerFeelWits:
+		if(run)
+			player->basic.add(Wits, 1);
+		break;
 	default:
 		return false;
 	}
@@ -1804,6 +1816,9 @@ static messagen get_effect(itemn v) {
 	case AlrauniaAntidote: return PlayerFeelCurePoison;
 	case CurariaMancox: return PlayerFeelCureIllness;
 	case PepperPetal: case Spenseweed: return PlayerFeelCure;
+	case DevilsRose: return PlayerFeelWits;
+	case DemonDaisy: return PlayerFeelDexterious;
+	case MorgiaRoot: return PlayerFeelHits;
 	default: return PlayerFeelClearThink;
 	}
 }
@@ -1812,7 +1827,6 @@ static void use_herb_effect(itemn v) {
 	if(player->roll(ChanceCorrectlyUseHerb)) {
 		apply_minor(get_effect(v), true);
 	} else if(chance(50)) {
-		// Bad effect is random
 		static messagen effects[] = {PlayerFeelConfused, PlayerFeelConfused, PlayerFeelPain, PlayerFeelPain, PlayerFeelPoison, PlayerFeelSick};
 		apply_minor(maprnd(effects), true);
 	} else

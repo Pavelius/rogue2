@@ -55,6 +55,7 @@ enum messagen : unsigned char {
 	PlayerUseLastRodCharge, PlayerUseLastAmmo,
 	PlayerFeelConfused, PlayerFeelPain, PlayerFeelPoison, PlayerFeelSick,
 	PlayerFeelClearThink, PlayerFeelCure, PlayerFeelCurePoison, PlayerFeelCureIllness,
+	PlayerFeelStronger, PlayerFeelDexterious, PlayerFeelWits, PlayerFeelHits,
 	PlayerFeelNothingSpecial,
 	MsgSkillFooter, PassedTravelTime,
 	ConfirmLeaveArea, ConfirmBuy, ConfirmSell,
