@@ -295,6 +295,10 @@ static void mine_cave_success() {
 		drop_item(last_index, Stone, 1);
 		player->experience += 5;
 	}
+	if(player->roll(ChanceFindBoulder)) {
+		drop_item(last_index, Boulder, 1);
+		player->experience += 5;
+	}
 	pass_few_minutes();
 }
 

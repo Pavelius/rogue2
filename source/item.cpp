@@ -108,8 +108,9 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, Bones, 1 * lb, 10 * gp, "items383"},
 	{Backpack, BloodyRemains, 1 * lb, 10 * gp, "item103"},
 	{Ammunition, Arrow, lb / 10, 5 * sp, "item51"},
-	{Ammunition, Bolt, lb / 10, 5 * sp, "item34"},
+	{Ammunition, Bolt, lb / 10, 5 * sp, "item68"},
 	{Ammunition, Stone, lb / 3, 0 * sp, "items53"},
+	{Ammunition, Boulder, 20 * lb, 0 * sp, "item580"},
 	{Backpack, Lag, 5 * lb, 5 * sp, "item452"},
 	{Backpack, Lag, 20 * lb, 25 * sp, "item467"},
 	// Ore
