@@ -46,8 +46,9 @@ enum abilityn : unsigned char {
 	DamageMelee, DamageRanged, DamageThrown,
 	Armor, Block, BlockRanged,
 	ChanceFailSpell, EnemyAttacks,
-	Alchemy, Alertness, Climbing, Gemcutting, Riding, Dodge, FoodReservation, Thievery, Literacy, Metallurgy, Mining,
-	Stealth, Smithing, Survival, Swimming, Haggling, Herbalism, History, Hunting, Religion, Woodcutting,
+	Alchemy, Alertness, Climbing, Gemcutting, Riding, Dodge, FoodReservation, Thievery, Literacy, Metallurgy,
+	Mining, Stealth, Smithing, Survival, Swimming, Haggling, Herbalism, History, Hunting, Religion,
+	Woodcutting,
 	CarryCapacity,
 	Hits, Mana, Faith, Mood, Reputation,
 	Poison, Illness, Corrosion, Burning, Freezing, Drunk,
@@ -70,7 +71,7 @@ enum formulan : unsigned char {
 	FaithMaximum, ChanceGodBlessing,
 	ChanceGemCutting, ChanceCutTree, ChanceGetLags,
 	ChanceGainHerb, ChanceCorrectlyUseHerb,
-	ChancePreserveFood,
+	ChancePreserveFood, BonusGainCorpse,
 	ChanceFindOre, ChanceMeldOre,
 	ChanceMineWall,
 	BaseDexteritySkill, BaseWitsSkill,
@@ -132,7 +133,7 @@ struct formulai {
 	abilityn	ability;
 	int			multiplier = 1;
 	int			divider = 1;
-	int			basic = 0;
+	int			base = 0;
 };
 
 extern const stringset game_tips[];
@@ -177,7 +178,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	item* nextitem(item* previous) const;
 	sitei* getsite() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
-	int	get(formulan v) const { auto& e = formulas[v]; return get(e.ability) * e.multiplier / e.divider; }
+	int	get(formulan v) const { auto& e = formulas[v]; return e.base + get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;
 	int buyprice(int shop_skill) const { return 170 + shop_skill - get(Haggling); }
 	int sellprice(int shop_skill) const { return imax(20, 50 - (shop_skill - get(Haggling))); }

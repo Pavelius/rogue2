@@ -119,6 +119,7 @@ formulai formulas[] = {
 	{ChanceGainHerb, Herbalism},
 	{ChanceCorrectlyUseHerb, Herbalism},
 	{ChancePreserveFood, FoodReservation},
+	{BonusGainCorpse, FoodReservation, 1, 3},
 	{ChanceFindOre, Metallurgy, 1, 2},
 	{ChanceMeldOre, Metallurgy},
 	{ChanceMineWall, Mining},
@@ -252,7 +253,8 @@ static abilityn get_skill_base(abilityn v) {
 	switch(v) {
 	case Alchemy: case Alertness: case Literacy:
 	case Haggling: case Survival:
-	case History: case Religion:
+	case History: case Religion: case Herbalism: case Metallurgy: case Gemcutting:
+	case FoodReservation:
 		return Wits;
 	default:
 		return Dexterity;
@@ -1022,9 +1024,9 @@ static void check_illness_cure() {
 	}
 }
 
-static void check_recovery(short& result, short maximum, abilityn v) {
+static void check_recovery(short& result, short maximum, abilityn v, int bonus) {
 	if(result < maximum) {
-		if(player->roll(v, 10))
+		if(player->roll(v, bonus))
 			result++;
 	}
 }
@@ -1289,9 +1291,9 @@ void make_move() {
 void creature_every_minute() {
 	check_stun();
 	check_poison();
-	check_recovery(player->mana, player->abilities[Mana], Wits);
+	check_recovery(player->mana, player->mana_maximum, Wits, 10);
 	if(player->is(Boosting))
-		check_recovery(player->mana, player->abilities[Mana]);
+		check_recovery(player->mana, player->mana_maximum);
 	if(player->is(Regenerating))
 		check_recovery(player->hits, player->hits_maximum);
 }
@@ -1299,7 +1301,7 @@ void creature_every_minute() {
 void creature_every_10_minutes() {
 	check_illness_effect();
 	check_illness_cure();
-	check_recovery(player->hits, player->hits_maximum, Strenght);
+	check_recovery(player->hits, player->hits_maximum, Strenght, 10);
 }
 
 static int get_experience_reward(const creature* player) {
@@ -1422,15 +1424,14 @@ static void drop_throphy(creature* player, int percent) {
 	}
 }
 
-static void drop_remains(creature* player) {
+static void drop_remains(creature* player, creature* killer) {
 	auto percent = 15; // Default chance leave remains
+	if(killer)
+		percent += killer->get(BonusGainCorpse);
 	if(chance(percent)) {
 		item it = get_remains(player->type);
 		drop_item(player->index, it);
 	}
-}
-
-static void drop_treasure(creature* player) {
 }
 
 void creature::kill() {
@@ -1439,8 +1440,7 @@ void creature::kill() {
 	fixact(BloodVisual);
 	logn(PlayerKilled);
 	auto human_killed = ishuman();
-	drop_remains(this);
-	drop_treasure(this);
+	drop_remains(this, player);
 	drop_throphy(this, 30);
 	if(opponent == this && player)
 		player->experience += get_experience_reward(opponent);
