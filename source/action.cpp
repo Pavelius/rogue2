@@ -191,7 +191,7 @@ static void cut_tree() {
 		drop_item(last_index, Lag);
 }
 
-static bool is_herb(const void* object) {
+static bool is_herb_brush(const void* object) {
 	auto v = area->features[p2i(object)];
 	return v == HerbsFew || v==HerbsMany;
 }
@@ -273,7 +273,7 @@ BSDATA(actioni) = {
 	{ActionDonate, Feature, ChanceRepairWeapon, {}, near_altar, 0, weapon_craft},
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired}, 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
-	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb, gain_herb, gain_herb_pass},
+	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb_brush, gain_herb, gain_herb_pass},
 	{ActionMeldOre, Item, ChanceMeldOre, {LongTimeAction}, near_furnance, is_ore, meld_ore_success, meld_ore_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
