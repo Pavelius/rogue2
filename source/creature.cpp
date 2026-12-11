@@ -888,6 +888,26 @@ static void player_examine_items() {
 	printv(0, ".", 0);
 }
 
+static bool check_stairs_interact(directionn d) {
+	auto i1 = to(player->index, d);
+	if(i1 == Blocked)
+		return false;
+	auto f = area->features[i1];
+	switch(f) {
+	case StairsDown:
+		console_clear();
+		if(!confirm(getnm(ConfirmGoingDown)))
+			return true;
+		area_enter(current_area, area->level + 1, IndexStairsUp, 0);
+		break;
+	case StairsUp:
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
 void player_move(directionn d) {
 	player->look(d);
 	// If web present test to move
@@ -900,6 +920,8 @@ void player_move(directionn d) {
 		}
 	}
 	if(check_leave_area(d))
+		return;
+	if(check_stairs_interact(d))
 		return;
 	auto i1 = to(player->index, d);
 	if(player_interact(i1, d))

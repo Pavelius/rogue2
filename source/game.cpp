@@ -636,10 +636,13 @@ static void play_minute() {
 }
 
 static void area_generate(short unsigned world_index, unsigned char level) {
-	auto landscape = world_tiles[world_index];
-	if(landscape == NoLandscape) {
-		landscape = Plains;
-	}
+	auto landscape = Plains;
+	if(level == 0) {
+		landscape = world_tiles[world_index];
+		if(landscape == NoLandscape)
+			landscape = Plains;
+	} else
+		landscape = Caves;
 	area_generate(landscape, world_index, level);
 }
 
@@ -678,6 +681,14 @@ static void continue_game() {
 		play_minute();
 }
 
+static short unsigned get_area_index(short unsigned index) {
+	switch(index) {
+	case IndexStairsUp: return area_find(StairsUp);
+	case IndexStairsDown: return area_find(StairsDown);
+	default: return index;
+	}
+}
+
 static void continue_enter_scene() {
 	remove_all_locals();
 	area = find_area(enter_world_index, enter_world_level);
@@ -686,8 +697,8 @@ static void continue_enter_scene() {
 	if(!area)
 		return;
 	current_area = getbsi(area);
-	enter_area_start = area_free(enter_area_start, is_free_no_creature);
-	if(enter_area_start == 0xFFFF)
+	enter_area_start = area_free(get_area_index(enter_area_start), is_free_no_creature);
+	if(enter_area_start == Blocked)
 		return;
 	player = human;
 	player->setindex(enter_area_start);

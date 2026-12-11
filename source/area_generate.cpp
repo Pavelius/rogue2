@@ -197,6 +197,11 @@ static void create_overland_levels() {
 	locations.sort(compare_location);
 }
 
+static void create_dungeon_levels() {
+	create_overland_level(crcm, 0);
+	locations.sort(compare_location);
+}
+
 static void set_herbs(short unsigned i) {
 	if(chance(50))
 		area_set(i, HerbsEmpty);
@@ -306,6 +311,12 @@ static void area_landscape(landscapen type) {
 		create_site(RandomHouse, 25);
 		generate_random_npc();
 		break;
+	case Caves:
+		place(NoTile);
+		create_dungeon_levels();
+		create_site(StairsUpRoom);
+		create_site(EmptyRoom, xrand(8, 16));
+		break;
 	default:
 		break;
 	}
@@ -366,6 +377,8 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 
 createsitei sites[LastSite + 1] = {
 	{"EmptyRoom"},
+	{"StairsUpRoom", StairsUp},
+	{"StairsDownRoom", StairsDown},
 	{"MonstersLair", NoFeature, {}, RandomPredators, {}},
 	{"CursedGraveyard", NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap}, NoItem},

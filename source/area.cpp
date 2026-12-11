@@ -545,6 +545,14 @@ static short unsigned area_free_vert(short unsigned index, int count, fnareais t
 	return 0xFFFF;
 }
 
+short unsigned area_find(featuren v) {
+	for(auto i = 0; i < mps * mps; i++) {
+		if(area->features[i] == v)
+			return i;
+	}
+	return Blocked;
+}
+
 short unsigned area_free(short unsigned index, fnareais test_free, int max_radius) {
 	if(test_free(index))
 		return index;

@@ -34,9 +34,6 @@ enum landscapen : unsigned char {
 	Village,
 	NoLandscape = 0xFF,
 };
-enum blocktypen : short unsigned {
-	NotCalculatedMovement = 0xFFF0, Blocked = 0xFFFF,
-};
 enum areafn : unsigned char {
 	Explored, Visible, Hidden, Darkened, Blood, Iced, Webbed
 };
@@ -63,6 +60,7 @@ enum featuren : unsigned char {
 };
 enum siten : unsigned char {
 	EmptyRoom,
+	StairsUpRoom, StairsDownRoom,
 	MonstersLair, CursedGraveyard, DarkenedRoom, TreasureRoom, HerbsPlace,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
@@ -78,6 +76,11 @@ enum shapen : unsigned char {
 };
 enum sitef : unsigned char {
 	SiteSearched, MarkMap, EncounterNPC, TradeGoods
+};
+enum indexn : unsigned short {
+	IndexStairsUp = 0xFF00, IndexStairsDown,
+	IndexNorthSide, IndexEastSide, IndexSouthSide, IndexWestSide,
+	NotCalculatedMovement = 0xFFF0, Blocked = 0xFFFF,
 };
 enum itemn : unsigned char;
 
@@ -194,6 +197,7 @@ inline short unsigned p2i(const void* v) { return (tilen*)v - area->tiles; }
 inline char unsigned* i2p(unsigned short v) { return (char unsigned*)area->tiles + v; }
 
 short unsigned area_border(short unsigned index, directionn d);
+short unsigned area_find(featuren v);
 short unsigned area_free(short unsigned index, fnareais test_free, int max_radius = 5);
 short unsigned area_nearest(short unsigned center, featuren v, int max_radius = 1);
 
