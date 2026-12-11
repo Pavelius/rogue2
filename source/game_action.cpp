@@ -121,10 +121,8 @@ static int compare_actions(const void* v1, const void* v2) {
 */
 
 bool actioni::cando() const {
-	if(!flags.is(UseUntrained)) {
-		if(!player->istrain(formulas[check].ability))
-			return false;
-	}
+	if(!flags.is(UseUntrained) && !player->istrain(formulas[check].ability))
+		return false;
 	if(flags.is(ToolRequired)) {
 		if(!tool)
 			return false;
