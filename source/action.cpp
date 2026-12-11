@@ -191,6 +191,12 @@ static void cut_tree() {
 		drop_item(last_index, Lag);
 }
 
+static void cut_tree_fail() {
+	if(chance(15))
+		player->wears[MeleeWeapon].consume();
+	pass_few_minutes();
+}
+
 static bool is_herb_brush(const void* object) {
 	auto v = area->features[p2i(object)];
 	return v == HerbsFew || v==HerbsMany;
@@ -314,9 +320,9 @@ BSDATA(actioni) = {
 	{ActionCraftWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_craft},
 	{ActionDonate, Feature, ChanceRepairWeapon, {}, near_altar, 0, weapon_craft},
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
-	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired}, 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
+	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_tree, cut_tree, cut_tree_fail, {}, Axe},
 	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb_brush, gain_herb, gain_herb_pass},
-	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction, ToolRequired}, 0, is_cave_wall, mine_cave_success, mine_cave_fail, {}, PickAxe},
+	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_cave_wall, mine_cave_success, mine_cave_fail, {}, PickAxe},
 	{ActionMeldOre, Item, ChanceMeldOre, {LongTimeAction}, near_furnance, is_ore, meld_ore_success, meld_ore_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
