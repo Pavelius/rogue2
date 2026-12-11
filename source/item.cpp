@@ -111,14 +111,14 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, Lag, 5 * lb, 5 * sp, "item452"},
 	{Backpack, Lag, 20 * lb, 25 * sp, "item467"},
 	// Ore
-	{Backpack, IronOre, lb / 5, 5 * sp, "item357"},
-	{Backpack, GoldOre, lb / 5, 5 * gp, "item360"},
-	{Backpack, MithralOre, lb / 5, 10 * gp, "item358"},
-	{Backpack, AdamantiumOre, lb / 5, 10 * gp, "item359"},
-	{Backpack, IronIgnet, lb, 1 * gp, "item73"},
-	{Backpack, GoldIgnet, lb, 50 * gp, "item317"},
-	{Backpack, MithralIgnet, lb, 50 * gp, "item74"},
-	{Backpack, AdamantiumIgnet, lb, 50 * gp, "item317"},
+	{Backpack, IronOre, lb * 2, 5 * sp, "item357"},
+	{Backpack, GoldOre, lb * 2, 5 * gp, "item360"},
+	{Backpack, MithralOre, lb * 2, 10 * gp, "item358"},
+	{Backpack, AdamantiumOre, lb * 2, 20 * gp, "item359"},
+	{Backpack, IronIngot, lb, gp, "item73"},
+	{Backpack, GoldIngot, lb, 10 * gp, "item317"},
+	{Backpack, MithralIngot, lb, 20 * gp, "item74"},
+	{Backpack, AdamantiumIngot, lb, 50 * gp, "item317"},
 	// Herbs
 	{Backpack, AlrauniaAntidote, lb / 10, 25 * sp, "item183"},
 	{Backpack, BurbRoot, lb / 10, 25 * sp, "item178"},
@@ -216,8 +216,8 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	static itemn rare_herbs[] = {CurariaMancox, DemonDaisy, DevilsRose};
 	static itemn random_herbs[] = {CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, UncommonHerbs, UncommonHerbs, UncommonHerbs, RareHerbs};
 	static itemn random_mushroom[] = {RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomRareMushroom};
-	static itemn random_common_mushroom[] = { FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind };
-	static itemn random_rare_mushroom[] = { MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight };
+	static itemn random_common_mushroom[] = {FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind};
+	static itemn random_rare_mushroom[] = {MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight};
 	switch(v) {
 	case RandomArmor: return random_armors;
 	case RandomArmorOrShield: return random_armor_or_shield;

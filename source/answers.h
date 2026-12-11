@@ -23,31 +23,31 @@ typedef void(*fnabutton)(int index, long value, const char* text);
 
 struct answers {
 	struct element {
-		long 		value;
+		long value;
 		const char* text;
 	};
 	char buffer[2048];
 	stringbuilder sc;
 	adat<element, 32> elements;
 	static const answers* last;
-	static const char*	header;
-	static const char*	string;
+	static const char* header;
+	static const char* string;
 	answers() : sc(buffer) {}
 	constexpr operator bool() const { return elements.count != 0; }
-	void				add(long value, const char* name, ...);
-	void				addv(long value, const char* name, const char* format);
-	const element*		begin() const { return elements.data; }
-	element*			begin() { return elements.data; }
-	void				clear();
-	static int			compare(const void* v1, const void* v2);
-	const element*		end() const { return elements.end(); }
-	const element*		find(long value) const;
-	int					getcount() const { return elements.lenght(); }
-	const char*			getnm(long v);
-	int					indexof(const void* v) const { return elements.indexof(v); }
-	long				random() const;
-	void				remove(int index) { elements.remove(index); }
-	void				sort();
+	static int compare(const void* v1, const void* v2);
+	element* begin() { return elements.data; }
+	const element* begin() const { return elements.data; }
+	const element* end() const { return elements.end(); }
+	const element* find(long value) const;
+	const char* getnm(long v);
+	int	getcount() const { return elements.lenght(); }
+	int	indexof(const void* v) const { return elements.indexof(v); }
+	void add(long value, const char* name, ...);
+	void addv(long value, const char* name, const char* format);
+	void clear();
+	long random() const;
+	void remove(int index) { elements.remove(index); }
+	void sort();
 };
 extern answers an;
 extern bool	interactive;

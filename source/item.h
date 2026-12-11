@@ -50,7 +50,7 @@ enum itemn : unsigned char {
 	Lag, LagBig,
 	// Ore
 	IronOre, GoldOre, MithralOre, AdamantiumOre,
-	IronIgnet, GoldIgnet, MithralIgnet, AdamantiumIgnet,
+	IronIngot, GoldIngot, MithralIngot, AdamantiumIngot,
 	// Herbs
 	AlrauniaAntidote, BurbRoot, CurariaMancox, DemonDaisy, DevilsRose,
 	MorgiaRoot, MossOfMareilon, PepperPetal, Spenseweed, Stomacemptia,

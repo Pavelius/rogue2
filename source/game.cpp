@@ -764,6 +764,8 @@ static void test_player() {
 	player->additem(create(RedRod));
 	player->additem(item(WhiteGem, 5));
 	player->additem(item(Meat, 20));
+	player->additem(item(IronOre, 20));
+	player->additem(item(GoldOre, 10));
 	update_player();
 	human = player;
 	player->experience += 950;
@@ -783,7 +785,7 @@ static void start_game() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	main_util();
+	// main_util();
 	if(!pass_all_test())
 		return -1;
 	xrand_origin_seed = 1796320113;
