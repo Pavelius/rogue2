@@ -74,7 +74,7 @@ enum formulan : unsigned char {
 	ChanceGainHerb, ChanceCorrectlyUseHerb,
 	ChancePreserveFood, BonusGainCorpse,
 	ChanceFindOre, ChanceMeldOre,
-	ChanceMineWall, ChanceSaveToolWhenMine,
+	ChanceMineWall, ChanceSaveToolWhenMine, ChanceFindStones, ChanceFindBoulder,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };

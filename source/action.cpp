@@ -253,6 +253,7 @@ static void meld_ore_success() {
 	item ingot(type, last_item->count);
 	last_item->clear();
 	player->additem(ingot);
+	pass_few_minutes();
 }
 
 static void meld_ore_fail() {
@@ -264,6 +265,7 @@ static void meld_ore_fail() {
 	item ingot(type, last_item->count / 2);
 	last_item->clear();
 	player->additem(ingot);
+	pass_few_minutes();
 }
 
 static tilen get_floor(tilen v) {
@@ -281,10 +283,18 @@ static bool is_cave_wall(const void* object) {
 
 static void mine_cave_success() {
 	area_set(last_index, get_floor(area->tiles[last_index]));
-	if(player->roll(ChanceFindOre))
+	if(player->roll(ChanceFindOre)) {
 		drop_item(last_index, RandomOre, 1);
-	if(player->roll(ChanceGemCutting))
+		player->experience += 5;
+	}
+	if(player->roll(ChanceFindGem)) {
 		drop_item(last_index, RandomGems, 1);
+		player->experience += 5;
+	}
+	if(player->roll(ChanceFindStones)) {
+		drop_item(last_index, Stone, 1);
+		player->experience += 5;
+	}
 	pass_few_minutes();
 }
 

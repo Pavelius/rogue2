@@ -125,6 +125,8 @@ formulai formulas[] = {
 	{ChanceMeldOre, Metallurgy},
 	{ChanceMineWall, Mining},
 	{ChanceSaveToolWhenMine, Mining, 1, 5, 70},
+	{ChanceFindStones, Mining, 1, 3},
+	{ChanceFindBoulder, Mining, 1, 5},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");

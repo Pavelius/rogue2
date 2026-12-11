@@ -46,7 +46,7 @@ enum itemn : unsigned char {
 	BlueRod, GreenRod, RedRod,
 	// Countable items start here
 	Ration, Apple, Bread, Meat, Shell, Bones, BloodyRemains,
-	Arrow, Bolt,
+	Arrow, Bolt, Stone,
 	Lag, LagBig,
 	// Ore
 	IronOre, GoldOre, MithralOre, AdamantiumOre,
