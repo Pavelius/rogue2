@@ -48,6 +48,9 @@ enum itemn : unsigned char {
 	Ration, Apple, Bread, Meat, Shell, Bones, BloodyRemains,
 	Arrow, Bolt,
 	Lag, LagBig,
+	// Ore
+	IronOre, GoldOre, MithralOre, AdamantiumOre,
+	IronIgnet, GoldIgnet, MithralIgnet, AdamantiumIgnet,
 	// Herbs
 	AlrauniaAntidote, BurbRoot, CurariaMancox, DemonDaisy, DevilsRose,
 	MorgiaRoot, MossOfMareilon, PepperPetal, Spenseweed, Stomacemptia,

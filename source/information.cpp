@@ -16,7 +16,6 @@
 
 #include "bsdata.h"
 #include "creature.h"
-#include "dice.h"
 #include "game.h"
 #include "stringbuilder.h"
 #include "stringvar.h"

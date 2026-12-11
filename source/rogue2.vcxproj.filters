@@ -314,9 +314,6 @@
     <ClInclude Include="color.h">
       <Filter>Support</Filter>
     </ClInclude>
-    <ClInclude Include="dice.h">
-      <Filter>Support</Filter>
-    </ClInclude>
     <ClInclude Include="drawable.h">
       <Filter>Support</Filter>
     </ClInclude>
@@ -405,6 +402,9 @@
       <Filter>Logic</Filter>
     </ClInclude>
     <ClInclude Include="generate.h">
+      <Filter>Support</Filter>
+    </ClInclude>
+    <ClInclude Include="range.h">
       <Filter>Support</Filter>
     </ClInclude>
   </ItemGroup>

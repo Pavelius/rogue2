@@ -110,6 +110,15 @@ itemi item_data[LastItem + 1] = {
 	{Ammunition, Bolt, 1 * lb, 5 * sp, "item34"},
 	{Backpack, Lag, 5 * lb, 5 * sp, "item452"},
 	{Backpack, Lag, 20 * lb, 25 * sp, "item467"},
+	// Ore
+	{Backpack, IronOre, lb / 5, 5 * sp, "item357"},
+	{Backpack, GoldOre, lb / 5, 5 * gp, "item360"},
+	{Backpack, MithralOre, lb / 5, 10 * gp, "item358"},
+	{Backpack, AdamantiumOre, lb / 5, 10 * gp, "item359"},
+	{Backpack, IronIgnet, lb, 1 * gp, "item73"},
+	{Backpack, GoldIgnet, lb, 50 * gp, "item317"},
+	{Backpack, MithralIgnet, lb, 50 * gp, "item74"},
+	{Backpack, AdamantiumIgnet, lb, 50 * gp, "item317"},
 	// Herbs
 	{Backpack, AlrauniaAntidote, lb / 10, 25 * sp, "item183"},
 	{Backpack, BurbRoot, lb / 10, 25 * sp, "item178"},

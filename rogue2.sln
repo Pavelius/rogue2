@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 18
-VisualStudioVersion = 18.12.12412.261
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35828.75 d17.13
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rogue2", "source\rogue2.vcxproj", "{4C94ED6F-0D51-4F55-95A2-B687804C55EE}"
 EndProject
@@ -11,8 +11,6 @@ Global
 		Debug|x86 = Debug|x86
 		Release|x64 = Release|x64
 		Release|x86 = Release|x86
-		Util|x64 = Util|x64
-		Util|x86 = Util|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Debug|x64.ActiveCfg = Debug|x64
@@ -23,10 +21,6 @@ Global
 		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Release|x64.Build.0 = Release|x64
 		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Release|x86.ActiveCfg = Release|Win32
 		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Release|x86.Build.0 = Release|Win32
-		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Util|x64.ActiveCfg = Util|x64
-		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Util|x64.Build.0 = Util|x64
-		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Util|x86.ActiveCfg = Util|Win32
-		{4C94ED6F-0D51-4F55-95A2-B687804C55EE}.Util|x86.Build.0 = Util|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

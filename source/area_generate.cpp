@@ -21,21 +21,21 @@ static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
 static directionn strait_direction[] = {North, South, West, East};
 
-struct landscapei {
-	landscapen		index;
-	adat<siten, 16>	fixed; // Fixed sites present here
-	siten			random; // Group of random sites.
-};
-static landscapei landscapes[] = {
-	{Plains},
-	{Forest},
-	{DeepForest},
-	{Swamp},
-	{Hills},
-	{Mountains},
-	{Peaks},
-	{Village, {ElderHouse, GeneralShop}},
-};
+//struct landscapei {
+//	landscapen		index;
+//	adat<siten, 16>	fixed; // Fixed sites present here
+//	siten			random; // Group of random sites.
+//};
+//static landscapei landscapes[] = {
+//	{Plains},
+//	{Forest},
+//	{DeepForest},
+//	{Swamp},
+//	{Hills},
+//	{Mountains},
+//	{Peaks},
+//	{Village, {CharacterHouse, ElderHouse}, RandomBuilding},
+//};
 
 template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
@@ -84,10 +84,6 @@ static void place(featuren v, int chance) {
 
 static void place(tilen v) {
 	area_set(crc, v);
-}
-
-static void place(tilen v, int chance) {
-	area_set(crc, v, chance);
 }
 
 static void create_road(abox rc) {
@@ -191,6 +187,16 @@ static int compare_location(const void* v1, const void* v2) {
 	return p2->area() - p1->area();
 }
 
+static void create_city_levels() {
+	create_city_level(crcm, 0);
+	locations.sort(compare_location);
+}
+
+static void create_overland_levels() {
+	create_overland_level(crcm, 0);
+	locations.sort(compare_location);
+}
+
 static void set_herbs(short unsigned i) {
 	if(chance(50))
 		area_set(i, HerbsEmpty);
@@ -268,7 +274,7 @@ static void area_landscape(landscapen type) {
 		place(FootHill, 3);
 		place(FootMud, 2);
 		place(Tree, 2);
-		create_overland_level(crcm, 0);
+		create_overland_levels();
 		locations.sort(compare_location);
 		create_site(HerbsPlace, xrand(1, 3));
 		create_site(HerdAnimals);
@@ -280,21 +286,20 @@ static void area_landscape(landscapen type) {
 		place(Grass);
 		place(FootHill, 3);
 		place(Tree, 10);
-		create_overland_level(crcm, 0);
+		create_overland_levels();
 		break;
 	case DeepForest:
 		place(Grass);
 		place(FootHill, 3);
 		place(Tree, 20);
-		create_overland_level(crcm, 0);
+		create_overland_levels();
 		break;
 	case Village:
 		place(Grass);
 		place(FootHill, 3);
 		place(FootMud, 2);
 		place(Tree, 2);
-		create_city_level(crcm, 0);
-		locations.sort(compare_location);
+		create_city_levels();
 		create_site(CharacterHouse);
 		create_site(ElderHouse);
 		create_site(RandomBuilding, xrand(4, 8));
