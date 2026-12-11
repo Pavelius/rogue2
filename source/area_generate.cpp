@@ -37,9 +37,11 @@ extern landscapei landscapes[LastLandscape + 1];
 template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
+	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
+	case RandomWilderness: return random_wilderness;
 	default: return {};
 	}
 }
@@ -372,19 +374,16 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 }
 
 landscapei landscapes[LastLandscape + 1] = {
-	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland},
-	{"DeepForest", Grass, WallBuilding, WoodenFloor, 20, 2, 0, gen_overland},
+	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland, {HerdAnimals}, RandomWilderness, 3},
+	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 6},
+	{"DeepForest", Grass, WallBuilding, WoodenFloor, 20, 2, 0, gen_overland, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
 	{"Swamp", Grass, WallBuilding, WoodenFloor, 3, 2, 20, gen_overland},
 	{"Hills", Grass, WallBuilding, WoodenFloor, 4, 20, 1, gen_overland},
 	{"Mountains", Grass, WallBuilding, WoodenFloor, 3, 30, 1, gen_overland},
 	{"Peaks", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland,
-	{}, RandomBuilding},
-	{"Ruins", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland,
-	{}, RandomBuilding},
-	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city,
-	{CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
+	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomBuilding},
+	{"Ruins", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomBuilding},
+	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 };
 createsitei sites[LastSite + 1] = {
 	{"EmptyRoom"},

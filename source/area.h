@@ -70,7 +70,7 @@ enum siten : unsigned char {
 	RatFilledHouse, LockedHouse,
 	PredatorsAnimals, HerdAnimals,
 	LastSite = HerdAnimals,
-	RandomHouse, RandomBuilding,
+	RandomHouse, RandomBuilding, RandomWilderness,
 };
 enum shapen : unsigned char {
 	ShapeCave,
