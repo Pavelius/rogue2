@@ -58,7 +58,7 @@ enum messagen : unsigned char {
 	PlayerFeelStronger, PlayerFeelDexterious, PlayerFeelWits, PlayerFeelHits,
 	PlayerFeelNothingSpecial,
 	MsgSkillFooter, PassedTravelTime,
-	ConfirmLeaveArea, ConfirmBuy, ConfirmSell, ConfirmGoingDown,
+	ConfirmLeaveArea, ConfirmBuy, ConfirmSell, ConfirmGoingDown, ConfirmGoingUp,
 	ItemLayHere,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemCrumbleToDust, ItemCrushingOut,

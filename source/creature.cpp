@@ -898,9 +898,13 @@ static bool check_stairs_interact(directionn d) {
 		console_clear();
 		if(!confirm(getnm(ConfirmGoingDown)))
 			return true;
-		area_enter(current_area, area->level + 1, IndexStairsUp, 0);
+		area_enter(area->index, area->level + 1, IndexStairsUp, 0);
 		break;
 	case StairsUp:
+		console_clear();
+		if(!confirm(getnm(ConfirmGoingUp)))
+			return true;
+		area_enter(area->index, area->level - 1, IndexStairsDown, 0);
 		break;
 	default:
 		return false;

@@ -56,7 +56,7 @@ struct tilei {
 	color			minimap;
 };
 static tilei tile_frames[] = {
-	{0}, // NoTile
+	{0, {9, 3}}, // NoTile
 	{0, {0, 1}, {}, color(130, 104, 86)}, // WoodenFloor
 	{0, {9, 3}, {}, color(89, 97, 101)}, // Cave
 	{0, {12, 8}, {14, 3}, color(89, 97, 101)}, // DungeonFloor

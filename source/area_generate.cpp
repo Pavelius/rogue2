@@ -221,20 +221,45 @@ static apos side(const abox& rc, directionn dir) {
 	}
 }
 
+static tilen wall_tile() {
+	if(area->level == 0)
+		return WallBuilding;
+	return WallCave;
+}
+
+static tilen floor_tile() {
+	if(area->level == 0)
+		return WoodenFloor;
+	return Cave;
+}
+
 static void place_door(const abox& rc, directionn dir) {
 	auto pt = side(rc, dir);
 	if(!pt)
 		return;
-	area_set(pt, WoodenFloor);
+	area_set(pt, floor_tile());
 	area_set(pt, Door);
 }
 
 static void place_house(const abox& rc) {
-	area_set(rc, WoodenFloor);
-	area_hor(rc.lu(), WallBuilding, rc.w);
-	area_hor(rc.ld(), WallBuilding, rc.w);
-	area_ver(rc.lu().to(0, 1), WallBuilding, rc.h - 2);
-	area_ver(rc.ru().to(0, 1), WallBuilding, rc.h - 2);
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	area_set(rc, floor);
+	area_hor(rc.lu(), wall, rc.w);
+	area_hor(rc.ld(), wall, rc.w);
+	area_ver(rc.lu().to(0, 1), wall, rc.h - 2);
+	area_ver(rc.ru().to(0, 1), wall, rc.h - 2);
+	place_door(rc, maprnd(strait_direction));
+}
+
+static void place_room(const abox& rc) {
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	area_set(rc, floor);
+	area_hor(rc.lu(), wall, rc.w);
+	area_hor(rc.ld(), wall, rc.w);
+	area_ver(rc.lu().to(0, 1), wall, rc.h - 2);
+	area_ver(rc.ru().to(0, 1), wall, rc.h - 2);
 	place_door(rc, maprnd(strait_direction));
 }
 
@@ -334,6 +359,8 @@ void create_site(siten type) {
 	site->owner = 0xFFFF;
 	auto& e = sites[site->type];
 	site->flags = e.flags;
+	if(site->is(Room))
+		place_house(*site);
 	for(auto proc : e.additional) {
 		if(!proc)
 			break;
@@ -377,8 +404,8 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 
 createsitei sites[LastSite + 1] = {
 	{"EmptyRoom"},
-	{"StairsUpRoom", StairsUp},
-	{"StairsDownRoom", StairsDown},
+	{"StairsUpRoom", StairsUp, {}, {}, {Room}},
+	{"StairsDownRoom", StairsDown, {}, {}, {Room}},
 	{"MonstersLair", NoFeature, {}, RandomPredators, {}},
 	{"CursedGraveyard", NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap}, NoItem},
@@ -387,19 +414,19 @@ createsitei sites[LastSite + 1] = {
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
-	{"Blacksmith", Furnance, {}, {}, {MarkMap}, RandomWeapon, {place_house}},
-	{"Temple", AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure, {place_house}},
-	{"Barracs", NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon, {place_house}},
-	{"Tavern", NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC}, NoItem, {place_house}},
-	{"ArmoryShop", NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods}, RandomArmorOrShield, {place_house}},
-	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon, {place_house}},
-	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood, {place_house}},
-	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry, {place_house}},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, NoItem, {place_house}},
-	{"PeasantHouse", NoFeature, {}, RandomFamily, {}, NoItem, {place_house}},
-	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure, {place_house}},
-	{"RatFilledHouse", NoFeature, {}, Rat, {}, RandomTreasure, {place_house, some_blood}},
-	{"LockedHouse", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {place_house}},
-	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {MarkMap}, RandomTreasure, {place_house, some_blood}},
-	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}, NoItem, {place_house}},
+	{"Blacksmith", Furnance, {}, {}, {MarkMap, Room}, RandomWeapon},
+	{"Temple", AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC, Room}, RandomTreasure},
+	{"Barracs", NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods, Room}, RandomWeapon},
+	{"Tavern", NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC, Room}, NoItem},
+	{"ArmoryShop", NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods, Room}, RandomArmorOrShield},
+	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods, Room}, RandomWeapon},
+	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods, Room}, RandomFood},
+	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods, Room}, RandomJewelry},
+	{"CharacterHouse", StairsDown, {}, {}, {MarkMap, Room}},
+	{"PeasantHouse", NoFeature, {}, RandomFamily, {Room}},
+	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap, Room}, RandomTreasure},
+	{"RatFilledHouse", NoFeature, {}, Rat, {Room}, RandomTreasure, {some_blood}},
+	{"LockedHouse", NoFeature, {}, {}, {MarkMap, Room}, RandomTreasure},
+	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {MarkMap}, RandomTreasure, {some_blood}},
+	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}},
 };
