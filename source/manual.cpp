@@ -33,6 +33,7 @@ static void add_content(topicn page) {
 	case SkillList:
 		add_answers(WeaponSkill, BalisticSkill, bsenum<abilityn>::names);
 		add_answers(FirstSkill, LastSkill, bsenum<abilityn>::names);
+		an.sort();
 		break;
 	case RaceGeneral:
 		add_answers(Human, Elf, bsenum<monstern>::names);
