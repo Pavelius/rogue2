@@ -266,6 +266,17 @@ static void meld_ore_fail() {
 	player->additem(ingot);
 }
 
+static bool is_cave_wall(const void* object) {
+	auto i = p2i(object);
+	return area->tiles[i] == WallCave;
+}
+
+static void mine_cave_success() {
+}
+
+static void mine_cave_fail() {
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, {}, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_repair},
@@ -274,6 +285,7 @@ BSDATA(actioni) = {
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired}, 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
 	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb_brush, gain_herb, gain_herb_pass},
+	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction}, 0, is_cave_wall, mine_cave_success, mine_cave_fail},
 	{ActionMeldOre, Item, ChanceMeldOre, {LongTimeAction}, near_furnance, is_ore, meld_ore_success, meld_ore_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
