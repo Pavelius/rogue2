@@ -360,6 +360,8 @@ void area_set(const abox& m, areafn v, int chance) {
 }
 
 void area_set(const abox& m, featuren v, int chance) {
+	if(!chance)
+		return;
 	auto y2 = m.y + m.h;
 	for(auto y = m.y; y < y2; y++) {
 		auto i2 = m2i(m.x + m.w, y);
