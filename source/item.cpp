@@ -65,6 +65,7 @@ itemi item_data[LastItem + 1] = {
 	{MeleeWeapon, Axe, 2 * lb, 5 * gp, "item3", {MightyHit}, {HitResistance, 0, 6, 5}, swords_powers},
 	{MeleeWeapon, Mace, 5 * lb, 1 * gp, "item7", {StunningHit}, {HitResistance, 0, 6, 4}, swords_powers},
 	{MeleeWeapon, WarHammer, 5 * lb, 4 * gp, "item42", {StunningHit}, {HitResistance, 0, 7, 4}, swords_powers},
+	{MeleeWeapon, PickAxe, 5 * lb, 4 * gp, "item195", {PierceHit}, {HitResistance, 0, 6, 4}, swords_powers},
 	{MeleeWeapon, Mace, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {HitResistance, 0, 9, 2}, swords_powers},
 	{MeleeWeapon, Axe, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {HitResistance, 0, 9, 2}, swords_powers},
 	{MeleeWeapon, Dagger, 1 * lb, 5 * gp, "item0", {PierceHit}, {HitResistance, 0, 4, 10}, swords_powers},
@@ -193,6 +194,12 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 		BlueGem, BlueGem, BlueGem, BlueGem,
 		GreenGem, GreenGem,
 		RedGem};
+	static itemn random_ore[] = {
+		IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre,
+		GoldOre, GoldOre, GoldOre, GoldOre, GoldOre,
+		MithralOre, MithralOre,
+		AdamantiumOre,
+	};
 	static itemn random_jewelry[] = {RandomWhiteGem, RandomWhiteGem, RandomWhiteGem, RandomWhiteGem, RandomYellowGem, RandomYellowGem, RandomYellowGem, RandomBlueGem, RandomBlueGem, RandomGreenGem};
 	static itemn random_white_gem[] = {RockCrystal, RockCrystal, RockCrystal, RockCrystal, MilkyQuartz, MilkyQuartz, MilkyQuartz, WhiteAgate, WhiteAgate, Moonstone, WhiteOpal};
 	static itemn random_yellow_gem[] = {YellowJasper, YellowJasper, YellowJasper, YellowJasper, Citrine, Citrine, Citrine, YellowGarnet, YellowGarnet, GoldenTopaz, Heliodor};
@@ -229,6 +236,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case RandomLag: return random_lags;
 	case RandomMartialWeapon: return random_martial_weapons;
 	case RandomMissileWeapon: return random_missile_weapons;
+	case RandomOre: return random_ore;
 	case RandomTreasure: return random_treasure;
 	case RandomFood: return random_food;
 	case RandomWeapon: return random_weapon;

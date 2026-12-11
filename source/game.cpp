@@ -542,6 +542,11 @@ void drop_item(short unsigned index, itemn v) {
 	add_item(current_area, index, it);
 }
 
+void drop_item(short unsigned index, itemn v, int count) {
+	item it(random(v), count); it.create();
+	add_item(current_area, index, it);
+}
+
 static void apply_decoy(item& e) {
 	e.consume(ItemDecoy);
 }
@@ -773,6 +778,7 @@ static void test_player() {
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
+	player->additem(create(PickAxe));
 	player->additem(item(WhiteGem, 5));
 	player->additem(item(Meat, 20));
 	player->additem(item(IronOre, 20));
@@ -790,7 +796,7 @@ static void start_game() {
 	world_set(start_area, Village);
 	area_generate(start_area, 0);
 	test_player();
-	area_enter(start_area, 0, bsdata<sitei>::elements[0].center(), 0); //area_index m2i(mps / 2, mps - 1));
+	area_enter(start_area, 0, bsdata<sitei>::elements[0].center(), 0); // area_index m2i(mps / 2, mps - 1));
 }
 
 int main(int argc, char* argv[]) {

@@ -224,7 +224,7 @@ static tilen wall_tile() {
 	return WallCave;
 }
 
-static tilen floor_tile() {
+tilen floor_tile() {
 	if(area->level == 0)
 		return WoodenFloor;
 	return Cave;
@@ -294,56 +294,6 @@ static void many_trees(const abox& rc) {
 	area_set(rc, Tree, 20);
 }
 
-static void area_landscape(landscapen type) {
-	switch(type) {
-	case Plains:
-		place(Grass);
-		place(FootHill, 3);
-		place(FootMud, 2);
-		place(Tree, 2);
-		gen_overland();
-		locations.sort(compare_location);
-		create_site(HerbsPlace, xrand(1, 3));
-		create_site(HerdAnimals);
-		create_site(PredatorsAnimals);
-		if(chance(50))
-			create_site(DeepTreeArea);
-		break;
-	case Forest:
-		place(Grass);
-		place(FootHill, 3);
-		place(Tree, 10);
-		gen_overland();
-		break;
-	case DeepForest:
-		place(Grass);
-		place(FootHill, 3);
-		place(Tree, 20);
-		gen_overland();
-		break;
-	case Village:
-		place(Grass);
-		place(FootHill, 3);
-		place(FootMud, 2);
-		place(Tree, 2);
-		gen_city();
-		create_site(CharacterHouse);
-		create_site(ElderHouse);
-		create_site(RandomBuilding, xrand(4, 8));
-		create_site(RandomHouse, 25);
-		generate_random_npc();
-		break;
-	case Caves:
-		place(NoTile);
-		create_dungeon_levels();
-		create_site(StairsUpRoom);
-		create_site(EmptyRoom, xrand(8, 16));
-		break;
-	default:
-		break;
-	}
-}
-
 void create_site(siten type) {
 	if(current_box_index >= locations.count)
 		return; // Overflow locations.
@@ -397,20 +347,28 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	locations.clear();
 	current_box_index = 0;
 	auto& e = landscapes[area->type];
+	// Basic landscape
 	place(e.filler);
 	place(FootHill, e.hills);
 	place(FootMud, e.mud);
 	place(Tree, e.trees);
+	// Initialize generation and location graph
 	if(e.generator)
 		e.generator();
+	// Generate random location on maps
 	if(area->level > 0)
 		create_site(StairsUpRoom);
 	for(auto v : e.fixed)
 		create_site(v);
 	for(auto i = xrand(e.random_count / 2, e.random_count); i > 0; i--)
 		create_site(e.random);
-	create_site(e.last, 25);
-	// generate_random_npc();
+	if(e.last)
+		create_site(e.last, 25);
+	// Finish touching
+	for(auto proc : e.prepare) {
+		if(proc)
+			proc();
+	}
 }
 
 landscapei landscapes[LastLandscape + 1] = {

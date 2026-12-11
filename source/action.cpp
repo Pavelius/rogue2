@@ -187,7 +187,7 @@ static bool is_tree(const void* object) {
 
 static void cut_tree() {
 	area->features[last_index] = NoFeature;
-	if(player->roll(ChanceGetLags))
+	if(player->roll(ChanceFindLags))
 		drop_item(last_index, Lag);
 }
 
@@ -266,15 +266,32 @@ static void meld_ore_fail() {
 	player->additem(ingot);
 }
 
+static tilen get_floor(tilen v) {
+	switch(v) {
+	case WallCave: return Cave;
+	case WallDungeon: return Dungeon;
+	default: return NoTile;
+	}
+}
+
 static bool is_cave_wall(const void* object) {
 	auto i = p2i(object);
 	return area->tiles[i] == WallCave;
 }
 
 static void mine_cave_success() {
+	area_set(last_index, get_floor(area->tiles[last_index]));
+	if(player->roll(ChanceFindOre))
+		drop_item(last_index, RandomOre, 1);
+	if(player->roll(ChanceGemCutting))
+		drop_item(last_index, RandomGems, 1);
+	pass_few_minutes();
 }
 
 static void mine_cave_fail() {
+	if(!player->roll(ChanceSaveToolWhenMine))
+		player->wears[MeleeWeapon].consume(ItemCrushingOut);
+	pass_few_minutes();
 }
 
 BSDATA(actioni) = {
@@ -285,7 +302,7 @@ BSDATA(actioni) = {
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
 	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired}, 0, is_tree, cut_tree, pass_few_minutes, {}, Axe},
 	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb_brush, gain_herb, gain_herb_pass},
-	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction}, 0, is_cave_wall, mine_cave_success, mine_cave_fail},
+	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction, ToolRequired}, 0, is_cave_wall, mine_cave_success, mine_cave_fail, {}, PickAxe},
 	{ActionMeldOre, Item, ChanceMeldOre, {LongTimeAction}, near_furnance, is_ore, meld_ore_success, meld_ore_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},

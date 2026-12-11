@@ -268,6 +268,7 @@ static int get_arms(itemn v) {
 	case Spear: return 4;
 	case Staff: return 6;
 	case Axe: return 36;
+	case PickAxe: return 46;
 	case ShortSword: return 56;
 	case LongSword: return 59;
 	case Mace: return 45;

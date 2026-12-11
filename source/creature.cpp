@@ -114,8 +114,9 @@ formulai formulas[] = {
 	{FaithMaximum, Religion, 1, 10},
 	{ChanceGodBlessing, Religion},
 	{ChanceGemCutting, Gemcutting},
+	{ChanceFindGem, Gemcutting, 1, 4},
 	{ChanceCutTree, Woodcutting},
-	{ChanceGetLags, Woodcutting, 1, 2},
+	{ChanceFindLags, Woodcutting, 1, 2},
 	{ChanceGainHerb, Herbalism},
 	{ChanceCorrectlyUseHerb, Herbalism},
 	{ChancePreserveFood, FoodReservation},
@@ -123,6 +124,7 @@ formulai formulas[] = {
 	{ChanceFindOre, Metallurgy, 1, 2},
 	{ChanceMeldOre, Metallurgy},
 	{ChanceMineWall, Mining},
+	{ChanceSaveToolWhenMine, Mining, 1, 5, 70},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");

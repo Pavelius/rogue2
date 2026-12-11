@@ -35,7 +35,7 @@ enum magicn : unsigned char {
 };
 enum itemn : unsigned char {
 	NoItem, Bite, Claws, Slam,
-	Staff, Spear, Axe, Mace, WarHammer, GreatMace, GreatAxe,
+	Staff, Spear, Axe, Mace, WarHammer, PickAxe, GreatMace, GreatAxe,
 	Dagger, ShortSword, LongSword, Scimitar, GreatSword,
 	ShortBow, LongBow, Crossbow, HeavyCrossbow,
 	Robe, LeatherArmor, StuddedArmor, HideArmor, ScaleMail, ChainMail, PlateMail,
@@ -78,7 +78,7 @@ enum itemn : unsigned char {
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
 	RandomHerbs, CommonHerbs, UncommonHerbs, RareHerbs,
 	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
-	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag,
+	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomOre, RandomLag,
 	LastRandomItem = RandomLag,
 };
 enum featn : unsigned char {
@@ -213,5 +213,6 @@ void add_item(creature* p, item& v);
 void area_use(short unsigned area_index, short unsigned index, itemn type, int need_count);
 void drop_item(short unsigned index, item& v);
 void drop_item(short unsigned index, itemn v);
+void drop_item(short unsigned index, itemn v, int count);
 void set_item_color(const item& it);
 void update_items();

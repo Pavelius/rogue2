@@ -53,6 +53,8 @@ static void add(stringbuilder& sb, const formulai& v) {
 		sb.add(" x %1i", v.multiplier);
 	if(v.divider != 1)
 		sb.add("/%1i", v.divider);
+	if(v.base)
+		sb.add("%+1i", v.base);
 	sb.add("]");
 }
 
