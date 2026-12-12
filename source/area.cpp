@@ -640,3 +640,30 @@ short unsigned area_border(short unsigned index, directionn d) {
 	default: return index;
 	}
 }
+
+static void check_diagonal_floor(short unsigned i, short unsigned iv, short unsigned ih, directionn dw, tilen floor, tilen wall) {
+	if(iv == Blocked || ih == Blocked)
+		return;
+	if(area->tiles[i] != wall)
+		return;
+	auto i1 = to(iv, dw);
+	if(i1 == Blocked)
+		return;
+	if(area->tiles[i1] != wall && area->tiles[ih] == floor && area->tiles[iv] == floor)
+		area->tiles[i1] = floor;
+}
+
+void area_correct_tiles() {
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	for(short unsigned i = 0; i < mps * mps; i++) {
+		auto in = to(i, North);
+		auto iw = to(i, West);
+		auto ie = to(i, East);
+		check_diagonal_floor(i, in, iw, West, floor, wall);
+		check_diagonal_floor(i, in, ie, East, floor, wall);
+		auto is = to(i, South);
+		check_diagonal_floor(i, is, iw, West, floor, wall);
+		check_diagonal_floor(i, is, iw, East, floor, wall);
+	}
+}

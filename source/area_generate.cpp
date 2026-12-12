@@ -222,7 +222,7 @@ static apos side(const abox& rc, directionn dir) {
 	}
 }
 
-static tilen wall_tile() {
+tilen wall_tile() {
 	if(area->level == 0)
 		return WallBuilding;
 	return WallCave;

@@ -172,6 +172,7 @@ static void gem_cutting() {
 		v.count = results[i];
 		player->additem(v);
 		player->act(PlayerCutGems);
+		player->experience += 5 * (i + 1) * v.count;
 	}
 }
 
@@ -182,13 +183,16 @@ static bool is_tree(const void* object) {
 
 static void cut_tree() {
 	area->features[last_index] = NoFeature;
-	if(player->roll(ChanceFindLags))
+	player->experience += 5;
+	if(player->roll(ChanceFindLags)) {
 		drop_item(last_index, Lag);
+		player->experience += 5;
+	}
 }
 
 static bool is_herb_brush(const void* object) {
 	auto v = area->features[p2i(object)];
-	return v == HerbsFew || v==HerbsMany;
+	return v == HerbsFew || v == HerbsMany;
 }
 
 static void gain_herb_pass() {
@@ -196,7 +200,7 @@ static void gain_herb_pass() {
 }
 
 static void gain_herb() {
-	if(area->features[last_index]==HerbsFew)
+	if(area->features[last_index] == HerbsFew)
 		drop_item(last_index, RandomHerbs);
 	else {
 		drop_item(last_index, RandomHerbs);
@@ -247,6 +251,7 @@ static void meld_ore_success() {
 	item ingot(type, last_item->count);
 	last_item->clear();
 	player->additem(ingot);
+	player->experience += 4 * ingot.getcount();
 }
 
 static void meld_ore_fail() {
@@ -258,14 +263,7 @@ static void meld_ore_fail() {
 	item ingot(type, last_item->count / 2);
 	last_item->clear();
 	player->additem(ingot);
-}
-
-static tilen get_floor(tilen v) {
-	switch(v) {
-	case WallCave: return Cave;
-	case WallDungeon: return Dungeon;
-	default: return NoTile;
-	}
+	player->experience += 2 * ingot.getcount();
 }
 
 static bool is_cave_wall(const void* object) {
@@ -274,7 +272,9 @@ static bool is_cave_wall(const void* object) {
 }
 
 static void mine_cave_success() {
-	area_set(last_index, get_floor(area->tiles[last_index]));
+	auto floor = floor_tile();
+	area_set(last_index, floor);
+	area_correct_tiles();
 	if(player->roll(ChanceFindOre)) {
 		drop_item(last_index, RandomOre, 1);
 		player->experience += 5;

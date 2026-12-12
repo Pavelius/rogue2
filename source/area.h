@@ -187,6 +187,9 @@ struct areai {
 extern areai* area;
 extern short unsigned last_index;
 
+tilen floor_tile();
+tilen wall_tile();
+
 directionn move_lower(short unsigned start, short unsigned goal);
 directionn move_greater(short unsigned start, short unsigned goal);
 directionn area_look(apos s, apos d);
@@ -214,6 +217,7 @@ int get_overland_move_cost(landscapen v);
 directionn area_border(apos v);
 
 void area_change(tilen t1, tilen t2);
+void area_correct_tiles();
 void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours = 8);
 void area_generate(landscapen type, short unsigned index, unsigned char level);
 bool area_is(short unsigned i, areafn f);
