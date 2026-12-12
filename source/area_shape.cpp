@@ -17,6 +17,7 @@
 #include "area.h"
 #include "direction.h"
 #include "slice.h"
+#include "stringbuilder.h"
 
 static char shape_cave[] =
 "  XXXXXXX  "
@@ -26,22 +27,41 @@ static char shape_cave[] =
 "XXX.....XXX"
 "  XXX1XXX  "
 ;
+static char shape_circle[] =
+" XXXXX "
+"XX.0.XX"
+"XX...XX"
+" XX1XX "
+;
 
 struct shapei {
 	apos		size, origin;
 	const char* content;
 };
 static shapei shapes[] = {
-	{{11, 6}, {6, 4}, shape_cave},
+	{{11, 6}, {5, 3}, shape_cave},
+	{{7, 4}, {3, 1}, shape_circle},
 };
-static_assert(lenghtof(shapes) == ShapeCave + 1, "Invalid shapes count");
+static_assert(lenghtof(shapes) == ShapeCircle + 1, "Invalid shapes count");
+
+const char* test_shapes() {
+	for(auto& e : shapes) {
+		auto s = zlen(e.content);
+		auto t = e.size.x * e.size.y;
+		if(s != t)
+			return str("In shape %1i not valid count of indecies.", &e - shapes);
+	}
+	return 0;
+}
 
 static apos translate(apos origin, apos c, apos v, directionn d) {
+	int x = v.x - origin.x;
+	int y = v.y - origin.y;
 	switch(d) {
-	case North: return c.to(origin.x + v.x, origin.y + v.y);
-	case South: return c.to(origin.x + v.x, -origin.y - v.y);
-	case West: return c.to(-origin.y - v.y, v.x);
-	case East: return c.to(v.y, -origin.x - v.x);
+	case North: return c.to(x, y);
+	case South: return c.to(-x, -y);
+	case West:  return c.to(y, -x);
+	case East:  return c.to(-y, x);
 	default: return c;
 	}
 }

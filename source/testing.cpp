@@ -1,4 +1,5 @@
 #include "adat.h"
+#include "area.h"
 #include "creature.h"
 #include "generate.h"
 #include "item.h"
@@ -73,5 +74,6 @@ bool pass_all_test() {
 	pass("item", test_items);
 	pass("random_item", test_random_items);
 	pass("random_monster", test_random_monsters);
+	pass("area_shapes", test_shapes);
 	return test_failed;
 }

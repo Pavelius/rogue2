@@ -38,10 +38,12 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
+	static siten random_cave_sites[] = {HerbsPlace, PredatorsAnimals, MonstersLair};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
 	case RandomWilderness: return random_wilderness;
+	case RandomCaveSites: return random_cave_sites;
 	default: return {};
 	}
 }
@@ -251,6 +253,21 @@ static void place_house(const abox& rc) {
 	place_door(rc, maprnd(strait_direction));
 }
 
+static void place_cave(const abox& rc) {
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	auto r1 = rc.resize(2, 2);
+	area_set(r1, floor);
+	short unsigned i = apos(r1.x + xrand() % r1.w, r1.y);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	i = apos(r1.x + xrand() % r1.w, r1.y + r1.h - 1);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	i = apos(r1.x, r1.y + xrand() % r1.h);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	i = apos(r1.x + r1.w - 1, r1.y + xrand() % r1.h);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+}
+
 static void place_room(const abox& rc) {
 	auto wall = wall_tile();
 	auto floor = floor_tile();
@@ -266,6 +283,18 @@ static void set_owner() {
 	site->owner = getbsi(player);
 	player->set(PlaceOwner);
 	random_name();
+}
+
+static void gen_lake(const abox& rc) {
+	auto center = rc.center();
+	for(auto n = xrand(2, 4); n > 0; n--) {
+		auto x = center.x - 2 + xrand() % 4;
+		auto y = center.y - 2 + xrand() % 4;
+		auto i = apos(x, y).operator unsigned short();
+		if(i == Blocked)
+			continue;
+		area_set(i, ShapeCircle, maprnd(all_around_straight), DeepWater, DeepWater, DeepWater);
+	}
 }
 
 static void some_herbs(const abox& rc) {
@@ -308,8 +337,15 @@ void create_site(siten type) {
 	site->owner = 0xFFFF;
 	auto& e = sites[site->type];
 	site->flags = e.flags;
-	if(site->is(Room))
-		place_house(*site);
+	switch(area->type) {
+	case Caves:
+		place_cave(*site);
+		break;
+	default:
+		if(site->is(Room))
+			place_house(*site);
+		break;
+	}
 	for(auto proc : e.additional) {
 		if(!proc)
 			break;
@@ -375,21 +411,22 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 
 landscapei landscapes[LastLandscape + 1] = {
 	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland, {HerdAnimals}, RandomWilderness, 3},
-	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 6},
+	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland, {HerbsPlace}, RandomWilderness, 6},
 	{"DeepForest", Grass, WallBuilding, WoodenFloor, 20, 2, 0, gen_overland, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
 	{"Swamp", Grass, WallBuilding, WoodenFloor, 3, 2, 20, gen_overland},
 	{"Hills", Grass, WallBuilding, WoodenFloor, 4, 20, 1, gen_overland},
 	{"Mountains", Grass, WallBuilding, WoodenFloor, 3, 30, 1, gen_overland},
 	{"Peaks", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomBuilding},
+	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomCaveSites, 16},
 	{"Ruins", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomBuilding},
-	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
+	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 };
 createsitei sites[LastSite + 1] = {
 	{"EmptyRoom"},
 	{"StairsUpRoom", StairsUp, {}, {}, {Room}},
 	{"StairsDownRoom", StairsDown, {}, {}, {Room}},
 	{"MonstersLair", NoFeature, {}, RandomPredators, {}},
+	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap}, NoItem},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, NoItem},

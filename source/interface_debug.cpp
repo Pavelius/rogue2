@@ -6,6 +6,7 @@
 #include "draw.h"
 #include "game.h"
 #include "print.h"
+#include "rand.h"
 #include "world.h"
 
 static bool show_grid = true;
@@ -134,6 +135,10 @@ static void debug_world() {
 	scene(paint_world_map);
 }*/
 
+static void place_shape() {
+	area_set(player->index, ShapeCircle, player->sight, Cave, WallCave, Cave);
+}
+
 void debug_keys() {
 	switch(hkey) {
 	case Ctrl + 'I': execute(choose_images); break;
@@ -141,6 +146,7 @@ void debug_keys() {
 	case Ctrl + 'P': execute(debug_possession); break;
 	// case Ctrl + 'W': execute(debug_world); break;
 	case Ctrl + 'E': execute(explore_all_area); break;
+	case Ctrl + 'W': execute(place_shape); break;
 	default: break;
 	}
 }

@@ -62,7 +62,7 @@ enum featuren : unsigned char {
 enum siten : unsigned char {
 	EmptyRoom,
 	StairsUpRoom, StairsDownRoom,
-	MonstersLair, CursedGraveyard, DarkenedRoom, TreasureRoom, HerbsPlace,
+	MonstersLair, Lake, CursedGraveyard, DarkenedRoom, TreasureRoom, HerbsPlace,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
@@ -70,10 +70,10 @@ enum siten : unsigned char {
 	RatFilledHouse, LockedHouse,
 	PredatorsAnimals, HerdAnimals,
 	LastSite = HerdAnimals,
-	RandomHouse, RandomBuilding, RandomWilderness,
+	RandomHouse, RandomBuilding, RandomWilderness, RandomCaveSites,
 };
 enum shapen : unsigned char {
-	ShapeCave,
+	ShapeCave, ShapeCircle,
 };
 enum sitef : unsigned char {
 	SiteSearched, MarkMap, Room, EncounterNPC, TradeGoods
@@ -203,6 +203,8 @@ short unsigned area_free(short unsigned index, fnareais test_free, int max_radiu
 short unsigned area_nearest(short unsigned center, featuren v, int max_radius = 1);
 
 apos random_pos(const abox& v);
+
+const char* test_shapes();
 
 int area_get_monsters(short unsigned i1, int radius);
 int area_range(short unsigned i1, short unsigned i2);
