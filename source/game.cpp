@@ -144,7 +144,7 @@ static bool is_hostile(monstern v) {
 	}
 }
 
-static void random_monster(apos center, monstern monster) {
+static void random_monster(apos center, monstern monster, bool hostile) {
 	if(monster == RandomNPC) {
 		if(area_have_npc(center, 3))
 			return; // If any other npc present
@@ -165,7 +165,7 @@ static void random_monster(apos center, monstern monster) {
 			break;
 		default:
 			for(auto i = xrand(2, 4); i > 0; i--)
-				create_monster(center, monster, is_hostile(monster));
+				create_monster(center, monster, hostile);
 			break;
 		}
 	}
@@ -180,10 +180,10 @@ static void check_monster_encounters() {
 		if(range != locale_remove_range - 2)
 			continue;
 		if(e.is(EncounterNPC))
-			random_monster(center, RandomNPC);
+			random_monster(center, RandomNPC, false);
 		auto monster = random_encounter(e.type);
 		if(monster)
-			random_monster(center, monster);
+			random_monster(center, monster, e.is(HostileEncounter));
 	}
 }
 
