@@ -12,7 +12,7 @@ static void consume_tool(itemn type, int chance_degrade = 15) {
 	if(chance(chance_degrade)) {
 		auto wear = item_data[type].wear;
 		if(player->wears[wear])
-			player->wears[wear].consume();
+			player->wears[wear].consume(ItemCrushingOut);
 	}
 }
 
@@ -83,8 +83,6 @@ static void choose_action_targets(variantn target, fnvisible filter) {
 }
 
 static void apply_targets(variantn target, void* object, fnevent effect) {
-	if(!effect)
-		return;
 	pushvalue<last_item> push_item;
 	pushvalue<player> push_player;
 	pushvalue<opponent> push_opponent;
@@ -94,18 +92,21 @@ static void apply_targets(variantn target, void* object, fnevent effect) {
 		opponent = player;
 		player = (creature*)object;
 		opponent->look(area_look(opponent->index, player->index));
-		effect();
+		if(effect)
+			effect();
 		break;
 	case Feature:
 	case Tile:
 		last_index = p2i((unsigned char*)object);
 		player->look(area_look(player->index, last_index));
 		player->fixact(player->sight);
-		effect();
+		if(effect)
+			effect();
 		break;
 	case Item:
 		last_item = (item*)object;
-		effect();
+		if(effect)
+			effect();
 		break;
 	default:
 		break;
@@ -173,23 +174,26 @@ bool actioni::allow() const {
 
 void actioni::apply(void* object) const {
 	auto chance_success = player->get(check) - get_penalty(target, object, penalty);
-	if(d100() < chance_success)
+	auto roll_success = false;
+	if(d100() < chance_success) {
 		apply_targets(target, object, success);
-	else
+		roll_success = true;
+	} else
 		apply_targets(target, object, fail);
+	if(tool) {
+		if(!iskickable() || !roll_success)
+			consume_tool(tool);
+	}
+	if(is(LongTimeAction))
+		player->spend(xrand(2, 5));
+	else
+		player->wait();
 }
 
 void actioni::apply() const {
 	if(!allow())
 		return;
-	auto object = targets.random();
-	auto chance_success = player->get(check) - get_penalty(target, object, penalty);
-	if(d100() < chance_success)
-		apply_targets(target, object, success);
-	else
-		apply_targets(target, object, fail);
-	if(tool) // In any case tool be consumed
-		consume_tool(tool);
+	apply(targets.random());
 }
 
 bool actioni::iskickable() const {

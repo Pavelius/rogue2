@@ -373,6 +373,16 @@ void create_site(siten type, int count) {
 		create_site(type);
 }
 
+static void place_stairs_down(landscapen type, int level_normals, int chance_stop) {
+	if(area->type != type)
+		return;
+	if(area->level >= level_normals) {
+		if(chance(chance_stop))
+			return;
+	}
+	create_site(StairsDownRoom);
+}
+
 void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area = bsdata<areai>::add();
 	if(!area)
@@ -396,6 +406,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	// Generate random location on maps
 	if(area->level > 0)
 		create_site(StairsUpRoom);
+	place_stairs_down(Caves, 4, 25);
 	for(auto v : e.fixed)
 		create_site(v);
 	for(auto i = xrand(e.random_count / 2, e.random_count); i > 0; i--)
@@ -423,8 +434,8 @@ landscapei landscapes[LastLandscape + 1] = {
 };
 createsitei sites[LastSite + 1] = {
 	{"EmptyRoom"},
-	{"StairsUpRoom", StairsUp, {}, {}, {Room}},
-	{"StairsDownRoom", StairsDown, {}, {}, {Room}},
+	{"StairsUpRoom", StairsUp, {}, {}, {Room, MarkMap}},
+	{"StairsDownRoom", StairsDown, {}, {}, {Room, MarkMap}},
 	{"MonstersLair", NoFeature, {}, RandomPredators, {}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", NoFeature, {}, RandomUndeadLow, {MarkMap, EncounterNPC}, NoItem},

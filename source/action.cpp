@@ -13,10 +13,6 @@
 
 static unsigned improve_items[5];
 
-static void pass_few_minutes() {
-	player->spend(xrand(2, 5));
-}
-
 static bool near_furnance(const void* object) {
 	return area_nearest(((creature*)object)->index, Furnance, 1) != 0xFFFF;
 }
@@ -177,7 +173,6 @@ static void gem_cutting() {
 		player->additem(v);
 		player->act(PlayerCutGems);
 	}
-	player->spend(xrand(20, 30));
 }
 
 static bool is_tree(const void* object) {
@@ -191,19 +186,12 @@ static void cut_tree() {
 		drop_item(last_index, Lag);
 }
 
-static void cut_tree_fail() {
-	if(chance(15))
-		player->wears[MeleeWeapon].consume();
-	pass_few_minutes();
-}
-
 static bool is_herb_brush(const void* object) {
 	auto v = area->features[p2i(object)];
 	return v == HerbsFew || v==HerbsMany;
 }
 
 static void gain_herb_pass() {
-	pass_few_minutes();
 	area->features[last_index] = HerbsEmpty;
 }
 
@@ -259,7 +247,6 @@ static void meld_ore_success() {
 	item ingot(type, last_item->count);
 	last_item->clear();
 	player->additem(ingot);
-	pass_few_minutes();
 }
 
 static void meld_ore_fail() {
@@ -271,7 +258,6 @@ static void meld_ore_fail() {
 	item ingot(type, last_item->count / 2);
 	last_item->clear();
 	player->additem(ingot);
-	pass_few_minutes();
 }
 
 static tilen get_floor(tilen v) {
@@ -298,20 +284,13 @@ static void mine_cave_success() {
 		player->experience += 5;
 	}
 	if(player->roll(ChanceFindStones)) {
-		drop_item(last_index, Stone, 1);
+		drop_item(last_index, Stone, xrand(1, 3));
 		player->experience += 5;
 	}
 	if(player->roll(ChanceFindBoulder)) {
 		drop_item(last_index, Boulder, 1);
 		player->experience += 5;
 	}
-	pass_few_minutes();
-}
-
-static void mine_cave_fail() {
-	if(!player->roll(ChanceSaveToolWhenMine))
-		player->wears[MeleeWeapon].consume(ItemCrushingOut);
-	pass_few_minutes();
 }
 
 BSDATA(actioni) = {
@@ -320,9 +299,9 @@ BSDATA(actioni) = {
 	{ActionCraftWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_craft},
 	{ActionDonate, Feature, ChanceRepairWeapon, {}, near_altar, 0, weapon_craft},
 	{ActionGemCutting, Item, ChanceGemCutting, {LongTimeAction, HumanOnly}, 0, is_uncutten_gem, gem_cutting, gem_cutting},
-	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_tree, cut_tree, cut_tree_fail, {}, Axe},
+	{ActionCutWoods, Feature, ChanceCutTree, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_tree, cut_tree, 0, {}, Axe},
 	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb_brush, gain_herb, gain_herb_pass},
-	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_cave_wall, mine_cave_success, mine_cave_fail, {}, PickAxe},
+	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_cave_wall, mine_cave_success, 0, {}, PickAxe},
 	{ActionMeldOre, Item, ChanceMeldOre, {LongTimeAction}, near_furnance, is_ore, meld_ore_success, meld_ore_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},

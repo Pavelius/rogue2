@@ -819,8 +819,10 @@ void creature::fixact(directionn d) {
 	look(d);
 	auto s2 = position;
 	auto s1 = s2 + (next_tile[d] / 3);
-	fixmove(s1, tick_time / 3);
-	fixmove(s2, tick_time / 3);
+	if(isvisible()) {
+		fixmove(s1, tick_time / 3);
+		fixmove(s2, tick_time / 3);
+	}
 }
 
 void creature::fixact(visualn v) {

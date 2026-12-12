@@ -124,7 +124,6 @@ formulai formulas[] = {
 	{ChanceFindOre, Metallurgy, 1, 2},
 	{ChanceMeldOre, Metallurgy},
 	{ChanceMineWall, Mining},
-	{ChanceSaveToolWhenMine, Mining, 1, 5, 70},
 	{ChanceFindStones, Mining, 1, 3},
 	{ChanceFindBoulder, Mining, 1, 5},
 	{BaseDexteritySkill, Dexterity, 1, 4},
