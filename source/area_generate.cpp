@@ -418,6 +418,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 		if(proc)
 			proc();
 	}
+	area_correct_tiles();
 }
 
 landscapei landscapes[LastLandscape + 1] = {

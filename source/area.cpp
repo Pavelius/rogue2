@@ -649,7 +649,7 @@ static void check_diagonal_floor(short unsigned i, short unsigned iv, short unsi
 	auto i1 = to(iv, dw);
 	if(i1 == Blocked)
 		return;
-	if(area->tiles[i1] != wall && area->tiles[ih] == floor && area->tiles[iv] == floor)
+	if(area->tiles[i1] == wall && area->tiles[ih] == floor && area->tiles[iv] == floor)
 		area->tiles[i1] = floor;
 }
 
@@ -664,6 +664,6 @@ void area_correct_tiles() {
 		check_diagonal_floor(i, in, ie, East, floor, wall);
 		auto is = to(i, South);
 		check_diagonal_floor(i, is, iw, West, floor, wall);
-		check_diagonal_floor(i, is, iw, East, floor, wall);
+		check_diagonal_floor(i, is, ie, East, floor, wall);
 	}
 }
