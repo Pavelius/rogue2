@@ -277,7 +277,8 @@ static void remove_flags(areafn f, int chance) {
 }
 
 static void apply_temperature() {
-	remove_flags(Iced, 20);
+	if(!area->is(Cold))
+		remove_flags(Iced, 20);
 }
 
 static void auto_activate_features() {

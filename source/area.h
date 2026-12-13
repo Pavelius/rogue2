@@ -36,7 +36,7 @@ enum landscapen : unsigned char {
 	NoLandscape = 0xFF,
 };
 enum detailn : unsigned char {
-	Dark, Unholy, Cold, Massive,
+	General, Dark, Unholy, Cold, Massive,
 	LastDetail = Massive, RandomDetail,
 };
 enum areafn : unsigned char {

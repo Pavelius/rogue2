@@ -1303,7 +1303,7 @@ void creature_every_minute() {
 void creature_every_10_minutes() {
 	check_illness_effect();
 	check_illness_cure();
-	check_recovery(player->hits, player->hits_maximum, Strenght, 10);
+	check_recovery(player->hits, player->hits_maximum, Strenght, 0);
 }
 
 static int get_experience_reward(const creature* player) {
@@ -1506,7 +1506,7 @@ int creature::getlos() const {
 		if(is_night())
 			darkness++;
 	} else {
-		darkness = 2;
+		darkness = 3;
 		if(area->is(Dark))
 			darkness++;
 	}

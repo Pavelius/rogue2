@@ -406,6 +406,8 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area->type = type;
 	area->index = index;
 	area->level = level;
+	if(area->type == Caves)
+		area->detail = random(RandomDetail);
 	current_area = getbsi(area);
 	locations.clear();
 	current_box_index = 0;
@@ -441,10 +443,11 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 }
 
 detaili details[] = {
-	{"Dark", {HerdAnimals}},
-	{"Unholy", {HerdAnimals}},
-	{"Cold", {HerdAnimals}},
-	{"Massive", {HerdAnimals}},
+	{"General"},
+	{"Dark"},
+	{"Unholy"},
+	{"Cold"},
+	{"Massive"},
 }; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {
 	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland, {HerdAnimals}, RandomWilderness, 3},
