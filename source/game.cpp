@@ -728,6 +728,18 @@ void area_enter(short unsigned index, unsigned char level, short unsigned start,
 	next_scene(continue_enter_scene);
 }
 
+void player_move_world(directionn d) {
+	auto i = to(game.world_index, d);
+	if(i == Blocked)
+		return;
+	auto t = world_tiles[i];
+	if(t == Peaks)
+		return;
+	game.world_index = i;
+	player->look(d);
+	player->wait();
+}
+
 static void game_clear() {
 	memset(&game, 0, sizeof(game));
 	memset(world_tiles, NoLandscape, sizeof(world_tiles));
@@ -788,6 +800,7 @@ static void test_player() {
 	player->experience += 950;
 	player->money += 2000;
 	game.minutes += 10 * 60;
+	game.world_index = m2i(5, 4);
 }
 
 static void start_game() {

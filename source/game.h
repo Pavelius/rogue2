@@ -69,6 +69,7 @@ struct sprite;
 struct gamei {
 	unsigned		restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
 	unsigned		minutes; // Current turn counter
+	short unsigned	world_index; // Human position on world map
 };
 inline gamei game;
 extern sprite* resid_data[];
@@ -86,6 +87,7 @@ inline sprite* gres(resid id) { return resid_data[id]; }
 void answer(long param, speechn v, ...);
 void add_answer_items(short unsigned area_index, short unsigned index, fnvisible filter);
 void choose_player_move();
+void choose_player_world_move();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280, bool auto_choose = true);
 bool confirm(const char* format);
 void console_clear();
@@ -101,6 +103,7 @@ void open_inventory();
 void open_ground();
 void paint_item_description(int index, long value, const char* format);
 bool pass_all_test();
+void player_move_world(directionn d);
 bool running_scene();
 void set_disabled_fore();
 void show_area_map();

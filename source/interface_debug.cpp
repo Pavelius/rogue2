@@ -112,27 +112,18 @@ static void debug_possession() {
 	human = p;
 }
 
-static void paint_world_map() {
-	const int wmp_ex = 64;
-	const int wmp_ey = 49;
-	fillform();
-	pushrect push; 
-	for(auto y = 0; y < 7; y++) {
-		for(auto x = 0; x < 10; x++) {
-			caret.x = 32 + x * wmp_ex;
-			caret.y = 24 + y * wmp_ey;
-			auto mr = (x + y);
-			auto frame = ((mr % 5) == 0) ? 1 : 0;
-			image(caret.x, caret.y, gres(ResWmpPlains), frame, 0);
-		}
-	}
-}
-
 static void debug_world() {
-	world_set(m2i(0, 0), River);
-	world_set(m2i(1, 0), River);
-	world_set(m2i(1, 1), River);
-	scene(paint_world_map);
+	world_set(m2i(0, 0), Peaks, mps, 1);
+	world_set(m2i(0, 0), Peaks, 1, mps);
+	world_set(m2i(mps-1, 0), Peaks, 1, mps);
+	world_set(m2i(0, mps-1), Peaks, mps, 1);
+	world_set(m2i(4, 0), River);
+	world_set(m2i(4, 1), River);
+	world_set(m2i(4, 2), River);
+	world_set(m2i(4, 3), River);
+	world_set(m2i(5, 3), River);
+	while(human && *human)
+		choose_player_world_move();
 }
 
 static void place_shape() {

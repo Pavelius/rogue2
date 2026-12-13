@@ -86,6 +86,8 @@ enum indexn : unsigned short {
 enum itemn : unsigned char;
 
 const short mps = 64;
+const int wmp_ex = 64;
+const int wmp_ey = 48;
 
 extern unsigned short current_area;
 extern unsigned short movement_rate[mps * mps];

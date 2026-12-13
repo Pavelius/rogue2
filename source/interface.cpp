@@ -247,16 +247,16 @@ static unsigned char get_frame(short unsigned m, tilen tile) {
 static unsigned char get_frame(short unsigned m, landscapen tile) {
 	auto r = 0;
 	auto f = 1;
-	if(!up_side(m) && world_tiles[m - mps] == tile)
+	if(!up_side(m) && world_tiles[m - mps] != tile)
 		r |= f;
-	f = f << 1;
-	if(!down_side(m) && world_tiles[m - mps] == tile)
+	f <<= 1;
+	if(!down_side(m) && world_tiles[m + mps] != tile)
 		r |= f;
-	f = f << 1;
-	if(!left_side(m) && world_tiles[m - 1] == tile)
+	f <<= 1;
+	if(!left_side(m) && world_tiles[m - 1] != tile)
 		r |= f;
-	f = f << 1;
-	if(!right_side(m) && world_tiles[m + 1] == tile)
+	f <<= 1;
+	if(!right_side(m) && world_tiles[m + 1] != tile)
 		r |= f;
 	return r;
 }
@@ -1566,16 +1566,16 @@ static void turn_player() {
 	player->is(Mirrorred) ? player->remove(Mirrorred) : player->set(Mirrorred);
 }
 
-static void direction_keys() {
+static void direction_keys(fnevent proc) {
 	switch(hkey) {
-	case KeyUp: execute(player_move_cmd, North); break;
-	case KeyPageUp: execute(player_move_cmd, NorthEast); break;
-	case KeyHome: execute(player_move_cmd, NorthWest); break;
-	case KeyDown: execute(player_move_cmd, South); break;
-	case KeyLeft: execute(player_move_cmd, West); break;
-	case KeyRight: execute(player_move_cmd, East); break;
-	case KeyPageDown: execute(player_move_cmd, SouthEast); break;
-	case KeyEnd: execute(player_move_cmd, SouthWest); break;
+	case KeyUp: execute(proc, North); break;
+	case KeyPageUp: execute(proc, NorthEast); break;
+	case KeyHome: execute(proc, NorthWest); break;
+	case KeyDown: execute(proc, South); break;
+	case KeyLeft: execute(proc, West); break;
+	case KeyRight: execute(proc, East); break;
+	case KeyPageDown: execute(proc, SouthEast); break;
+	case KeyEnd: execute(proc, SouthWest); break;
 	default: break;
 	}
 }
@@ -1649,6 +1649,108 @@ static void standart_keys() {
 	}
 }
 
+static void paint_tile(resid res, short unsigned i, landscapen t) {
+	auto f = get_frame(i, t);
+	image(gres(res), f, 0);
+}
+
+static void paint_cornered(resid res, short unsigned i, landscapen t) {
+	auto p = gres(res);
+	auto f = get_frame(i, t);
+	image(p, f, 0);
+	// Corner NW
+	if((f == 0 || f == 1 || f == 8 || f == 9) && !left_side(i) && !down_side(i) && world_tiles[i + mps - 1] != t)
+		image(p, 19, 0);
+	if((f == 0 || f == 1 || f == 4 || f == 5) && !right_side(i) && !down_side(i) && world_tiles[i + mps + 1] != t)
+		image(p, 18, 0);
+	if((f == 0 || f == 2 || f == 4 || f == 6) && !right_side(i) && !up_side(i) && world_tiles[i - mps + 1] != t)
+		image(p, 16, 0);
+}
+
+static void paint_plains(int r) {
+	image(caret.x, caret.y, gres(ResWmpPlains), ((r % 5) == 0) ? 1 : 0, 0);
+}
+
+static void paint_world_low() {
+	pushvalue<caret> push;
+	for(auto y = 0; y < 7; y++) {
+		for(auto x = 0; x < 10; x++) {
+			caret.x = x * wmp_ex + wmp_ex / 2;
+			caret.y = y * wmp_ey + wmp_ey / 2;
+			auto i = m2i(x, y);
+			auto r = (x + y);
+			auto t = world_tiles[y * mps + x];
+			switch(t) {
+			case River:
+				paint_cornered(ResWmpRiver, i, t);
+				break;
+			case Hills:
+				paint_plains(r);
+				break;
+			default:
+				paint_plains(r);
+				break;
+			}
+		}
+	}
+}
+
+static void paint_world_high() {
+	pushvalue<caret> push;
+	for(auto y = 0; y < 7; y++) {
+		for(auto x = 0; x < 10; x++) {
+			caret.x = x * wmp_ex + wmp_ex / 2;
+			caret.y = y * wmp_ey + wmp_ey / 2;
+			auto i = m2i(x, y);
+			auto r = (x + y);
+			auto t = world_tiles[y * mps + x];
+			switch(t) {
+			case Peaks:
+				paint_tile(ResWmpPeaks, i, t);
+				break;
+			default:
+				break;
+			}
+		}
+	}
+}
+
+static void paint_world_avatar() {
+	pushrect push;
+	pushvalue<last_object> push_player(human);
+	surface bm(84, 112, 32);
+	auto pos = i2m(game.world_index);
+	auto xs = pos.x * wmp_ex + wmp_ex / 2 - 21;
+	auto ys = pos.y * wmp_ey + wmp_ey / 2 - 48;
+	blit(bm, 0, 0, 84, 112, 0, *canvas, xs, ys, 84 / 2, 112 / 2);
+	if(true) {
+		pushvalue<canvas> push(&bm);
+		caret.x = 42;
+		caret.y = 96;
+		paint_creature();
+	}
+	blit(*canvas, xs, ys, 84 / 2, 112 / 2, 0, bm, 0, 0, bm.width, bm.height);
+}
+
+static void player_move_world_cmd() {
+	player_move_world((directionn)hparam);
+}
+
+void choose_player_world_move() {
+	while(ismodal()) {
+		fillform();
+		paint_world_low();
+		paint_world_high();
+		paint_world_avatar();
+		paint_message(console_text);
+		direction_keys(player_move_world_cmd);
+		standart_keys();
+		domodal();
+		update_message();
+		check_end_turn();
+	}
+}
+
 void choose_player_move() {
 	link_camera();
 	update_creature_orders();
@@ -1659,7 +1761,7 @@ void choose_player_move() {
 		paint_area();
 		paint_actions();
 		paint_message(console_text);
-		direction_keys();
+		direction_keys(player_move_cmd);
 		standart_keys();
 		domodal();
 		update_message();
