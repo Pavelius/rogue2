@@ -7,7 +7,6 @@
 #include "game.h"
 #include "print.h"
 #include "rand.h"
-#include "world.h"
 
 static bool show_grid = true;
 
@@ -113,7 +112,6 @@ static void debug_possession() {
 	human = p;
 }
 
-/*
 static void paint_world_map() {
 	const int wmp_ex = 64;
 	const int wmp_ey = 49;
@@ -123,17 +121,19 @@ static void paint_world_map() {
 		for(auto x = 0; x < 10; x++) {
 			caret.x = 32 + x * wmp_ex;
 			caret.y = 24 + y * wmp_ey;
-			auto frame = (((x + y) % 5) == 0) ? 1 : 0;
+			auto mr = (x + y);
+			auto frame = ((mr % 5) == 0) ? 1 : 0;
 			image(caret.x, caret.y, gres(ResWmpPlains), frame, 0);
 		}
 	}
 }
 
 static void debug_world() {
-	world_set(wm2i(0, 0), Peaks, wms, 1);
-	world_set(wm2i(0, 0), Peaks, 1, wms);
+	world_set(m2i(0, 0), River);
+	world_set(m2i(1, 0), River);
+	world_set(m2i(1, 1), River);
 	scene(paint_world_map);
-}*/
+}
 
 static void place_shape() {
 	area_set(player->index, ShapeCircle, player->sight, Cave, WallCave, Cave);
@@ -144,9 +144,8 @@ void debug_keys() {
 	case Ctrl + 'I': execute(choose_images); break;
 	case Ctrl + 'D': execute(debug_information); break;
 	case Ctrl + 'P': execute(debug_possession); break;
-	// case Ctrl + 'W': execute(debug_world); break;
+	case Ctrl + 'W': execute(debug_world); break;
 	case Ctrl + 'E': execute(explore_all_area); break;
-	case Ctrl + 'W': execute(place_shape); break;
 	default: break;
 	}
 }

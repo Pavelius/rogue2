@@ -38,8 +38,9 @@ extern unsigned char bin_shadows[];
 extern unsigned char bin_splash[];
 extern unsigned char bin_status[];
 extern unsigned char bin_walls[];
-//extern unsigned char bin_wmp_plains[];
-//extern unsigned char bin_wmp_tmount[];
+extern unsigned char bin_wmp_plains[];
+extern unsigned char bin_wmp_tmount[];
+extern unsigned char bin_wmp_water[];
 
 sprite* resid_data[] = {
 	(sprite*)bin_font,
@@ -62,6 +63,9 @@ sprite* resid_data[] = {
 	(sprite*)bin_conditions,
 	(sprite*)bin_splash,
 	(sprite*)bin_missiles,
+	(sprite*)bin_wmp_plains,
+	(sprite*)bin_wmp_tmount,
+	(sprite*)bin_wmp_water,
 	(sprite*)bin_walls,
 	(sprite*)bin_shadows,
 };

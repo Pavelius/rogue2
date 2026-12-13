@@ -32,7 +32,6 @@
 #include "pushvalue.h"
 #include "rand.h"
 #include "stringbuilder.h"
-#include "world.h"
 
 creature* human;
 creature* player;
@@ -854,7 +853,7 @@ static bool check_leave_area(directionn direction) {
 	auto border = area_border(player->index);
 	if(border == Center || border != direction)
 		return false;
-	auto np = world_to(area->index, direction);
+	auto np = to(area->index, direction);
 	if(np == 0xFFFF)
 		return false;
 	if(player->ishuman()) {

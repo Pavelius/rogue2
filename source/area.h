@@ -29,7 +29,7 @@ enum rendern : unsigned char {
 	RenderShadow, RenderFeature, RenderWall, RenderCreature,
 };
 enum landscapen : unsigned char {
-	Plains, Forest, DeepForest, Swamp, Hills, Mountains, Peaks,
+	Plains, Forest, DeepForest, Swamp, Hills, Mountains, Peaks, River,
 	Caves, Ruins,
 	Village,
 	LastLandscape = Village,
@@ -89,6 +89,7 @@ const short mps = 64;
 
 extern unsigned short current_area;
 extern unsigned short movement_rate[mps * mps];
+extern landscapen world_tiles[mps * mps];
 
 inline short unsigned m2i(unsigned char x, unsigned char y) { return y * mps + x; }
 
@@ -154,7 +155,7 @@ struct createsitei {
 	fnsite			additional[4];
 	bool			is(sitef v) const { return flags.is(v); }
 };
-extern createsitei sites[LastSite + 1];
+extern createsitei sites[];
 
 struct sitei : abox {
 	siten			type;
@@ -259,3 +260,5 @@ bool is_free(tilen v, bool water_free);
 bool is_wall(tilen v);
 void make_wave(short unsigned start, short unsigned goal);
 void update_los();
+void world_set(short unsigned index, landscapen v);
+void world_set(short unsigned index, landscapen v, int sx, int sy);

@@ -32,7 +32,7 @@ struct landscapei {
 	siten			last; // Group of random sites last of rooms.
 	fnevent			prepare[8];
 };
-extern landscapei landscapes[LastLandscape + 1];
+extern landscapei landscapes[];
 
 template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
@@ -254,6 +254,8 @@ static void place_house(const abox& rc) {
 }
 
 static void place_cave(const abox& rc) {
+	if(rc.maximum() < 6)
+		return;
 	auto wall = wall_tile();
 	auto floor = floor_tile();
 	auto r1 = rc.resize(2, 2);
@@ -421,7 +423,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area_correct_tiles();
 }
 
-landscapei landscapes[LastLandscape + 1] = {
+landscapei landscapes[] = {
 	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland, {HerdAnimals}, RandomWilderness, 3},
 	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland, {HerbsPlace}, RandomWilderness, 6},
 	{"DeepForest", Grass, WallBuilding, WoodenFloor, 20, 2, 0, gen_overland, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
@@ -429,11 +431,12 @@ landscapei landscapes[LastLandscape + 1] = {
 	{"Hills", Grass, WallBuilding, WoodenFloor, 4, 20, 1, gen_overland},
 	{"Mountains", Grass, WallBuilding, WoodenFloor, 3, 30, 1, gen_overland},
 	{"Peaks", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomCaveSites, 16},
+	{"River", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
+	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomCaveSites, 8, RandomCaveSites},
 	{"Ruins", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomBuilding},
 	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
-};
-createsitei sites[LastSite + 1] = {
+}; static_assert(lenghtof(landscapes) == Village + 1);
+createsitei sites[] = {
 	{"EmptyRoom"},
 	{"StairsUpRoom", StairsUp, {}, {}, {Room, MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, {}, {Room, MarkMap}},
@@ -461,4 +464,4 @@ createsitei sites[LastSite + 1] = {
 	{"LockedHouse", NoFeature, {}, {}, {MarkMap, Room}, RandomTreasure},
 	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {MarkMap, HostileEncounter}, RandomTreasure, {some_blood}},
 	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}},
-};
+}; static_assert(lenghtof(sites) == LastSite + 1);

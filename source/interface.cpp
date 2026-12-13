@@ -244,6 +244,23 @@ static unsigned char get_frame(short unsigned m, tilen tile) {
 	return r;
 }
 
+static unsigned char get_frame(short unsigned m, landscapen tile) {
+	auto r = 0;
+	auto f = 1;
+	if(!up_side(m) && world_tiles[m - mps] == tile)
+		r |= f;
+	f = f << 1;
+	if(!down_side(m) && world_tiles[m - mps] == tile)
+		r |= f;
+	f = f << 1;
+	if(!left_side(m) && world_tiles[m - 1] == tile)
+		r |= f;
+	f = f << 1;
+	if(!right_side(m) && world_tiles[m + 1] == tile)
+		r |= f;
+	return r;
+}
+
 static void paint_shadow() {
 	image(gres(ResShadows), ((drawobject*)last_object)->frame, 0);
 }

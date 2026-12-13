@@ -37,7 +37,6 @@
 #include "stringset.h"
 #include "timer.h"
 #include "variant.h"
-#include "world.h"
 
 BSDATAC(areai, 512)
 BSDATAC(creature, 1024)
@@ -172,6 +171,7 @@ static void random_monster(apos center, monstern monster, bool hostile) {
 }
 
 static void check_monster_encounters() {
+	pushvalue<player> push;
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
 			continue;
@@ -792,7 +792,7 @@ static void test_player() {
 
 static void start_game() {
 	game_clear();
-	auto start_area = wm2i(32, 32);
+	auto start_area = m2i(32, 32);
 	world_set(start_area, Village);
 	area_generate(start_area, 0);
 	test_player();
