@@ -815,6 +815,7 @@ static void test_player() {
 	player->additem(item(Meat, 20));
 	player->additem(item(IronOre, 20));
 	player->additem(item(GoldOre, 10));
+	player->additem(item(Torch, xrand(2, 4)));
 	update_player();
 	human = player;
 	player->experience += 950;

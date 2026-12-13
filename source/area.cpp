@@ -667,3 +667,18 @@ void area_correct_tiles() {
 		check_diagonal_floor(i, is, ie, East, floor, wall);
 	}
 }
+
+int areai::darkness() const {
+	int result = 0;
+	if(is_overland(area->type)) {
+		if(is_darktime())
+			result++;
+		if(is_night())
+			result++;
+	} else {
+		result = 3;
+		if(area->is(Dark))
+			result++;
+	}
+	return result;
+}

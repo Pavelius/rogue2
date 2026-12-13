@@ -47,6 +47,7 @@ enum itemn : unsigned char {
 	// Countable items start here
 	Ration, Apple, Bread, Meat, Shell, Bones, BloodyRemains,
 	Arrow, Bolt, Stone, Boulder,
+	Torch,
 	Lag, LagBig,
 	// Ore
 	IronOre, GoldOre, MithralOre, AdamantiumOre,

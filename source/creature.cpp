@@ -1499,19 +1499,11 @@ bool creature::resist(featn v) const {
 }
 
 int creature::getlos() const {
-	int darkness = 0;
-	if(is_overland(area->type)) {
-		if(is_darktime())
-			darkness++;
-		if(is_night())
-			darkness++;
-	} else {
-		darkness = 3;
-		if(area->is(Dark))
-			darkness++;
-	}
+	int darkness = area->darkness();
 	if(is(DarkVision))
 		darkness--;
+	if(is(LightSpell))
+		darkness -= 2;
 	if(darkness > 4)
 		darkness = 4;
 	else if(darkness < 0)
@@ -1878,6 +1870,14 @@ static bool eat_herb(item& v, bool run) {
 		use_herb_effect(v.type);
 }
 
+static bool use_enchant(spelln value, unsigned minutes, bool run) {
+	if(!run) // Only test, then enchant with different durations
+		return player->apply(value, run);
+	player->enchant(value, minutes);
+	last_item->consume();
+	return true;
+}
+
 static bool rod_use(item& it, bool run) {
 	auto power = it.getpower();
 	if(!power)
@@ -1908,6 +1908,7 @@ bool item::use(bool run) {
 		return read_tome(*this, run);
 	case RedRod: case BlueRod: case GreenRod:
 		return rod_use(*this, true);
+	case Torch: return use_enchant(LightSpell, 20, run);
 	default:
 		return false;
 	}

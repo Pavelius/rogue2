@@ -111,6 +111,7 @@ itemi item_data[LastItem + 1] = {
 	{Ammunition, Bolt, lb / 10, 5 * sp, "item68"},
 	{Ammunition, Stone, lb / 3, 0 * sp, "items53"},
 	{Ammunition, Boulder, 20 * lb, 0 * sp, "item580"},
+	{Backpack, Torch, lb / 2, 0 * sp, "item1"},
 	{Backpack, Lag, 5 * lb, 5 * sp, "item452"},
 	{Backpack, Lag, 20 * lb, 25 * sp, "item467"},
 	// Ore
@@ -629,6 +630,8 @@ void item::loot() {
 	case GP: case SP:
 		count = xrand(4, 24);
 		break;
+	case Torch:
+		count = xrand(1, 3);
 	default:
 		break;
 	}

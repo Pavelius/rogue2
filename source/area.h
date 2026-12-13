@@ -188,6 +188,7 @@ struct areai {
 	featuren		features[mps * mps];
 	unsigned char	flags[mps * mps];
 	constexpr explicit operator bool() const { return index != 0xFFFF; }
+	int darkness() const;
 	void clear();
 	bool is(short unsigned i, featuren v) const { return features[i] == v; }
 	bool is(detailn v) const { return detail == v; }

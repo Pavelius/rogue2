@@ -174,6 +174,10 @@ bool creature::apply(spelln v, bool run) {
 			harm(xrand(1, 8), ColdResistance);
 		}
 		break;
+	case LightSpell:
+		if(area->darkness() < 2)
+			return false;
+		break;
 	case SummonMinions: return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
 	case SummonUndead: return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
 	case SummonAnimals: break;
