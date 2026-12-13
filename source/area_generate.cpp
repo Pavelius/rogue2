@@ -48,6 +48,14 @@ template<> slice<siten> random_group<siten>(siten v) {
 	}
 }
 
+template<> slice<detailn> random_group<detailn>(detailn v) {
+	static detailn random_detail[] = {Dark, Unholy, Cold, Massive};
+	switch(v) {
+	case RandomDetail: return random_detail;
+	default: return {};
+	}
+}
+
 monstern random_encounter(siten v) {
 	return sites[v].encounter;
 }
@@ -283,7 +291,6 @@ static void place_room(const abox& rc) {
 
 static void set_owner() {
 	site->owner = getbsi(player);
-	player->set(PlaceOwner);
 	random_name();
 }
 

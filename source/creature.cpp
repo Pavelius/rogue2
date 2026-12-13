@@ -1505,6 +1505,10 @@ int creature::getlos() const {
 			darkness++;
 		if(is_night())
 			darkness++;
+	} else {
+		darkness = 2;
+		if(area->is(Dark))
+			darkness++;
 	}
 	if(is(DarkVision))
 		darkness--;

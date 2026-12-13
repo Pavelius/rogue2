@@ -35,6 +35,10 @@ enum landscapen : unsigned char {
 	LastLandscape = Village,
 	NoLandscape = 0xFF,
 };
+enum detailn : unsigned char {
+	Dark, Unholy, Cold, Massive,
+	RandomDetail,
+};
 enum areafn : unsigned char {
 	Explored, Visible, Hidden, Darkened, Blood, Iced, Webbed
 };
@@ -176,6 +180,7 @@ extern sitei* site;
 
 struct areai {
 	short unsigned	index; // Position on world map
+	detailn			detail; // Detail modifier for area
 	landscapen		type; // Original landscape type of area
 	unsigned char	level; // Current level of dungeon. 0 is overland.
 	unsigned char	params[mps * mps];
@@ -185,6 +190,7 @@ struct areai {
 	constexpr explicit operator bool() const { return index != 0xFFFF; }
 	void clear();
 	bool is(short unsigned i, featuren v) const { return features[i] == v; }
+	bool is(detailn v) const { return detail == v; }
 	bool isoverland() const { return level == 0; }
 };
 extern areai* area;

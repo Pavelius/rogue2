@@ -518,7 +518,7 @@ bool area_have_monsters(short unsigned i1, int radius) {
 bool area_have_npc(short unsigned i1, int radius) {
 	update_creatures();
 	for(auto p : creatures) {
-		if(!(*p) || p->is(Local) || p->is(PlaceOwner))
+		if(!(*p) || p->is(Local) || p->isowner())
 			continue;
 		if(area_range(i1, p->index) > radius)
 			continue;

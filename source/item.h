@@ -88,8 +88,8 @@ enum featn : unsigned char {
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance, HitResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,
-	Blooding, Regenerating, Boosting, Stunning,
-	NothingToSay, Mirrorred, Enemy, PlaceOwner, Local,
+	Blooding, Regenerating, Boosting, Stunning, Lighted,
+	NothingToSay, Mirrorred, Enemy, Local,
 	LastFeat = Local,
 };
 
