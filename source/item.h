@@ -45,7 +45,8 @@ enum itemn : unsigned char {
 	BlueTome, GreenTome, RedTome,
 	BlueRod, GreenRod, RedRod,
 	// Countable items start here
-	Ration, Apple, Bread, Meat, Shell, Bones, BloodyRemains,
+	Ration, Apple, Bread, SpiderBread, ElvenBread, Meat, CoockedMeat, SaltedMeat,
+	Shell, Bones, BoneSkull, DeadWorm, FrogLegs, LiverRest, TailRest, HornRest, StoneHeart, BloodyRemains,
 	Arrow, Bolt, Stone, Boulder,
 	Torch,
 	Lag, LagBig,
