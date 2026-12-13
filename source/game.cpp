@@ -745,6 +745,21 @@ static void game_clear() {
 	memset(world_tiles, NoLandscape, sizeof(world_tiles));
 }
 
+static void game_create() {
+	world_set(m2i(0, 0), Peaks, mps, 1);
+	world_set(m2i(0, 0), Peaks, 1, mps);
+	world_set(m2i(mps - 1, 0), Peaks, 1, mps);
+	world_set(m2i(0, mps - 1), Peaks, mps, 1);
+	world_set(m2i(4, 0), River);
+	world_set(m2i(4, 1), River);
+	world_set(m2i(4, 2), River);
+	world_set(m2i(4, 3), River);
+	world_set(m2i(5, 3), River);
+	game.start_area = m2i(32, 32);
+	world_set(game.start_area, Village);
+	area_generate(game.start_area, 0);
+}
+
 static void put_item(short unsigned i, itemn v) {
 	item it(v); it.create(20);
 	it.identified = 1;
@@ -800,16 +815,14 @@ static void test_player() {
 	player->experience += 950;
 	player->money += 2000;
 	game.minutes += 10 * 60;
-	game.world_index = m2i(5, 4);
+	game.world_index = m2i(3, 4);
 }
 
 static void start_game() {
 	game_clear();
-	auto start_area = m2i(32, 32);
-	world_set(start_area, Village);
-	area_generate(start_area, 0);
+	game_create();
 	test_player();
-	area_enter(start_area, 0, bsdata<sitei>::elements[0].center(), 0); // area_index m2i(mps / 2, mps - 1));
+	area_enter(game.start_area, 0, bsdata<sitei>::elements[0].center(), 0); // area_index m2i(mps / 2, mps - 1));
 }
 
 int main(int argc, char* argv[]) {

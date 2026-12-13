@@ -69,6 +69,7 @@ struct sprite;
 struct gamei {
 	unsigned		restore_half_turn, restore_turn, restore_hour, restore_day_part, restore_day, restore_several_days;
 	unsigned		minutes; // Current turn counter
+	short unsigned	start_area; // Human start area
 	short unsigned	world_index; // Human position on world map
 };
 inline gamei game;

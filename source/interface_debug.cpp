@@ -113,15 +113,6 @@ static void debug_possession() {
 }
 
 static void debug_world() {
-	world_set(m2i(0, 0), Peaks, mps, 1);
-	world_set(m2i(0, 0), Peaks, 1, mps);
-	world_set(m2i(mps-1, 0), Peaks, 1, mps);
-	world_set(m2i(0, mps-1), Peaks, mps, 1);
-	world_set(m2i(4, 0), River);
-	world_set(m2i(4, 1), River);
-	world_set(m2i(4, 2), River);
-	world_set(m2i(4, 3), River);
-	world_set(m2i(5, 3), River);
 	while(human && *human)
 		choose_player_world_move();
 }
