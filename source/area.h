@@ -37,7 +37,7 @@ enum landscapen : unsigned char {
 };
 enum detailn : unsigned char {
 	Dark, Unholy, Cold, Massive,
-	RandomDetail,
+	LastDetail = Massive, RandomDetail,
 };
 enum areafn : unsigned char {
 	Explored, Visible, Hidden, Darkened, Blood, Iced, Webbed

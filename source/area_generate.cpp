@@ -34,6 +34,12 @@ struct landscapei {
 };
 extern landscapei landscapes[];
 
+struct detaili {
+	const char*		id;
+	adat<siten, 8>	fixed, random; // Fixed sites present here
+};
+extern detaili details[];
+
 template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
@@ -416,8 +422,12 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	if(area->level > 0)
 		create_site(StairsUpRoom);
 	place_stairs_down(Caves, 4, 25);
+	for(auto v : details[area->detail].fixed)
+		create_site(v);
 	for(auto v : e.fixed)
 		create_site(v);
+	if(details[area->detail].random)
+		create_site(details[area->detail].random.random());
 	for(auto i = xrand(e.random_count / 2, e.random_count); i > 0; i--)
 		create_site(e.random);
 	if(e.last)
@@ -430,6 +440,12 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area_correct_tiles();
 }
 
+detaili details[] = {
+	{"Dark", {HerdAnimals}},
+	{"Unholy", {HerdAnimals}},
+	{"Cold", {HerdAnimals}},
+	{"Massive", {HerdAnimals}},
+}; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {
 	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland, {HerdAnimals}, RandomWilderness, 3},
 	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland, {HerbsPlace}, RandomWilderness, 6},
