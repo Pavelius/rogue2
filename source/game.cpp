@@ -54,6 +54,8 @@ static unsigned char enter_world_level;
 
 static landscapen last_area_landscape;
 
+bool gender_identifier(stringbuilder& sb, const char* id);
+
 int get_hour() {
 	return (game.minutes / 60) % 24;
 }
@@ -768,6 +770,8 @@ static void put_item(short unsigned i, itemn v) {
 }
 
 static void game_string(stringbuilder& sb, const char* id) {
+	if(gender_identifier(sb, id))
+		return;
 	if(stringvar_identifier(sb, id))
 		return;
 	if(stringset_identifier(sb, id))
@@ -802,7 +806,7 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(Human, Fighter, true, 1);
+	create_creature(Human, Fighter, false, 1);
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
