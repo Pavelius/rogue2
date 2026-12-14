@@ -186,6 +186,15 @@ static void add_value(abilityn v, int value) {
 	player->abilities[v] = (char)value;
 }
 
+static void add_value(abilityn v, int value, int minimum) {
+	value += player->abilities[v];
+	if(value > 120)
+		value = 120;
+	else if(value < minimum)
+		value = minimum;
+	player->abilities[v] = (char)value;
+}
+
 static void apply_boost(variant v) {
 	switch(v.type) {
 	case Ability: player->add((abilityn)v.value, 5); break;
@@ -288,9 +297,9 @@ static void update_skills() {
 	for(auto i = FirstSkill; i <= LastSkill; i = (abilityn)(i + 1)) {
 		auto base = get_skill_base(i);
 		if(base == Wits)
-			add_value(i, player->get(BaseWitsSkill));
+			add_value(i, player->get(BaseWitsSkill), 0);
 		else
-			add_value(i, player->get(BaseDexteritySkill));
+			add_value(i, player->get(BaseDexteritySkill), 0);
 	}
 }
 

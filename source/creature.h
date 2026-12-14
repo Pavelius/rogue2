@@ -81,12 +81,12 @@ enum formulan : unsigned char {
 	LastAbilityFormula = BaseWitsSkill,
 };
 enum monstern : unsigned char {
-	Human, Dwarf, Elf, DarkElf,
+	Human, Dwarf, Ork, Troll, Elf, HighElf, DarkElf,
 	Goblin, GoblinFemale,
-	OrkWarrior, OrkWarriorFemale, OrkWild, OrkWildFemale,
+	OrkWild, OrkWildFemale, OrkWarrior, OrkWarriorFemale, OrkChampion, OrkChampionFemale, OrkLeader,
 	Hobgoblin, HobgoblinFemale,
 	Kobold, KoboldFemale, Gnoll, GnollFemale,
-	Ogre, OgreFemale, Troll, TrollFemale, StoneGiant, StoneGiantFemale,
+	Ogre, OgreFemale, TrollWild, TrollWildFemale, StoneGiant, StoneGiantFemale,
 	Bear, Boar, Wolf, Dog, DireBoar, DireWolf,
 	StagBeetle,
 	GiantFrog, GiantBat, GiantLizard, GiantSpider,
@@ -212,7 +212,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool is(spelln v) const { return spellable::is(v); }
 	bool is(monstern v) const;
 	bool isanimal() const;
-	bool ischaracter() const { return type <= Elf; }
+	bool ischaracter() const { return type <= LastRace; }
 	bool isenemy(const creature* p) const { return p->is(Enemy) != is(Enemy); }
 	bool isfemale() const { return is(Female); }
 	bool isguard() const { return guard_index != 0xFFFF; }

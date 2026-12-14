@@ -50,14 +50,20 @@ struct backgroundi {
 static monsteri monsters[] = {
 	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Climbing, FoodReservation, Haggling, Swimming}},
 	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Climbing, Metallurgy, Mining, Smithing, PoisonResistance}},
+	{"Ork", 0, Ork, 30, 15, 10, BloodyRemains, "orc", {Backstabbing, Climbing, Metallurgy, Mining, DarkVision}},
+	{"Troll", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision}},
 	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Dodge, Literacy, Stealth}},
-	{"DarkElf", 0, DarkElf, 15, 25, 20, BloodyRemains, "delf", {Climbing, Alertness, Backstabbing, Stealth}},
+	{"HighElf", 0, HighElf, 15, 20, 25, BloodyRemains, "helf", {Alertness, Dodge, Literacy, Stealth}},
+	{"DarkElf", 0, DarkElf, 20, 25, 15, BloodyRemains, "delf", {Climbing, Alertness, Backstabbing, Stealth}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
 	{"GoblinFemale", 1, Goblin, 8, 32, 11, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
-	{"OrkWarrior", 3, OrkWarrior, 40, 15, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
-	{"OrkWarriorFemale", 3, OrkWarriorFemale, 38, 16, 11, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
-	{"OrkWild", 1, OrkWild, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
-	{"OrkSpearmanFemale", 1, OrkWildFemale, 28, 16, 11, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
+	{"OrkWild", 1, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
+	{"OrkWildFemale", 1, Ork, 28, 16, 11, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
+	{"OrkWarrior", 4, Ork, 40, 15, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
+	{"OrkWarriorFemale", 4, Ork, 38, 16, 11, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
+	{"OrkChampion", 7, Ork, 40, 15, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
+	{"OrkChampionFemale", 7, Ork, 38, 16, 11, BloodyRemains, "122_f", {Female, LongSword, ChainMail, WeaponSkill}},
+	{"OrkLeader", 10, Ork, 40, 15, 15, BloodyRemains, "350", {Female, Spear, PlateMail, WeaponSkill}, OrkWarrior},
 	{"Hobgoblin", 1, Goblin, 15, 25, 10, BloodyRemains, "4", {}},
 	{"HobgoblinFemale", 1, Goblin, 15, 25, 10, BloodyRemains, "4_f", {Female}},
 	{"Kobold", 1, Kobold, 10, 20, 20, BloodyRemains, "5", {Dagger, ShortBow, BalisticSkill}},
@@ -66,8 +72,8 @@ static monsteri monsters[] = {
 	{"GnollFemale", 2, Gnoll, 40, 15, 10, BloodyRemains, "13_f", {Female, Axe, Armor}},
 	{"Ogre", 3, Ogre, 50, 15, 10, BloodyRemains, "23", {Slam}},
 	{"OgreFemale", 3, Ogre, 50, 15, 10, BloodyRemains, "23_f", {Slam, Female}},
-	{"Troll", 4, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
-	{"TrollFemale", 4, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
+	{"TrollWild", 4, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
+	{"TrollWildFemale", 4, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
 	{"StoneGiant", 8, StoneGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
 	{"StoneGiantFemale", 8, StoneGiantFemale, 65, 20, 10, BloodyRemains, "31_f", {Slam, Female}},
 	{"Bear", 8, Bear, 50, 20, 4, Meat, "347", {Claws}},
@@ -203,8 +209,8 @@ void player_apply(monstern type) {
 			player->basic.abilities[v] += e.level * 2;
 	}
 	if(type >= FirstMonster && type <= LastMonster) {
-		player->basic.abilities[WeaponSkill] += imax(30, e.level * 4);
-		player->basic.abilities[BalisticSkill] += imax(30, e.level * 4);
+		player->basic.abilities[WeaponSkill] += 20 + imax(10, e.level * 3);
+		player->basic.abilities[BalisticSkill] += 20 + imax(10, e.level * 3);
 		// Staring funds
 		if(player->basic.abilities[Wits] >= 20)
 			player->money += xrand(3 * e.level, 18 * e.level);
