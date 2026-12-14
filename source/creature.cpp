@@ -46,6 +46,24 @@ char levelup_skills[Experience + 1];
 static collection allowed_spells;
 static short unsigned compare_index;
 
+static variant history_powers[] = {
+	// Parents (Civilized)
+	Survival, Smithing, Haggling, History, Strenght, Religion, Hunting, Literacy, Dexterity, Wits,
+	Dexterity, Literacy, Strenght, Climbing, Stealth, Riding, FoodReservation, Wits, Survival, Swimming,
+	Gemcutting, Thievery, Hunting, History, Dodge, Dexterity, Herbalism, Wits, Haggling, Strenght,
+	Alertness, Haggling, Survival, History, Religion, Alchemy, DiseaseResist, LongSword, CureLightWounds, Dog,
+	// Parents (Underground)
+	Mining, Smithing, Gemcutting, History, Metallurgy, Strenght, Haggling, Dexterity, Religion, Wits,
+	Climbing, Swimming, Strenght, Survival, Alertness, Stealth, Literacy, Wits, Herbalism, Dexterity,
+	Smithing, Hunting, FoodReservation, Strenght, Alchemy, Dodge, Dexterity, History, Wits, Thievery,
+	Mining, Haggling, Alertness, Religion, Gemcutting, Survival, DiseaseResist, PickAxe, Mending, StagBeetle,
+	// Parents (Silvan)
+	Survival, Hunting, Herbalism, History, Dexterity, Strenght, Religion, Riding, Wits, Alchemy,
+	Climbing, Stealth, Swimming, Dexterity, Survival, Alertness, Strenght, Wits, Herbalism, History,
+	Hunting, Stealth, Alchemy, Strenght, Literacy, Dodge, FoodReservation, Dexterity, Wits, Woodcutting,
+	Survival, Alertness, Haggling, Religion, Herbalism, Riding, PoisonResistance, LongBow, Entaglement, Wolf,
+};
+
 template<> slice<backgroundn> random_group<backgroundn>(backgroundn v) {
 	static backgroundn random_background[] = {Fighter, Mage, Cleric, Rogue};
 	switch(v) {
