@@ -46,8 +46,8 @@ enum abilityn : unsigned char {
 	DamageMelee, DamageRanged, DamageThrown,
 	Armor, Block, BlockRanged,
 	ChanceFailSpell, EnemyAttacks,
-	Alchemy, Alertness, Backstabbing, Climbing, Gemcutting, Riding, Dodge, FoodReservation,
-	Thievery, Literacy, Metallurgy,
+	Alchemy, Alertness, Backstabbing, Climbing, Cooking, Gemcutting,
+	Riding, Dodge, FoodReservation, Thievery, Literacy, Metallurgy,
 	Mining, Stealth, Smithing, Survival, Swimming, Haggling, Herbalism, History, Hunting, Religion,
 	Woodcutting,
 	CarryCapacity,
@@ -81,7 +81,8 @@ enum formulan : unsigned char {
 	LastAbilityFormula = BaseWitsSkill,
 };
 enum monstern : unsigned char {
-	Human, Dwarf, Ork, Troll, Elf, HighElf, DarkElf,
+	Human, Drakeling, Dwarf, Gnome, Hurthling,
+	Ork, Ratling, Troll, Elf, HighElf, MistElf, DarkElf,
 	Goblin, GoblinFemale,
 	OrkWild, OrkWildFemale, OrkWarrior, OrkWarriorFemale, OrkChampion, OrkChampionFemale, OrkLeader,
 	Hobgoblin, HobgoblinFemale,

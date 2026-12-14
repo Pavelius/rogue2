@@ -806,7 +806,7 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(HighElf, Fighter, false, 1);
+	create_creature(Ratling, Fighter, true, 1);
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
