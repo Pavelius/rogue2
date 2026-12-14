@@ -122,6 +122,7 @@ formulai formulas[] = {
 	{BonusGainCorpse, FoodReservation, 1, 3},
 	{ChanceFindOre, Metallurgy, 1, 2},
 	{ChanceMeldOre, Metallurgy},
+	{ChanceBackstabbing, Backstabbing},
 	{ChanceMineWall, Mining},
 	{ChanceFindStones, Mining, 1, 3},
 	{ChanceFindBoulder, Mining, 1, 5},

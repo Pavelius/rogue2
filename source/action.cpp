@@ -293,6 +293,12 @@ static void mine_cave_success() {
 	}
 }
 
+static void backstab_success() {
+}
+
+static void backstab_fail() {
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, {}, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_repair},
@@ -303,6 +309,7 @@ BSDATA(actioni) = {
 	{ActionGainHerbs, Feature, ChanceGainHerb, {}, 0, is_herb_brush, gain_herb, gain_herb_pass},
 	{ActionMineCave, Tile, ChanceMineWall, {LongTimeAction, ToolRequired, UseUntrained}, 0, is_cave_wall, mine_cave_success, 0, {}, PickAxe},
 	{ActionMeldOre, Item, ChanceMeldOre, {LongTimeAction}, near_furnance, is_ore, meld_ore_success, meld_ore_fail},
+	{ActionKillInnocent, Monster, ChanceMeldOre, {}, 0, 0, backstab_success, backstab_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, {NpcOnly}, 0, human_character, npc_see_player, 0},
