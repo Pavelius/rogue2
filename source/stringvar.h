@@ -42,5 +42,6 @@ public:
 	~pushstring() { set(string_params, p); }
 };
 
+bool gender_identifier(stringbuilder& sb, const char* id, bool female);
 bool stringvar_identifier(stringbuilder& sb, const char* identifier);
 bool stringparam_identifier(stringbuilder& sb, const char* identifier);

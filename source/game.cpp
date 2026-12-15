@@ -54,8 +54,6 @@ static unsigned char enter_world_level;
 
 static landscapen last_area_landscape;
 
-bool gender_identifier(stringbuilder& sb, const char* id);
-
 int get_hour() {
 	return (game.minutes / 60) % 24;
 }
@@ -774,7 +772,7 @@ static void put_item(short unsigned i, itemn v) {
 }
 
 static void game_string(stringbuilder& sb, const char* id) {
-	if(gender_identifier(sb, id))
+	if(gender_identifier(sb, id, player->isfemale()))
 		return;
 	if(stringvar_identifier(sb, id))
 		return;

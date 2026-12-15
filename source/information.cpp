@@ -20,30 +20,6 @@
 #include "stringbuilder.h"
 #include "stringvar.h"
 
-namespace {
-struct gender_change_string {
-	const char*	female;
-	const char*	male;
-};
-static gender_change_string player_gender[] = {
-	{"госпожа", "господин"},
-	{"женщина", "мужчина"},
-	{"стерва", "ублюдок"},
-	{"миледи", "милорд"},
-	{"леди", "лорд"},
-	{"такая", "такой"},
-	{"она", "он"},
-	{"шла", "шел"},
-	{"нее", "него"},
-	{"ась", "ся"},
-	{"ая", "ый"},
-	{"ей", "ему"},
-	{"ла", ""},
-	{"ее", "его"},
-	{"а", ""},
-};
-}
-
 static void print_time(stringbuilder& sb, messagen id, int value) {
 	if(value)
 		sb.adds("%1i %2", value, getnm(id));
@@ -75,19 +51,6 @@ static void addv(stringbuilder& sb, const char* header, int value) {
 
 static void addv(stringbuilder& sb, abilityn id) {
 	addv(sb, getnm(id), player->abilities[id]);
-}
-
-bool gender_identifier(stringbuilder& sb, const char* id) {
-	for(auto& e : player_gender) {
-		if(!equal(e.female, id))
-			continue;
-		if(player->isfemale())
-			sb.add(e.female);
-		else
-			sb.add(e.male);
-		return true;
-	}
-	return false;
 }
 
 BSDATA(stringvari) = {

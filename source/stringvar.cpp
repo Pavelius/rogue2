@@ -43,3 +43,37 @@ bool stringparam_identifier(stringbuilder& sb, const char* identifier) {
 	}
 	return false;
 }
+
+bool gender_identifier(stringbuilder& sb, const char* id, bool female) {
+	struct mapper {
+		const char*	female;
+		const char*	male;
+	};
+	static mapper source[] = {
+		{"госпожа", "господин"},
+		{"женщина", "мужчина"},
+		{"стерва", "ублюдок"},
+		{"миледи", "милорд"},
+		{"леди", "лорд"},
+		{"такая", "такой"},
+		{"она", "он"},
+		{"шла", "шел"},
+		{"нее", "него"},
+		{"ась", "ся"},
+		{"ая", "ый"},
+		{"ей", "ему"},
+		{"ла", ""},
+		{"ее", "его"},
+		{"а", ""},
+	};
+	for(auto& e : source) {
+		if(!equal(e.female, id))
+			continue;
+		if(female)
+			sb.add(e.female);
+		else
+			sb.add(e.male);
+		return true;
+	}
+	return false;
+}
