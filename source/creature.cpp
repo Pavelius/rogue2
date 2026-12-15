@@ -679,32 +679,25 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 	opponent->fixact(BloodVisual);
 	if(player->is(VorpalHit, weapon)) {
 		if(!opponent->resist(DeathResistance, DeathImmunity)) {
-			damage = 100;
+			damage = 10000;
 			armor = 0;
 		}
 	}
-	if(player->is(BleedingHit, weapon))
-		opponent->set(Blooding);
-	if(player->is(StunningHit, weapon))
-		attack_effect_stun(opponent);
 	if(player->is(PierceHit, weapon))
 		armor /= 2;
 	if(player->is(MightyHit, weapon))
 		damage += 2;
+}
+
+static void critical_effect(item& weapon, creature* opponent) {
+	if(player->is(BleedingHit, weapon))
+		opponent->set(Blooding);
+	if(player->is(StunningHit, weapon))
+		attack_effect_stun(opponent);
 	if(player->is(ColdDamage, weapon)) {
 		opponent->add(Freezing, 2);
 		area_set(opponent->index, Iced);
 	}
-}
-
-static void apply_pierce(int& armor, int pierce) {
-	if(armor > 0) {
-		if(pierce > armor)
-			armor = 0;
-		else
-			armor -= pierce;
-	} else
-		armor = 0;
 }
 
 static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance, featn& attack_type) {
@@ -745,9 +738,13 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;
+	if(weapon_ability == WeaponSkill) // Only in melee attack reduce attack skill by parry modifier
+		attack_skill -= opponent->get(Parry);
 	// Hunting bonus
-	if(player->istrain(Hunting) && opponent->isanimal())
+	if(player->istrain(Hunting) && opponent->isanimal()) {
 		attack_skill += player->get(BonusAttackAnimals);
+		damage += player->get(BonusDamageAnimals);
+	}
 	// Roll how match damage make
 	auto roll_result = d100();
 	if(roll_result > attack_skill)
@@ -755,7 +752,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(damage_percent)
 		damage = damage * damage_percent / 100;
 	auto armor = opponent->get(Armor);
-	if(player->roll(Dexterity))
+	auto critical_hit = player->roll(Dexterity);
+	if(critical_hit)
 		special_attack(weapon, opponent, armor, damage); // If hit critical
 	// Blocking damage melee or ranged
 	auto block_damage = opponent->get(Block);
@@ -771,7 +769,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	// Cursed weapon miss 50% times
 	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
 		damage = 0;
-	if(!damage || opponent->roll(Dodge)) {
+	if(!damage || opponent->roll(ChanceDodgeBlow)) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent parry damage
 	}
@@ -779,8 +777,10 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	poison_attack(weapon);
 	if(player->is(CorrozionHit, weapon))
 		acid_attack(opponent, 1);
-	if(opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
-		if(!player->roll(Dodge))
+	if(critical_hit)
+		critical_effect(weapon, opponent);
+	if(weapon_ability == MeleeWeapon && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
+		if(!player->roll(ChanceDodgeBlow))
 			player->damage(1);
 	}
 	if(chance(5)) // Each hit have 5% of damage weapon
@@ -805,7 +805,7 @@ static bool make_attack_missile(bool run) {
 		if(ammo) {
 			player->wears[Ammunition].consume();
 			if(chance(35))
-				drop_item(target_index, player->wears[Ammunition].type);
+				drop_item(target_index, ammo);
 		}
 	}
 	return true;
@@ -1338,7 +1338,7 @@ static int get_experience_reward(const creature* player) {
 		5, 10, 15, 20, 25, 30, 35, 50, 75, 125,
 		175, 225, 275, 350, 450, 650, 900, 1100, 1350, 2000,
 		2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000, 6500, 7000,
-		7500, 8000, 8500, 9000, 9500, 10000 
+		7500, 8000, 8500, 9000, 9500, 10000
 	};
 	auto level = player->get(Level);
 	return maptbl(rewards, level);
