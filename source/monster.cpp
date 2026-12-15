@@ -49,22 +49,34 @@ struct backgroundi {
 };
 static monsteri monsters[] = {
 	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Climbing, FoodReservation, Haggling, Swimming}},
+	{"HumanFemale", 0, Human, 20, 20, 20, BloodyRemains, "human", {Climbing, FoodReservation, Haggling, Swimming, Female}},
 	{"Drakeling", 0, Drakeling, 30, 15, 15, BloodyRemains, "drake", {Alertness, Swimming, FoodReservation}},
+	{"DrakelingFemale", 0, Drakeling, 30, 15, 15, BloodyRemains, "drake", {Alertness, Swimming, FoodReservation, Female}},
 	{"Dwarf", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Climbing, Metallurgy, Mining, Smithing, PoisonResistance}},
-	{"Gnome", 0, Gnome, 15, 25, 20, BloodyRemains, "gnome", {Gemcutting, Mining, Thievery, Alertness}},
-	{"Hurthling", 0, Hurthling, 15, 25, 20, BloodyRemains, "hurth", {Cooking, FoodReservation, Thievery, Stealth}},
-	{"Ork", 0, Ork, 30, 20, 10, BloodyRemains, "orc", {Backstabbing, Climbing, Metallurgy, Mining, DarkVision}},
-	{"Ratling", 0, Ratling, 25, 20, 15, BloodyRemains, "ratling", {Climbing, Haggling, Stealth, Survival}},
-	{"Troll", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision}},
-	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Dodge, Literacy, Stealth}},
-	{"HighElf", 0, Elf, 15, 20, 25, BloodyRemains, "helf", {Alertness, Dodge, Literacy, Stealth}},
-	{"MistElf", 0, Elf, 15, 20, 25, BloodyRemains, "melf", {Alertness, Dodge, Literacy, Stealth}},
+	{"DwarfFemale", 0, Dwarf, 25, 15, 20, BloodyRemains, "dwarf", {Climbing, Metallurgy, Mining, Smithing, PoisonResistance, Female}},
 	{"DarkElf", 0, DarkElf, 20, 25, 15, BloodyRemains, "delf", {Climbing, Alertness, Backstabbing, Stealth}},
+	{"DarkElfFemale", 0, DarkElf, 20, 25, 15, BloodyRemains, "delf", {Climbing, Alertness, Backstabbing, Stealth, Female}},
+	{"Elf", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Dodge, Literacy, Stealth}},
+	{"ElfFemale", 0, Elf, 15, 25, 20, BloodyRemains, "gelf", {Alertness, Dodge, Literacy, Stealth, Female}},
+	{"Gnome", 0, Gnome, 15, 25, 20, BloodyRemains, "gnome", {Gemcutting, Mining, Thievery, Alertness}},
+	{"GnomeFemale", 0, Gnome, 15, 25, 20, BloodyRemains, "gnome", {Gemcutting, Mining, Thievery, Alertness, Female}},
+	{"HighElf", 0, Elf, 15, 20, 25, BloodyRemains, "helf", {Alertness, Dodge, Literacy, Stealth}},
+	{"HighElfFemale", 0, Elf, 15, 20, 25, BloodyRemains, "helf", {Alertness, Dodge, Literacy, Stealth, Female}},
+	{"Hurthling", 0, Hurthling, 15, 25, 20, BloodyRemains, "hurth", {Cooking, FoodReservation, Thievery, Stealth}},
+	{"HurthlingFemale", 0, Hurthling, 15, 25, 20, BloodyRemains, "hurth", {Cooking, FoodReservation, Thievery, Stealth, Female}},
+	{"MistElf", 0, Elf, 15, 20, 25, BloodyRemains, "melf", {Alertness, Dodge, Literacy, Stealth}},
+	{"MistElfFemale", 0, Elf, 15, 20, 25, BloodyRemains, "melf", {Alertness, Dodge, Literacy, Stealth, Female}},
+	{"Ork", 0, Ork, 30, 20, 10, BloodyRemains, "orc", {Backstabbing, Climbing, Metallurgy, Mining, DarkVision}},
+	{"OrkFemale", 0, Ork, 30, 20, 10, BloodyRemains, "orc", {Backstabbing, Climbing, Metallurgy, Mining, DarkVision, Female}},
+	{"Ratling", 0, Ratling, 25, 20, 15, BloodyRemains, "ratling", {Climbing, Haggling, Stealth, Survival}},
+	{"RatlingFemale", 0, Ratling, 25, 20, 15, BloodyRemains, "ratling", {Climbing, Haggling, Stealth, Survival, Female}},
+	{"Troll", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision}},
+	{"TrollFemale", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision, Female}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
 	{"GoblinFemale", 1, Goblin, 8, 32, 11, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
 	{"OrkWild", 1, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
 	{"OrkWildFemale", 1, Ork, 28, 16, 11, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
-	{"OrkLeader", 3, Ork, 40, 15, 15, BloodyRemains, "350", {Female, Spear, ScaleMail, WeaponSkill}, OrkWild},
+	{"OrkLeader", 3, Ork, 40, 15, 15, BloodyRemains, "350", {Spear, ScaleMail, WeaponSkill}, OrkWild},
 	{"OrkHill", 2, Ork, 25, 20, 10, BloodyRemains, "432", {Scimitar, LeatherArmor}},
 	{"OrkHillFemale", 2, Ork, 23, 21, 11, BloodyRemains, "432_f", {Female, Scimitar, LeatherArmor}},
 	{"OrkHillLeader", 4, Ork, 30, 20, 15, BloodyRemains, "433", {Female, Scimitar, ScaleMail, WeaponSkill}, OrkHill},
@@ -140,6 +152,10 @@ static backgroundi backgrounds[] = {
 	{"Mage", {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, BurningHands}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
+
+bool is_female(monstern type) {
+	return monsters[type].stats.featable::is(Female);
+}
 
 monstern get_race(monstern type) {
 	if(type <= LastMonster)

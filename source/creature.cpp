@@ -324,8 +324,9 @@ void update_player_full_hits() {
 
 static unsigned char get_name_index(monstern race) {
 	switch(race) {
-	case Dwarf: return 1;
-	case Elf: return 2;
+	case Dwarf: case Drakeling: return 1;
+	case Elf: case DarkElf: case HighElf: case MistElf: return 2;
+	case Ork: case Troll: case Ratling: return 3;
 	default: return 0;
 	}
 }
@@ -378,14 +379,12 @@ void create_creature(monstern type) {
 	create_finish();
 }
 
-void create_creature(monstern race, backgroundn background, bool female, int level) {
+void create_creature(monstern race, backgroundn background, int level) {
 	create_creature(race);
 	if(!player)
 		return;
 	player_apply(background);
 	update_player_full_hits();
-	if(female)
-		player->set(Female);
 	random_name();
 	player->experience = get_experience_need(level);
 	check_level_up();

@@ -68,7 +68,7 @@ monstern random_encounter(siten v) {
 
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
-		create_creature(RandomNPC, RandomBackground, chance(50), xrand(3, 6));
+		create_creature(RandomNPC, RandomBackground, xrand(3, 6));
 }
 
 void sitei::wait() {

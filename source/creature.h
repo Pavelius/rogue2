@@ -81,8 +81,10 @@ enum formulan : unsigned char {
 	LastAbilityFormula = BaseWitsSkill,
 };
 enum monstern : unsigned char {
-	Human, Drakeling, Dwarf, Gnome, Hurthling,
-	Ork, Ratling, Troll, Elf, HighElf, MistElf, DarkElf,
+	Human, HumanFemale, Drakeling, DrakelingFemale, Dwarf, DwarfFemale,
+	DarkElf, DarkElfFemale, Elf, ElfFemale, Gnome, GnomeFemale,
+	HighElf, HighElfFemale, Hurthling, HurthlingFemale, MistElf, MistElfFemale,
+	Ork, OrkFemale, Ratling, RatlingFemale, Troll, TrollFemale,
 	Goblin, GoblinFemale,
 	OrkWild, OrkWildFemale, OrkWildLeader, OrkHill, OrkHillFemale, OrkHillLeader,
 	OrkWarrior, OrkWarriorFemale, OrkChampion, OrkChampionFemale,
@@ -99,7 +101,7 @@ enum monstern : unsigned char {
 	MilitiaLeader, Milita, MilitiaFemale,
 	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirlCute,
-	FirstRace = Human, LastRace = DarkElf,
+	FirstRace = Human, LastRace = TrollFemale,
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
@@ -274,13 +276,14 @@ void player_apply(backgroundn type);
 void check_human_turn();
 void check_level_up();
 void create_creature(monstern type);
-void create_creature(monstern race, backgroundn background, bool female, int level);
+void create_creature(monstern race, backgroundn background, int level);
 void create_creature(short unsigned index_position, monstern type);
 void create_monster(short unsigned index_position, monstern type, bool enemy = true);
 void creature_every_minute();
 void creature_every_10_minutes();
 bool is_creature_hidden(const void* object);
 bool is_present(short unsigned i, int radius, monstern type);
+bool is_female(monstern type);
 bool is_free(short unsigned i);
 bool is_free_no_creature(short unsigned index);
 bool is_skill(unsigned char v);

@@ -273,8 +273,8 @@ static void paint_wall() {
 	image(gres(ResWalls), ((drawobject*)last_object)->frame, 0);
 }
 
-static int get_avatar(monstern race, bool female, int armor) {
-	return race * 6 + (female ? 1 : 0) + armor * 2;
+static int get_avatar(monstern race, int armor) {
+	return race * 3 + armor;
 }
 
 static int get_arms(itemn v) {
@@ -344,7 +344,7 @@ static void paint_creature() {
 		else
 			image(pa, get_arms(p->wears[MeleeWeapon].type), feats);
 		// Torso and armor
-		image(pb, get_avatar(p->type, p->isfemale(), get_armor(p->wears[Torso].type)), feats);
+		image(pb, get_avatar(p->type, get_armor(p->wears[Torso].type)), feats);
 		// Secondanary arm
 		if(p->wears[MeleeWeapon].is(Large))
 			image(pa, get_arms(p->wears[MeleeWeapon].type), feats);
@@ -718,7 +718,7 @@ static point get_head(monstern type) {
 		result.y -= fr.oy + 4 * 2;
 	} else {
 		auto ps = gres(ResPCBody);
-		auto index = get_avatar(type, false, 0);
+		auto index = get_avatar(type, 0);
 		auto& fr = ps->get(index);
 		result.y -= fr.oy + 4 * 2;
 	}
