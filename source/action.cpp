@@ -83,19 +83,38 @@ static bool speech_help() {
 	return speech_help(n, true);
 }
 
-static void chat_success() {
-	static tipn dwarven_smith_tips[] = {TipsArmor, TipsWeapon};
-	if(player->isunaware())
-		player->say(SayIamBusy);
-	else if(player->is(NothingToSay))
-		player->say(SayNothingToSay);
-	else if(player->type == DwarfSmith)
-		speak(maprnd(dwarven_smith_tips));
-	else {
-		if(chance(40) && speech_help())
-			return;
-		player->say(SayHello);
+static slice<tipn> get_tips(monstern type) {
+	static tipn dwarven_smith_tips[] = {TipsArmor, TipsMagicItem, TipsWeapon};
+	static tipn beggar_tips[] = {TipsAdventure, TipsRace};
+	switch(player->type) {
+	case DwarfSmith: return dwarven_smith_tips;
+	case Beggar: case BeggarFemale: return beggar_tips;
+	default: return {};
 	}
+}
+
+static bool speak_tips() {
+	auto source = get_tips(player->type);
+	if(!source)
+		return false;
+	speak(source.data[xrand() % source.count]);
+	return true;
+}
+
+static void chat_success() {
+	if(player->isunaware()) {
+		player->say(SayIamBusy);
+		return;
+	}
+	if(player->is(NothingToSay)) {
+		player->say(SayNothingToSay);
+		return;
+	}
+	if(speak_tips())
+		return;
+	if(chance(40) && speech_help())
+		return;
+	player->say(SayHello);
 }
 
 static void chat_fail() {

@@ -126,7 +126,7 @@ enum speechn : unsigned char {
 	LastSpeech = DontPushMe,
 };
 enum tipn : unsigned char {
-	TipsArmor, TipsBrewing, TipsWeapon
+	TipsAdventure, TipsArmor, TipsBrewing, TipsGem, TipsHealing, TipsMagicItem, TipsRace, TipsWeapon
 };
 enum helpn : unsigned char {
 	HelpHeroRecognize, HelpHeroesCount,
