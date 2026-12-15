@@ -73,17 +73,17 @@ static monsteri monsters[] = {
 	{"Troll", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision}},
 	{"TrollFemale", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision, Female}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
-	{"GoblinFemale", 1, Goblin, 8, 32, 11, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
+	{"GoblinFemale", 1, Goblin, 10, 30, 10, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
 	{"OrkWild", 1, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
-	{"OrkWildFemale", 1, Ork, 28, 16, 11, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
+	{"OrkWildFemale", 1, Ork, 30, 15, 10, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
 	{"OrkLeader", 3, Ork, 40, 15, 15, BloodyRemains, "350", {Spear, ScaleMail, WeaponSkill}, OrkWild},
 	{"OrkHill", 2, Ork, 25, 20, 10, BloodyRemains, "432", {Scimitar, LeatherArmor}},
-	{"OrkHillFemale", 2, Ork, 23, 21, 11, BloodyRemains, "432_f", {Female, Scimitar, LeatherArmor}},
+	{"OrkHillFemale", 2, Ork, 25, 20, 10, BloodyRemains, "432_f", {Female, Scimitar, LeatherArmor}},
 	{"OrkHillLeader", 4, Ork, 30, 20, 15, BloodyRemains, "433", {Female, Scimitar, ScaleMail, WeaponSkill}, OrkHill},
-	{"OrkWarrior", 4, Ork, 40, 15, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
-	{"OrkWarriorFemale", 4, Ork, 38, 16, 11, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
-	{"OrkChampion", 7, Ork, 40, 15, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
-	{"OrkChampionFemale", 7, Ork, 38, 16, 11, BloodyRemains, "122_f", {Female, LongSword, ChainMail, WeaponSkill}},
+	{"OrkWarrior", 4, Ork, 40, 20, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
+	{"OrkWarriorFemale", 4, Ork, 40, 20, 10, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
+	{"OrkChampion", 7, Ork, 40, 20, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
+	{"OrkChampionFemale", 7, Ork, 40, 20, 10, BloodyRemains, "122_f", {Female, LongSword, ChainMail, WeaponSkill}},
 	{"Hobgoblin", 1, Goblin, 15, 25, 10, BloodyRemains, "4", {}},
 	{"HobgoblinFemale", 1, Goblin, 15, 25, 10, BloodyRemains, "4_f", {Female}},
 	{"Kobold", 1, Kobold, 10, 20, 20, BloodyRemains, "5", {Dagger, ShortBow, BalisticSkill}},
@@ -95,17 +95,17 @@ static monsteri monsters[] = {
 	{"TrollWild", 4, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
 	{"TrollWildFemale", 4, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
 	{"StoneGiant", 8, StoneGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
-	{"StoneGiantFemale", 8, StoneGiantFemale, 65, 20, 10, BloodyRemains, "31_f", {Slam, Female}},
+	{"StoneGiantFemale", 8, StoneGiantFemale, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
 	{"Bear", 8, Bear, 50, 20, 4, Meat, "347", {Claws}},
 	{"Boar", 4, Boar, 30, 25, 3, Meat, "357", {Slam, Block}},
 	{"Wolf", 3, Wolf, 20, 30, 4, BloodyRemains, "113", {Bite, BleedingHit, WeaponSkill}},
-	{"Dog", 2, Dog, 20, 30, 4, BloodyRemains, "6", {Bite, WeaponSkill}},
-	{"DireBoar", 5, Boar, 45, 25, 3, Meat, "478", {Slam, Block, StunningHit}},
-	{"DireWolf", 5, Wolf, 35, 30, 4, BloodyRemains, "91", {Bite, BleedingHit, WeaponSkill, DamageMelee}},
-	{"StagBeetle", 10, StagBeetle, 30, 15, 1, Shell, "26", {Slam, StunningHit}},
+	{"Dog", 1, Dog, 20, 30, 4, BloodyRemains, "6", {Bite, WeaponSkill}},
+	{"DireBoar", 7, Boar, 40, 30, 3, Meat, "478", {Slam, Block, StunningHit}},
+	{"DireWolf", 6, Wolf, 30, 30, 4, BloodyRemains, "91", {Bite, BleedingHit, WeaponSkill, DamageMelee}},
+	{"StagBeetle", 10, StagBeetle, 30, 15, 1, Shell, "26", {Slam, StunningHit, Armor, Armor}},
 	{"GiantFrog", 2, GiantFrog, 20, 25, 3, BloodyRemains, "9", {Slam, DamageMelee}},
 	{"GiantBat", 1, GiantBat, 10, 30, 3, BloodyRemains, "2", {Bite}},
-	{"GiantLizard", 6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Bite, Armor, Armor}},
+	{"GiantLizard", 6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Bite, Armor}},
 	{"GiantSpider", 4, GiantSpider, 35, 20, 1, BloodyRemains, "29", {Bite, StrongPoison}},
 	{"GiantAnt", 1, GiantAnt, 10, 20, 1, Shell, "10", {Bite, WeakPoison}},
 	{"GiantAntWarrior", 3, GiantAnt, 15, 20, 1, Shell, "11", {Bite, WeakPoison}},
@@ -129,19 +129,19 @@ static monsteri monsters[] = {
 	{"Druid", 20, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy}},
 	{"Elder", 15, Human, 10, 13, 20, BloodyRemains, "297", {Staff, History, Religion}},
 	{"Beggar", 3, Human, 15, 12, 12, BloodyRemains, "312", {}},
-	{"BeggarFemale", 3, Human, 13, 12, 12, BloodyRemains, "312_f", {Female}},
+	{"BeggarFemale", 3, Human, 15, 12, 12, BloodyRemains, "312_f", {Female}},
 	{"MilitaLeader", 5, Human, 30, 30, 10, BloodyRemains, "109", {Dagger, LeatherArmor, Dodge}},
-	{"Milita", 3, Human, 25, 25, 10, BloodyRemains, "108", {Dagger, LeatherArmor, Dodge}},
-	{"MilitaFemale", 3, Human, 22, 27, 10, BloodyRemains, "108_f", {Dagger, LeatherArmor, Dodge}},
-	{"Theif", 2, Human, 20, 15, 15, BloodyRemains, "314", {Dagger, Dodge, Thievery}},
-	{"TheifFemale", 2, Human, 20, 15, 15, BloodyRemains, "314_f", {Female, Dagger, Dodge, Thievery}},
-	{"TheifMaster", 10, Human, 25, 30, 15, BloodyRemains, "313", {Dagger, Dodge, Thievery, Thievery, Thievery}},
-	{"TheifMasterFemale", 10, Human, 25, 30, 15, BloodyRemains, "313_f", {Female, Dagger, Dodge, Thievery, Thievery, Thievery}},
+	{"Milita", 3, Human, 25, 25, 15, BloodyRemains, "108", {Dagger, LeatherArmor, Dodge}},
+	{"MilitaFemale", 3, Human, 25, 25, 15, BloodyRemains, "108_f", {Dagger, LeatherArmor, Dodge}},
+	{"Theif", 2, Human, 20, 15, 20, BloodyRemains, "314", {Dagger, Dodge, Thievery}},
+	{"TheifFemale", 2, Human, 20, 15, 20, BloodyRemains, "314_f", {Female, Dagger, Dodge, Thievery}},
+	{"TheifMaster", 10, Human, 25, 30, 20, BloodyRemains, "313", {Dagger, Dodge, Thievery, Thievery, Thievery}},
+	{"TheifMasterFemale", 10, Human, 25, 30, 20, BloodyRemains, "313_f", {Female, Dagger, Dodge, Thievery, Thievery, Thievery}},
 	{"PeasantMale", 2, Human, 20, 10, 15, BloodyRemains, "282", {}},
 	{"PeasantFemale", 2, Human, 20, 10, 15, BloodyRemains, "284", {Female}},
 	{"YoungBoy", 1, Human, 10, 14, 13, BloodyRemains, "283", {}},
-	{"YoungGirl", 1, Human, 10, 13, 11, BloodyRemains, "283_f", {Female}},
-	{"YoungGirlCute", 1, Human, 10, 13, 11, BloodyRemains, "375", {Female}},
+	{"YoungGirl", 1, Human, 10, 14, 13, BloodyRemains, "283_f", {Female}},
+	{"YoungGirlCute", 1, Human, 10, 14, 15, BloodyRemains, "375", {Female}},
 };
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 static backgroundi backgrounds[] = {
@@ -152,6 +152,10 @@ static backgroundi backgrounds[] = {
 	{"Mage", {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, BurningHands}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
+
+int get_encounter_level(monstern type) {
+	return monsters[type].level;
+}
 
 bool is_female(monstern type) {
 	return monsters[type].stats.featable::is(Female);
@@ -179,34 +183,11 @@ monstern get_minions(monstern type) {
 	return monsters[type].minions;
 }
 
-static void raise_ability(abilityn v) {
-	switch(v) {
-	case Level:
-		break; // Already raised in statistic
-	case Strenght: case Dexterity: case Wits:
-		player->basic.abilities[v] += xrand(3, 5);
-		break;
-	case Hits: case Mana:
-		player->basic.abilities[v] += xrand(4, 8);
-		break;
-	case DamageMelee: case DamageRanged: case DamageThrown:
-	case Armor: case Block: case BlockRanged:
-		player->basic.abilities[v]++; // This ability raise only per one points
-		break;
-	default:
-		if(player->basic.abilities[v])
-			player->basic.abilities[v] += 5;
-		else
-			player->basic.abilities[v] += xrand(12, 22);
-		break;
-	}
-}
-
 static void apply_stats(const statblock& e) {
 	// Additional skills and ability from template
 	for(abilityn i = (abilityn)0; i < lenghtof(e.abilities); i = (abilityn)(i + 1)) {
 		for(auto n = e.abilities[i]; n > 0; n--)
-			raise_ability(i);
+			player->raise(i);
 	}
 	// Feats by template
 	player->featable::add(e);
@@ -229,6 +210,13 @@ void player_apply(monstern type) {
 	player->basic.abilities[WeaponSkill] += 20 + imax(10, e.level * 3);
 	player->basic.abilities[BalisticSkill] += 20 + imax(10, e.level * 3);
 	apply_stats(e.stats);
+	// Random gender depended ability raise
+	if(chance(40))
+		player->basic.abilities[Dexterity] += xrand(1, 3);
+	else if(player->is(Female))
+		player->basic.abilities[Wits] += xrand(1, 3);
+	else
+		player->basic.abilities[Strenght] += xrand(1, 3);
 	// Separate known skill progress by levels
 	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 		if(player->basic.abilities[v])

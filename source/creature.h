@@ -238,6 +238,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool moveto(short unsigned ni);
 	bool moveaway(short unsigned ni);
 	void spend(int minutes) { wait(moves_per_minute * refresh_per_move * minutes); }
+	void raise(abilityn v);
 	void remove(featn v) { featable::remove(v); }
 	void remove(spelln v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
@@ -271,6 +272,7 @@ monstern get_race(monstern type);
 
 point i2s(short unsigned i);
 
+int get_encounter_level(monstern type);
 int get_experience_need(int level);
 int get_heroes_count();
 

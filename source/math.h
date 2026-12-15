@@ -21,6 +21,7 @@ template<class T> inline void iswap(T& a, T& b) { T i = a; a = b; b = i; }
 inline int iabs(int a) { return a > 0 ? a : -a; }
 inline int imax(int a, int b) { return a > b ? a : b; }
 inline int imin(int a, int b) { return a < b ? a : b; }
+inline int irng(int v, int min, int max) { return imax(min, imin(max, v)); }
 
 int isqrt(int num);
 float sqrt(const float x);

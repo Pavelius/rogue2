@@ -19,6 +19,8 @@ struct floatinfo {
 static adat<floatinfo, 64> objects;
 static point floatinfo_offset(0, -32);
 
+color get_color(glown v);
+
 static unsigned long find_max_start(point position) {
 	unsigned long result = 0;
 	for(auto& e : objects) {
@@ -30,13 +32,28 @@ static unsigned long find_max_start(point position) {
 	return result;
 }
 
+static floatinfo* find_floatinfo(point position, const char* format, glown fore) {
+	for(auto& e : objects) {
+		if(e && e.position == position && e.format == format && e.fore == fore)
+			return &e;
+	}
+	return 0;
+}
+
 void add_floatinfo(point position, const char* format, int param, glown fore) {
+	auto p = find_floatinfo(position, format, fore); 
+	if(p) {
+		p->param += param;
+		return;
+	}
 	auto max_start = find_max_start(position);
 	if(!max_start)
 		max_start = animation_tick;
 	else
 		max_start += floatinfo_duration / 2;
-	auto p = objects.addz();
+	p = objects.addz();
+	if(!p)
+		return; // All effects is busy. Just leave.
 	p->position = position;
 	p->start_position = position;
 	p->finish_position = position + floatinfo_offset;
@@ -81,8 +98,6 @@ void update_floatinfo() {
 	}
 	shrink();
 }
-
-color get_color(glown v);
 
 void paint_floatinfo() {
 	pushrect push;

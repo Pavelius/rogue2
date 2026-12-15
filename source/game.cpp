@@ -145,7 +145,7 @@ static bool is_hostile(monstern v) {
 	}
 }
 
-static void random_monster(apos center, monstern monster, bool hostile) {
+static void random_encounter(apos center, monstern monster, bool hostile) {
 	if(monster == RandomNPC) {
 		if(area_have_npc(center, 3))
 			return; // If any other npc present
@@ -165,7 +165,8 @@ static void random_monster(apos center, monstern monster, bool hostile) {
 			}
 			break;
 		default:
-			for(auto i = xrand(2, 4); i > 0; i--)
+			monster = random(monster);
+			for(auto n = xrand(1, 4); n > 0; n--)
 				create_monster(center, monster, hostile);
 			break;
 		}
@@ -187,10 +188,10 @@ static void check_monster_encounters(bool when_area_enter) {
 				continue;
 		}
 		if(e.is(EncounterNPC))
-			random_monster(center, RandomNPC, false);
+			random_encounter(center, RandomNPC, false);
 		auto monster = random_encounter(e.type);
 		if(monster)
-			random_monster(center, monster, e.is(HostileEncounter));
+			random_encounter(center, monster, e.is(HostileEncounter));
 	}
 }
 
@@ -379,9 +380,6 @@ abilityn choose_levelup_skill(int times) {
 		{}};
 	pushvalue<answers::header> push(getnm(LevelUp));
 	pushvalue<last_columns> push_columns(columns);
-	an.add(Strenght, getnm(Strenght));
-	an.add(Dexterity, getnm(Dexterity));
-	an.add(Wits, getnm(Wits));
 	an.add(WeaponSkill, getnm(WeaponSkill));
 	an.add(BalisticSkill, getnm(BalisticSkill));
 	an.add(Hits, getnm(Hits));
@@ -812,7 +810,7 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(OrkFemale, Fighter, 1);
+	create_creature(Human, Fighter, 1);
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));

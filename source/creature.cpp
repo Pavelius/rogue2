@@ -168,6 +168,10 @@ formulai formulas[] = {
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
 
+static bool rollv(int v) {
+	return chance(irng(v, 5, 95));
+}
+
 static int compare_distace(const void* v1, const void* v2) {
 	auto p1 = (*((creature**)v1))->index;
 	auto p2 = (*((creature**)v2))->index;
@@ -336,25 +340,12 @@ void update_player() {
 	update_skills();
 }
 
-static void apply_raise(variant v) {
+static void permanent_effect(variant v) {
 	switch(v.type) {
-	case Ability:
-		if(v.value >= FirstSkill && v.value <= LastSkill)
-			player->basic.abilities[v.value] += xrand(3, 6);
-		else if(v.value >=Strenght && v.value <= Wits)
-			player->basic.abilities[v.value] += xrand(1, 3);
-		else
-			player->basic.abilities[v.value] += xrand(2, 4);
-		break;
-	case Feat:
-		player->featable::set((featn)v.value);
-		break;
-	case Monster:
-		player->companion = (monstern)v.value;
-		break;
-	case Spell:
-		player->known.set((spelln)v.value);
-		break;
+	case Ability: player->raise((abilityn)v.value); break;
+	case Feat: player->featable::set((featn)v.value); break;
+	case Monster: player->companion = (monstern)v.value; break;
+	case Spell: player->known.set((spelln)v.value); break;
 	}
 }
 
@@ -362,7 +353,7 @@ static void player_story() {
 	auto b = get_story_index(player->type, player->background) * 40;
 	for(auto i = 0; i < 4; i++) {
 		player->story[i] = b + xrand() % 10;
-		apply_raise(story_effect[player->story[i]]);
+		permanent_effect(story_effect[player->story[i]]);
 		b += 10;
 	}
 }
@@ -744,8 +735,10 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 			armor = 0;
 		}
 	}
-	if(player->is(PierceHit, weapon))
+	if(player->is(SlashingHit, weapon))
 		armor /= 2;
+	if(player->is(PierceHit, weapon))
+		armor = 0;
 	if(player->is(MightyHit, weapon))
 		damage += 2;
 }
@@ -759,12 +752,15 @@ static void critical_effect(item& weapon, creature* opponent) {
 		opponent->add(Freezing, 2);
 		area_set(opponent->index, Iced);
 	}
+	if(player->is(FireDamage, weapon))
+		opponent->add(Burning, 2);
 }
 
-static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance, featn& attack_type) {
+static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance) {
 	if(!player->is(feat, weapon))
 		return 0;
-	attack_type = resistance;
+	if(enemy->resist(resistance))
+		return 0;
 	return value;
 }
 
@@ -794,8 +790,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	auto attack_type = weapon.geti().combat.type;
 	auto weapon_ability = weapon_skill(weapon);
 	auto damage = weapon.damage();
-	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 2, ColdResistance, attack_type);
-	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 2, FireResistance, attack_type);
+	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 3, ColdResistance);
+	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 3, FireResistance);
 	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability);
@@ -806,9 +802,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		attack_skill += player->get(BonusAttackAnimals);
 		damage += player->get(BonusDamageAnimals);
 	}
-	// Roll how match damage make
-	auto roll_result = d100();
-	if(roll_result > attack_skill)
+	// Roll to hit enemy
+	if(!rollv(attack_skill))
 		return;
 	if(damage_percent)
 		damage = damage * damage_percent / 100;
@@ -816,7 +811,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	auto critical_hit = player->roll(Dexterity);
 	if(critical_hit)
 		special_attack(weapon, opponent, armor, damage); // If hit critical
-	// Blocking damage melee or ranged
+	// Blocking damage melee or ranged (going after ignore armor)
 	auto block_damage = opponent->get(Block);
 	if(weapon_ability == BalisticSkill)
 		block_damage += opponent->get(BlockRanged);
@@ -1231,15 +1226,14 @@ static bool use_items() {
 
 static void initialize_levelup_skills() {
 	memset(levelup_skills, 0, sizeof(levelup_skills));
-	for(auto i = Strenght; i <= Mana; i = (abilityn)(i + 1)) {
-		if(i >= DamageMelee && i <= EnemyAttacks)
-			continue;
+	levelup_skills[WeaponSkill] = xrand(1, 3);
+	levelup_skills[BalisticSkill] = xrand(1, 3);
+	levelup_skills[Hits] = xrand(1, 5);
+	levelup_skills[Mana] = xrand(2, 5);
+	for(auto i = FirstSkill; i <= LastSkill; i = (abilityn)(i + 1)) {
 		if(!player->basic.abilities[i])
 			continue;
-		if((i >= FirstSkill && i <= LastSkill) || i == Mana || i == Hits)
-			levelup_skills[i] = xrand(1, 4);
-		else
-			levelup_skills[i] = xrand(1, 3);
+		levelup_skills[i] = xrand(1, 4);
 	}
 }
 
@@ -1564,10 +1558,8 @@ bool creature::resist(featn resist, featn immunity) const {
 		return false;
 	if(is(immunity))
 		return true;
-	if(is(resist)) {
-		if(d100() < 50)
-			return true;
-	}
+	if(is(resist) && chance(50))
+		return true;
 	return false;
 }
 
@@ -1708,15 +1700,15 @@ bool creature::moveaway(short unsigned ni) {
 }
 
 bool creature::roll(abilityn v, int bonus) const {
-	return d100() < (get(v) + bonus);
+	return rollv(get(v) + bonus);
 }
 
 bool creature::roll(formulan v) const {
-	return d100() < get(v);
+	return rollv(get(v));
 }
 
 bool creature::roll(formulan v, int bonus) const {
-	return d100() < (get(v) + bonus);
+	return rollv(get(v) + bonus);;
 }
 
 void creature::damage(int v) {
@@ -2055,4 +2047,27 @@ void creature::harm(int v, featn resistance, int armor) {
 	v -= armor;
 	if(v > 0)
 		damage(v);
+}
+
+void creature::raise(abilityn v) {
+	switch(v) {
+	case Level: case Experience:
+		break; // Already raised in statistic
+	case Strenght: case Dexterity: case Wits:
+		basic.abilities[v] += xrand(3, 5);
+		break;
+	case Hits: case Mana:
+		basic.abilities[v] += xrand(3, 8);
+		break;
+	case DamageMelee: case DamageRanged: case DamageThrown:
+	case Armor: case Block: case BlockRanged:
+		basic.abilities[v]++; // This ability raise only per one points
+		break;
+	default:
+		if(basic.abilities[v])
+			basic.abilities[v] += xrand(3, 6);
+		else
+			basic.abilities[v] += xrand(8, 18);
+		break;
+	}
 }
