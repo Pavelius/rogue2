@@ -1530,9 +1530,21 @@ static void paint_skills_block() {
 	}
 }
 
+static void paint_story_block() {
+	pushvalue<width> push(width - caret.x);
+	char temp[4096]; stringbuilder sb(temp);
+	sb.add(story_backrgound[player->story[0]]);
+	sb.adds(story_backrgound[player->story[1]]);
+	sb.addn(story_backrgound[player->story[2]]);
+	sb.adds(story_backrgound[player->story[3]]);
+	textf(temp);
+}
+
 static void paint_skills() {
 	paint_header(getnm(Skills));
+	pushvalue<caret> push;
 	caret.x += metrics::padding; paint_skills_block();
+	caret = push.value; caret.x += panel_width + 32 + metrics::padding * 2; paint_story_block();
 	press_key_exit();
 }
 

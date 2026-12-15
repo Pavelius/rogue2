@@ -27,10 +27,9 @@ struct remove_reference<T&> {
 };
 
 template<auto& V>
-class pushvalue {
+struct pushvalue {
 	using T = typename remove_reference<decltype(V)>::type;
 	T value;
-public:
 	pushvalue() : value(V) {}
 	pushvalue(const T& value) : value(V) { V = value; }
 	pushvalue(const pushvalue&) = delete;

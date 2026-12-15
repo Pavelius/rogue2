@@ -242,8 +242,6 @@ void player_apply(monstern type) {
 		player->basic.abilities[WeaponSkill] += 35;
 		player->basic.abilities[BalisticSkill] += 35;
 		player->basic.abilities[Hits] += 10; // Heroic hit points
-		for(auto i = 0; i < 2; i++) // Additional random skills that have any hero
-			raise_ability(maprnd(random_hero_skills));
 	}
 }
 

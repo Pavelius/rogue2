@@ -150,6 +150,7 @@ extern char levelup_skills[Experience + 1];
 extern const char* ability_info[];
 extern const char* background_names[LastBackground + 1];
 extern const char* creature_names[4 * 50];
+extern const char* story_backrgound[];
 extern formulai formulas[];
 
 extern creature* human;
@@ -174,6 +175,8 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	backgroundn		background; // Character profession (commoner if default)
 	statable		basic; // Raw ability before any modification
 	spellable		known; // Known spells
+	monstern		companion; // If defined, then this creature is player companion. Level depends on player level.
+	unsigned char	story[4]; // Character story. If story[1]==0 then story is not defined.
 	short unsigned	fear_id, boss_id;
 	short unsigned	site_id; // Current site of 0xFFFF
 	short unsigned	move_index, guard_index; // Move to this point
@@ -223,6 +226,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool ishuman() const { return this == human; }
 	bool ismirror() const { return is(Mirrorred); }
 	bool isowner() const;
+	bool isdefstory() const { return story[1] != 0; }
 	bool istrain(abilityn v) const { return basic.abilities[v] != 0; }
 	bool isunaware() const { return wait_refresh >= 25 * 4 * 6; }
 	bool isvisible() const;

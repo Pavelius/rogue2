@@ -46,23 +46,43 @@ char levelup_skills[Experience + 1];
 static collection allowed_spells;
 static short unsigned compare_index;
 
-static variant history_powers[] = {
-	// Parents (Civilized)
+static variant story_effect[] = {
+	// 0 - Parents (Civilized)
 	Survival, Smithing, Haggling, History, Strenght, Religion, Hunting, Literacy, Dexterity, Wits,
 	Dexterity, Literacy, Strenght, Climbing, Stealth, Riding, FoodReservation, Wits, Survival, Swimming,
 	Gemcutting, Thievery, Hunting, History, Dodge, Dexterity, Herbalism, Wits, Haggling, Strenght,
 	Alertness, Haggling, Survival, History, Religion, Alchemy, DiseaseResist, LongSword, CureLightWounds, Dog,
-	// Parents (Underground)
+	// 1 - Parents (Underground)
 	Mining, Smithing, Gemcutting, History, Metallurgy, Strenght, Haggling, Dexterity, Religion, Wits,
 	Climbing, Swimming, Strenght, Survival, Alertness, Stealth, Literacy, Wits, Herbalism, Dexterity,
 	Smithing, Hunting, FoodReservation, Strenght, Alchemy, Dodge, Dexterity, History, Wits, Thievery,
 	Mining, Haggling, Alertness, Religion, Gemcutting, Survival, DiseaseResist, PickAxe, Mending, StagBeetle,
-	// Parents (Silvan)
+	// 2 - Parents (Silvan)
 	Survival, Hunting, Herbalism, History, Dexterity, Strenght, Religion, Riding, Wits, Alchemy,
 	Climbing, Stealth, Swimming, Dexterity, Survival, Alertness, Strenght, Wits, Herbalism, History,
 	Hunting, Stealth, Alchemy, Strenght, Literacy, Dodge, FoodReservation, Dexterity, Wits, Woodcutting,
 	Survival, Alertness, Haggling, Religion, Herbalism, Riding, PoisonResistance, LongBow, Entaglement, Wolf,
+	// 3 - Parents (Tribal)
+	Strenght, Hunting, Religion, Survival, Wits, Herbalism, Stealth, History, Dexterity, Smithing,
+	Strenght, Climbing, Survival, Thievery, Wits, Hunting, Swimming, Dexterity, Alertness, FoodReservation,
+	Hunting, Strenght, Backstabbing, Alchemy, Riding, Dodge, Wits, Woodcutting, Dexterity, Stealth,
+	Survival, Alertness, Haggling, Hunting, Religion, Herbalism, ColdResistance, HideArmor, HorrorScare, Boar,
 };
+
+static int get_story_index(monstern type, backgroundn background) {
+	auto race = get_race(type);
+	switch(race) {
+	case Ork: case Troll: case Drakeling:
+		return 3;
+	case Elf: case HighElf:
+		return 2;
+	case Dwarf: case DarkElf:
+		return 1;
+	default:
+		break;
+	}
+	return 0;
+}
 
 template<> slice<backgroundn> random_group<backgroundn>(backgroundn v) {
 	static backgroundn random_background[] = {Fighter, Mage, Cleric, Rogue};
@@ -312,6 +332,37 @@ void update_player() {
 	update_skills();
 }
 
+static void apply_raise(variant v) {
+	switch(v.type) {
+	case Ability:
+		if(v.value >= FirstSkill && v.value <= LastSkill)
+			player->basic.abilities[v.value] += xrand(3, 6);
+		else if(v.value >=Strenght && v.value <= Wits)
+			player->basic.abilities[v.value] += xrand(1, 3);
+		else
+			player->basic.abilities[v.value] += xrand(2, 4);
+		break;
+	case Feat:
+		player->featable::set((featn)v.value);
+		break;
+	case Monster:
+		player->companion = (monstern)v.value;
+		break;
+	case Spell:
+		player->known.set((spelln)v.value);
+		break;
+	}
+}
+
+static void player_story() {
+	auto b = get_story_index(player->type, player->background) * 40;
+	for(auto i = 0; i < 4; i++) {
+		player->story[i] = b + xrand() % 10;
+		apply_raise(story_effect[player->story[i]]);
+		b += 10;
+	}
+}
+
 void update_player_full_hits() {
 	auto full_hits = (player->hits == player->hits_maximum);
 	auto full_mana = (player->mana == player->mana_maximum);
@@ -384,6 +435,7 @@ void create_creature(monstern race, backgroundn background, int level) {
 	if(!player)
 		return;
 	player_apply(background);
+	player_story();
 	update_player_full_hits();
 	random_name();
 	player->experience = get_experience_need(level);
