@@ -42,7 +42,7 @@ struct stringset;
 enum abilityn : unsigned char {
 	Level,
 	Strenght, Dexterity, Wits,
-	WeaponSkill, BalisticSkill,
+	WeaponSkill, BalisticSkill, Parry,
 	DamageMelee, DamageRanged, DamageThrown,
 	Armor, Block, BlockRanged,
 	ChanceFailSpell, EnemyAttacks,

@@ -1140,7 +1140,7 @@ static void paint_field(abilityn v) {
 	case BalisticSkill:
 		paint_field(getnm(v), str("%1i%%(%2i)", player->abilities[v], player->abilities[DamageRanged] + player->wears[RangedWeapon].damage()));
 		break;
-	case Dodge:
+	case Parry:
 		paint_field(getnm(v), str("%1i%%", player->abilities[v]));
 		break;
 	case Hits:
@@ -1185,7 +1185,7 @@ static void paint_player_status() {
 	paint_separator();
 	paint_field(WeaponSkill);
 	paint_field(BalisticSkill);
-	paint_field(Dodge);
+	paint_field(Parry);
 	paint_field(Armor);
 	paint_separator();
 	paint_field(Hits);

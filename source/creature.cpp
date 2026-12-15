@@ -252,12 +252,12 @@ static void update_abilities() {
 	add_value(Block, player->wears[Elbows].block());
 	add_value(Block, player->wears[Legs].block());
 	// Dodge bonuses
-	add_value(Dodge, player->wears[Torso].dodge());
-	add_value(Dodge, player->wears[Backward].dodge());
-	add_value(Dodge, player->wears[MeleeWeaponOffhand].dodge());
-	add_value(Dodge, player->wears[Head].dodge());
-	add_value(Dodge, player->wears[Elbows].dodge());
-	add_value(Dodge, player->wears[Legs].dodge());
+	add_value(Dodge, player->wears[Torso].parry());
+	add_value(Dodge, player->wears[Backward].parry());
+	add_value(Dodge, player->wears[MeleeWeaponOffhand].parry());
+	add_value(Dodge, player->wears[Head].parry());
+	add_value(Dodge, player->wears[Elbows].parry());
+	add_value(Dodge, player->wears[Legs].parry());
 	// Damage bonus
 	add_value(DamageMelee, player->get(AdditionalDamageMelee));
 }
@@ -773,7 +773,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		damage = 0;
 	if(!damage || opponent->roll(Dodge)) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
-		return; // Opponent dodge damage
+		return; // Opponent parry damage
 	}
 	opponent->harm(damage, attack_type, armor);
 	poison_attack(weapon);

@@ -110,7 +110,7 @@ struct featable {
 };
 struct attacki {
 	featn		type; // This is resistance feat.
-	char		attack, damage, speed, dodge, armor, block;
+	char		attack, damage, speed, parry, armor, block;
 	itemn		ammo;
 };
 struct itemi {
@@ -146,7 +146,7 @@ struct item {
 	constexpr int block() const { return geti().combat.block; }
 	constexpr int cost() const { return geti().cost * getcount(); }
 	constexpr int damage() const { return geti().combat.damage; }
-	constexpr int dodge() const { return geti().combat.dodge * 5; }
+	constexpr int parry() const { return geti().combat.parry; }
 	constexpr int price() const { return geti().cost; }
 	constexpr int speed() const { return geti().combat.speed; }
 	constexpr int weight() const { return geti().weight * getcount(); }
