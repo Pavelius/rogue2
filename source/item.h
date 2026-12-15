@@ -143,6 +143,7 @@ struct item {
 	constexpr itemn ammo() const { return geti().combat.ammo; }
 	constexpr wearn wear() const { return geti().wear; }
 	constexpr int armor() const { return geti().combat.armor; }
+	constexpr int attack() const { return geti().combat.attack; }
 	constexpr int block() const { return geti().combat.block; }
 	constexpr int cost() const { return geti().cost * getcount(); }
 	constexpr int damage() const { return geti().combat.damage; }

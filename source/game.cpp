@@ -172,15 +172,20 @@ static void random_monster(apos center, monstern monster, bool hostile) {
 	}
 }
 
-static void check_monster_encounters() {
+static void check_monster_encounters(bool when_area_enter) {
 	pushvalue<player> push;
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
 			continue;
 		auto center = e.center();
 		auto range = area_range(human->index, center);
-		if(range != locale_remove_range - 2)
-			continue;
+		if(when_area_enter) {
+			if(range > locale_remove_range - 2)
+				continue;
+		} else {
+			if(range != locale_remove_range - 2)
+				continue;
+		}
 		if(e.is(EncounterNPC))
 			random_monster(center, RandomNPC, false);
 		auto monster = random_encounter(e.type);
@@ -225,7 +230,7 @@ static void check_road_encounter() {
 void check_human_turn() {
 	if(!human || !player->ishuman())
 		return;
-	check_monster_encounters();
+	check_monster_encounters(false);
 }
 
 void sitei::update() {
@@ -713,6 +718,7 @@ static void continue_enter_scene() {
 	need_update_creatures = true;
 	need_update_items = true;
 	pass_travel_time();
+	check_monster_encounters(true);
 	next_scene(continue_game);
 }
 

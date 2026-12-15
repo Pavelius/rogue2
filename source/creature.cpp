@@ -252,10 +252,14 @@ static void update_wear_items() {
 
 static void update_abilities() {
 	if(player->is(Stunning)) {
-		add_value(Dexterity, -10);
+		add_value(Dexterity, -20);
 		add_value(WeaponSkill, -10);
 		add_value(BalisticSkill, -10);
 	}
+	// Weapon skill
+	add_value(WeaponSkill, player->wears[Torso].attack());
+	add_value(WeaponSkill, player->wears[MeleeWeapon].attack());
+	add_value(WeaponSkill, player->wears[MeleeWeaponOffhand].attack());
 	// Armor
 	add_value(Armor, player->get(AdditionalArmor));
 	add_value(Armor, player->wears[Torso].armor());
@@ -271,13 +275,13 @@ static void update_abilities() {
 	add_value(Block, player->wears[Head].block());
 	add_value(Block, player->wears[Elbows].block());
 	add_value(Block, player->wears[Legs].block());
-	// Dodge bonuses
-	add_value(Dodge, player->wears[Torso].parry());
-	add_value(Dodge, player->wears[Backward].parry());
-	add_value(Dodge, player->wears[MeleeWeaponOffhand].parry());
-	add_value(Dodge, player->wears[Head].parry());
-	add_value(Dodge, player->wears[Elbows].parry());
-	add_value(Dodge, player->wears[Legs].parry());
+	// Parry bonuses
+	add_value(Parry, player->wears[Torso].parry());
+	add_value(Parry, player->wears[Backward].parry());
+	add_value(Parry, player->wears[MeleeWeaponOffhand].parry());
+	add_value(Parry, player->wears[Head].parry());
+	add_value(Parry, player->wears[Elbows].parry());
+	add_value(Parry, player->wears[Legs].parry());
 	// Damage bonus
 	add_value(DamageMelee, player->get(AdditionalDamageMelee));
 }
@@ -794,7 +798,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 2, FireResistance, attack_type);
 	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
-	attack_skill += player->get(weapon_ability) + weapon.geti().combat.attack * 5;
+	attack_skill += player->get(weapon_ability);
 	if(weapon_ability == WeaponSkill) // Only in melee attack reduce attack skill by parry modifier
 		attack_skill -= opponent->get(Parry);
 	// Hunting bonus
