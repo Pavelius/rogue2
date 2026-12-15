@@ -197,7 +197,7 @@ static void raise_ability(abilityn v) {
 		if(player->basic.abilities[v])
 			player->basic.abilities[v] += 5;
 		else
-			player->basic.abilities[v] += 10 + xrand(2, 12);
+			player->basic.abilities[v] += xrand(12, 22);
 		break;
 	}
 }
@@ -226,22 +226,18 @@ void player_apply(monstern type) {
 	player->basic.abilities[Strenght] += e.strenght;
 	player->basic.abilities[Dexterity] += e.dexterity;
 	player->basic.abilities[Wits] += e.wits;
+	player->basic.abilities[WeaponSkill] += 20 + imax(10, e.level * 3);
+	player->basic.abilities[BalisticSkill] += 20 + imax(10, e.level * 3);
 	apply_stats(e.stats);
-	// Separate known skill progress
+	// Separate known skill progress by levels
 	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 		if(player->basic.abilities[v])
 			player->basic.abilities[v] += e.level * 2;
 	}
 	if(type >= FirstMonster && type <= LastMonster) {
-		player->basic.abilities[WeaponSkill] += 20 + imax(10, e.level * 3);
-		player->basic.abilities[BalisticSkill] += 20 + imax(10, e.level * 3);
 		// Staring funds
 		if(player->basic.abilities[Wits] >= 20)
 			player->money += xrand(3 * e.level, 18 * e.level);
-	} else {
-		player->basic.abilities[WeaponSkill] += 35;
-		player->basic.abilities[BalisticSkill] += 35;
-		player->basic.abilities[Hits] += 10; // Heroic hit points
 	}
 }
 

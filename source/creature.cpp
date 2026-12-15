@@ -434,6 +434,11 @@ void create_creature(monstern race, backgroundn background, int level) {
 	create_creature(race);
 	if(!player)
 		return;
+	// Heroic abilities
+	player->basic.abilities[WeaponSkill] += 5;
+	player->basic.abilities[BalisticSkill] += 5;
+	player->basic.abilities[Hits] += 10;
+	// Heroic template
 	player_apply(background);
 	player_story();
 	update_player_full_hits();
