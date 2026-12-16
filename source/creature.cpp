@@ -618,7 +618,7 @@ static void pay_movement() {
 }
 
 static void pay_attack(const item& weapon) {
-	auto cost = 150 - weapon.speed() * 5 - player->get(Dexterity) / 10;
+	auto cost = 150 - weapon.speed() * 5 - player->get(Dexterity) / 4;
 	if(player->is(FastAttack))
 		cost /= 2;
 	else if(player->is(SlowAttack))
@@ -671,7 +671,17 @@ static void illness_attack(creature* player, int value) {
 		player->set(Illness, v);
 }
 
-static void damage_player_items(itemn v, int chance) {
+static void damage_player_items(itemn v, int chance_consume, messagen id) {
+	auto index = getbsi(player);
+	for(auto& e : bsdata<itemlay>()) {
+		if(e && e.area_index == 0xFFFF && e.index == index) {
+			if(!e.is(v))
+				continue;
+			if(!chance(chance_consume))
+				continue;
+			e.consume(id);
+		}
+	}
 }
 
 static void damage_equipment() {
@@ -1166,9 +1176,9 @@ static void check_freezing() {
 	if(player->is(Freezing)) {
 		if(!player->resist(ColdResistance, ColdImmunity)) {
 			player->wait(100);
-			damage_player_items(BluePotion, 30);
-			damage_player_items(GreenPotion, 20);
-			damage_player_items(RedPotion, 15);
+			damage_player_items(BluePotion, 30, ItemBreakOut);
+			damage_player_items(GreenPotion, 20, ItemBreakOut);
+			damage_player_items(RedPotion, 15, ItemBreakOut);
 		}
 		player->add(Freezing, -1);
 	}

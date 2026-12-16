@@ -61,7 +61,7 @@ enum messagen : unsigned char {
 	ConfirmLeaveArea, ConfirmBuy, ConfirmSell, ConfirmGoingDown, ConfirmGoingUp,
 	ItemLayHere,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
-	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemCrumbleToDust, ItemCrushingOut,
+	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemBreakOut, ItemCrumbleToDust, ItemCrushingOut,
 	LastMessage = ItemCrushingOut,
 };
 
