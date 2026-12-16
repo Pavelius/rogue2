@@ -51,7 +51,7 @@ struct dungeonlink {
 	short			distance;
 	bool			connected;
 };
-static adat<dungeonlink, 190> dungeon_links;
+static adat<dungeonlink, 496> dungeon_links;
 
 struct landscapei {
 	const char*		id;
@@ -438,7 +438,7 @@ static void place_stairs_down(landscapen type, int level_normals, int chance_sto
 // NEW DUNGEON GENERATOR
 
 static abox dungeon_bounds() {
-	return area->is(Massive) ? crcm : crcn;
+	return area->is(Massive) ? crc : crcn;
 }
 
 static bool can_place_room(const abox& rc) {
@@ -712,8 +712,10 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 		count += 6;
 	if(count > dungeon_max_rooms)
 		count = dungeon_max_rooms;
+	// Secret rooms must be rare.
+	// Chance is 20% for one room on level and another 20% for second.
 	dungeon_secret_count = 0;
-	if(chance(50)) {
+	if(chance(20)) {
 		dungeon_secret_count++;
 		if(chance(20))
 			dungeon_secret_count++;
@@ -723,7 +725,6 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 		return false;
 	if(!place_secret_rooms(bounds))
 		return false;
-	prepare_corridor_wave(bounds, false);
 	dig_dungeon_rooms();
 	create_dungeon_links();
 	if(!connect_dungeon_rooms())
@@ -734,7 +735,7 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 
 static void gen_dungeon() {
 	auto bounds = dungeon_bounds();
-	auto& e = dungeon_types[7];
+	auto& e = maprnd(dungeon_types);
 	for(int attempt = 0; attempt < 20; attempt++) {
 		if(create_dungeon(bounds, e))
 			return;
@@ -770,6 +771,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	if(area->level > 0)
 		create_site(StairsUpRoom);
 	place_stairs_down(Caves, 4, 25);
+	place_stairs_down(Ruins, 6, 25);
 	for(auto v : details[area->detail].fixed)
 		create_site(v);
 	for(auto v : e.fixed)
