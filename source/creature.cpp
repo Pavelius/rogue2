@@ -270,7 +270,7 @@ static void update_abilities() {
 	add_value(Armor, player->wears[Elbows].armor());
 	add_value(Armor, player->wears[Legs].armor());
 	// Block
-	add_value(Block, player->wears[MeleeWeapon].parry());
+	add_value(Block, player->wears[MeleeWeapon].block());
 	add_value(Block, player->wears[Torso].block());
 	add_value(Block, player->wears[Backward].block());
 	add_value(Block, player->wears[MeleeWeaponOffhand].block());
@@ -692,6 +692,7 @@ static void damage_equipment() {
 		if(chance(35))
 			continue;
 		player->wears[w].consume(ItemMeldDown);
+		break;
 	}
 }
 
@@ -758,9 +759,9 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 }
 
 static void critical_effect(item& weapon, creature* opponent) {
-	opponent->fixact(BloodVisual);
 	if(opponent->isdead())
 		return;
+	opponent->fixact(BloodVisual);
 	if(player->is(BleedingHit, weapon))
 		opponent->set(Blooding);
 	if(player->is(StunningHit, weapon))
@@ -822,7 +823,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	}
 	// Roll to hit enemy
 	if(!chance(irng(attack_skill, 5, 95)))
-		return;
+		return; // Miss by skill
 	if(damage_percent)
 		damage = damage * damage_percent / 100;
 	auto armor = opponent->get(Armor);
@@ -842,9 +843,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	}
 	// Cursed weapon miss 50% times
 	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
-		damage = 0;
+		return; // Miss if cursed
 	// Only melee attack can be dodged
-	if(is_melee && (!damage || opponent->roll(ChanceDodgeBlow))) {
+	if(is_melee && damage && opponent->roll(ChanceDodgeBlow)) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent parry damage
 	}
