@@ -199,6 +199,23 @@ static void make_wave() {
 	}
 }
 
+static void make_wave_no_diagonal() {
+	while(pop_counter != push_counter) {
+		auto m = getwave();
+		auto cost = movement_rate[m] + 1;
+		for(auto d : all_around_straight) {
+			auto m1 = to(m, d, Blocked);
+			if(m1 == Blocked)
+				continue;
+			auto c1 = movement_rate[m1];
+			if(c1 == Blocked || c1 <= cost)
+				continue;
+			movement_rate[m1] = cost;
+			addwave(m1);
+		}
+	}
+}
+
 void make_wave(short unsigned start, short unsigned goal) {
 	movement_rate[start] = 0;
 	movement_rate[goal] = 0;

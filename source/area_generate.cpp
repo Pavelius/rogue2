@@ -438,6 +438,9 @@ static void place_stairs_down(landscapen type, int level_normals, int chance_sto
 	create_site(StairsDownRoom);
 }
 
+//////////////////////////
+// NEW DUNGEON GENERATOR
+
 static bool can_place_room(const abox& rc) {
 	auto r1 = rc.resize(-1, -1);
 	for(auto& e : locations) {
