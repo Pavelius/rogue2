@@ -1175,6 +1175,8 @@ static void paint_separator() {
 }
 
 static void paint_player_status() {
+	if(!player)
+		return;
 	paint_field(player->name());
 	paint_field(getnm(player->type));
 	paint_grayed(getnm(player->background), str("%-1 %2i", getnm(Level), player->abilities[Level]));

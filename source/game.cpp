@@ -651,7 +651,7 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 		if(landscape == NoLandscape)
 			landscape = Plains;
 	} else
-		landscape = Caves;
+		landscape = Ruins;
 	area_generate(landscape, world_index, level);
 }
 
@@ -808,7 +808,7 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(Human, Fighter, 1);
+	create_creature(Troll, Fighter, 1);
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
@@ -839,7 +839,8 @@ int main(int argc, char* argv[]) {
 	// main_util();
 	if(!pass_all_test())
 		return -1;
-	xrand_origin_seed = 1796320113;
+	xrand_origin_seed = srand_time();
+	// xrand_origin_seed = 1796320113;
 #else
 	xrand_origin_seed = srand_time();
 #endif

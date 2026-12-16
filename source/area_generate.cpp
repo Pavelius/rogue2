@@ -14,7 +14,7 @@
 // #define DEBUG_SHOW_SITE
 
 const int minimal_size = 10;
-const int dungeon_max_rooms = 20;
+const int dungeon_max_rooms = 32;
 
 static int dungeon_normal_count;
 static int dungeon_secret_count;
@@ -26,30 +26,30 @@ static unsigned char current_box_index;
 static adat<abox> locations;
 static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
-static abox crcn = {8, 8, 56, 56};
+static abox crcn = {8, 8, 48, 48};
 static directionn strait_direction[] = {North, South, West, East};
 
 struct dungeonparams {
-	unsigned char	count_min, count_max;
-	unsigned char	width_min, width_max;
-	unsigned char	height_min, height_max;
-	unsigned char	links;
-	unsigned char	turn_cost;
+	unsigned char count_min, count_max;
+	unsigned char width_min, width_max;
+	unsigned char height_min, height_max;
+	unsigned char links;
 };
 static const dungeonparams dungeon_types[] = {
-	{12, 18, 4, 10, 3, 7, 4, 5}, // Classic
-	{10, 14, 3, 7, 3, 6, 1, 8}, // Crypt
-	{14, 20, 5, 10, 4, 7, 5, 20}, // Fortress
-	{10, 15, 4, 9, 4, 7, 3, 12}, // Temple
-	{12, 18, 3, 10, 3, 8, 4, 1}, // Orc lair
-	{15, 20, 3, 7, 3, 5, 2, 2}, // Catacombs
-	{15, 20, 3, 5, 3, 5, 1, 20}, // Prison
-	{16, 20, 5, 10, 4, 7, 8, 16}, // Underground city
+	{12, 18, 4, 10, 3, 7, 4}, // Classic
+	{10, 14, 3, 7, 3, 6, 1}, // Crypt
+	{14, 20, 5, 10, 4, 7, 5}, // Fortress
+	{10, 15, 4, 9, 4, 7, 3}, // Temple
+	{12, 18, 3, 10, 3, 8, 4}, // Orc lair
+	{15, 20, 3, 7, 3, 5, 2}, // Catacombs
+	{15, 20, 3, 5, 3, 5, 1}, // Prison
+	{16, 20, 5, 10, 4, 7, 8}, // Underground city
 };
 
 struct dungeonlink {
 	unsigned char	i1, i2;
 	short			distance;
+	bool			connected;
 };
 static adat<dungeonlink, 190> dungeon_links;
 
@@ -62,7 +62,7 @@ struct landscapei {
 	siten			random;
 	char			random_count;
 	siten			last; // Group of random sites last of rooms.
-	fnevent			prepare[8];
+	fnevent			prepare[4];
 };
 extern landscapei landscapes[];
 
@@ -275,15 +275,11 @@ static apos side(const abox& rc, directionn dir) {
 }
 
 tilen wall_tile() {
-	if(area->level == 0)
-		return WallBuilding;
-	return WallCave;
+	return landscapes[area->type].wall;
 }
 
 tilen floor_tile() {
-	if(area->level == 0)
-		return WoodenFloor;
-	return Cave;
+	return landscapes[area->type].floor;
 }
 
 static void place_door(const abox& rc, directionn dir) {
@@ -392,7 +388,7 @@ void create_site(siten type) {
 	site->flags = e.flags;
 	switch(area->type) {
 	case Ruins:
-		break;
+		break; // Rooms already formed
 	case Caves:
 		place_cave(*site);
 		break;
@@ -441,8 +437,8 @@ static void place_stairs_down(landscapen type, int level_normals, int chance_sto
 //////////////////////////
 // NEW DUNGEON GENERATOR
 
-static abox dungeon_bounds(bool large) {
-	return large ? crcm : crcn;
+static abox dungeon_bounds() {
+	return area->is(Massive) ? crcm : crcn;
 }
 
 static bool can_place_room(const abox& rc) {
@@ -491,39 +487,16 @@ static bool place_secret_rooms(const abox& bounds) {
 	return true;
 }
 
-/*
-static void block_dungeon_box(const abox& rc) {
-	for(int y = rc.y; y < rc.y + rc.h; y++) {
-		for(int x = rc.x; x < rc.x + rc.w; x++)
-			movement_rate[m2i(x, y)] = Blocked;
-	}
-}
-
-static void prepare_dungeon_blocks() {
-	memset(movement_rate, 0, sizeof(movement_rate));
-	for(size_t i = 0; i < locations.count; i++) {
-		auto rc = locations.data[i];
-
-		if(i >= (size_t)dungeon_normal_count)
-			rc = rc.resize(-1, -1);
-
-		block_dungeon_box(rc);
-	}
-}*/
-
 static int box_distance(const abox& a, const abox& b) {
-	int dx = 0;
-	int dy = 0;
+	int dx = 0, dy = 0;
 	if(a.x + a.w <= b.x)
 		dx = b.x - a.x - a.w + 1;
 	else if(b.x + b.w <= a.x)
 		dx = a.x - b.x - b.w + 1;
-
 	if(a.y + a.h <= b.y)
 		dy = b.y - a.y - a.h + 1;
 	else if(b.y + b.h <= a.y)
 		dy = a.y - b.y - b.h + 1;
-
 	return dx + dy;
 }
 
@@ -568,11 +541,13 @@ static void block_box(const abox& rc) {
 	}
 }
 
-static void prepare_corridor_wave(const abox& bounds) {
+static void prepare_corridor_wave(const abox& bounds, bool extra) {
 	clear_path();
 	auto inner = bounds.resize(1, 1);
 	for(int i = 0; i < mps * mps; i++) {
 		if(!inner.have(apos((unsigned short)i)))
+			movement_rate[i] = Blocked;
+		else if(extra && !area_iswall(i))
 			movement_rate[i] = Blocked;
 	}
 	for(auto& e : locations)
@@ -602,13 +577,13 @@ static unsigned short corridor_next(unsigned short i) {
 	return result;
 }
 
-static bool find_corridor(const abox& bounds, unsigned short i1, unsigned short i2) {
+static bool find_corridor(const abox& bounds, unsigned short i1, unsigned short i2, bool extra) {
 	if(i1 == Blocked || i2 == Blocked)
 		return false;
 	auto inner = bounds.resize(1, 1);
 	if(!inner.have(apos(i1)) || !inner.have(apos(i2)))
 		return false;
-	prepare_corridor_wave(bounds);
+	prepare_corridor_wave(bounds, extra);
 	// Doors is valid
 	movement_rate[i1] = NotCalculatedMovement;
 	movement_rate[i2] = NotCalculatedMovement;
@@ -637,174 +612,129 @@ static bool dig_corridor(unsigned short i1, unsigned short i2) {
 	return true;
 }
 
-static bool create_corridor(int n1, int n2) {
+static bool create_corridor(int n1, int n2, bool extra) {
 	const int max_attempts = 24;
 	const int max_length = 20;
-
-	auto bounds = dungeon_bounds(area->is(Massive));
-
+	auto bounds = dungeon_bounds();
 	auto& r1 = locations.data[n1];
 	auto& r2 = locations.data[n2];
-
 	unsigned short best1 = Blocked;
 	unsigned short best2 = Blocked;
 	unsigned short best_cost = Blocked;
-
 	for(int attempt = 0; attempt < max_attempts; attempt++) {
 		auto i1 = corridor_port(r1);
 		auto i2 = corridor_port(r2);
-
 		if(i1 == Blocked || i2 == Blocked)
 			continue;
-
-		// Не вскрываем защитный слой других комнат.
+		// Do not going into other rooms border wall
 		bool blocked = false;
-
-		for(int n = 0; n < locations.count; n++) {
-			if(n != n1
-				&& locations.data[n].resize(-1, -1).have(apos(i1)))
+		for(size_t n = 0; n < locations.count; n++) {
+			if(n != n1 && locations.data[n].resize(-1, -1).have(apos(i1)))
 				blocked = true;
-
-			if(n != n2
-				&& locations.data[n].resize(-1, -1).have(apos(i2)))
+			if(n != n2 && locations.data[n].resize(-1, -1).have(apos(i2)))
 				blocked = true;
 		}
-
 		if(blocked)
 			continue;
-
-		if(!find_corridor(bounds, i1, i2))
+		if(!find_corridor(bounds, i1, i2, extra))
 			continue;
-
 		auto cost = movement_rate[i2];
-
 		if(cost + 1 > max_length || cost >= best_cost)
 			continue;
-
 		best_cost = cost;
 		best1 = i1;
 		best2 = i2;
-
 		if(cost <= 2)
 			break;
 	}
-
 	if(best1 == Blocked)
 		return false;
-
-	// Восстанавливаем волну для лучшего варианта.
-	if(!find_corridor(bounds, best1, best2))
+	// Reset wave for next best variant
+	if(!find_corridor(bounds, best1, best2, extra))
 		return false;
-
 	return dig_corridor(best1, best2);
 }
 
 static bool connect_dungeon_rooms() {
 	prepare_dungeon_groups();
-
 	int count = 0;
-
 	for(auto& e : dungeon_links) {
 		if(dungeon_groups[e.i1] == dungeon_groups[e.i2])
 			continue;
-
-		if(!create_corridor(e.i1, e.i2))
+		if(!create_corridor(e.i1, e.i2, false))
 			continue;
-
+		e.connected = true;
 		merge_dungeon_groups(e.i1, e.i2);
-
 		dungeon_connections[e.i1]++;
 		dungeon_connections[e.i2]++;
-
 		if(++count == dungeon_normal_count - 1)
 			return true;
 	}
-
 	return false;
 }
-
-/*static bool can_hor(int x1, int x2, int y) {
-	if(x1 > x2)
-		iswap(x1, x2);
-	for(int x = x1; x <= x2; x++) {
-		if(movement_rate[m2i(x, y)])
-			return false;
-	}
-	return true;
-}
-
-static bool can_ver(int x, int y1, int y2) {
-	if(y1 > y2)
-		iswap(y1, y2);
-	for(int y = y1; y <= y2; y++) {
-		if(movement_rate[m2i(x, y)])
-			return false;
-	}
-	return true;
-}
-
-static void dig_hor(int x1, int x2, int y) {
-	if(x1 > x2)
-		iswap(x1, x2);
-	area_hor(m2i(x1, y), floor_tile(), x2 - x1 + 1);
-}
-
-static void dig_ver(int x, int y1, int y2) {
-	if(y1 > y2)
-		iswap(y1, y2);
-	area_ver(m2i(x, y1), floor_tile(), y2 - y1 + 1);
-}
-
-static bool create_corridor_l(apos p1, apos p2) {
-	if(can_hor(p1.x, p2.x, p1.y) && can_ver(p2.x, p1.y, p2.y)) {
-		dig_hor(p1.x, p2.x, p1.y);
-		dig_ver(p2.x, p1.y, p2.y);
-		return true;
-	}
-	if(can_ver(p1.x, p1.y, p2.y) && can_hor(p1.x, p2.x, p2.y)) {
-		dig_ver(p1.x, p1.y, p2.y);
-		dig_hor(p1.x, p2.x, p2.y);
-		return true;
-	}
-	return false;
-}*/
 
 static void dig_dungeon_rooms() {
 	for(auto& e : locations)
 		area_set(e, floor_tile());
 }
 
+static void connect_dungeon_extra(int count) {
+	for(auto& e : dungeon_links) {
+		if(count <= 0)
+			break;
+		if(e.connected)
+			continue;
+		if(e.distance > 12)
+			continue;
+		if(dungeon_connections[e.i1] >= 4)
+			continue;
+		if(dungeon_connections[e.i2] >= 4)
+			continue;
+		if(!create_corridor(e.i1, e.i2, true))
+			continue;
+		e.connected = true;
+		dungeon_connections[e.i1]++;
+		dungeon_connections[e.i2]++;
+		count--;
+	}
+}
+
+static bool validate_dungeon() {
+	return true;
+}
+
 static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
-	
 	locations.clear();
 	area_set(crc, wall_tile());
 	area_set(crc, NoFeature);
 	auto count = xrand(e.count_min, e.count_max);
-	dungeon_secret_count = xrand(1, 2);
+	if(area->is(Massive))
+		count += 6;
+	if(count > dungeon_max_rooms)
+		count = dungeon_max_rooms;
+	dungeon_secret_count = 0;
+	if(chance(50)) {
+		dungeon_secret_count++;
+		if(chance(20))
+			dungeon_secret_count++;
+	}
 	dungeon_normal_count = count - dungeon_secret_count;
 	if(!place_dungeon_rooms(bounds, e, dungeon_normal_count))
 		return false;
-
 	if(!place_secret_rooms(bounds))
 		return false;
-
-	prepare_corridor_wave(bounds);
+	prepare_corridor_wave(bounds, false);
 	dig_dungeon_rooms();
-
 	create_dungeon_links();
-
 	if(!connect_dungeon_rooms())
 		return false;
-
-	// connect_dungeon_extra(e.links);
-	//return validate_dungeon();
-	return true;
+	connect_dungeon_extra(e.links);
+	return validate_dungeon();
 }
 
 static void gen_dungeon() {
-	auto large = area->is(Massive);
-	auto bounds = large ? crc : crcn;
-	auto& e = dungeon_types[0];
+	auto bounds = dungeon_bounds();
+	auto& e = dungeon_types[7];
 	for(int attempt = 0; attempt < 20; attempt++) {
 		if(create_dungeon(bounds, e))
 			return;
@@ -822,7 +752,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area->type = type;
 	area->index = index;
 	area->level = level;
-	if(area->type == Caves)
+	if(area->type == Ruins)
 		area->detail = random(RandomDetail);
 	current_area = getbsi(area);
 	locations.clear();
@@ -875,7 +805,7 @@ landscapei landscapes[] = {
 	{"Peaks", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
 	{"River", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
 	{"Caves", WallCave, WallCave, Cave, 0, 0, 0, gen_overland, {}, RandomCaveSites, 8, RandomCaveSites},
-	{"Ruins", WallCave, WallCave, Cave, 0, 0, 0, gen_dungeon, {}, RandomCaveSites, 8, RandomCaveSites},
+	{"Ruins", WallDungeon, WallDungeon, Dungeon, 0, 0, 0, gen_dungeon, {}, RandomCaveSites, 8, RandomCaveSites},
 	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
