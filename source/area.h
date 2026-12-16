@@ -268,7 +268,7 @@ bool is_trap(featuren v);
 bool is_free(featuren v, bool ignore_doors);
 bool is_free(tilen v, bool water_free);
 bool is_wall(tilen v);
-void make_wave(short unsigned start, short unsigned goal);
+void make_wave(short unsigned start, short unsigned goal, bool diagonal = true);
 void update_los();
 void world_set(short unsigned index, landscapen v);
 void world_set(short unsigned index, landscapen v, int sx, int sy);

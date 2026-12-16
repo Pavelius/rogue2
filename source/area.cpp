@@ -216,11 +216,14 @@ static void make_wave_no_diagonal() {
 	}
 }
 
-void make_wave(short unsigned start, short unsigned goal) {
+void make_wave(short unsigned start, short unsigned goal, bool diagonal) {
 	movement_rate[start] = 0;
 	movement_rate[goal] = 0;
 	addwave(start);
-	make_wave();
+	if(!diagonal)
+		make_wave_no_diagonal();
+	else
+		make_wave();
 	block_zero();
 }
 

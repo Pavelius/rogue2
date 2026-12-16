@@ -441,6 +441,10 @@ static void place_stairs_down(landscapen type, int level_normals, int chance_sto
 //////////////////////////
 // NEW DUNGEON GENERATOR
 
+static abox dungeon_bounds(bool large) {
+	return large ? crcm : crcn;
+}
+
 static bool can_place_room(const abox& rc) {
 	auto r1 = rc.resize(-1, -1);
 	for(auto& e : locations) {
@@ -487,6 +491,7 @@ static bool place_secret_rooms(const abox& bounds) {
 	return true;
 }
 
+/*
 static void block_dungeon_box(const abox& rc) {
 	for(int y = rc.y; y < rc.y + rc.h; y++) {
 		for(int x = rc.x; x < rc.x + rc.w; x++)
@@ -499,12 +504,12 @@ static void prepare_dungeon_blocks() {
 	for(size_t i = 0; i < locations.count; i++) {
 		auto rc = locations.data[i];
 
-		if(i >= dungeon_normal_count)
+		if(i >= (size_t)dungeon_normal_count)
 			rc = rc.resize(-1, -1);
 
 		block_dungeon_box(rc);
 	}
-}
+}*/
 
 static int box_distance(const abox& a, const abox& b) {
 	int dx = 0;
@@ -556,8 +561,142 @@ static void merge_dungeon_groups(int i1, int i2) {
 	}
 }
 
-static bool create_corridor(int i1, int i2) {
+static void block_box(const abox& rc) {
+	for(int y = rc.y; y < rc.y + rc.h; y++) {
+		for(int x = rc.x; x < rc.x + rc.w; x++)
+			movement_rate[m2i(x, y)] = Blocked;
+	}
+}
+
+static void prepare_corridor_wave(const abox& bounds) {
+	clear_path();
+	auto inner = bounds.resize(1, 1);
+	for(int i = 0; i < mps * mps; i++) {
+		if(!inner.have(apos((unsigned short)i)))
+			movement_rate[i] = Blocked;
+	}
+	for(auto& e : locations)
+		block_box(e.resize(-1, -1));
+}
+
+static unsigned short corridor_port(const abox& rc) {
+	auto d = maprnd(strait_direction);
+	auto pt = side(rc, d);
+	if(!pt)
+		return Blocked;
+	return to(pt, d, Blocked);
+}
+
+static unsigned short corridor_next(unsigned short i) {
+	auto cost = movement_rate[i];
+	auto result = (unsigned short)Blocked;
+	for(auto d : strait_direction) {
+		auto i1 = to(i, d, Blocked);
+		if(i1 == Blocked)
+			continue;
+		if(movement_rate[i1] >= cost)
+			continue;
+		cost = movement_rate[i1];
+		result = i1;
+	}
+	return result;
+}
+
+static bool find_corridor(const abox& bounds, unsigned short i1, unsigned short i2) {
+	if(i1 == Blocked || i2 == Blocked)
+		return false;
+	auto inner = bounds.resize(1, 1);
+	if(!inner.have(apos(i1)) || !inner.have(apos(i2)))
+		return false;
+	prepare_corridor_wave(bounds);
+	// Doors is valid
+	movement_rate[i1] = NotCalculatedMovement;
+	movement_rate[i2] = NotCalculatedMovement;
+	// Wave in one point
+	make_wave(i1, i1, false);
+	return movement_rate[i2] != Blocked;
+}
+
+static bool dig_corridor(unsigned short i1, unsigned short i2) {
+	if(movement_rate[i2] == Blocked)
+		return false;
+	auto floor = floor_tile();
+	auto i = i2;
+	while(i != i1) {
+		auto next = corridor_next(i);
+		if(next == Blocked)
+			return false;
+		if(area_iswall(i))
+			area_set(i, floor);
+		i = next;
+	}
+	if(area_iswall(i1))
+		area_set(i1, floor);
+	area_set(i1, Door);
+	area_set(i2, Door);
 	return true;
+}
+
+static bool create_corridor(int n1, int n2) {
+	const int max_attempts = 24;
+	const int max_length = 20;
+
+	auto bounds = dungeon_bounds(area->is(Massive));
+
+	auto& r1 = locations.data[n1];
+	auto& r2 = locations.data[n2];
+
+	unsigned short best1 = Blocked;
+	unsigned short best2 = Blocked;
+	unsigned short best_cost = Blocked;
+
+	for(int attempt = 0; attempt < max_attempts; attempt++) {
+		auto i1 = corridor_port(r1);
+		auto i2 = corridor_port(r2);
+
+		if(i1 == Blocked || i2 == Blocked)
+			continue;
+
+		// Не вскрываем защитный слой других комнат.
+		bool blocked = false;
+
+		for(int n = 0; n < locations.count; n++) {
+			if(n != n1
+				&& locations.data[n].resize(-1, -1).have(apos(i1)))
+				blocked = true;
+
+			if(n != n2
+				&& locations.data[n].resize(-1, -1).have(apos(i2)))
+				blocked = true;
+		}
+
+		if(blocked)
+			continue;
+
+		if(!find_corridor(bounds, i1, i2))
+			continue;
+
+		auto cost = movement_rate[i2];
+
+		if(cost + 1 > max_length || cost >= best_cost)
+			continue;
+
+		best_cost = cost;
+		best1 = i1;
+		best2 = i2;
+
+		if(cost <= 2)
+			break;
+	}
+
+	if(best1 == Blocked)
+		return false;
+
+	// Восстанавливаем волну для лучшего варианта.
+	if(!find_corridor(bounds, best1, best2))
+		return false;
+
+	return dig_corridor(best1, best2);
 }
 
 static bool connect_dungeon_rooms() {
@@ -584,7 +723,7 @@ static bool connect_dungeon_rooms() {
 	return false;
 }
 
-static bool can_hor(int x1, int x2, int y) {
+/*static bool can_hor(int x1, int x2, int y) {
 	if(x1 > x2)
 		iswap(x1, x2);
 	for(int x = x1; x <= x2; x++) {
@@ -628,7 +767,7 @@ static bool create_corridor_l(apos p1, apos p2) {
 		return true;
 	}
 	return false;
-}
+}*/
 
 static void dig_dungeon_rooms() {
 	for(auto& e : locations)
@@ -649,7 +788,7 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 	if(!place_secret_rooms(bounds))
 		return false;
 
-	prepare_dungeon_blocks();
+	prepare_corridor_wave(bounds);
 	dig_dungeon_rooms();
 
 	create_dungeon_links();
