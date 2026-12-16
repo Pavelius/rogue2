@@ -168,10 +168,6 @@ formulai formulas[] = {
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
 
-static bool rollv(int v) {
-	return chance(irng(v, 5, 95));
-}
-
 static int compare_distace(const void* v1, const void* v2) {
 	auto p1 = (*((creature**)v1))->index;
 	auto p2 = (*((creature**)v2))->index;
@@ -264,6 +260,7 @@ static void update_abilities() {
 	add_value(WeaponSkill, player->wears[Torso].attack());
 	add_value(WeaponSkill, player->wears[MeleeWeapon].attack());
 	add_value(WeaponSkill, player->wears[MeleeWeaponOffhand].attack());
+	add_value(BalisticSkill, player->wears[RangedWeapon].attack());
 	// Armor
 	add_value(Armor, player->get(AdditionalArmor));
 	add_value(Armor, player->wears[Torso].armor());
@@ -273,6 +270,7 @@ static void update_abilities() {
 	add_value(Armor, player->wears[Elbows].armor());
 	add_value(Armor, player->wears[Legs].armor());
 	// Block
+	add_value(Block, player->wears[MeleeWeapon].parry());
 	add_value(Block, player->wears[Torso].block());
 	add_value(Block, player->wears[Backward].block());
 	add_value(Block, player->wears[MeleeWeaponOffhand].block());
@@ -280,6 +278,7 @@ static void update_abilities() {
 	add_value(Block, player->wears[Elbows].block());
 	add_value(Block, player->wears[Legs].block());
 	// Parry bonuses
+	add_value(Parry, player->wears[MeleeWeapon].parry());
 	add_value(Parry, player->wears[Torso].parry());
 	add_value(Parry, player->wears[Backward].parry());
 	add_value(Parry, player->wears[MeleeWeaponOffhand].parry());
@@ -630,7 +629,7 @@ static void pay_attack(const item& weapon) {
 }
 
 static void poison_attack(creature* player, int value) {
-	if(value <= 0)
+	if(value <= 0 || player->isdead())
 		return;
 	if(player->resist(PoisonResistance, PoisonImmunity) || player->roll(Strenght, -value))
 		return;
@@ -642,12 +641,10 @@ static void poison_attack(creature* player, int value) {
 		player->set(Poison, v);
 }
 
-static void acid_attack(creature* player, int value) {
-	if(value <= 0)
+static void acid_attack(creature* player) {
+	if(player->resist(AcidResistance))
 		return;
-	if(player->resist(AcidResistance) || player->roll(Dexterity, -value * 3))
-		return;
-	player->add(Corrosion, value);
+	player->add(Corrosion, xrand(1, 3));
 }
 
 static void poison_attack(const item& weapon) {
@@ -677,7 +674,15 @@ static void illness_attack(creature* player, int value) {
 static void damage_player_items(itemn v, int chance) {
 }
 
-static void damage_equipment(int value) {
+static void damage_equipment() {
+	static wearn order[] = {Torso, Head, MeleeWeaponOffhand, MeleeWeapon, Legs};
+	for(auto w : order) {
+		if(!player->wears[w])
+			continue;
+		if(chance(35))
+			continue;
+		player->wears[w].consume(ItemMeldDown);
+	}
 }
 
 static void check_locale_remove() {
@@ -695,7 +700,7 @@ static void check_corrosion() {
 	if(player->is(Corrosion)) {
 		if(!player->resist(AcidResistance)) {
 			player->damage(1);
-			damage_equipment(1);
+			damage_equipment();
 		}
 		player->add(Corrosion, -1);
 	}
@@ -728,7 +733,6 @@ static void attack_effect_stun(creature* opponent) {
 }
 
 static void special_attack(item& weapon, creature* opponent, int& armor, int& damage) {
-	opponent->fixact(BloodVisual);
 	if(player->is(VorpalHit, weapon)) {
 		if(!opponent->resist(DeathResistance, DeathImmunity)) {
 			damage = 10000;
@@ -744,6 +748,9 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 }
 
 static void critical_effect(item& weapon, creature* opponent) {
+	opponent->fixact(BloodVisual);
+	if(opponent->isdead())
+		return;
 	if(player->is(BleedingHit, weapon))
 		opponent->set(Blooding);
 	if(player->is(StunningHit, weapon))
@@ -753,7 +760,7 @@ static void critical_effect(item& weapon, creature* opponent) {
 		area_set(opponent->index, Iced);
 	}
 	if(player->is(FireDamage, weapon))
-		opponent->add(Burning, 2);
+		opponent->add(Burning, xrand(1, 2));
 }
 
 static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance) {
@@ -790,12 +797,13 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	auto attack_type = weapon.geti().combat.type;
 	auto weapon_ability = weapon_skill(weapon);
 	auto damage = weapon.damage();
+	auto is_melee = (weapon_ability == WeaponSkill);
 	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 3, ColdResistance);
 	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 3, FireResistance);
 	damage = xrand(1, damage); // Dice roll modified by fire/cold
 	damage += player->get(damage_skill(weapon_ability));
 	attack_skill += player->get(weapon_ability);
-	if(weapon_ability == WeaponSkill) // Only in melee attack reduce attack skill by parry modifier
+	if(is_melee) // Only in melee attack reduce attack skill by parry modifier
 		attack_skill -= opponent->get(Parry);
 	// Hunting bonus
 	if(player->istrain(Hunting) && opponent->isanimal()) {
@@ -803,7 +811,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		damage += player->get(BonusDamageAnimals);
 	}
 	// Roll to hit enemy
-	if(!rollv(attack_skill))
+	if(!chance(irng(attack_skill, 5, 95)))
 		return;
 	if(damage_percent)
 		damage = damage * damage_percent / 100;
@@ -825,21 +833,25 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	// Cursed weapon miss 50% times
 	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
 		damage = 0;
-	if(!damage || opponent->roll(ChanceDodgeBlow)) {
+	// Only melee attack can be dodged
+	if(is_melee && (!damage || opponent->roll(ChanceDodgeBlow))) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent parry damage
 	}
-	opponent->harm(damage, attack_type, armor);
-	poison_attack(weapon);
 	if(player->is(CorrozionHit, weapon))
-		acid_attack(opponent, 1);
-	if(critical_hit)
-		critical_effect(weapon, opponent);
-	if(weapon_ability == MeleeWeapon && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
+		acid_attack(opponent);
+	if(opponent->harm(damage, attack_type, armor)) {
+		poison_attack(weapon);
+		if(critical_hit)
+			critical_effect(weapon, opponent);
+	}
+	// Retaliate hit
+	if(is_melee && opponent->isready() && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
 		if(!player->roll(ChanceDodgeBlow))
 			player->damage(1);
 	}
-	if(chance(5)) // Each hit have 5% of damage weapon
+	// Each hit have 5% of damage weapon
+	if(chance(5))
 		weapon.consume();
 }
 
@@ -1700,15 +1712,15 @@ bool creature::moveaway(short unsigned ni) {
 }
 
 bool creature::roll(abilityn v, int bonus) const {
-	return rollv(get(v) + bonus);
+	return chance(get(v) + bonus);
 }
 
 bool creature::roll(formulan v) const {
-	return rollv(get(v));
+	return chance(get(v));
 }
 
 bool creature::roll(formulan v, int bonus) const {
-	return rollv(get(v) + bonus);;
+	return chance(get(v) + bonus);;
 }
 
 void creature::damage(int v) {
@@ -2034,11 +2046,11 @@ void creature::heal(int v) {
 		fixmsg("%1i", hits - last_hits, GlowGreen);
 }
 
-void creature::harm(int v, featn resistance, int armor) {
+bool creature::harm(int v, featn resistance, int armor) {
 	if(resistance) {
 		auto immunity = get_immunity(resistance);
 		if(is(immunity))
-			return;
+			return false;
 		if(is(resistance))
 			v /= 2;
 	}
@@ -2047,6 +2059,7 @@ void creature::harm(int v, featn resistance, int armor) {
 	v -= armor;
 	if(v > 0)
 		damage(v);
+	return v > 0;
 }
 
 void creature::raise(abilityn v) {

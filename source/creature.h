@@ -211,7 +211,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void fixact(directionn d);
 	void fixact(visualn v);
 	void fixmsg(const char* format, int param, glown color);
-	void harm(int value, featn resistance = HitResistance, int armor = -10000);
+	bool harm(int value, featn resistance = HitResistance, int armor = -10000);
 	void heal(int value);
 	bool is(abilityn v) const { return abilities[v] > 0; }
 	bool is(featn v) const { return featable::is(v); }
@@ -220,13 +220,15 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool is(monstern v) const;
 	bool isanimal() const;
 	bool ischaracter() const { return type <= LastRace; }
+	bool isdead() const { return hits <= 0; }
+	bool isdefstory() const { return story[1] != 0; }
 	bool isenemy(const creature* p) const { return p->is(Enemy) != is(Enemy); }
 	bool isfemale() const { return is(Female); }
 	bool isguard() const { return guard_index != 0xFFFF; }
 	bool ishuman() const { return this == human; }
 	bool ismirror() const { return is(Mirrorred); }
 	bool isowner() const;
-	bool isdefstory() const { return story[1] != 0; }
+	bool isready() const { return hits > 0; }
 	bool istrain(abilityn v) const { return basic.abilities[v] != 0; }
 	bool isunaware() const { return wait_refresh >= 25 * 4 * 6; }
 	bool isvisible() const;

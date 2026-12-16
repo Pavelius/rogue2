@@ -207,8 +207,8 @@ void player_apply(monstern type) {
 	player->basic.abilities[Strenght] += e.strenght;
 	player->basic.abilities[Dexterity] += e.dexterity;
 	player->basic.abilities[Wits] += e.wits;
-	player->basic.abilities[WeaponSkill] += 20 + imax(10, e.level * 3);
-	player->basic.abilities[BalisticSkill] += 20 + imax(10, e.level * 3);
+	player->basic.abilities[WeaponSkill] += 25 + imax(10, e.level * 3);
+	player->basic.abilities[BalisticSkill] += 25 + imax(10, e.level * 3);
 	apply_stats(e.stats);
 	// Random gender depended ability raise
 	if(chance(40))
