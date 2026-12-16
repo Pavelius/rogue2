@@ -14,12 +14,44 @@
 // #define DEBUG_SHOW_SITE
 
 const int minimal_size = 10;
+const int dungeon_max_rooms = 20;
+
+static int dungeon_normal_count;
+static int dungeon_secret_count;
+
+static unsigned char dungeon_groups[dungeon_max_rooms];
+static unsigned char dungeon_connections[dungeon_max_rooms];
 
 static unsigned char current_box_index;
 static adat<abox> locations;
 static abox crc = {0, 0, mps, mps};
 static abox crcm = {0, 0, mps - 1, mps - 1};
+static abox crcn = {8, 8, 56, 56};
 static directionn strait_direction[] = {North, South, West, East};
+
+struct dungeonparams {
+	unsigned char	count_min, count_max;
+	unsigned char	width_min, width_max;
+	unsigned char	height_min, height_max;
+	unsigned char	links;
+	unsigned char	turn_cost;
+};
+static const dungeonparams dungeon_types[] = {
+	{12, 18, 4, 10, 3, 7, 4, 5}, // Classic
+	{10, 14, 3, 7, 3, 6, 1, 8}, // Crypt
+	{14, 20, 5, 10, 4, 7, 5, 20}, // Fortress
+	{10, 15, 4, 9, 4, 7, 3, 12}, // Temple
+	{12, 18, 3, 10, 3, 8, 4, 1}, // Orc lair
+	{15, 20, 3, 7, 3, 5, 2, 2}, // Catacombs
+	{15, 20, 3, 5, 3, 5, 1, 20}, // Prison
+	{16, 20, 5, 10, 4, 7, 8, 16}, // Underground city
+};
+
+struct dungeonlink {
+	unsigned char	i1, i2;
+	short			distance;
+};
+static adat<dungeonlink, 190> dungeon_links;
 
 struct landscapei {
 	const char*		id;
@@ -69,6 +101,12 @@ monstern random_encounter(siten v) {
 static void generate_random_npc() {
 	for(auto i = xrand(2, 4); i > 0; i--)
 		create_creature(RandomNPC, RandomBackground, xrand(3, 6));
+}
+
+static int compare_dungeon_link(const void* v1, const void* v2) {
+	auto p1 = (const dungeonlink*)v1;
+	auto p2 = (const dungeonlink*)v2;
+	return p1->distance - p2->distance;
 }
 
 void sitei::wait() {
@@ -353,6 +391,8 @@ void create_site(siten type) {
 	auto& e = sites[site->type];
 	site->flags = e.flags;
 	switch(area->type) {
+	case Ruins:
+		break;
 	case Caves:
 		place_cave(*site);
 		break;
@@ -396,6 +436,240 @@ static void place_stairs_down(landscapen type, int level_normals, int chance_sto
 			return;
 	}
 	create_site(StairsDownRoom);
+}
+
+static bool can_place_room(const abox& rc) {
+	auto r1 = rc.resize(-1, -1);
+	for(auto& e : locations) {
+		if(r1.intersect(e))
+			return false;
+	}
+	return true;
+}
+
+static bool add_dungeon_room(const abox& bounds, int w, int h) {
+	if(w + 4 > bounds.w || h + 4 > bounds.h)
+		return false;
+	for(int attempt = 0; attempt < 200; attempt++) {
+		abox rc = {
+			bounds.x + xrand(2, bounds.w - w - 2),
+			bounds.y + xrand(2, bounds.h - h - 2),
+			w, h
+		};
+		if(!can_place_room(rc))
+			continue;
+		locations.add(rc);
+		return true;
+	}
+	return false;
+}
+
+static bool place_dungeon_rooms(const abox& bounds, const dungeonparams& e, int count) {
+	for(int i = 0; i < count; i++) {
+		auto w = xrand(e.width_min, e.width_max);
+		auto h = xrand(e.height_min, e.height_max);
+		if(!add_dungeon_room(bounds, w, h))
+			return false;
+	}
+	return true;
+}
+
+static bool place_secret_rooms(const abox& bounds) {
+	for(int i = 0; i < dungeon_secret_count; i++) {
+		auto w = xrand(3, 5);
+		auto h = xrand(3, 5);
+		if(!add_dungeon_room(bounds, w, h))
+			return false;
+	}
+	return true;
+}
+
+static void block_dungeon_box(const abox& rc) {
+	for(int y = rc.y; y < rc.y + rc.h; y++) {
+		for(int x = rc.x; x < rc.x + rc.w; x++)
+			movement_rate[m2i(x, y)] = Blocked;
+	}
+}
+
+static void prepare_dungeon_blocks() {
+	memset(movement_rate, 0, sizeof(movement_rate));
+	for(size_t i = 0; i < locations.count; i++) {
+		auto rc = locations.data[i];
+
+		if(i >= dungeon_normal_count)
+			rc = rc.resize(-1, -1);
+
+		block_dungeon_box(rc);
+	}
+}
+
+static int box_distance(const abox& a, const abox& b) {
+	int dx = 0;
+	int dy = 0;
+	if(a.x + a.w <= b.x)
+		dx = b.x - a.x - a.w + 1;
+	else if(b.x + b.w <= a.x)
+		dx = a.x - b.x - b.w + 1;
+
+	if(a.y + a.h <= b.y)
+		dy = b.y - a.y - a.h + 1;
+	else if(b.y + b.h <= a.y)
+		dy = a.y - b.y - b.h + 1;
+
+	return dx + dy;
+}
+
+static void create_dungeon_links() {
+	dungeon_links.clear();
+	for(int i = 0; i < dungeon_normal_count; i++) {
+		for(int j = i + 1; j < dungeon_normal_count; j++) {
+			auto d = box_distance(
+				locations.data[i],
+				locations.data[j]
+			);
+			dungeon_links.add({
+				(unsigned char)i,
+				(unsigned char)j,
+				(short)(d + xrand(0, 2))
+				});
+		}
+	}
+	dungeon_links.sort(compare_dungeon_link);
+}
+
+static void prepare_dungeon_groups() {
+	for(int i = 0; i < dungeon_normal_count; i++) {
+		dungeon_groups[i] = i;
+		dungeon_connections[i] = 0;
+	}
+}
+
+static void merge_dungeon_groups(int i1, int i2) {
+	auto g1 = dungeon_groups[i1];
+	auto g2 = dungeon_groups[i2];
+	for(int i = 0; i < dungeon_normal_count; i++) {
+		if(dungeon_groups[i] == g2)
+			dungeon_groups[i] = g1;
+	}
+}
+
+static bool create_corridor(int i1, int i2) {
+	return true;
+}
+
+static bool connect_dungeon_rooms() {
+	prepare_dungeon_groups();
+
+	int count = 0;
+
+	for(auto& e : dungeon_links) {
+		if(dungeon_groups[e.i1] == dungeon_groups[e.i2])
+			continue;
+
+		if(!create_corridor(e.i1, e.i2))
+			continue;
+
+		merge_dungeon_groups(e.i1, e.i2);
+
+		dungeon_connections[e.i1]++;
+		dungeon_connections[e.i2]++;
+
+		if(++count == dungeon_normal_count - 1)
+			return true;
+	}
+
+	return false;
+}
+
+static bool can_hor(int x1, int x2, int y) {
+	if(x1 > x2)
+		iswap(x1, x2);
+	for(int x = x1; x <= x2; x++) {
+		if(movement_rate[m2i(x, y)])
+			return false;
+	}
+	return true;
+}
+
+static bool can_ver(int x, int y1, int y2) {
+	if(y1 > y2)
+		iswap(y1, y2);
+	for(int y = y1; y <= y2; y++) {
+		if(movement_rate[m2i(x, y)])
+			return false;
+	}
+	return true;
+}
+
+static void dig_hor(int x1, int x2, int y) {
+	if(x1 > x2)
+		iswap(x1, x2);
+	area_hor(m2i(x1, y), floor_tile(), x2 - x1 + 1);
+}
+
+static void dig_ver(int x, int y1, int y2) {
+	if(y1 > y2)
+		iswap(y1, y2);
+	area_ver(m2i(x, y1), floor_tile(), y2 - y1 + 1);
+}
+
+static bool create_corridor_l(apos p1, apos p2) {
+	if(can_hor(p1.x, p2.x, p1.y) && can_ver(p2.x, p1.y, p2.y)) {
+		dig_hor(p1.x, p2.x, p1.y);
+		dig_ver(p2.x, p1.y, p2.y);
+		return true;
+	}
+	if(can_ver(p1.x, p1.y, p2.y) && can_hor(p1.x, p2.x, p2.y)) {
+		dig_ver(p1.x, p1.y, p2.y);
+		dig_hor(p1.x, p2.x, p2.y);
+		return true;
+	}
+	return false;
+}
+
+static void dig_dungeon_rooms() {
+	for(auto& e : locations)
+		area_set(e, floor_tile());
+}
+
+static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
+	
+	locations.clear();
+	area_set(crc, wall_tile());
+	area_set(crc, NoFeature);
+	auto count = xrand(e.count_min, e.count_max);
+	dungeon_secret_count = xrand(1, 2);
+	dungeon_normal_count = count - dungeon_secret_count;
+	if(!place_dungeon_rooms(bounds, e, dungeon_normal_count))
+		return false;
+
+	if(!place_secret_rooms(bounds))
+		return false;
+
+	prepare_dungeon_blocks();
+	dig_dungeon_rooms();
+
+	create_dungeon_links();
+
+	if(!connect_dungeon_rooms())
+		return false;
+
+	// connect_dungeon_extra(e.links);
+	//return validate_dungeon();
+	return true;
+}
+
+static void gen_dungeon() {
+	auto large = area->is(Massive);
+	auto bounds = large ? crc : crcn;
+	auto& e = dungeon_types[0];
+	for(int attempt = 0; attempt < 20; attempt++) {
+		if(create_dungeon(bounds, e))
+			return;
+	}
+	locations.clear();
+	area_set(crc, wall_tile());
+	area_set(crc, NoFeature);
 }
 
 void area_generate(landscapen type, short unsigned index, unsigned char level) {
@@ -458,8 +732,8 @@ landscapei landscapes[] = {
 	{"Mountains", Grass, WallBuilding, WoodenFloor, 3, 30, 1, gen_overland},
 	{"Peaks", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
 	{"River", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"Caves", WallCave, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomCaveSites, 8, RandomCaveSites},
-	{"Ruins", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_overland, {}, RandomBuilding},
+	{"Caves", WallCave, WallCave, Cave, 0, 0, 0, gen_overland, {}, RandomCaveSites, 8, RandomCaveSites},
+	{"Ruins", WallCave, WallCave, Cave, 0, 0, 0, gen_dungeon, {}, RandomCaveSites, 8, RandomCaveSites},
 	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {

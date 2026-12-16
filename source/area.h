@@ -145,6 +145,7 @@ struct abox : apos {
 	constexpr apos lu() const { return apos(x, y); }
 	constexpr apos ld() const { return apos(x, y + h - 1); }
 	constexpr int area() const { return h * w; }
+	constexpr bool intersect(const abox& b) const { return x < b.x + b.w && x + w > b.x && y < b.y + b.h && y + h > b.y; }
 	constexpr int maximum() const { return (w > h) ? w : h; }
 	constexpr int minimum() const { return (w < h) ? w : h; }
 	constexpr abox resize(int dx, int dy) const { return abox(x + dx, y + dy, w - dx * 2, h - dy * 2); }
