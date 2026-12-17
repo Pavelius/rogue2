@@ -386,6 +386,10 @@ static void some_ice(const abox& rc) {
 	area_set(rc, Iced, 20);
 }
 
+static void one_item(const abox& rc) {
+	area_set(rc, sites[site->type].items, 1);
+}
+
 static void many_web(const abox& rc) {
 	area_set(rc, Webbed, 20);
 }
@@ -878,7 +882,7 @@ createsitei sites[] = {
 	{"EmptyRoom"},
 	{"StairsUpRoom", StairsUp, {}, {}, {Room, MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, {}, {Room, MarkMap}},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones}},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones, one_item}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
