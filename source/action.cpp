@@ -190,7 +190,7 @@ static void gem_cutting() {
 		item v(result);
 		v.count = results[i];
 		player->additem(v);
-		player->act(PlayerCutGems);
+		player->act(' ', getnm(PlayerCutGems), getnm(result));
 		player->experience += 5 * (i + 1) * v.count;
 	}
 }

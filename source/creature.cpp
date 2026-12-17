@@ -752,10 +752,10 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 			armor = 0;
 		}
 	}
-	if(player->is(SlashingHit, weapon))
-		armor /= 2;
 	if(player->is(PierceHit, weapon))
 		armor = 0;
+	else if(player->is(SlashingHit, weapon))
+		armor /= 2;
 	if(player->is(MightyHit, weapon))
 		damage += 2;
 }
