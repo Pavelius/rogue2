@@ -34,7 +34,7 @@ struct draworder {
 	void update();
 };
 static adat<draworder, 128> orders;
-static adat<drawable*, 256> objects;
+static adat<drawable*, 512> objects;
 static rect last_screen, last_area;
 
 BSDATAC(drawobject, 128)

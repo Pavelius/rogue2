@@ -50,7 +50,7 @@ struct dungeonlink {
 	short			distance;
 	bool			connected;
 };
-static adat<dungeonlink, 496> dungeon_links;
+static adat<dungeonlink, dungeon_max_rooms* (dungeon_max_rooms - 1) / 2> dungeon_links;
 
 struct landscapei {
 	const char*		id;
@@ -251,7 +251,7 @@ static void gen_city() {
 	create_city_level(crcm, 0);
 	locations.sort(compare_location);
 	area->stats.rooms = xrand(16, 22);
-	if(area->stats.rooms < locations.count)
+	if(area->stats.rooms > locations.count)
 		area->stats.rooms = (unsigned char)locations.count;
 	locations.count = area->stats.rooms;
 	dig_dungeon_rooms();
@@ -260,12 +260,8 @@ static void gen_city() {
 static void gen_overland() {
 	create_overland_level(crcm, 0);
 	locations.sort(compare_location);
+	area->stats.rooms = (unsigned char)locations.count;
 	dig_dungeon_rooms();
-}
-
-static void create_dungeon_levels() {
-	create_overland_level(crcm, 0);
-	locations.sort(compare_location);
 }
 
 static void set_herbs(short unsigned i) {
@@ -275,10 +271,6 @@ static void set_herbs(short unsigned i) {
 		area_set(i, HerbsFew);
 	else
 		area_set(i, HerbsMany);
-}
-
-static void set_grave(short unsigned i) {
-	area_set(i, Grave);
 }
 
 static apos side(const abox& rc, directionn dir) {
@@ -370,10 +362,6 @@ static void gen_lake(const abox& rc) {
 	}
 }
 
-static void some_graves(const abox& rc) {
-	area_set(rc, set_grave, xrand(3, 5));
-}
-
 static void some_herbs(const abox& rc) {
 	area_set(rc, set_herbs, xrand(3, 6));
 }
@@ -407,7 +395,7 @@ static void many_trees(const abox& rc) {
 }
 
 static void many_treasures(const abox& rc) {
-	area_set(*site, RandomTreasure, xrand(12, 18));
+	area_set(rc, RandomTreasure, xrand(12, 18));
 }
 
 void create_site(siten type) {
@@ -761,8 +749,17 @@ static void gen_dungeon() {
 		if(create_dungeon(bounds, e))
 			return;
 	}
+	// Fallback profile.
+	const dungeonparams fallback = {
+		10, 12, 3, 5, 3, 5, 1
+	};
+	for(int attempt = 0; attempt < 20; attempt++) {
+		if(create_dungeon(bounds, fallback))
+			return;
+	}
 	locations.clear();
-	area_set(crc, floor_tile());
+	area->stats = {};
+	area_set(crc, wall_tile());
 	area_set(crc, NoFeature);
 }
 
@@ -786,12 +783,14 @@ static void area_random_sites(int count, siten group) {
 }
 
 static void area_generate_sites(const landscapei& e) {
-	// Stairs up automatic generated, when is underground
-	if(area->level > 0)
-		create_site(StairsUpRoom);
-	// Stairs down generated when dungeon is not enough deep
-	if(area->level <= e.levels || chance(60))
-		create_site(StairsDownRoom);
+	if(e.levels) {
+		// Stairs up automatic generated, when is underground
+		if(area->level > 0)
+			create_site(StairsUpRoom);
+		// Stairs down generated when dungeon is not enough deep
+		if(area->level <= e.levels || chance(60))
+			create_site(StairsDownRoom);
+	}
 	// Generate fixed sites by detail
 	for(auto v : details[area->detail].fixed)
 		create_site(v);
@@ -867,7 +866,7 @@ landscapei landscapes[] = {
 	{"Mountains", Grass, WallBuilding, WoodenFloor, General, 3, 30, 1, gen_overland, place_none, 0},
 	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
-	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_cave, 2, {}, RandomCaveSites},
+	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites},
 	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
 	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 8, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);

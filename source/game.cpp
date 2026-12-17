@@ -151,6 +151,7 @@ static void random_encounter(apos center, monstern monster, bool hostile) {
 	} else {
 		if(area_have_monsters(center, 3))
 			return; // If any monster present - not spawn any 
+		int count, level;
 		switch(monster) {
 		case RandomFamily:
 			create_monster(center, PeasantMale, false);
@@ -164,7 +165,14 @@ static void random_encounter(apos center, monstern monster, bool hostile) {
 			break;
 		default:
 			monster = random(monster);
-			for(auto n = xrand(1, 4); n > 0; n--)
+			level = get_encounter_level(monster);
+			if(!area->level || level <= area->level)
+				count = xrand(1, 4);
+			else if(level == area->level + 1)
+				count = xrand(1, 2);
+			else
+				count = 1;
+			while(count-- > 0)
 				create_monster(center, monster, hostile);
 			break;
 		}

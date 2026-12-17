@@ -168,6 +168,7 @@ void area_change(tilen t1, tilen t2) {
 void areai::clear() {
 	need_update_creatures = true;
 	need_update_items = true;
+	stats = {};
 	memset(tiles, 0, sizeof(tiles));
 	memset(features, 0, sizeof(features));
 	memset(flags, 0, sizeof(flags));
