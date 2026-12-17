@@ -653,6 +653,15 @@ static bool create_corridor(int n1, int n2, bool extra) {
 		}
 		if(blocked)
 			continue;
+		if(extra && (!area_iswall(i1) || !area_iswall(i2)))
+			continue;
+		auto p1 = apos(i1);
+		auto p2 = apos(i2);
+		auto distance = iabs(p1.x - p2.x) + iabs(p1.y - p2.y);
+		if(distance + 1 > max_length)
+			continue;
+		if(distance >= best_cost)
+			continue;
 		if(!find_corridor(bounds, i1, i2, extra))
 			continue;
 		auto cost = movement_rate[i2];
