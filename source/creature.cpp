@@ -1422,16 +1422,70 @@ static int get_experience_reward(const creature* player) {
 	return maptbl(rewards, level);
 }
 
+static bool apply_minor(abilityn v, int bonus, bool run) {
+	if(!bonus)
+		return false;
+	if(run)
+		player->act(' ', get_feel(v, bonus));
+	switch(v) {
+	case Level:
+		return false;
+	case Hits:
+		if(bonus > 0) {
+			if(player->hits >= player->hits_maximum)
+				return false;
+			if(run)
+				player->heal(bonus);
+		} else {
+			if(run)
+				player->harm(-bonus, HitResistance, 0);
+		}
+		break;
+	case Mana:
+		if(bonus > 0) {
+			if(player->mana >= player->mana_maximum)
+				return false;
+			if(run)
+				player->mana += bonus;
+		} else {
+			if(run) {
+				bonus += player->mana;
+				if(bonus < 0)
+					bonus = 0;
+				player->mana = bonus;
+			}
+		}
+		break;
+	case Illness: case Poison:
+		if(player->abilities[v] <= 0)
+			return false;
+		if(run)
+			add_value(v, -bonus);
+		break;
+	case Experience:
+		if(run)
+			player->experience += xrand(5, 20) * bonus;
+		break;
+	default:
+		if(player->basic.abilities[v] >= 120)
+			return false;
+		if(run)
+			player->abilities[v] += bonus;
+		break;
+	}
+	return true;
+}
+
 bool creature::apply(abilityn v, magicn magic, bool run) {
 	auto multiply = 1;
 	switch(magic) {
 	case Artifact:
 		if(run)
-			basic.add(v, 1);
+			apply_minor(v, 1, true);
 		break;
 	case Cursed:
 		if(run)
-			basic.add(v, -1);
+			apply_minor(v, -1, true);
 		break;
 	default:
 		if(magic == Blessed)
@@ -1875,46 +1929,6 @@ static bool eat_edible(item& v, bool run) {
 		player->add(Poison, 1); // Catch poison
 	player->addhits(add_hits);
 	v.clear();
-	return true;
-}
-
-static bool apply_minor(abilityn v, int bonus, bool run) {
-	if(!bonus)
-		return false;
-	if(run)
-		player->act(' ', get_feel(v, bonus));
-	switch(v) {
-	case Level:
-		return false;
-	case Hits:
-		if(bonus > 0 && player->hits >= player->hits_maximum)
-			return false;
-		if(run)
-			player->hits += bonus;
-		break;
-	case Mana:
-		if(bonus > 0 && player->mana >= player->mana_maximum)
-			return false;
-		if(run)
-			player->mana += bonus;
-		break;
-	case Illness: case Poison:
-		if(player->abilities[v] <= 0)
-			return false;
-		if(run)
-			add_value(v, -bonus);
-		break;
-	case Experience:
-		if(run)
-			player->experience += xrand(5, 20) * bonus;
-		break;
-	default:
-		if(player->basic.abilities[v] >= 120)
-			return false;
-		if(run)
-			player->abilities[v] += bonus;
-		break;
-	}
 	return true;
 }
 
