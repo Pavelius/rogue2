@@ -42,8 +42,8 @@ static const dungeonparams dungeon_types[] = {
 	{10, 15, 4, 9, 4, 7, 3}, // Temple
 	{12, 18, 3, 10, 3, 8, 4}, // Orc lair
 	{15, 20, 3, 7, 3, 5, 2}, // Catacombs
-	{15, 20, 3, 5, 3, 5, 1}, // Prison
-	{16, 20, 5, 10, 4, 7, 8}, // Underground city
+	{15, 22, 3, 5, 3, 5, 1}, // Prison
+	{17, 26, 5, 10, 4, 7, 8}, // Underground city
 };
 
 struct dungeonlink {
@@ -56,9 +56,11 @@ static adat<dungeonlink, 496> dungeon_links;
 struct landscapei {
 	const char*		id;
 	tilen			filler, wall, floor;
+	detailn			detail;
 	char			trees, hills, mud;
 	fnevent			generator;
-	adat<siten, 16>	fixed; // Fixed sites present here
+	char			levels;
+	adat<siten, 8>	fixed; // Fixed sites present here
 	siten			random;
 	char			random_count;
 	siten			last; // Group of random sites last of rooms.
@@ -73,10 +75,10 @@ struct detaili {
 extern detaili details[];
 
 template<> slice<siten> random_group<siten>(siten v) {
-	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilledHouse};
+	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
-	static siten random_cave_sites[] = {HerbsPlace, PredatorsAnimals, MonstersLair};
+	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
@@ -424,16 +426,6 @@ void create_site(siten type, int count) {
 		create_site(type);
 }
 
-static void place_stairs_down(landscapen type, int level_normals, int chance_stop) {
-	if(area->type != type)
-		return;
-	if(area->level >= level_normals) {
-		if(chance(chance_stop))
-			return;
-	}
-	create_site(StairsDownRoom);
-}
-
 //////////////////////////
 // NEW DUNGEON GENERATOR
 
@@ -745,20 +737,71 @@ static void gen_dungeon() {
 	area_set(crc, NoFeature);
 }
 
+static void area_random_sites(int count, siten group) {
+	if(count <= 0)
+		return;
+	adat<siten> source;
+	for(auto v : details[area->detail].random)
+		source.add(v);
+	auto ps = random_group(group);
+	if(ps) {
+		for(auto v : random_group(group))
+			source.add(v);
+	} else
+		source.add(group);
+	zshuffle(source.data, source.count);
+	if(source.count) {
+		for(int i = 0; i < count; i++)
+			create_site(source.data[i % source.count]);
+	}
+}
+
+static void area_generate_sites(const landscapei& e) {
+	// Stairs up automatic generated, when is underground
+	if(area->level > 0)
+		create_site(StairsUpRoom);
+	// Stairs down generated when dungeon is not enough deep
+	if(area->level <= e.levels || chance(60))
+		create_site(StairsDownRoom);
+	// Generate fixed sites by detail
+	for(auto v : details[area->detail].fixed)
+		create_site(v);
+	// Generate fixed sites by landscape
+	for(auto v : e.fixed)
+		create_site(v);
+	// Generate random sites
+	if(e.random_count)
+		area_random_sites(xrand(e.random_count / 2, e.random_count), e.random);
+	if(e.last) {
+		if(dungeon_normal_count)
+			area_random_sites(dungeon_normal_count - current_box_index, e.last);
+		else
+			area_random_sites(25, e.last);
+	}
+}
+
+static void area_generate_finale(const landscapei& e) {
+	// Finish touching
+	for(auto proc : e.prepare) {
+		if(proc)
+			proc();
+	}
+	area_correct_tiles();
+}
+
 void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	area = bsdata<areai>::add();
 	if(!area)
 		return;
+	auto& e = landscapes[type];
 	area->clear();
 	area->type = type;
 	area->index = index;
 	area->level = level;
-	if(area->type == Ruins)
-		area->detail = random(RandomDetail);
+	area->detail = random(e.detail);
 	current_area = getbsi(area);
 	locations.clear();
 	current_box_index = 0;
-	auto& e = landscapes[area->type];
 	// Basic landscape
 	place(e.filler);
 	place(FootHill, e.hills);
@@ -767,27 +810,8 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	// Initialize generation and location graph
 	if(e.generator)
 		e.generator();
-	// Generate random location on maps
-	if(area->level > 0)
-		create_site(StairsUpRoom);
-	place_stairs_down(Caves, 4, 25);
-	place_stairs_down(Ruins, 6, 25);
-	for(auto v : details[area->detail].fixed)
-		create_site(v);
-	for(auto v : e.fixed)
-		create_site(v);
-	if(details[area->detail].random)
-		create_site(details[area->detail].random.random());
-	for(auto i = xrand(e.random_count / 2, e.random_count); i > 0; i--)
-		create_site(e.random);
-	if(e.last)
-		create_site(e.last, 25);
-	// Finish touching
-	for(auto proc : e.prepare) {
-		if(proc)
-			proc();
-	}
-	area_correct_tiles();
+	area_generate_sites(e);
+	area_generate_finale(e);
 }
 
 detaili details[] = {
@@ -798,17 +822,17 @@ detaili details[] = {
 	{"Massive"},
 }; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {
-	{"Plains", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland, {HerdAnimals}, RandomWilderness, 3},
-	{"Forest", Grass, WallBuilding, WoodenFloor, 10, 2, 0, gen_overland, {HerbsPlace}, RandomWilderness, 6},
-	{"DeepForest", Grass, WallBuilding, WoodenFloor, 20, 2, 0, gen_overland, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
-	{"Swamp", Grass, WallBuilding, WoodenFloor, 3, 2, 20, gen_overland},
-	{"Hills", Grass, WallBuilding, WoodenFloor, 4, 20, 1, gen_overland},
-	{"Mountains", Grass, WallBuilding, WoodenFloor, 3, 30, 1, gen_overland},
-	{"Peaks", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"River", Grass, WallBuilding, WoodenFloor, 2, 3, 2, gen_overland},
-	{"Caves", WallCave, WallCave, Cave, 0, 0, 0, gen_overland, {}, RandomCaveSites, 8, RandomCaveSites},
-	{"Ruins", WallDungeon, WallDungeon, Dungeon, 0, 0, 0, gen_dungeon, {}, RandomCaveSites, 8, RandomCaveSites},
-	{"Village", Grass, WallBuilding, WoodenFloor, 0, 0, 0, gen_city, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
+	{"Plains", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, 0, {HerdAnimals}, RandomWilderness, 3},
+	{"Forest", Grass, WallBuilding, WoodenFloor, General, 10, 2, 0, gen_overland, 0, {HerbsPlace}, RandomWilderness, 6},
+	{"DeepForest", Grass, WallBuilding, WoodenFloor, General, 20, 2, 0, gen_overland, 0, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
+	{"Swamp", Grass, WallBuilding, WoodenFloor, General, 3, 2, 20, gen_overland, 0},
+	{"Hills", Grass, WallBuilding, WoodenFloor, General, 4, 20, 1, gen_overland, 0},
+	{"Mountains", Grass, WallBuilding, WoodenFloor, General, 3, 30, 1, gen_overland, 0},
+	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, 0},
+	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, 0},
+	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_overland, 3, {}, RandomCaveSites, 8, RandomCaveSites},
+	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, 4, {}, RandomCaveSites, 8, RandomCaveSites},
+	{"Village", Grass, WallBuilding, WoodenFloor, General, 0, 0, 0, gen_city, 0, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom"},

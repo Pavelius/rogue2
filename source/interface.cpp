@@ -1438,19 +1438,19 @@ static void press_key_exit() {
 
 static void paint_area_map() {
 	if(area->level)
-		paint_header(str("%1 (%Level %2i)", getnm(area->type), area->level));
+		paint_header(str("%1 (%-3 %2i)", getnm(area->type), area->level, getnm(Level)));
 	else
 		paint_header(getnm(area->type));
 	// small_header(str(getnm("GlobalMapPosition"), game.position.x, game.position.y));
 	const int z = 4;
 	point origin;
-	origin.x = 16;
+	origin.x = 32;
 	origin.y = (height - mps * z) / 2;
 	paint_area(origin, z);
 	paint_minimap_creatures(origin, z, true);
 	paint_minimap_items(origin, z);
 	paint_legends(origin, z);
-	paint_legends_text({(short)(16 + mps * z + 16), origin.y});
+	paint_legends_text({(short)(32 + mps * z + 16), origin.y});
 	paint_area_screen(origin, z);
 	press_key_exit();
 }
@@ -1637,8 +1637,16 @@ static void show_game(fnevent proc) {
 	}
 }
 
+static void show_game_no_Status(fnevent proc) {
+	while(ismodal()) {
+		fillform();
+		proc();
+		domodal();
+	}
+}
+
 void show_area_map() {
-	show_game(paint_area_map);
+	show_game_no_Status(paint_area_map);
 }
 
 static void show_skills() {

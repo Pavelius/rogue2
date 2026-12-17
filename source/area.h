@@ -71,7 +71,7 @@ enum siten : unsigned char {
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
 	CharacterHouse, PeasantHouse, ElderHouse,
-	RatFilledHouse, LockedHouse,
+	RatFilled, LockedHouse,
 	PredatorsAnimals, HerdAnimals,
 	LastSite = HerdAnimals,
 	RandomHouse, RandomBuilding, RandomWilderness, RandomCaveSites,
