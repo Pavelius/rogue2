@@ -179,6 +179,11 @@ struct sitei : abox {
 };
 extern sitei* site;
 
+struct areastati {
+	unsigned char	rooms; // Count of rooms/buildings in area.
+	unsigned char	secrets; // Count of secret (hidden from sigh) rooms/buildings.
+};
+
 struct areai {
 	short unsigned	index; // Position on world map
 	detailn			detail; // Detail modifier for area
@@ -188,6 +193,7 @@ struct areai {
 	tilen			tiles[mps * mps];
 	featuren		features[mps * mps];
 	unsigned char	flags[mps * mps];
+	areastati		stats;
 	constexpr explicit operator bool() const { return index != 0xFFFF; }
 	int darkness() const;
 	void clear();

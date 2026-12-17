@@ -16,9 +16,6 @@
 const int minimal_size = 10;
 const int dungeon_max_rooms = 32;
 
-static int dungeon_normal_count;
-static int dungeon_secret_count;
-
 static unsigned char dungeon_groups[dungeon_max_rooms];
 static unsigned char dungeon_connections[dungeon_max_rooms];
 
@@ -54,11 +51,13 @@ struct dungeonlink {
 static adat<dungeonlink, 496> dungeon_links;
 
 struct landscapei {
+	typedef void(*fnarea)(const abox& rc);
 	const char*		id;
 	tilen			filler, wall, floor;
 	detailn			detail;
 	char			trees, hills, mud;
 	fnevent			generator;
+	fnarea			rooms;
 	char			levels;
 	adat<siten, 8>	fixed; // Fixed sites present here
 	siten			random;
@@ -242,14 +241,25 @@ static int compare_location(const void* v1, const void* v2) {
 	return p2->area() - p1->area();
 }
 
+static void dig_dungeon_rooms() {
+	for(auto& e : locations)
+		landscapes[area->type].rooms(e);
+}
+
 static void gen_city() {
 	create_city_level(crcm, 0);
 	locations.sort(compare_location);
+	area->stats.rooms = xrand(16, 22);
+	if(area->stats.rooms < locations.count)
+		area->stats.rooms = (unsigned char)locations.count;
+	locations.count = area->stats.rooms;
+	dig_dungeon_rooms();
 }
 
 static void gen_overland() {
 	create_overland_level(crcm, 0);
 	locations.sort(compare_location);
+	dig_dungeon_rooms();
 }
 
 static void create_dungeon_levels() {
@@ -282,6 +292,9 @@ tilen wall_tile() {
 
 tilen floor_tile() {
 	return landscapes[area->type].floor;
+}
+
+static void place_none(const abox& rc) {
 }
 
 static void place_door(const abox& rc, directionn dir) {
@@ -318,6 +331,10 @@ static void place_cave(const abox& rc) {
 	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
 	i = apos(r1.x + r1.w - 1, r1.y + xrand() % r1.h);
 	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+}
+
+static void place_floor(const abox& rc) {
+	area_set(rc, floor_tile());
 }
 
 static void place_room(const abox& rc) {
@@ -382,30 +399,19 @@ void create_site(siten type) {
 	site = bsdata<sitei>::add();
 	if(!site)
 		return; // Memory overflow. Not create site.
+	type = random(type); auto& e = sites[type];
 	site->set(locations.data[current_box_index++]);
+	site->type = type;
 	site->area_index = current_area;
-	site->type = random(type);
 	site->owner = 0xFFFF;
-	auto& e = sites[site->type];
 	site->flags = e.flags;
-	switch(area->type) {
-	case Ruins:
-		break; // Rooms already formed
-	case Caves:
-		place_cave(*site);
-		break;
-	default:
-		if(site->is(Room))
-			place_house(*site);
-		break;
-	}
 	for(auto proc : e.additional) {
 		if(!proc)
 			break;
 		proc(*site);
 	}
 	if(site->is(TradeGoods))
-		area_set(*site, sites[site->type].items, xrand(3, 8));
+		area_set(*site, e.items, xrand(3, 8));
 	auto center = site->center();
 	if(e.owner) {
 		create_creature(center, e.owner);
@@ -459,8 +465,8 @@ static bool add_dungeon_room(const abox& bounds, int w, int h) {
 	return false;
 }
 
-static bool place_dungeon_rooms(const abox& bounds, const dungeonparams& e, int count) {
-	for(int i = 0; i < count; i++) {
+static bool place_dungeon_rooms(const abox& bounds, const dungeonparams& e) {
+	for(int i = 0; i < area->stats.rooms; i++) {
 		auto w = xrand(e.width_min, e.width_max);
 		auto h = xrand(e.height_min, e.height_max);
 		if(!add_dungeon_room(bounds, w, h))
@@ -470,7 +476,7 @@ static bool place_dungeon_rooms(const abox& bounds, const dungeonparams& e, int 
 }
 
 static bool place_secret_rooms(const abox& bounds) {
-	for(int i = 0; i < dungeon_secret_count; i++) {
+	for(int i = 0; i < area->stats.secrets; i++) {
 		auto w = xrand(3, 5);
 		auto h = xrand(3, 5);
 		if(!add_dungeon_room(bounds, w, h))
@@ -494,8 +500,8 @@ static int box_distance(const abox& a, const abox& b) {
 
 static void create_dungeon_links() {
 	dungeon_links.clear();
-	for(int i = 0; i < dungeon_normal_count; i++) {
-		for(int j = i + 1; j < dungeon_normal_count; j++) {
+	for(int i = 0; i < area->stats.rooms; i++) {
+		for(int j = i + 1; j < area->stats.rooms; j++) {
 			auto d = box_distance(
 				locations.data[i],
 				locations.data[j]
@@ -511,7 +517,7 @@ static void create_dungeon_links() {
 }
 
 static void prepare_dungeon_groups() {
-	for(int i = 0; i < dungeon_normal_count; i++) {
+	for(int i = 0; i < area->stats.rooms; i++) {
 		dungeon_groups[i] = i;
 		dungeon_connections[i] = 0;
 	}
@@ -520,7 +526,7 @@ static void prepare_dungeon_groups() {
 static void merge_dungeon_groups(int i1, int i2) {
 	auto g1 = dungeon_groups[i1];
 	auto g2 = dungeon_groups[i2];
-	for(int i = 0; i < dungeon_normal_count; i++) {
+	for(int i = 0; i < area->stats.rooms; i++) {
 		if(dungeon_groups[i] == g2)
 			dungeon_groups[i] = g1;
 	}
@@ -659,15 +665,10 @@ static bool connect_dungeon_rooms() {
 		merge_dungeon_groups(e.i1, e.i2);
 		dungeon_connections[e.i1]++;
 		dungeon_connections[e.i2]++;
-		if(++count == dungeon_normal_count - 1)
+		if(++count == area->stats.rooms - 1)
 			return true;
 	}
 	return false;
-}
-
-static void dig_dungeon_rooms() {
-	for(auto& e : locations)
-		area_set(e, floor_tile());
 }
 
 static void connect_dungeon_extra(int count) {
@@ -706,14 +707,14 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 		count = dungeon_max_rooms;
 	// Secret rooms must be rare.
 	// Chance is 20% for one room on level and another 20% for second.
-	dungeon_secret_count = 0;
+	area->stats.secrets = 0;
 	if(chance(20)) {
-		dungeon_secret_count++;
+		area->stats.secrets++;
 		if(chance(20))
-			dungeon_secret_count++;
+			area->stats.secrets++;
 	}
-	dungeon_normal_count = count - dungeon_secret_count;
-	if(!place_dungeon_rooms(bounds, e, dungeon_normal_count))
+	area->stats.rooms = count - area->stats.secrets;
+	if(!place_dungeon_rooms(bounds, e))
 		return false;
 	if(!place_secret_rooms(bounds))
 		return false;
@@ -733,7 +734,7 @@ static void gen_dungeon() {
 			return;
 	}
 	locations.clear();
-	area_set(crc, wall_tile());
+	area_set(crc, floor_tile());
 	area_set(crc, NoFeature);
 }
 
@@ -772,12 +773,8 @@ static void area_generate_sites(const landscapei& e) {
 	// Generate random sites
 	if(e.random_count)
 		area_random_sites(xrand(e.random_count / 2, e.random_count), e.random);
-	if(e.last) {
-		if(dungeon_normal_count)
-			area_random_sites(dungeon_normal_count - current_box_index, e.last);
-		else
-			area_random_sites(25, e.last);
-	}
+	if(area->stats.rooms > current_box_index && e.last)
+		area_random_sites(area->stats.rooms - current_box_index, e.last);
 }
 
 static void area_generate_finale(const landscapei& e) {
@@ -822,17 +819,17 @@ detaili details[] = {
 	{"Massive"},
 }; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {
-	{"Plains", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, 0, {HerdAnimals}, RandomWilderness, 3},
-	{"Forest", Grass, WallBuilding, WoodenFloor, General, 10, 2, 0, gen_overland, 0, {HerbsPlace}, RandomWilderness, 6},
-	{"DeepForest", Grass, WallBuilding, WoodenFloor, General, 20, 2, 0, gen_overland, 0, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
-	{"Swamp", Grass, WallBuilding, WoodenFloor, General, 3, 2, 20, gen_overland, 0},
-	{"Hills", Grass, WallBuilding, WoodenFloor, General, 4, 20, 1, gen_overland, 0},
-	{"Mountains", Grass, WallBuilding, WoodenFloor, General, 3, 30, 1, gen_overland, 0},
-	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, 0},
-	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, 0},
-	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_overland, 3, {}, RandomCaveSites, 8, RandomCaveSites},
-	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, 4, {}, RandomCaveSites, 8, RandomCaveSites},
-	{"Village", Grass, WallBuilding, WoodenFloor, General, 0, 0, 0, gen_city, 0, {CharacterHouse, ElderHouse, Lake}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
+	{"Plains", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0, {HerdAnimals}, RandomWilderness, 3},
+	{"Forest", Grass, WallBuilding, WoodenFloor, General, 10, 2, 0, gen_overland, place_none, 0, {HerbsPlace}, RandomWilderness, 6},
+	{"DeepForest", Grass, WallBuilding, WoodenFloor, General, 20, 2, 0, gen_overland, place_none, 0, {HerbsPlace, PredatorsAnimals}, RandomWilderness, 4},
+	{"Swamp", Grass, WallBuilding, WoodenFloor, General, 3, 2, 20, gen_overland, place_none, 0},
+	{"Hills", Grass, WallBuilding, WoodenFloor, General, 4, 20, 1, gen_overland, place_none, 0},
+	{"Mountains", Grass, WallBuilding, WoodenFloor, General, 3, 30, 1, gen_overland, place_none, 0},
+	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
+	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
+	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_overland, place_cave, 3, {}, RandomCaveSites, 8, RandomCaveSites},
+	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 4, {}, RandomCaveSites, 8, RandomCaveSites},
+	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 8, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom"},
