@@ -5,6 +5,7 @@
 #include "direction.h"
 #include "draw.h"
 #include "draw_object.h"
+#include "indexa.h"
 #include "item.h"
 #include "game.h"
 #include "generate.h"
@@ -89,7 +90,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	}
 }
 template<> slice<detailn> random_group<detailn>(detailn v) {
-	static detailn random_detail[] = {Dark, Unholy, Cold, Massive};
+	static detailn random_detail[] = {Ancient, Dark, Unholy, Cold, Massive};
 	switch(v) {
 	case RandomDetail: return random_detail;
 	default: return {};
@@ -362,6 +363,33 @@ static void gen_lake(const abox& rc) {
 	}
 }
 
+static item create_item(itemn type, int bonus = 0) {
+	if(!type)
+		type = RandomTreasure;
+	type = random(type);
+	auto chance_blessed = imin(60, 5 + area->level * 5);
+	auto chance_power = imin(80, 10 + area->level * 3 + bonus);
+	auto chance_cursed = 5;
+	if(area->detail == Unholy)
+		chance_cursed += 10;
+	item it(type);
+	it.loot();
+	it.create(chance_blessed, chance_cursed, chance_power);
+	return it;
+}
+
+static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0) {
+	indexa source;
+	source.select(m);
+	source.shuffle();
+	if(source.count < unsigned(count))
+		count = source.count;
+	for(auto i = 0; i < count; i++) {
+		auto it = create_item(type, power_bonus);
+		add_item(current_area, source.data[i], it);
+	}
+}
+
 static void some_herbs(const abox& rc) {
 	area_set(rc, set_herbs, xrand(3, 6));
 }
@@ -387,11 +415,24 @@ static void some_ice(const abox& rc) {
 }
 
 static void one_item(const abox& rc) {
-	area_set(rc, sites[site->type].items, 1);
+	drop_items(rc, sites[site->type].items, 1);
+}
+
+static void chance_treasure(const abox& rc) {
+	if(chance(30))
+		drop_items(rc, RandomTreasure, xrand(1, 3));
+}
+
+static void one_treasure(const abox& rc) {
+	drop_items(rc, RandomTreasure, xrand(1, 3));
 }
 
 static void many_web(const abox& rc) {
-	area_set(rc, Webbed, 20);
+	area_set(rc, Webbed, 30);
+}
+
+static void some_web(const abox& rc) {
+	area_set(rc, Webbed, 5);
 }
 
 static void some_trees(const abox& rc) {
@@ -732,7 +773,10 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 	// Secret rooms must be rare.
 	// Chance is 20% for one room on level and another 20% for second.
 	area->stats.secrets = 0;
-	if(chance(20)) {
+	auto chance_secrets = 20;
+	if(area->detail == Ancient)
+		chance_secrets += 40;
+	if(chance(chance_secrets)) {
 		area->stats.secrets++;
 		if(chance(20))
 			area->stats.secrets++;
@@ -796,7 +840,7 @@ static void area_generate_sites(const landscapei& e) {
 		if(area->level > 0)
 			create_site(StairsUpRoom);
 		// Stairs down generated when dungeon is not enough deep
-		if(area->level <= e.levels || chance(60))
+		if(area->level <= e.levels || chance(40))
 			create_site(StairsDownRoom);
 	}
 	// Generate fixed sites by detail
@@ -860,6 +904,7 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 
 detaili details[] = {
 	{"General"},
+	{"Ancient", {}, {}, some_web},
 	{"Dark", {DarkenedRoom}},
 	{"Unholy", {CursedGraveyard}, {CursedRoom}},
 	{"Cold", {}, {}, some_ice},
@@ -880,9 +925,9 @@ landscapei landscapes[] = {
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom"},
-	{"StairsUpRoom", StairsUp, {}, {}, {Room, MarkMap}},
-	{"StairsDownRoom", StairsDown, {}, {}, {Room, MarkMap}},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones, one_item}},
+	{"StairsUpRoom", StairsUp, {}, {}, {MarkMap}},
+	{"StairsDownRoom", StairsDown, {}, {}, {MarkMap}},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones, one_treasure, chance_treasure}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
@@ -892,19 +937,19 @@ createsitei sites[] = {
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
-	{"Blacksmith", Furnance, {}, {}, {MarkMap, Room}, RandomWeapon},
-	{"Temple", AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC, Room}, RandomTreasure},
-	{"Barracs", NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods, Room}, RandomWeapon},
-	{"Tavern", NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC, Room}, NoItem},
-	{"ArmoryShop", NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods, Room}, RandomArmorOrShield},
-	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods, Room}, RandomWeapon},
-	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods, Room}, RandomFood},
-	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods, Room}, RandomJewelry},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap, Room}},
-	{"PeasantHouse", NoFeature, {}, RandomFamily, {Room}},
-	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap, Room}, RandomTreasure},
-	{"RatFilledHouse", NoFeature, {}, Rat, {Room, HostileEncounter}, RandomTreasure, {some_blood}},
-	{"LockedHouse", NoFeature, {}, {}, {MarkMap, Room}, RandomTreasure},
-	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {MarkMap, HostileEncounter}, RandomTreasure, {some_blood}},
+	{"Blacksmith", Furnance, {}, {}, {MarkMap}, RandomWeapon},
+	{"Temple", AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure},
+	{"Barracs", NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon},
+	{"Tavern", NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC}, NoItem},
+	{"ArmoryShop", NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods}, RandomArmorOrShield},
+	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
+	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
+	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
+	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}},
+	{"PeasantHouse", NoFeature, {}, RandomFamily, {}},
+	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
+	{"RatFilledHouse", NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},
+	{"LockedHouse", NoFeature, {}, {}, {MarkMap}, RandomTreasure},
+	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {HostileEncounter}, RandomTreasure, {some_blood}},
 	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}},
 }; static_assert(lenghtof(sites) == LastSite + 1);

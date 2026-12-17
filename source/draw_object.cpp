@@ -37,7 +37,7 @@ static adat<draworder, 128> orders;
 static adat<drawable*, 512> objects;
 static rect last_screen, last_area;
 
-BSDATAC(drawobject, 128)
+BSDATAC(drawobject, 512)
 
 static int calculate(int v1, int v2, int n, int m) {
 	return v1 + (v2 - v1) * n / m;
@@ -203,6 +203,8 @@ bool camera_visible(point goal, int border) {
 
 void add_object(rendern render, point v, short unsigned frame, unsigned char priority) {
 	auto p = bsdata<drawobject>::add();
+	if(!p)
+		return;
 	p->render = render;
 	p->position = v;
 	p->frame = frame;

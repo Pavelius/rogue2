@@ -36,7 +36,7 @@ enum landscapen : unsigned char {
 	NoLandscape = 0xFF,
 };
 enum detailn : unsigned char {
-	General, Dark, Unholy, Cold, Massive,
+	General, Ancient, Dark, Unholy, Cold, Massive,
 	LastDetail = Massive, RandomDetail,
 };
 enum areafn : unsigned char {
@@ -80,7 +80,7 @@ enum shapen : unsigned char {
 	ShapeCave, ShapeCircle,
 };
 enum sitef : unsigned char {
-	SiteSearched, MarkMap, Room, EncounterNPC, TradeGoods, HostileEncounter,
+	SiteSearched, MarkMap, EncounterNPC, TradeGoods, HostileEncounter,
 };
 enum indexn : unsigned short {
 	IndexStairsUp = 0xFF00, IndexStairsDown,
@@ -273,7 +273,9 @@ bool is_overland(landscapen v);
 bool is_trap(featuren v);
 bool is_free(featuren v, bool ignore_doors);
 bool is_free(tilen v, bool water_free);
+bool is_free_light(short unsigned i);
 bool is_wall(tilen v);
+bool line_los(int x0, int y0, int x1, int y1, fnareais test);
 void make_wave(short unsigned start, short unsigned goal, bool diagonal = true);
 void update_los();
 void world_set(short unsigned index, landscapen v);

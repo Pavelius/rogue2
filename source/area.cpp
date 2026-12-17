@@ -289,7 +289,7 @@ void area_set(const abox& m, featuren v) {
 	area->features[random_pos(m)] = v;
 }
 
-static void area_set(indexa& indecies, const abox& m) {
+void indexa::select(const abox& m) {
 	auto x2 = m.x + m.w;
 	auto y2 = m.y + m.h;
 	for(auto y = m.y; y < y2; y++) {
@@ -299,14 +299,14 @@ static void area_set(indexa& indecies, const abox& m) {
 				continue;
 			if(!is_free(area->features[i], false))
 				continue;
-			indecies.add(i);
+			add(i);
 		}
 	}
 }
 
 void area_set(const abox& m, fnarea proc, int count) {
 	indexa source;
-	area_set(source, m);
+	source.select(m);
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;
@@ -316,7 +316,7 @@ void area_set(const abox& m, fnarea proc, int count) {
 
 void area_set(const abox& m, itemn type, int count) {
 	indexa source;
-	area_set(source, m);
+	source.select(m);
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;
@@ -427,7 +427,7 @@ short unsigned to(short unsigned m, directionn d, short unsigned me) {
 	}
 }
 
-static bool line_los(int x0, int y0, int x1, int y1, fnareais test) {
+bool line_los(int x0, int y0, int x1, int y1, fnareais test) {
 	int dx = iabs(x1 - x0), sx = x0 < x1 ? 1 : -1;
 	int dy = iabs(y1 - y0), sy = y0 < y1 ? 1 : -1;
 	int err = (dx > dy ? dx : -dy) / 2, e2;

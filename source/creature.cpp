@@ -879,13 +879,17 @@ static bool make_attack_missile(bool run) {
 			return failmsg(MsgNoAmmo, run);
 	}
 	auto target_index = opponent->index;
+	apos target_pos = target_index;
+	apos player_pos = player->index;
+	if(!line_los(target_pos.x, target_pos.y, player_pos.x, player_pos.y, is_free_light))
+		return false;
 	if(run) {
 		fix_shoot_ammo();
 		make_attack(player->wears[RangedWeapon], 0, 100);
 		pay_attack(player->wears[RangedWeapon]);
 		if(ammo) {
 			player->wears[Ammunition].consume();
-			if(chance(35))
+			if(chance(20))
 				drop_item(target_index, ammo);
 		}
 	}
@@ -1034,6 +1038,7 @@ void player_move(directionn d) {
 		else {
 			player->fixact(d);
 			player->wait();
+			return;
 		}
 	}
 	if(check_leave_area(d))
@@ -1060,6 +1065,16 @@ void player_move(directionn d) {
 static bool is_free_light_set(short unsigned i) {
 	area_set(i, Visible);
 	area_set(i, Explored);
+	if(area_is(i, Darkened))
+		return false;
+	if(!is_free(area->tiles[i], true))
+		return false;
+	if(!is_free(area->features[i], false))
+		return false;
+	return true;
+}
+
+bool is_free_light(short unsigned i) {
 	if(area_is(i, Darkened))
 		return false;
 	if(!is_free(area->tiles[i], true))
@@ -1234,16 +1249,16 @@ static void ready_actions() {
 		opponent = 0;
 }
 
-static bool can_shoot() {
-	if(!player->wears[RangedWeapon])
-		return false;
-	auto ammo = player->wears[RangedWeapon].ammo();
-	if(ammo) {
-		if(player->wears[Ammunition].type != ammo)
-			return false;
-	}
-	return true;
-}
+//static bool can_shoot() {
+//	if(!player->wears[RangedWeapon])
+//		return false;
+//	auto ammo = player->wears[RangedWeapon].ammo();
+//	if(ammo) {
+//		if(player->wears[Ammunition].type != ammo)
+//			return false;
+//	}
+//	return true;
+//}
 
 static bool use_items() {
 	return false;
