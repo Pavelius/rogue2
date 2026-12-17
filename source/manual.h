@@ -7,8 +7,8 @@ enum topicn : unsigned char {
 	RaceGeneral,
 	LastTopic = RaceGeneral
 };
-extern const char* topic_names[LastTopic + 1];
-extern const char* topic_info[LastTopic + 1];
+extern const char* topic_names[];
+extern const char* topic_info[];
 
 void open_manual();
 void open_manual(abilityn page);

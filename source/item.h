@@ -18,8 +18,6 @@
 
 #include "variant.h"
 
-struct creature;
-
 extern bool need_update_items;
 
 enum messagen : unsigned char;
@@ -98,6 +96,8 @@ enum featn : unsigned char {
 
 extern const char* power_names[];
 extern const char* item_state_names[4 * 2]; // Status: used and damaged
+
+struct creature;
 
 struct featable {
 	unsigned data[1 + LastFeat / 32] = {};
