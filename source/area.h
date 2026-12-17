@@ -66,7 +66,7 @@ enum featuren : unsigned char {
 enum siten : unsigned char {
 	EmptyRoom,
 	StairsUpRoom, StairsDownRoom,
-	MonstersLair, Lake, CursedGraveyard, DarkenedRoom, TreasureRoom, HerbsPlace,
+	MonstersLair, Lake, CursedGraveyard, CursedRoom, DarkenedRoom, TreasureRoom, HerbsPlace,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
