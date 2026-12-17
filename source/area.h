@@ -30,7 +30,7 @@ enum rendern : unsigned char {
 };
 enum landscapen : unsigned char {
 	Plains, Forest, DeepForest, Swamp, Hills, Mountains, Peaks, River,
-	Caves, Ruins,
+	Caves, Mines, Ruins,
 	Village,
 	LastLandscape = Village,
 	NoLandscape = 0xFF,

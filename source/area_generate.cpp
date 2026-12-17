@@ -106,6 +106,10 @@ static void generate_random_npc() {
 		create_creature(RandomNPC, RandomBackground, xrand(3, 6));
 }
 
+static abox dungeon_bounds() {
+	return area->is(Massive) ? crc : crcn;
+}
+
 static int compare_dungeon_link(const void* v1, const void* v2) {
 	auto p1 = (const dungeonlink*)v1;
 	auto p2 = (const dungeonlink*)v2;
@@ -118,6 +122,113 @@ void sitei::wait() {
 
 creature* sitei::getowner() const {
 	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
+}
+
+static item create_item(itemn type, int bonus = 0) {
+	if(!type)
+		type = RandomTreasure;
+	type = random(type);
+	auto chance_blessed = imin(60, 5 + area->level * 5);
+	auto chance_power = imin(80, 10 + area->level * 3 + bonus);
+	auto chance_cursed = 5;
+	if(area->detail == Unholy)
+		chance_cursed += 10;
+	item it(type);
+	it.loot();
+	it.create(chance_blessed, chance_cursed, chance_power);
+	return it;
+}
+
+static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0) {
+	indexa source;
+	source.select(m);
+	source.shuffle();
+	if(source.count < unsigned(count))
+		count = source.count;
+	for(auto i = 0; i < count; i++) {
+		auto it = create_item(type, power_bonus);
+		add_item(current_area, source.data[i], it);
+	}
+}
+
+static void drop_tiles(const abox& m, tilen type, int count) {
+	indexa source;
+	source.select(m);
+	source.shuffle();
+	if(source.count < unsigned(count))
+		count = source.count;
+	for(auto i = 0; i < count; i++)
+		area_set(source.data[i], type);
+}
+
+static void set_herbs(short unsigned i) {
+	if(chance(50))
+		area_set(i, HerbsEmpty);
+	else if(chance(50))
+		area_set(i, HerbsFew);
+	else
+		area_set(i, HerbsMany);
+}
+
+static void some_herbs(const abox& rc) {
+	area_set(rc, set_herbs, xrand(3, 6));
+}
+
+static void some_thorns(const abox& rc) {
+	area_set(rc, ThornBush, 15);
+}
+
+static void some_treasures(const abox& rc) {
+	area_set(rc, RandomTreasure, xrand(3, 8));
+}
+
+static void some_blood(const abox& rc) {
+	area_set(rc, Blood, 5);
+}
+
+static void some_bones(const abox& rc) {
+	area_set(rc, Bones, xrand(1, 3));
+}
+
+static void some_ice(const abox& rc) {
+	area_set(rc, Iced, 20);
+}
+
+static void one_item(const abox& rc) {
+	drop_items(rc, sites[site->type].items, 1);
+}
+
+static void chance_treasure(const abox& rc) {
+	if(chance(30))
+		drop_items(rc, RandomTreasure, xrand(1, 3));
+}
+
+static void one_treasure(const abox& rc) {
+	drop_items(rc, RandomTreasure, xrand(1, 3));
+}
+
+static void one_wall(const abox& rc) {
+	drop_tiles(rc, wall_tile(), 1);
+}
+
+static void many_web(const abox& rc) {
+	area_set(rc, Webbed, 30);
+}
+
+static void some_web(const abox& rc) {
+	area_set(rc, Webbed, 5);
+}
+
+static void some_trees(const abox& rc) {
+	area_set(rc, Tree, 10);
+}
+
+static void many_trees(const abox& rc) {
+	area_set(rc, Tree, 20);
+}
+
+static void many_treasures(const abox& rc) {
+	area_set(rc, RandomTreasure, xrand(12, 18));
 }
 
 static abox random(abox e) {
@@ -265,13 +376,15 @@ static void gen_overland() {
 	dig_dungeon_rooms();
 }
 
-static void set_herbs(short unsigned i) {
-	if(chance(50))
-		area_set(i, HerbsEmpty);
-	else if(chance(50))
-		area_set(i, HerbsFew);
-	else
-		area_set(i, HerbsMany);
+static void gen_mine() {
+	auto bounds = dungeon_bounds();
+	create_overland_level(bounds, 0);
+	locations.sort(compare_location);
+	area->stats.rooms = xrand(12, 18);
+	if(area->stats.rooms > locations.count)
+		area->stats.rooms = (unsigned char)locations.count;
+	locations.count = area->stats.rooms;
+	dig_dungeon_rooms();
 }
 
 static apos side(const abox& rc, directionn dir) {
@@ -315,8 +428,10 @@ static void place_house(const abox& rc) {
 }
 
 static void place_cave(const abox& rc) {
-	if(rc.maximum() < 6)
+	if(rc.maximum() < 7) {
+		area_set(rc, floor_tile());
 		return;
+	}
 	auto wall = wall_tile();
 	auto floor = floor_tile();
 	auto r1 = rc.resize(2, 2);
@@ -329,6 +444,8 @@ static void place_cave(const abox& rc) {
 	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
 	i = apos(r1.x + r1.w - 1, r1.y + xrand() % r1.h);
 	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	if(rc.maximum() >= 8)
+		one_wall(rc);
 }
 
 static void place_floor(const abox& rc) {
@@ -361,90 +478,6 @@ static void gen_lake(const abox& rc) {
 			continue;
 		area_set(i, ShapeCircle, maprnd(all_around_straight), DeepWater, DeepWater, DeepWater);
 	}
-}
-
-static item create_item(itemn type, int bonus = 0) {
-	if(!type)
-		type = RandomTreasure;
-	type = random(type);
-	auto chance_blessed = imin(60, 5 + area->level * 5);
-	auto chance_power = imin(80, 10 + area->level * 3 + bonus);
-	auto chance_cursed = 5;
-	if(area->detail == Unholy)
-		chance_cursed += 10;
-	item it(type);
-	it.loot();
-	it.create(chance_blessed, chance_cursed, chance_power);
-	return it;
-}
-
-static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0) {
-	indexa source;
-	source.select(m);
-	source.shuffle();
-	if(source.count < unsigned(count))
-		count = source.count;
-	for(auto i = 0; i < count; i++) {
-		auto it = create_item(type, power_bonus);
-		add_item(current_area, source.data[i], it);
-	}
-}
-
-static void some_herbs(const abox& rc) {
-	area_set(rc, set_herbs, xrand(3, 6));
-}
-
-static void some_thorns(const abox& rc) {
-	area_set(rc, ThornBush, 15);
-}
-
-static void some_treasures(const abox& rc) {
-	area_set(rc, RandomTreasure, xrand(3, 8));
-}
-
-static void some_blood(const abox& rc) {
-	area_set(rc, Blood, 5);
-}
-
-static void some_bones(const abox& rc) {
-	area_set(rc, Bones, xrand(1, 3));
-}
-
-static void some_ice(const abox& rc) {
-	area_set(rc, Iced, 20);
-}
-
-static void one_item(const abox& rc) {
-	drop_items(rc, sites[site->type].items, 1);
-}
-
-static void chance_treasure(const abox& rc) {
-	if(chance(30))
-		drop_items(rc, RandomTreasure, xrand(1, 3));
-}
-
-static void one_treasure(const abox& rc) {
-	drop_items(rc, RandomTreasure, xrand(1, 3));
-}
-
-static void many_web(const abox& rc) {
-	area_set(rc, Webbed, 30);
-}
-
-static void some_web(const abox& rc) {
-	area_set(rc, Webbed, 5);
-}
-
-static void some_trees(const abox& rc) {
-	area_set(rc, Tree, 10);
-}
-
-static void many_trees(const abox& rc) {
-	area_set(rc, Tree, 20);
-}
-
-static void many_treasures(const abox& rc) {
-	area_set(rc, RandomTreasure, xrand(12, 18));
 }
 
 void create_site(siten type) {
@@ -490,10 +523,6 @@ void create_site(siten type, int count) {
 
 //////////////////////////
 // NEW DUNGEON GENERATOR
-
-static abox dungeon_bounds() {
-	return area->is(Massive) ? crc : crcn;
-}
 
 static bool can_place_room(const abox& rc) {
 	auto r1 = rc.resize(-1, -1);
@@ -920,6 +949,7 @@ landscapei landscapes[] = {
 	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites},
+	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_mine, place_cave, 2, {}, RandomCaveSites},
 	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
 	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 8, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
