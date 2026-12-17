@@ -552,7 +552,6 @@ void drop_item(short unsigned index, itemn v, int count) {
 }
 
 static void apply_decoy(item& e) {
-	e.consume(ItemDecoy);
 }
 
 static void decoy_items() {
@@ -563,12 +562,13 @@ static void decoy_items() {
 		if(!percent)
 			continue;
 		if(e.area_index == 0xFFFF) {
+			// Owner in additional check Food Reservation skill
 			auto owner = bsdata<creature>::elements + e.index;
 			if(owner->roll(ChancePreserveFood))
 				continue;
 		}
 		if(chance(percent))
-			apply_decoy(e);
+			e.consume(ItemDecoy);
 	}
 }
 
@@ -578,27 +578,31 @@ static void pass_minute() {
 	while(game.restore_half_turn < game.minutes) {
 		game.restore_half_turn += 5;
 		apply_temperature();
+		all(creature_every_5_minutes);
 	}
 	while(game.restore_turn < game.minutes) {
-		all(creature_every_10_minutes);
 		game.restore_turn += 10;
+		all(creature_every_10_minutes);
+	}
+	while(game.restore_half_hour < game.minutes) {
+		game.restore_half_hour += Hour / 30;
 	}
 	while(game.restore_hour < game.minutes) {
-		game.restore_hour = (game.restore_hour / Hour + 1) * Hour + xrand(Hour);
+		game.restore_hour += Hour;
 		update_all_sites();
 	}
 	while(game.restore_day_part < game.minutes) {
+		game.restore_day_part = (game.restore_day_part / (60 * 4) + 1) * (60 * 4) + xrand(60 * 4);
 		all(creature_every_day_part);
 		decoy_items();
-		game.restore_day_part = (game.restore_day_part / (60 * 4) + 1) * (60 * 4) + xrand(60 * 4);
 	}
 	while(game.restore_day < game.minutes) {
+		game.restore_day += 60 * 24;
 		auto_activate_features();
-		game.restore_day = (game.restore_day / (60 * 24) + 1) * (60 * 24) + xrand(60 * 24);
 	}
 	while(game.restore_several_days < game.minutes) {
-		update_every_serveral_days();
 		game.restore_several_days += xrand(60 * 24 * 2, 60 * 24 * 6);
+		update_every_serveral_days();
 	}
 }
 

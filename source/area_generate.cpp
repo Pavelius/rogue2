@@ -13,6 +13,8 @@
 
 // #define DEBUG_SHOW_SITE
 
+typedef void(*fnroom)(const abox& rc);
+
 const int minimal_size = 10;
 const int dungeon_max_rooms = 32;
 
@@ -51,13 +53,12 @@ struct dungeonlink {
 static adat<dungeonlink, 496> dungeon_links;
 
 struct landscapei {
-	typedef void(*fnarea)(const abox& rc);
 	const char*		id;
 	tilen			filler, wall, floor;
 	detailn			detail;
 	char			trees, hills, mud;
 	fnevent			generator;
-	fnarea			rooms;
+	fnroom			rooms;
 	char			levels;
 	adat<siten, 8>	fixed; // Fixed sites present here
 	siten			random;
@@ -70,6 +71,7 @@ extern landscapei landscapes[];
 struct detaili {
 	const char*		id;
 	adat<siten, 8>	fixed, random; // Fixed sites present here
+	fnroom			rooms;
 };
 extern detaili details[];
 
@@ -77,7 +79,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
-	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair, CursedGraveyard, DarkenedRoom};
+	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
@@ -388,6 +390,10 @@ static void some_blood(const abox& rc) {
 	area_set(rc, Blood, 5);
 }
 
+static void some_ice(const abox& rc) {
+	area_set(rc, Iced, 20);
+}
+
 static void many_web(const abox& rc) {
 	area_set(rc, Webbed, 20);
 }
@@ -421,6 +427,8 @@ void create_site(siten type) {
 			break;
 		proc(*site);
 	}
+	if(details[area->detail].rooms)
+		details[area->detail].rooms(*site);
 	if(site->is(TradeGoods))
 		area_set(*site, e.items, xrand(3, 8));
 	auto center = site->center();
@@ -836,9 +844,9 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 
 detaili details[] = {
 	{"General"},
-	{"Dark"},
-	{"Unholy"},
-	{"Cold"},
+	{"Dark", {DarkenedRoom}},
+	{"Unholy", {CursedGraveyard}, {CursedRoom}},
+	{"Cold", {}, {}, some_ice},
 	{"Massive"},
 }; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {

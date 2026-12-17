@@ -1411,6 +1411,9 @@ void creature_every_10_minutes() {
 	check_recovery(player->hits, player->hits_maximum, Strenght, 0);
 }
 
+void creature_every_5_minutes() {
+}
+
 static int get_experience_reward(const creature* player) {
 	static int rewards[] = {
 		5, 10, 15, 20, 25, 30, 35, 50, 75, 125,

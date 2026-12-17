@@ -289,6 +289,7 @@ void create_creature(monstern race, backgroundn background, int level);
 void create_creature(short unsigned index_position, monstern type);
 void create_monster(short unsigned index_position, monstern type, bool enemy = true);
 void creature_every_minute();
+void creature_every_5_minutes();
 void creature_every_10_minutes();
 bool is_creature_hidden(const void* object);
 bool is_present(short unsigned i, int radius, monstern type);
