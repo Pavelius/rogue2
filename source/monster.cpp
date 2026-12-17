@@ -22,8 +22,6 @@
 #include "rand.h"
 #include "slice.h"
 
-static abilityn random_hero_skills[] = {Haggling, Alertness, Literacy, Riding, Religion};
-
 struct statblock : featable, statable, spellable {
 	adat<itemn, 8> items;
 	constexpr statblock() = default;

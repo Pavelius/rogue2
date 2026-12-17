@@ -105,7 +105,7 @@ enum monstern : unsigned char {
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
-	RandomUndeadLow,
+	RandomUndeadLow, RandomGoblinoid,
 	RandomFamily, RandomNPC, RandomPredators,
 	FirstRandomMonster = RandomPeasant, LastRandomMonster = RandomPredators
 };

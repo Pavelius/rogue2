@@ -378,6 +378,10 @@ static void some_blood(const abox& rc) {
 	area_set(rc, Blood, 5);
 }
 
+static void some_bones(const abox& rc) {
+	area_set(rc, Bones, xrand(1, 3));
+}
+
 static void some_ice(const abox& rc) {
 	area_set(rc, Iced, 20);
 }
@@ -874,7 +878,7 @@ createsitei sites[] = {
 	{"EmptyRoom"},
 	{"StairsUpRoom", StairsUp, {}, {}, {Room, MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, {}, {Room, MarkMap}},
-	{"MonstersLair", NoFeature, {}, RandomPredators, {HostileEncounter}},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
