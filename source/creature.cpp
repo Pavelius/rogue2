@@ -1241,24 +1241,12 @@ static void ready_actions() {
 	// Filter visble enemies
 	enemies = parcipants;
 	enemies.match(is_enemy, true);
-	if(!player->ishuman())
-		enemies.match(is_visible, true); // If human not visible don't anger.
+	enemies.match(is_visible, true); // If human not visible don't anger.
 	if(enemies)
 		opponent = *enemies.begin();
 	else
 		opponent = 0;
 }
-
-//static bool can_shoot() {
-//	if(!player->wears[RangedWeapon])
-//		return false;
-//	auto ammo = player->wears[RangedWeapon].ammo();
-//	if(ammo) {
-//		if(player->wears[Ammunition].type != ammo)
-//			return false;
-//	}
-//	return true;
-//}
 
 static bool use_items() {
 	return false;

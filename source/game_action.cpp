@@ -141,6 +141,8 @@ bool actioni::cando() const {
 
 bool ready_skills() {
 	actions.clear();
+	if(enemies)
+		return false;
 	for(auto& e : bsdata<actioni>()) {
 		if(!e.cando())
 			continue;
