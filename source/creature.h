@@ -266,6 +266,7 @@ creature* find_hidden_creature();
 
 const char* getid(monstern v);
 const char* get_avatar(monstern v);
+const char* get_feel(abilityn v, int bonus);
 
 itemn get_remains(monstern type);
 

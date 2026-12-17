@@ -2095,3 +2095,14 @@ void creature::raise(abilityn v) {
 		break;
 	}
 }
+
+extern const char* ability_increase[];
+extern const char* ability_decrease[];
+
+const char* get_feel(abilityn v, int bonus) {
+	if(bonus > 0)
+		return ability_increase[v];
+	if(bonus < 0)
+		return ability_decrease[v];
+	return nullptr;
+}
