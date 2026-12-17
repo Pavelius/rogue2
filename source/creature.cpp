@@ -1878,98 +1878,70 @@ static bool eat_edible(item& v, bool run) {
 	return true;
 }
 
-static bool apply_minor(messagen effect, bool run) {
+static bool apply_minor(abilityn v, int bonus, bool run) {
+	if(!bonus)
+		return false;
 	if(run)
-		player->act(effect);
-	switch(effect) {
-	case PlayerFeelConfused:
-		if(run) {
-			player->mana -= xrand(1, 6);
-			if(player->mana < 0)
-				player->mana = 0;
-		}
-		break;
-	case PlayerFeelPain:
-		if(run)
-			player->damage(xrand(1, 3));
-		break;
-	case PlayerFeelPoison:
-		if(run)
-			player->add(Poison, xrand(1, 6));
-		break;
-	case PlayerFeelSick:
-		if(run)
-			player->add(Illness, 1);
-		break;
-	case PlayerFeelCure:
-		if(player->hits >= player->hits_maximum)
+		player->act(' ', get_feel(v, bonus));
+	switch(v) {
+	case Level:
+		return false;
+	case Hits:
+		if(bonus > 0 && player->hits >= player->hits_maximum)
 			return false;
 		if(run)
-			player->heal(xrand(1, 3));
+			player->hits += bonus;
 		break;
-	case PlayerFeelClearThink:
-		if(player->mana >= player->mana_maximum)
-			return false;
-		if(run) {
-			player->mana += xrand(3, 5);
-			if(player->mana > player->mana_maximum)
-				player->mana = player->mana_maximum;
-		}
-		break;
-	case PlayerFeelCurePoison:
-		if(player->abilities[Poison] <= 0)
+	case Mana:
+		if(bonus > 0 && player->mana >= player->mana_maximum)
 			return false;
 		if(run)
-			player->add(Poison, -xrand(1, 6));
+			player->mana += bonus;
 		break;
-	case PlayerFeelCureIllness:
-		if(player->abilities[Illness] <= 0)
+	case Illness: case Poison:
+		if(player->abilities[v] <= 0)
 			return false;
 		if(run)
-			player->add(Illness, -1);
+			add_value(v, -bonus);
 		break;
-	case PlayerFeelStronger:
+	case Experience:
 		if(run)
-			player->basic.add(Strenght, 1);
-		break;
-	case PlayerFeelDexterious:
-		if(run)
-			player->basic.add(Dexterity, 1);
-		break;
-	case PlayerFeelWits:
-		if(run)
-			player->basic.add(Wits, 1);
+			player->experience += xrand(5, 20) * bonus;
 		break;
 	default:
-		return false;
+		if(player->basic.abilities[v] >= 120)
+			return false;
+		if(run)
+			player->abilities[v] += bonus;
+		break;
 	}
 	return true;
 }
 
-static messagen get_effect(itemn v) {
+static abilityn get_effect(itemn v) {
 	switch(v) {
-	case AlrauniaAntidote: return PlayerFeelCurePoison;
-	case CurariaMancox: return PlayerFeelCureIllness;
-	case PepperPetal: case Spenseweed: return PlayerFeelCure;
-	case DevilsRose: return PlayerFeelWits;
-	case DemonDaisy: return PlayerFeelDexterious;
-	case MorgiaRoot: return PlayerFeelHits;
-	default: return PlayerFeelClearThink;
+	case AlrauniaAntidote: return Poison;
+	case CurariaMancox: return Illness;
+	case MorgiaRoot: case PepperPetal: case Spenseweed: return Hits;
+	case DevilsRose: return Wits;
+	case DemonDaisy: return Dexterity;
+	default: return Mana;
 	}
 }
 
 static void use_herb_effect(itemn v) {
-	if(player->roll(ChanceCorrectlyUseHerb)) {
-		apply_minor(get_effect(v), true);
-	} else if(chance(50)) {
-		static messagen effects[] = {PlayerFeelConfused, PlayerFeelConfused, PlayerFeelPain, PlayerFeelPain, PlayerFeelPoison, PlayerFeelSick};
-		apply_minor(maprnd(effects), true);
+	auto effect = get_effect(v);
+	if(player->roll(ChanceCorrectlyUseHerb))
+		apply_minor(effect, 1, true);
+	else if(chance(50)) {
+		static abilityn effects[] = {Mana, Mana, Hits, Hits, Poison, Illness};
+		apply_minor(maprnd(effects), 1, true);
 	} else
-		apply_minor(PlayerFeelNothingSpecial, true);
+		player->act(PlayerFeelNothingSpecial);
 }
 
 static bool eat_herb(item& v, bool run) {
-	if(!apply_minor(get_effect(v.type), false))
+	if(!apply_minor(get_effect(v.type), 1, false))
 		return false;
 	if(run)
 		use_herb_effect(v.type);
