@@ -1427,55 +1427,55 @@ static int get_experience_reward(const creature* player) {
 	return maptbl(rewards, level);
 }
 
-static bool apply_minor(abilityn v, int bonus, bool run) {
+bool creature::minor(abilityn v, int bonus, bool run) {
 	if(!bonus)
 		return false;
 	if(run)
-		player->act(' ', get_feel(v, bonus));
+		act(' ', get_feel(v, bonus));
 	switch(v) {
 	case Level:
 		return false;
 	case Hits:
 		if(bonus > 0) {
-			if(player->hits >= player->hits_maximum)
+			if(hits >= hits_maximum)
 				return false;
 			if(run)
-				player->heal(bonus);
+				heal(bonus);
 		} else {
 			if(run)
-				player->harm(-bonus, HitResistance, 0);
+				harm(-bonus, HitResistance, 0);
 		}
 		break;
 	case Mana:
 		if(bonus > 0) {
-			if(player->mana >= player->mana_maximum)
+			if(mana >= mana_maximum)
 				return false;
 			if(run)
-				player->mana += bonus;
+				mana += bonus;
 		} else {
 			if(run) {
-				bonus += player->mana;
+				bonus += mana;
 				if(bonus < 0)
 					bonus = 0;
-				player->mana = bonus;
+				mana = bonus;
 			}
 		}
 		break;
 	case Illness: case Poison:
-		if(player->abilities[v] <= 0)
+		if(abilities[v] <= 0)
 			return false;
 		if(run)
 			add_value(v, -bonus);
 		break;
 	case Experience:
 		if(run)
-			player->experience += xrand(5, 20) * bonus;
+			experience += xrand(5, 20) * bonus;
 		break;
 	default:
-		if(player->basic.abilities[v] >= 120)
+		if(basic.abilities[v] >= 120)
 			return false;
 		if(run)
-			player->abilities[v] += bonus;
+			abilities[v] += bonus;
 		break;
 	}
 	return true;
@@ -1486,11 +1486,11 @@ bool creature::apply(abilityn v, magicn magic, bool run) {
 	switch(magic) {
 	case Artifact:
 		if(run)
-			apply_minor(v, 1, true);
+			minor(v, 1, true);
 		break;
 	case Cursed:
 		if(run)
-			apply_minor(v, -1, true);
+			minor(v, -1, true);
 		break;
 	default:
 		if(magic == Blessed)
@@ -1523,7 +1523,7 @@ bool creature::apply(abilityn v, magicn magic, bool run) {
 bool creature::apply(featn v, magicn magic, bool run) {
 	if(is(v))
 		return false;
-	unsigned duration = xrand(60, 120);
+	unsigned duration = xrand(Hour, 2 * Hour);
 	switch(magic) {
 	case Artifact: duration = duration * 10; break;
 	case Cursed: break;
@@ -1951,16 +1951,16 @@ static abilityn get_effect(itemn v) {
 static void use_herb_effect(itemn v) {
 	auto effect = get_effect(v);
 	if(player->roll(ChanceCorrectlyUseHerb))
-		apply_minor(effect, 1, true);
+		player->minor(effect, 1, true);
 	else if(chance(50)) {
 		static abilityn effects[] = {Mana, Mana, Hits, Hits, Poison, Illness};
-		apply_minor(maprnd(effects), 1, true);
+		player->minor(maprnd(effects), 1, true);
 	} else
 		player->act(PlayerFeelNothingSpecial);
 }
 
 static bool eat_herb(item& v, bool run) {
-	if(!apply_minor(get_effect(v.type), 1, false))
+	if(!player->minor(get_effect(v.type), 1, false))
 		return false;
 	if(run)
 		use_herb_effect(v.type);
