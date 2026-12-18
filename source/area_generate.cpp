@@ -15,6 +15,7 @@
 // #define DEBUG_SHOW_SITE
 
 typedef void(*fnroom)(const abox& rc);
+typedef bool(*fncondition)();
 
 const int minimal_size = 10;
 const int dungeon_max_rooms = 32;
@@ -58,7 +59,7 @@ struct landscapei {
 	tilen			filler, wall, floor;
 	detailn			detail;
 	char			trees, hills, mud;
-	fnevent			generator;
+	fncondition		generator;
 	fnroom			rooms;
 	char			levels;
 	adat<siten, 8>	fixed; // Fixed sites present here
@@ -538,10 +539,7 @@ static bool dig_corridor(unsigned short i1, unsigned short i2, featuren door) {
 	if(door) {
 		area_set(i1, door);
 		area_set(i2, door);
-	}/* else {
-		area_set(i1, floor);
-		area_set(i2, floor);
-	}*/
+	}
 	return true;
 }
 
@@ -648,17 +646,19 @@ static void create_room_locations(int minimum, int maximum) {
 	locations.count = area->stats.rooms;
 }
 
-static void gen_city() {
+static bool gen_city() {
 	create_city_level(crcm, 0);
 	create_room_locations(16, 22);
 	dig_dungeon_rooms();
+	return true;
 }
 
-static void gen_overland() {
+static bool gen_overland() {
 	create_overland_level(crcm, 0);
 	locations.sort(compare_location);
 	area->stats.rooms = (unsigned char)locations.count;
 	dig_dungeon_rooms();
+	return true;
 }
 
 static void resize_rooms(int size) {
@@ -666,7 +666,7 @@ static void resize_rooms(int size) {
 		e.resize(size, size);
 }
 
-static void gen_mine() {
+static bool gen_cave() {
 	auto bounds = dungeon_bounds();
 	create_overland_level(bounds, 0);
 	resize_rooms(2);
@@ -675,6 +675,7 @@ static void gen_mine() {
 	create_dungeon_links();
 	connect_dungeon_rooms(NoFeature);
 	connect_dungeon_extra(4, NoFeature);
+	return true;
 }
 
 tilen wall_tile() {
@@ -802,10 +803,9 @@ void create_site(siten type, int count) {
 		create_site(type);
 }
 
-static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
-	locations.clear();
-	area_set(crc, wall_tile());
-	area_set(crc, NoFeature);
+static bool gen_dungeon() {
+	auto& e = maprnd(dungeon_types);
+	auto bounds = dungeon_bounds();
 	auto count = xrand(e.count_min, e.count_max);
 	if(area->is(Massive))
 		count += 6;
@@ -833,27 +833,6 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 		return false;
 	connect_dungeon_extra(e.links, Door);
 	return validate_dungeon();
-}
-
-static void gen_dungeon() {
-	auto bounds = dungeon_bounds();
-	auto& e = maprnd(dungeon_types);
-	for(int attempt = 0; attempt < 20; attempt++) {
-		if(create_dungeon(bounds, e))
-			return;
-	}
-	// Fallback profile.
-	const dungeonparams fallback = {
-		10, 12, 3, 5, 3, 5, 1
-	};
-	for(int attempt = 0; attempt < 20; attempt++) {
-		if(create_dungeon(bounds, fallback))
-			return;
-	}
-	locations.clear();
-	area->stats = {};
-	area_set(crc, wall_tile());
-	area_set(crc, NoFeature);
 }
 
 static void area_random_sites(int count, siten group) {
@@ -917,17 +896,12 @@ static void area_generate_finale(const landscapei& e) {
 	area_correct_tiles();
 }
 
-void area_generate(landscapen type, short unsigned index, unsigned char level) {
-	area = bsdata<areai>::add();
-	if(!area)
-		return;
-	auto& e = landscapes[type];
+static void area_generate_start(landscapen type, short unsigned index, unsigned char level, const landscapei& e) {
 	area->clear();
 	area->type = type;
 	area->index = index;
 	area->level = level;
 	area->detail = random(e.detail);
-	current_area = getbsi(area);
 	locations.clear();
 	current_box_index = 0;
 	// Basic landscape
@@ -935,12 +909,25 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 	place(FootHill, e.hills);
 	place(FootMud, e.mud);
 	place(Tree, e.trees);
-	// Initialize generation and location graph
-	if(e.generator)
-		e.generator();
-	area_generate_sites(e);
-	area_generate_treasure_rooms(e);
-	area_generate_finale(e);
+}
+
+void area_generate(landscapen type, short unsigned index, unsigned char level) {
+	auto& e = landscapes[type];
+	area = bsdata<areai>::add();
+	if(!area)
+		return;
+	current_area = getbsi(area);
+	for(int attemp = 0; attemp < 20; attemp++) {
+		area_generate_start(type, index, level, e);
+		if(!e.generator())
+			continue;
+		area_generate_sites(e);
+		area_generate_treasure_rooms(e);
+		area_generate_finale(e);
+		return; // All correct
+	}
+	// Incorrect generated area. Set just simple area with no rooms.
+	area_generate_start(type, index, level, e);
 }
 
 detaili details[] = {
@@ -961,7 +948,7 @@ landscapei landscapes[] = {
 	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites},
-	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_mine, place_cave, 2, {}, RandomCaveSites},
+	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_cave, place_cave, 2, {}, RandomCaveSites},
 	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
 	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 8, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
