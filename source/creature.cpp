@@ -1178,6 +1178,8 @@ static void detect_hidden_objects() {
 		else if(is_trap(f))
 			player->act(PlayerFoundTrap);
 		area_remove(i, Hidden);
+		if(f == HiddenDoor)
+			area_set(i, Door);
 		break;
 	}
 }

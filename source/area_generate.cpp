@@ -930,8 +930,12 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 		area_generate_finale(e);
 		return; // All correct
 	}
-	// Incorrect generated area. Set just simple area with no rooms.
+	// Incorrect generated area. Generate just like overland
 	area_generate_start(type, index, level, e);
+	gen_overland();
+	area_generate_sites(e);
+	area_generate_treasure_rooms(e);
+	area_generate_finale(e);
 }
 
 detaili details[] = {
@@ -965,7 +969,7 @@ createsitei sites[] = {
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
-	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures}},
+	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},

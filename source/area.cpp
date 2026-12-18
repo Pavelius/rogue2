@@ -100,7 +100,7 @@ static short unsigned getwave() {
 }
 
 bool is_wall(tilen v) {
-	return v == NoTile || v >= WallCave;
+	return v == NoTile || v == HiddenDoor || v >= WallCave;
 }
 
 bool is_trap(featuren v) {

@@ -19,6 +19,8 @@ enum actionn : unsigned char {
 	ActionTalk, ActionQuest, ActionTalkNpc,
 };
 
+extern const char* statue_history[100];
+
 struct actionfc {
 	unsigned data = 0;
 	actionfc() = default;
