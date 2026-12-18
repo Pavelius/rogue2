@@ -821,7 +821,7 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(Troll, Fighter, 1);
+	create_creature(Human, Fighter, 1);
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
@@ -849,7 +849,7 @@ static void start_game() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	// main_util();
+	main_util();
 	if(!pass_all_test())
 		return -1;
 	xrand_origin_seed = srand_time();

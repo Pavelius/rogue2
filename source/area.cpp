@@ -115,6 +115,7 @@ bool is_overland(landscapen v) {
 	switch(v) {
 	case Caves:
 	case Ruins:
+	case Mines:
 		return false;
 	default:
 		return true;

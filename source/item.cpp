@@ -164,9 +164,9 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, MushroomOfResilience, lb / 10, 25 * sp, "item846"},
 	{Backpack, MushroomOfTheInnerLight, lb / 10, 25 * sp, "item850"},
 	// Gems
-	{Backpack, WhiteGem, gmw, 5 * gp, "item404"},
-	{Backpack, YellowGem, gmw, 15 * gp, "item402"},
-	{Backpack, BlueGem, gmw, 30 * gp, "item406"},
+	{Backpack, WhiteGem, gmw, 5 * gp, "item402"},
+	{Backpack, YellowGem, gmw, 15 * gp, "item406"},
+	{Backpack, BlueGem, gmw, 30 * gp, "item404"},
 	{Backpack, GreenGem, gmw, 60 * gp, "item405"},
 	{Backpack, RedGem, gmw, 120 * gp, "item403"},
 	{Backpack, WhiteGem, gmw, 5 * gp, "item401"},

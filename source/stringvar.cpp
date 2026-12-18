@@ -62,7 +62,7 @@ bool gender_identifier(stringbuilder& sb, const char* id, bool female) {
 		{"ась", "ся"},
 		{"ая", "ый"},
 		{"ей", "ему"},
-		{"ла", ""},
+		{"ла", "ел"},
 		{"ее", "его"},
 		{"а", ""},
 	};
