@@ -67,6 +67,7 @@ enum siten : unsigned char {
 	EmptyRoom,
 	StairsUpRoom, StairsDownRoom,
 	MonstersLair, Lake, CursedGraveyard, CursedRoom, DarkenedRoom, TreasureRoom, HerbsPlace,
+	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,

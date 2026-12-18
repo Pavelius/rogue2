@@ -81,7 +81,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
-	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair};
+	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair, OreDiposits, GemDiposits};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
@@ -230,6 +230,10 @@ static void many_trees(const abox& rc) {
 
 static void many_treasures(const abox& rc) {
 	area_set(rc, RandomTreasure, xrand(12, 18));
+}
+
+static void some_items(const abox& rc) {
+	drop_items(rc, sites[site->type].items, xrand(2, 4));
 }
 
 static abox random(abox e) {
@@ -964,13 +968,15 @@ createsitei sites[] = {
 	{"EmptyRoom"},
 	{"StairsUpRoom", StairsUp, {}, {}, {MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, {}, {MarkMap}},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones, one_treasure, chance_treasure}},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones, one_treasure}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
+	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
+	{"GemDiposits", NoFeature, {}, {}, {MarkMap}, RandomGems, {some_items}},
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
