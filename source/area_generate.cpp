@@ -662,8 +662,11 @@ static bool gen_overland() {
 }
 
 static void resize_rooms(int size) {
-	for(auto& e : locations)
-		e.resize(size, size);
+	for(auto& e : locations) {
+		auto n = imin(size, (e.minimum() - 3) / 2);
+		if(n > 0)
+			e = e.resize(n, n);
+	}
 }
 
 static bool gen_cave() {
@@ -673,8 +676,9 @@ static bool gen_cave() {
 	create_room_locations(8, 14);
 	dig_dungeon_rooms();
 	create_dungeon_links();
-	connect_dungeon_rooms(NoFeature);
-	connect_dungeon_extra(4, NoFeature);
+	if(!connect_dungeon_rooms(NoFeature))
+		return false;
+	connect_dungeon_extra(3, NoFeature);
 	return true;
 }
 
@@ -721,13 +725,13 @@ static void place_cave(const abox& rc) {
 	auto floor = floor_tile();
 	area_set(rc, floor);
 	short unsigned i = apos(rc.x + xrand() % rc.w, rc.y);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor, wall);
 	i = apos(rc.x + xrand() % rc.w, rc.y + rc.h - 1);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor, wall);
 	i = apos(rc.x, rc.y + xrand() % rc.h);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor, wall);
 	i = apos(rc.x + rc.w - 1, rc.y + xrand() % rc.h);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor, wall);
 	if(rc.maximum() >= 6) {
 		auto count = xrand(1, 3);
 		drop_tiles(rc, wall_tile(), count);
@@ -758,7 +762,7 @@ static void gen_lake(const abox& rc) {
 		auto i = apos(x, y).operator unsigned short();
 		if(i == Blocked)
 			continue;
-		area_set(i, ShapeCircle, maprnd(all_around_straight), DeepWater, DeepWater, DeepWater);
+		area_set(i, ShapeCircle, maprnd(all_around_straight), DeepWater, DeepWater, DeepWater, DeepWater);
 	}
 }
 

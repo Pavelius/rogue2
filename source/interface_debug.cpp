@@ -118,10 +118,6 @@ static void debug_world() {
 		choose_player_world_move();
 }
 
-static void place_shape() {
-	area_set(player->index, ShapeCircle, player->sight, Cave, WallCave, Cave);
-}
-
 void debug_keys() {
 	switch(hkey) {
 	case Ctrl + 'I': execute(choose_images); break;

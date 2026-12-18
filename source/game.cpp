@@ -663,7 +663,7 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 		if(landscape == NoLandscape)
 			landscape = Plains;
 	} else
-		landscape = Caves;
+		landscape = Mines;
 	area_generate(landscape, world_index, level);
 }
 

@@ -255,7 +255,7 @@ void area_set(const abox& m, tilen v);
 void area_set(const abox& m, tilen v, int chance);
 void area_set(const abox& m, featuren v, int chance);
 void area_set(const abox& m, itemn v, int count);
-void area_set(short unsigned i, shapen e, directionn d, tilen floor, tilen wall, tilen door);
+void area_set(short unsigned i, shapen e, directionn d, tilen floor, tilen wall, tilen door, tilen center);
 void area_set(short unsigned i, shapen e, directionn d, char symbol, tilen value);
 void area_set(short unsigned i, shapen e, directionn d, char symbol, featuren value);
 void area_ver(short unsigned i, tilen v, short unsigned count);

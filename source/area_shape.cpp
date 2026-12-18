@@ -96,9 +96,9 @@ void area_set(short unsigned m, shapen shape, directionn d, char symbol, feature
 	}
 }
 
-void area_set(short unsigned m, shapen e, directionn d, tilen floor, tilen wall, tilen door) {
+void area_set(short unsigned m, shapen e, directionn d, tilen floor, tilen wall, tilen door, tilen center) {
 	area_set(m, e, d, 'X', wall);
 	area_set(m, e, d, '.', floor);
-	area_set(m, e, d, '0', floor);
+	area_set(m, e, d, '0', center);
 	area_set(m, e, d, '1', door);
 }
