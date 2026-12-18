@@ -68,7 +68,7 @@ enum siten : unsigned char {
 	StairsUpRoom, StairsDownRoom, StatueRoom,
 	MonstersLair, SwarmLair,
 	Lake, CursedGraveyard, CursedRoom,
-	EvilTemple, NeutralTemple, GoodTemple,
+	EvilTemple, NeutralTemple, GoodTemple, SpiderNest,
 	DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,

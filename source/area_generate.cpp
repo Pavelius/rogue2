@@ -84,7 +84,8 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_cave_sites[] = {
 		StatueRoom, HerbsPlace, RatFilled, MonstersLair, MonstersLair,
 		OreDiposits, GemDiposits, SwarmLair,
-		EvilTemple,NeutralTemple, GoodTemple
+		EvilTemple,NeutralTemple, GoodTemple,
+		SpiderNest,
 	};
 	switch(v) {
 	case RandomHouse: return random_house;
@@ -978,12 +979,13 @@ createsitei sites[] = {
 	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomTreasure, {some_blood, one_treasure}},
 	{"SwarmLair", NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomTreasure, {some_bones, one_treasure}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
-	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
-	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
-	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
+	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot},
+	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood, one_item}},
 	{"EvilTemple", AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
 	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
 	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},

@@ -1710,8 +1710,8 @@ int creature::getlos() const {
 		darkness--;
 	if(is(LightSpell))
 		darkness -= 2;
-	if(darkness > 4)
-		darkness = 4;
+	if(darkness > 3)
+		darkness = 3;
 	else if(darkness < 0)
 		darkness = 0;
 	return 4 - darkness;
