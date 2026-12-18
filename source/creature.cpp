@@ -105,7 +105,7 @@ template<> slice<monstern> random_group(monstern v) {
 	switch(v) {
 	case RandomBeggar: return random_beggar;
 	case RandomChild: return random_child;
-	case RandomFamily: case RandomPeasant: random_peasant;
+	case RandomFamily: case RandomPeasant: return random_peasant;
 	case RandomGoblinoid: return random_goblinoid;
 	case RandomVillager: return random_villager;
 	case RandomPredators: return random_predators;
@@ -780,10 +780,10 @@ static void critical_effect(item& weapon, creature* opponent) {
 		opponent->add(Burning, xrand(1, 2));
 }
 
-static int add_bonus_damage(creature* player, creature* enemy, const item& weapon, featn feat, int value, featn resistance) {
+static int add_bonus_damage(const creature* player, const creature* enemy, const item& weapon, featn feat, int value, featn resistance) {
 	if(!player->is(feat, weapon))
 		return 0;
-	if(enemy->resist(resistance))
+	if(enemy && enemy->resist(resistance))
 		return 0;
 	return value;
 }
@@ -808,17 +808,23 @@ static bool failmsg(messagen id, bool run) {
 	return false;
 }
 
+rangei creature::damage(const item& weapon, const creature* opponent) const {
+	auto weapon_ability = weapon_skill(weapon);
+	rangei r;
+	r.count = weapon.damage();
+	r.count += add_bonus_damage(this, opponent, weapon, ColdDamage, 3, ColdResistance);
+	r.count += add_bonus_damage(this, opponent, weapon, FireDamage, 3, FireResistance);
+	r.start += get(damage_skill(weapon_ability));
+	return r;
+}
+
 static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(!opponent)
 		return;
 	auto attack_type = weapon.geti().combat.type;
 	auto weapon_ability = weapon_skill(weapon);
-	auto damage = weapon.damage();
 	auto is_melee = (weapon_ability == WeaponSkill);
-	damage += add_bonus_damage(player, opponent, weapon, ColdDamage, 3, ColdResistance);
-	damage += add_bonus_damage(player, opponent, weapon, FireDamage, 3, FireResistance);
-	damage = xrand(1, damage); // Dice roll modified by fire/cold
-	damage += player->get(damage_skill(weapon_ability));
+	auto damage = player->damage(weapon, opponent).roll();
 	attack_skill += player->get(weapon_ability);
 	if(is_melee) // Only in melee attack reduce attack skill by parry modifier
 		attack_skill -= opponent->get(Parry);

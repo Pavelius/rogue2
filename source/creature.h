@@ -22,6 +22,7 @@
 #include "item.h"
 #include "math.h"
 #include "posable.h"
+#include "range.h"
 #include "spell.h"
 
 const int locale_remove_range = 19;
@@ -190,6 +191,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	creature* getfear() const;
 	item* nextitem(item* previous) const;
 	sitei* getsite() const;
+	rangei damage(const item& weapon, const creature* opponent) const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
 	int	get(formulan v) const { auto& e = formulas[v]; return e.base + get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;

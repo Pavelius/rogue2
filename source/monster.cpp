@@ -135,7 +135,7 @@ static monsteri monsters[] = {
 	{"TheifFemale", 2, Human, 20, 15, 20, BloodyRemains, "314_f", {Female, Dagger, Dodge, Thievery}},
 	{"TheifMaster", 10, Human, 25, 30, 20, BloodyRemains, "313", {Dagger, Dodge, Thievery, Thievery, Thievery}},
 	{"TheifMasterFemale", 10, Human, 25, 30, 20, BloodyRemains, "313_f", {Female, Dagger, Dodge, Thievery, Thievery, Thievery}},
-	{"PeasantMale", 2, Human, 20, 10, 15, BloodyRemains, "282", {}},
+	{"PeasantMale", 2, Human, 20, 10, 15, BloodyRemains, "282", {Staff}},
 	{"PeasantFemale", 2, Human, 20, 10, 15, BloodyRemains, "284", {Female}},
 	{"YoungBoy", 1, Human, 10, 14, 13, BloodyRemains, "283", {}},
 	{"YoungGirl", 1, Human, 10, 14, 13, BloodyRemains, "283_f", {Female}},
