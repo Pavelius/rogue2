@@ -169,6 +169,7 @@ formulai formulas[] = {
 	{ChanceFindStones, Mining, 1, 3},
 	{ChanceFindBoulder, Mining, 1, 5},
 	{ChanceFindItems, Wits},
+	{ChanceLearnForgottenStory, History},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
@@ -1477,15 +1478,43 @@ bool creature::minor(abilityn v, int bonus, bool run) {
 		break;
 	case Experience:
 		if(run)
-			experience += xrand(5, 20) * bonus;
+			experience += xrand(10, 30) * bonus;
 		break;
 	default:
 		if(basic.abilities[v] >= 120)
 			return false;
 		if(run)
-			abilities[v] += bonus;
+			basic.abilities[v] += bonus;
 		break;
 	}
+	if(run)
+		update();
+	return true;
+}
+
+bool creature::major(abilityn v, int bonus, bool run) {
+	if(!bonus)
+		return false;
+	if(run)
+		act(' ', get_feel(v, bonus));
+	switch(v) {
+	case Level: return false;
+	case Illness: case Poison:
+		// TODO: immunity to disease or poison?
+		return false;
+	case Experience:
+		if(run)
+			experience += xrand(100, 300) * bonus;
+		break;
+	default:
+		if(basic.abilities[v] >= 120)
+			return false;
+		if(run)
+			basic.abilities[v] += bonus;
+		break;
+	}
+	if(run)
+		update();
 	return true;
 }
 
@@ -1585,9 +1614,8 @@ void creature::add(abilityn v, int i) {
 }
 
 void creature::update() {
-	auto push = player; player = this;
+	pushvalue<player> push(this);
 	update_player();
-	player = push;
 }
 
 static void drop_throphy(creature* player, int percent) {
@@ -1622,7 +1650,7 @@ void creature::kill() {
 		player->experience += get_experience_reward(opponent);
 	clear();
 	if(human_killed)
-		end_game();
+		end_game(LoseKilled);
 }
 
 void creature::look(directionn d) {

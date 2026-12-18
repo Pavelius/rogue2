@@ -349,6 +349,32 @@ static void search_site_fail() {
 	player->act(PlayerFoundNothing);
 }
 
+static bool learn_status_allow(const void* object) {
+	auto p = (sitei*)object;
+	return p->type == StatueRoom
+		&& !p->flags.is(SiteLearned)
+		&& game.statues < lenghtof(statue_history);
+}
+static void learn_statue_text(bool pass_test) {
+	player->act(' ', getnm(PlayerLearnStatue));
+	if(pass_test) {
+		static abilityn effect[] = {History, Mana, Wits, Experience};
+		player->major(maprnd(effect), 1, true);
+	}
+	player->act('\n', "[%1]", statue_history[game.statues++]);
+	if(game.statues >= lenghtof(statue_history))
+		end_game(WinStatuesHistory);
+}
+static void learn_statue() {
+	site->flags.set(SiteLearned);
+	learn_statue_text(true);
+	player->experience += 50;
+}
+static void learn_statue_fail() {
+	site->flags.set(SiteLearned);
+	learn_statue_text(false);
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, {}, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_repair},
@@ -362,7 +388,8 @@ BSDATA(actioni) = {
 	{ActionKillInnocent, Monster, ChanceMeldOre, {}, 0, 0, backstab_success, backstab_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
-	{ActionSearch, Site, ChanceFindItems, {HumanOnly}, 0, search_site_allow, search_site, search_site_fail},
+	{ActionSearch, Site, ChanceFindItems, {HumanOnly, LongTimeAction}, 0, search_site_allow, search_site, search_site_fail},
+	{ActionLearnStatue, Site, ChanceLearnForgottenStory, {HumanOnly, LongTimeAction}, 0, learn_status_allow, learn_statue, learn_statue_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, {NpcOnly}, 0, human_character, npc_see_player, 0},
 }; BSDATATC(actioni, ActionTalkNpc + 1);
 BSDATAF(actioni)

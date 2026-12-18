@@ -50,7 +50,7 @@ enum messagen : unsigned char {
 	TasteBad, TasteNormal, TasteGood,
 	PlayerEat, PlayerReadTome, PlayerKilled,
 	PlayerFoundNothing, PlayerFoundItem, PlayerFoundSecretDoor, PlayerFoundTrap,
-	PlayerCutGems,
+	PlayerCutGems, PlayerLearnStatue, PlayerLearnForgottenKnowledge,
 	PlayerBlock, PlayerDodge,
 	PlayerPickUpItem, PlayerDropItem,
 	PlayerUseLastRodCharge, PlayerUseLastAmmo,
@@ -60,8 +60,10 @@ enum messagen : unsigned char {
 	ItemLayHere,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemBreakOut, ItemCrumbleToDust, ItemCrushingOut,
-	WinStatuesHistoryName, WinStatuesHistory,
-	LastMessage = WinStatuesHistory,
+	// Win or Lose messages
+	LoseKilled, LoseKilledText,
+	WinStatuesHistory, WinStatuesHistoryText,
+	LastMessage = WinStatuesHistoryText,
 };
 
 struct sprite;
@@ -70,6 +72,8 @@ struct gamei {
 	unsigned		minutes; // Current turn counter
 	short unsigned	start_area; // Human start area
 	short unsigned	world_index; // Human position on world map
+	unsigned char	statues; // Find messages on statue
+	messagen		end; // End game message. If filled - this is finale.
 };
 inline gamei game;
 extern sprite* resid_data[];
@@ -92,7 +96,7 @@ long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 42
 bool confirm(const char* format);
 void console_clear();
 void debug_keys();
-void end_game();
+void end_game(messagen id);
 void initialize_gui();
 bool is_darktime();
 bool is_night();

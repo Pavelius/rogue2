@@ -16,7 +16,9 @@ enum actionn : unsigned char {
 	ActionDonate, ActionGemCutting, ActionCutWoods, ActionGainHerbs,
 	ActionMineCave, ActionMeldOre,
 	ActionKillInnocent,
-	ActionTalk, ActionQuest, ActionSearch, ActionTalkNpc,
+	ActionTalk, ActionQuest,
+	ActionSearch, ActionLearnStatue,
+	ActionTalkNpc,
 };
 
 extern const char* statue_history[100];

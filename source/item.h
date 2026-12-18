@@ -73,7 +73,7 @@ enum itemn : unsigned char {
 	SP, GP,
 	LastItem = GP,
 	// Random items set
-	RandomTreasure, RandomCoins,
+	RandomTreasure, RandomCoins, RandomLoot,
 	RandomGems, RandomWhiteGem, RandomYellowGem, RandomBlueGem, RandomGreenGem, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
 	RandomHerbs, CommonHerbs, UncommonHerbs, RareHerbs,

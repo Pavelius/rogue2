@@ -65,9 +65,11 @@ enum featuren : unsigned char {
 };
 enum siten : unsigned char {
 	EmptyRoom,
-	StairsUpRoom, StairsDownRoom,
+	StairsUpRoom, StairsDownRoom, StatueRoom,
 	MonstersLair, SwarmLair,
-	Lake, CursedGraveyard, CursedRoom, DarkenedRoom, TreasureRoom, HerbsPlace,
+	Lake, CursedGraveyard, CursedRoom,
+	EvilTemple, NeutralTemple, GoodTemple,
+	DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
@@ -82,7 +84,7 @@ enum shapen : unsigned char {
 	ShapeCave, ShapeCircle,
 };
 enum sitef : unsigned char {
-	SiteSearched, MarkMap, EncounterNPC, TradeGoods, HostileEncounter,
+	SiteSearched, SiteLearned, MarkMap, EncounterNPC, TradeGoods, HostileEncounter,
 };
 enum indexn : unsigned short {
 	IndexStairsUp = 0xFF00, IndexStairsDown,
@@ -269,8 +271,6 @@ void block_tiles(bool ignore_water);
 void block_tiles(tilen v);
 void block_zero();
 void clear_path();
-void create_site(siten type);
-void create_site(siten type, int count);
 void explore_all_area();
 bool is_area_road(short unsigned i);
 bool is_overland(landscapen v);

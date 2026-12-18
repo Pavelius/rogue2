@@ -616,14 +616,13 @@ static void pass_minute() {
 }
 
 static void make_long_rest() {
-	if(player->wait_refresh > 25 * 4)
-		player->wait_refresh -= 25 * 4;
+	if(player->wait_refresh > moves_per_minute * refresh_per_move)
+		player->wait_refresh -= moves_per_minute * refresh_per_move;
 }
 
 static void pass_time() {
 	while(human && human->isunaware()) {
-		// Optimize and speed up waiting by human character.
-		all(make_long_rest);
+		all(make_long_rest); // Optimize and speed up waiting by human character.
 		game.minutes += 1;
 		pass_minute();
 	}
@@ -731,7 +730,13 @@ static void continue_enter_scene() {
 	next_scene(continue_game);
 }
 
-void end_game() {
+static void end_game() {
+	// TODO: End game screen
+}
+
+void end_game(messagen id) {
+	game.end = id;
+	next_scene(end_game);
 }
 
 void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours) {
@@ -852,8 +857,8 @@ int main(int argc, char* argv[]) {
 	main_util();
 	if(!pass_all_test())
 		return -1;
-	xrand_origin_seed = srand_time();
-	// xrand_origin_seed = 1796320113;
+	// xrand_origin_seed = srand_time();
+	xrand_origin_seed = 1797612091;
 #else
 	xrand_origin_seed = srand_time();
 #endif

@@ -77,7 +77,7 @@ enum formulan : unsigned char {
 	ChanceFindOre, ChanceMeldOre,
 	ChanceBackstabbing,
 	ChanceMineWall, ChanceFindStones, ChanceFindBoulder,
-	ChanceFindItems,
+	ChanceFindItems, ChanceLearnForgottenStory,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };
@@ -231,12 +231,13 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool isowner() const;
 	bool isready() const { return hits > 0; }
 	bool istrain(abilityn v) const { return basic.abilities[v] != 0; }
-	bool isunaware() const { return wait_refresh >= 25 * 4 * 6; }
+	bool isunaware() const { return wait_refresh >= moves_per_minute * refresh_per_move; }
 	bool isvisible() const;
 	void kill();
 	void logn(messagen v) const {}
 	void look(directionn d);
 	bool lose(itemn type, int count, bool run);
+	bool major(abilityn v, int bonus, bool run);
 	bool minor(abilityn v, int bonus, bool run);
 	bool move(directionn d);
 	bool moveto(short unsigned ni);

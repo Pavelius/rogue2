@@ -239,33 +239,37 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	static itemn random_mushroom[] = {RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomRareMushroom};
 	static itemn random_common_mushroom[] = {FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind};
 	static itemn random_rare_mushroom[] = {MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight};
+	static itemn random_loot[] = {RandomTreasure, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag};
 	switch(v) {
-	case RandomArmor: return random_armors;
-	case RandomArmorOrShield: return random_armor_or_shield;
-	case RandomShield: return random_shield;
-	case RandomBlades: return random_blades;
-	case RandomBladesSmall: return random_small_blades;
-	case RandomCoins: return random_coins;
-	case RandomGems: return random_gems;
-	case RandomLag: return random_lags;
-	case RandomMartialWeapon: return random_martial_weapons;
-	case RandomMissileWeapon: return random_missile_weapons;
-	case RandomOre: return random_ore;
-	case RandomTreasure: return random_treasure;
-	case RandomFood: return random_food;
-	case RandomWeapon: return random_weapon;
-	case RandomWhiteGem: return random_white_gem;
-	case RandomYellowGem: return random_yellow_gem;
-	case RandomBlueGem: return random_blue_gem;
-	case RandomGreenGem: return random_green_gem;
-	case RandomJewelry: return random_jewelry;
+		// Herbs
 	case CommonHerbs: return common_herbs;
 	case UncommonHerbs: return uncommon_herbs;
 	case RareHerbs: return rare_herbs;
-	case RandomHerbs: return random_herbs;
-	case RandomMushroom: return random_mushroom;
+		//
+	case RandomArmor: return random_armors;
+	case RandomArmorOrShield: return random_armor_or_shield;
+	case RandomBlades: return random_blades;
+	case RandomBladesSmall: return random_small_blades;
+	case RandomBlueGem: return random_blue_gem;
+	case RandomCoins: return random_coins;
 	case RandomCommonMushroom: return random_common_mushroom;
+	case RandomHerbs: return random_herbs;
+	case RandomFood: return random_food;
+	case RandomGems: return random_gems;
+	case RandomGreenGem: return random_green_gem;
+	case RandomJewelry: return random_jewelry;
+	case RandomLag: return random_lags;
+	case RandomLoot: return random_loot;
+	case RandomMartialWeapon: return random_martial_weapons;
+	case RandomMissileWeapon: return random_missile_weapons;
+	case RandomMushroom: return random_mushroom;
+	case RandomOre: return random_ore;
 	case RandomRareMushroom: return random_rare_mushroom;
+	case RandomShield: return random_shield;
+	case RandomTreasure: return random_treasure;
+	case RandomWeapon: return random_weapon;
+	case RandomWhiteGem: return random_white_gem;
+	case RandomYellowGem: return random_yellow_gem;
 	default: return {};
 	}
 }

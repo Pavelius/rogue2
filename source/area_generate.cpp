@@ -81,7 +81,11 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
-	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair, OreDiposits, GemDiposits, SwarmLair};
+	static siten random_cave_sites[] = {
+		StatueRoom, HerbsPlace, RatFilled, MonstersLair, MonstersLair,
+		OreDiposits, GemDiposits, SwarmLair,
+		EvilTemple,NeutralTemple, GoodTemple
+	};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
@@ -770,7 +774,7 @@ static void gen_lake(const abox& rc) {
 	}
 }
 
-void create_site(siten type) {
+static void create_site(siten type) {
 	if(current_box_index >= locations.count)
 		return; // Overflow locations.
 	site = bsdata<sitei>::add();
@@ -796,8 +800,10 @@ void create_site(siten type) {
 		create_creature(center, e.owner);
 		set_owner();
 	}
-	if(e.feature)
+	if(e.feature) {
+		area_set(center, floor_tile());
 		area_set(center, e.feature);
+	}
 	site->update();
 	site->wait();
 #ifdef DEBUG_SHOW_SITE
@@ -806,7 +812,7 @@ void create_site(siten type) {
 #endif
 }
 
-void create_site(siten type, int count) {
+static void create_site(siten type, int count) {
 	for(int i = 0; i < count; i++)
 		create_site(type);
 }
@@ -946,7 +952,7 @@ detaili details[] = {
 	{"General"},
 	{"Ancient", {}, {}, some_web},
 	{"Dark", {DarkenedRoom}},
-	{"Unholy", {CursedGraveyard}, {CursedRoom}},
+	{"Unholy", {EvilTemple}, {CursedGraveyard, CursedRoom}},
 	{"Cold", {}, {}, some_ice},
 	{"Massive"},
 }; static_assert(lenghtof(details) == LastDetail + 1);
@@ -966,14 +972,18 @@ landscapei landscapes[] = {
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom"},
-	{"StairsUpRoom", StairsUp, {}, {}, {MarkMap}},
-	{"StairsDownRoom", StairsDown, {}, {}, {MarkMap}},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomTreasure, {some_bones, one_treasure}},
+	{"StairsUpRoom", StairsUp, {}, Human, {MarkMap}},
+	{"StairsDownRoom", StairsDown, {}, Human, {MarkMap}},
+	{"StatueRoom", Statue, {}, Human, {MarkMap}, RandomLoot},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomTreasure, {some_blood, one_treasure}},
 	{"SwarmLair", NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomTreasure, {some_bones, one_treasure}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
+	{"EvilTemple", AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
+	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
 	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
