@@ -359,34 +359,6 @@ static void dig_dungeon_rooms() {
 		landscapes[area->type].rooms(e);
 }
 
-static void gen_city() {
-	create_city_level(crcm, 0);
-	locations.sort(compare_location);
-	area->stats.rooms = xrand(16, 22);
-	if(area->stats.rooms > locations.count)
-		area->stats.rooms = (unsigned char)locations.count;
-	locations.count = area->stats.rooms;
-	dig_dungeon_rooms();
-}
-
-static void gen_overland() {
-	create_overland_level(crcm, 0);
-	locations.sort(compare_location);
-	area->stats.rooms = (unsigned char)locations.count;
-	dig_dungeon_rooms();
-}
-
-static void gen_mine() {
-	auto bounds = dungeon_bounds();
-	create_overland_level(bounds, 0);
-	locations.sort(compare_location);
-	area->stats.rooms = xrand(12, 18);
-	if(area->stats.rooms > locations.count)
-		area->stats.rooms = (unsigned char)locations.count;
-	locations.count = area->stats.rooms;
-	dig_dungeon_rooms();
-}
-
 static apos side(const abox& rc, directionn dir) {
 	switch(dir) {
 	case North: return (rc.w < 2) ? apos() : apos(rc.x + 1 + xrand(rc.w - 2), rc.y);
@@ -396,133 +368,6 @@ static apos side(const abox& rc, directionn dir) {
 	default: return apos();
 	}
 }
-
-tilen wall_tile() {
-	return landscapes[area->type].wall;
-}
-
-tilen floor_tile() {
-	return landscapes[area->type].floor;
-}
-
-static void place_none(const abox& rc) {
-}
-
-static void place_door(const abox& rc, directionn dir) {
-	auto pt = side(rc, dir);
-	if(!pt)
-		return;
-	area_set(pt, floor_tile());
-	area_set(pt, Door);
-}
-
-static void place_house(const abox& rc) {
-	auto wall = wall_tile();
-	auto floor = floor_tile();
-	area_set(rc, floor);
-	area_hor(rc.lu(), wall, rc.w);
-	area_hor(rc.ld(), wall, rc.w);
-	area_ver(rc.lu().to(0, 1), wall, rc.h - 2);
-	area_ver(rc.ru().to(0, 1), wall, rc.h - 2);
-	place_door(rc, maprnd(strait_direction));
-}
-
-static void place_cave(const abox& rc) {
-	if(rc.maximum() < 7) {
-		area_set(rc, floor_tile());
-		return;
-	}
-	auto wall = wall_tile();
-	auto floor = floor_tile();
-	auto r1 = rc.resize(2, 2);
-	area_set(r1, floor);
-	short unsigned i = apos(r1.x + xrand() % r1.w, r1.y);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
-	i = apos(r1.x + xrand() % r1.w, r1.y + r1.h - 1);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
-	i = apos(r1.x, r1.y + xrand() % r1.h);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
-	i = apos(r1.x + r1.w - 1, r1.y + xrand() % r1.h);
-	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
-	if(rc.maximum() >= 8)
-		one_wall(rc);
-}
-
-static void place_floor(const abox& rc) {
-	area_set(rc, floor_tile());
-}
-
-static void place_room(const abox& rc) {
-	auto wall = wall_tile();
-	auto floor = floor_tile();
-	area_set(rc, floor);
-	area_hor(rc.lu(), wall, rc.w);
-	area_hor(rc.ld(), wall, rc.w);
-	area_ver(rc.lu().to(0, 1), wall, rc.h - 2);
-	area_ver(rc.ru().to(0, 1), wall, rc.h - 2);
-	place_door(rc, maprnd(strait_direction));
-}
-
-static void set_owner() {
-	site->owner = getbsi(player);
-	random_name();
-}
-
-static void gen_lake(const abox& rc) {
-	auto center = rc.center();
-	for(auto n = xrand(2, 4); n > 0; n--) {
-		auto x = center.x - 2 + xrand() % 4;
-		auto y = center.y - 2 + xrand() % 4;
-		auto i = apos(x, y).operator unsigned short();
-		if(i == Blocked)
-			continue;
-		area_set(i, ShapeCircle, maprnd(all_around_straight), DeepWater, DeepWater, DeepWater);
-	}
-}
-
-void create_site(siten type) {
-	if(current_box_index >= locations.count)
-		return; // Overflow locations.
-	site = bsdata<sitei>::add();
-	if(!site)
-		return; // Memory overflow. Not create site.
-	type = random(type); auto& e = sites[type];
-	site->set(locations.data[current_box_index++]);
-	site->type = type;
-	site->area_index = current_area;
-	site->owner = 0xFFFF;
-	site->flags = e.flags;
-	for(auto proc : e.additional) {
-		if(!proc)
-			break;
-		proc(*site);
-	}
-	if(details[area->detail].rooms)
-		details[area->detail].rooms(*site);
-	if(site->is(TradeGoods))
-		area_set(*site, e.items, xrand(3, 8));
-	auto center = site->center();
-	if(e.owner) {
-		create_creature(center, e.owner);
-		set_owner();
-	}
-	if(e.feature)
-		area_set(center, e.feature);
-	site->update();
-	site->wait();
-#ifdef DEBUG_SHOW_SITE
-	explore_all_area();
-	show_area_map();
-#endif
-}
-
-void create_site(siten type, int count) {
-	for(int i = 0; i < count; i++)
-		create_site(type);
-}
-
-//////////////////////////
-// NEW DUNGEON GENERATOR
 
 static bool can_place_room(const abox& rc) {
 	auto r1 = rc.resize(-1, -1);
@@ -675,7 +520,7 @@ static bool find_corridor(const abox& bounds, unsigned short i1, unsigned short 
 	return movement_rate[i2] != Blocked;
 }
 
-static bool dig_corridor(unsigned short i1, unsigned short i2) {
+static bool dig_corridor(unsigned short i1, unsigned short i2, featuren door) {
 	if(movement_rate[i2] == Blocked)
 		return false;
 	auto floor = floor_tile();
@@ -690,12 +535,17 @@ static bool dig_corridor(unsigned short i1, unsigned short i2) {
 	}
 	if(area_iswall(i1))
 		area_set(i1, floor);
-	area_set(i1, Door);
-	area_set(i2, Door);
+	if(door) {
+		area_set(i1, door);
+		area_set(i2, door);
+	}/* else {
+		area_set(i1, floor);
+		area_set(i2, floor);
+	}*/
 	return true;
 }
 
-static bool create_corridor(int n1, int n2, bool extra) {
+static bool create_corridor(int n1, int n2, bool extra, featuren door) {
 	const int max_attempts = 24;
 	const int max_length = 20;
 	auto bounds = dungeon_bounds();
@@ -744,16 +594,16 @@ static bool create_corridor(int n1, int n2, bool extra) {
 	// Reset wave for next best variant
 	if(!find_corridor(bounds, best1, best2, extra))
 		return false;
-	return dig_corridor(best1, best2);
+	return dig_corridor(best1, best2, door);
 }
 
-static bool connect_dungeon_rooms() {
+static bool connect_dungeon_rooms(featuren door) {
 	prepare_dungeon_groups();
 	int count = 0;
 	for(auto& e : dungeon_links) {
 		if(dungeon_groups[e.i1] == dungeon_groups[e.i2])
 			continue;
-		if(!create_corridor(e.i1, e.i2, false))
+		if(!create_corridor(e.i1, e.i2, false, door))
 			continue;
 		e.connected = true;
 		merge_dungeon_groups(e.i1, e.i2);
@@ -765,7 +615,7 @@ static bool connect_dungeon_rooms() {
 	return false;
 }
 
-static void connect_dungeon_extra(int count) {
+static void connect_dungeon_extra(int count, featuren door) {
 	for(auto& e : dungeon_links) {
 		if(count <= 0)
 			break;
@@ -777,7 +627,7 @@ static void connect_dungeon_extra(int count) {
 			continue;
 		if(dungeon_connections[e.i2] >= 4)
 			continue;
-		if(!create_corridor(e.i1, e.i2, true))
+		if(!create_corridor(e.i1, e.i2, true, door))
 			continue;
 		e.connected = true;
 		dungeon_connections[e.i1]++;
@@ -788,6 +638,168 @@ static void connect_dungeon_extra(int count) {
 
 static bool validate_dungeon() {
 	return true;
+}
+
+static void create_room_locations(int minimum, int maximum) {
+	locations.sort(compare_location);
+	area->stats.rooms = xrand(minimum, maximum);
+	if(area->stats.rooms > locations.count)
+		area->stats.rooms = (unsigned char)locations.count;
+	locations.count = area->stats.rooms;
+}
+
+static void gen_city() {
+	create_city_level(crcm, 0);
+	create_room_locations(16, 22);
+	dig_dungeon_rooms();
+}
+
+static void gen_overland() {
+	create_overland_level(crcm, 0);
+	locations.sort(compare_location);
+	area->stats.rooms = (unsigned char)locations.count;
+	dig_dungeon_rooms();
+}
+
+static void resize_rooms(int size) {
+	for(auto& e : locations)
+		e.resize(size, size);
+}
+
+static void gen_mine() {
+	auto bounds = dungeon_bounds();
+	create_overland_level(bounds, 0);
+	resize_rooms(2);
+	create_room_locations(8, 14);
+	dig_dungeon_rooms();
+	create_dungeon_links();
+	connect_dungeon_rooms(NoFeature);
+	connect_dungeon_extra(4, NoFeature);
+}
+
+tilen wall_tile() {
+	return landscapes[area->type].wall;
+}
+
+tilen floor_tile() {
+	return landscapes[area->type].floor;
+}
+
+static void place_none(const abox& rc) {
+}
+
+static void place_door(const abox& rc, directionn dir) {
+	auto pt = side(rc, dir);
+	if(!pt)
+		return;
+	area_set(pt, floor_tile());
+	area_set(pt, Door);
+}
+
+static void place_house(const abox& rc) {
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	area_set(rc, floor);
+	area_hor(rc.lu(), wall, rc.w);
+	area_hor(rc.ld(), wall, rc.w);
+	area_ver(rc.lu().to(0, 1), wall, rc.h - 2);
+	area_ver(rc.ru().to(0, 1), wall, rc.h - 2);
+	place_door(rc, maprnd(strait_direction));
+}
+
+static void place_floor(const abox& rc) {
+	area_set(rc, floor_tile());
+}
+
+static void place_cave(const abox& rc) {
+	if(rc.maximum() < 5) {
+		place_floor(rc);
+		return;
+	}
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	area_set(rc, floor);
+	short unsigned i = apos(rc.x + xrand() % rc.w, rc.y);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor);
+	i = apos(rc.x + xrand() % rc.w, rc.y + rc.h - 1);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	i = apos(rc.x, rc.y + xrand() % rc.h);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, floor, floor);
+	i = apos(rc.x + rc.w - 1, rc.y + xrand() % rc.h);
+	area_set(i, ShapeCircle, maprnd(all_around_straight), floor, wall, floor);
+	if(rc.maximum() >= 6) {
+		auto count = xrand(1, 3);
+		drop_tiles(rc, wall_tile(), count);
+	}
+}
+
+static void place_room(const abox& rc) {
+	auto wall = wall_tile();
+	auto floor = floor_tile();
+	area_set(rc, floor);
+	area_hor(rc.lu(), wall, rc.w);
+	area_hor(rc.ld(), wall, rc.w);
+	area_ver(rc.lu().to(0, 1), wall, rc.h - 2);
+	area_ver(rc.ru().to(0, 1), wall, rc.h - 2);
+	place_door(rc, maprnd(strait_direction));
+}
+
+static void set_owner() {
+	site->owner = getbsi(player);
+	random_name();
+}
+
+static void gen_lake(const abox& rc) {
+	auto center = rc.center();
+	for(auto n = xrand(2, 4); n > 0; n--) {
+		auto x = center.x - 2 + xrand() % 4;
+		auto y = center.y - 2 + xrand() % 4;
+		auto i = apos(x, y).operator unsigned short();
+		if(i == Blocked)
+			continue;
+		area_set(i, ShapeCircle, maprnd(all_around_straight), DeepWater, DeepWater, DeepWater);
+	}
+}
+
+void create_site(siten type) {
+	if(current_box_index >= locations.count)
+		return; // Overflow locations.
+	site = bsdata<sitei>::add();
+	if(!site)
+		return; // Memory overflow. Not create site.
+	type = random(type); auto& e = sites[type];
+	site->set(locations.data[current_box_index++]);
+	site->type = type;
+	site->area_index = current_area;
+	site->owner = 0xFFFF;
+	site->flags = e.flags;
+	for(auto proc : e.additional) {
+		if(!proc)
+			break;
+		proc(*site);
+	}
+	if(details[area->detail].rooms)
+		details[area->detail].rooms(*site);
+	if(site->is(TradeGoods))
+		area_set(*site, e.items, xrand(3, 8));
+	auto center = site->center();
+	if(e.owner) {
+		create_creature(center, e.owner);
+		set_owner();
+	}
+	if(e.feature)
+		area_set(center, e.feature);
+	site->update();
+	site->wait();
+#ifdef DEBUG_SHOW_SITE
+	explore_all_area();
+	show_area_map();
+#endif
+}
+
+void create_site(siten type, int count) {
+	for(int i = 0; i < count; i++)
+		create_site(type);
 }
 
 static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
@@ -817,9 +829,9 @@ static bool create_dungeon(const abox& bounds, const dungeonparams& e) {
 		return false;
 	dig_dungeon_rooms();
 	create_dungeon_links();
-	if(!connect_dungeon_rooms())
+	if(!connect_dungeon_rooms(Door))
 		return false;
-	connect_dungeon_extra(e.links);
+	connect_dungeon_extra(e.links, Door);
 	return validate_dungeon();
 }
 
