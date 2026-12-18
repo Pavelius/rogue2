@@ -159,7 +159,7 @@ struct createsitei {
 	monstern		owner, encounter; // Encounter monsters
 	sitefc			flags; // Any specific flags
 	itemn			items; // Search item reveal or search items
-	fnsite			additional[4];
+	fnsite			additional[4]; // Additional site initialization
 	bool			is(sitef v) const { return flags.is(v); }
 };
 extern createsitei sites[];
