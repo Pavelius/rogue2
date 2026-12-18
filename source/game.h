@@ -59,7 +59,8 @@ enum messagen : unsigned char {
 	ItemLayHere,
 	ItemGrowColor, ItemWearTotal, ItemDecoy,
 	ItemDamaged, ItemBurnAway, ItemMeldDown, ItemBreakOut, ItemCrumbleToDust, ItemCrushingOut,
-	LastMessage = ItemCrushingOut,
+	WinStatuesHistoryName, WinStatuesHistory,
+	LastMessage = WinStatuesHistory,
 };
 
 struct sprite;
