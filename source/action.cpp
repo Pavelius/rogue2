@@ -5,6 +5,7 @@
 #include "creaturea.h"
 #include "collection.h"
 #include "game.h"
+#include "generate.h"
 #include "quest.h"
 #include "rand.h"
 #include "stringbuilder.h"
@@ -12,6 +13,16 @@
 #include "variant.h"
 
 static unsigned improve_items[5];
+
+static void drop_item(short unsigned index, itemn v) {
+	auto chance_blessed = 15;
+	auto chance_cursed = 5;
+	auto chance_power = 40;
+	item it(random(v));
+	it.loot();
+	it.create(chance_blessed, chance_cursed, chance_power);
+	add_item(current_area, index, it);
+}
 
 static bool near_furnance(const void* object) {
 	return area_nearest(((creature*)object)->index, Furnance, 1) != 0xFFFF;
@@ -318,6 +329,26 @@ static void backstab_success() {
 static void backstab_fail() {
 }
 
+static bool search_site_allow(const void* object) {
+	auto p = (sitei*)object;
+	if(p->flags.is(SiteSearched))
+		return false;
+	if(!sites[p->type].items)
+		return false;
+	return true;
+}
+static void search_site() {
+	site->set(SiteSearched);
+	player->experience += 50;
+	auto type = random(sites[site->type].items);
+	player->act(' ', getnm(PlayerFoundItem), getnm(type));
+	drop_item(player->index, type);
+}
+static void search_site_fail() {
+	site->set(SiteSearched);
+	player->act(PlayerFoundNothing);
+}
+
 BSDATA(actioni) = {
 	{ActionStealCoins, Monster, ChanceStealMoney, {}, 0, pick_pockets_allow, pick_pockets, pick_pockets_fail},
 	{ActionRepairWeapon, Feature, ChanceRepairWeapon, {}, near_furnance, 0, weapon_repair},
@@ -331,6 +362,7 @@ BSDATA(actioni) = {
 	{ActionKillInnocent, Monster, ChanceMeldOre, {}, 0, 0, backstab_success, backstab_fail},
 	{ActionTalk, Monster, ChanceGatherInformation, {HumanOnly}, 0, chat_allow, chat_success, chat_fail},
 	{ActionQuest, Monster, ChanceGatherInformation, {HumanOnly}, 0, quest_allow, quest_success, quest_success},
+	{ActionSearch, Site, ChanceFindItems, {HumanOnly}, 0, search_site_allow, search_site, search_site_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, {NpcOnly}, 0, human_character, npc_see_player, 0},
 }; BSDATATC(actioni, ActionTalkNpc + 1);
 BSDATAF(actioni)

@@ -81,7 +81,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
-	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair, OreDiposits, GemDiposits};
+	static siten random_cave_sites[] = {HerbsPlace, RatFilled, MonstersLair, MonstersLair, OreDiposits, GemDiposits, SwarmLair};
 	switch(v) {
 	case RandomHouse: return random_house;
 	case RandomBuilding: return random_building;
@@ -968,7 +968,8 @@ createsitei sites[] = {
 	{"EmptyRoom"},
 	{"StairsUpRoom", StairsUp, {}, {}, {MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, {}, {MarkMap}},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_bones, one_treasure}},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomTreasure, {some_bones, one_treasure}},
+	{"SwarmLair", NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomTreasure, {some_bones, one_treasure}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood}},

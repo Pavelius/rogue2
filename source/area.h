@@ -66,7 +66,8 @@ enum featuren : unsigned char {
 enum siten : unsigned char {
 	EmptyRoom,
 	StairsUpRoom, StairsDownRoom,
-	MonstersLair, Lake, CursedGraveyard, CursedRoom, DarkenedRoom, TreasureRoom, HerbsPlace,
+	MonstersLair, SwarmLair,
+	Lake, CursedGraveyard, CursedRoom, DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
@@ -175,6 +176,8 @@ struct sitei : abox {
 	bool			is(sitef v) const { return flags.is(v); }
 	bool			ispresent() const { return area_index == current_area; }
 	bool			ismarkable() const { return flags.is(MarkMap); }
+	void			set(sitef v) { flags.set(v); }
+	void			set(const abox& v) { abox::set(v); }
 	void			update();
 	void			wait();
 };

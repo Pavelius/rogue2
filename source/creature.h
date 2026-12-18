@@ -77,6 +77,7 @@ enum formulan : unsigned char {
 	ChanceFindOre, ChanceMeldOre,
 	ChanceBackstabbing,
 	ChanceMineWall, ChanceFindStones, ChanceFindBoulder,
+	ChanceFindItems,
 	BaseDexteritySkill, BaseWitsSkill,
 	LastAbilityFormula = BaseWitsSkill,
 };
@@ -105,7 +106,7 @@ enum monstern : unsigned char {
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
-	RandomUndeadLow, RandomGoblinoid,
+	RandomUndeadLow, RandomSwarm, RandomGoblinoid,
 	RandomFamily, RandomNPC, RandomPredators,
 	FirstRandomMonster = RandomPeasant, LastRandomMonster = RandomPredators
 };

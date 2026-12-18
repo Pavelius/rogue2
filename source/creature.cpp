@@ -101,6 +101,7 @@ template<> slice<monstern> random_group(monstern v) {
 	static monstern random_undead_low[] = {Skeleton, Skeleton, Skeleton, Zombie, Zombie, Ghoul};
 	static monstern random_predators[] = {Wolf, Bear, Boar};
 	static monstern random_goblinoid[] = {Goblin, GoblinFemale, Hobgoblin, HobgoblinFemale, Kobold, KoboldFemale};
+	static monstern random_swarm[] = {GiantBat, Rat};
 	switch(v) {
 	case RandomBeggar: return random_beggar;
 	case RandomChild: return random_child;
@@ -108,6 +109,7 @@ template<> slice<monstern> random_group(monstern v) {
 	case RandomGoblinoid: return random_goblinoid;
 	case RandomVillager: return random_villager;
 	case RandomPredators: return random_predators;
+	case RandomSwarm: return random_swarm;
 	case RandomNPC: return random_npc;
 	case RandomUndeadLow: return random_undead_low;
 	default: return {};
@@ -166,6 +168,7 @@ formulai formulas[] = {
 	{ChanceMineWall, Mining},
 	{ChanceFindStones, Mining, 1, 3},
 	{ChanceFindBoulder, Mining, 1, 5},
+	{ChanceFindItems, Wits},
 	{BaseDexteritySkill, Dexterity, 1, 4},
 	{BaseWitsSkill, Wits, 1, 4},
 }; static_assert(lenghtof(formulas) == (LastAbilityFormula + 1), "Incorrect count of formulai elements.");
