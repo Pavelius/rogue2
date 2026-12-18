@@ -307,11 +307,11 @@ static void mine_cave_success() {
 	area_correct_tiles();
 	if(player->roll(ChanceFindOre)) {
 		drop_item(last_index, RandomOre, 1);
-		player->experience += 5;
+		player->experience += 10;
 	}
 	if(player->roll(ChanceFindGem)) {
 		drop_item(last_index, RandomGems, 1);
-		player->experience += 5;
+		player->experience += 10;
 	}
 	if(player->roll(ChanceFindStones)) {
 		drop_item(last_index, Stone, xrand(1, 3));

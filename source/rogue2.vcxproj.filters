@@ -413,6 +413,9 @@
     <ClInclude Include="range.h">
       <Filter>Support</Filter>
     </ClInclude>
+    <ClInclude Include="politic.h">
+      <Filter>Logic</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\help\combat.md">

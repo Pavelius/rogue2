@@ -28,6 +28,7 @@
 #include "generate.h"
 #include "itemlay.h"
 #include "indexa.h"
+#include "politic.h"
 #include "print.h"
 #include "pushvalue.h"
 #include "quest.h"

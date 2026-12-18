@@ -144,6 +144,7 @@
     <ClInclude Include="color.h" />
     <ClInclude Include="creature.h" />
     <ClInclude Include="creaturea.h" />
+    <ClInclude Include="politic.h" />
     <ClInclude Include="direction.h" />
     <ClInclude Include="draw.h" />
     <ClInclude Include="drawable.h" />
