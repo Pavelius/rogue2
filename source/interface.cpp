@@ -284,6 +284,7 @@ static int get_arms(itemn v) {
 	case WarHammer: return 3;
 	case Spear: return 4;
 	case Staff: return 6;
+	case GreatSword: return 7;
 	case Axe: return 36;
 	case PickAxe: return 46;
 	case ShortSword: return 56;
@@ -740,6 +741,7 @@ static void paint_statuses(const creature* player) {
 	paint_status(ps, 32, player->is(Stunning));
 	paint_status(ps, 2, player->is(Blooding));
 	paint_status(ps, 24, player->is(Corrosion));
+	paint_status(ps, 26, player->is(Illness));
 }
 
 static void paint_bars(const creature* player) {
@@ -1802,6 +1804,11 @@ long choose_menu(const char* cancel, const char* footer, int menu_width, int men
 			an.clear();
 			return result;
 		}
+	}
+	if(menu_height == -1) {
+		menu_height = (an.elements.count) * (texth() + metrics::padding) + metrics::padding;
+		if(answers::header)
+			menu_height += gres(Font2)->height + metrics::padding;
 	}
 	pushrect push;
 	while(ismodal()) {
