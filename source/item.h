@@ -78,7 +78,7 @@ enum itemn : unsigned char {
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
 	RandomHerbs, CommonHerbs, UncommonHerbs, RareHerbs,
 	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
-	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomOre, RandomLag,
+	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomOre, RandomIgnot, RandomLag,
 	LastRandomItem = RandomLag,
 };
 enum featn : unsigned char {

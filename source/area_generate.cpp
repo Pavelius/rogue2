@@ -37,12 +37,12 @@ struct dungeonparams {
 	unsigned char links;
 };
 static const dungeonparams dungeon_types[] = {
-	{12, 18, 4, 10, 3, 7, 4}, // Classic
+	{11, 17, 4, 10, 3, 7, 4}, // Classic
 	{10, 14, 3, 7, 3, 6, 1}, // Crypt
-	{14, 20, 5, 10, 4, 7, 5}, // Fortress
+	{13, 19, 5, 10, 4, 7, 5}, // Fortress
 	{10, 15, 4, 9, 4, 7, 3}, // Temple
 	{12, 18, 3, 10, 3, 8, 4}, // Orc lair
-	{15, 20, 3, 7, 3, 5, 2}, // Catacombs
+	{14, 18, 3, 7, 3, 5, 2}, // Catacombs
 	{15, 22, 3, 5, 3, 5, 1}, // Prison
 	{17, 26, 5, 10, 4, 7, 8}, // Underground city
 };
@@ -82,10 +82,10 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
 	static siten random_cave_sites[] = {
-		WaterCistern, StatueRoom, HerbsPlace, RatFilled, MonstersLair, MonstersLair,
-		OreDiposits, GemDiposits, SwarmLair,
+		RatFilled, MonstersLair, MonstersLair, SwarmLair, SpiderNest,
+		WaterCistern, StatueRoom, HerbsPlace,
+		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
 		EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
-		SpiderNest,
 	};
 	switch(v) {
 	case RandomHouse: return random_house;
@@ -130,15 +130,37 @@ creature* sitei::getowner() const {
 	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
 }
 
-static item create_item(itemn type, int bonus = 0) {
+static item create_item(itemn type, int bonus = 0, sitei* site = 0) {
 	if(!type)
 		type = RandomTreasure;
 	type = random(type);
 	auto chance_blessed = imin(60, 5 + area->level * 5);
 	auto chance_power = imin(80, 10 + area->level * 3 + bonus);
 	auto chance_cursed = 5;
-	if(area->detail == Unholy)
-		chance_cursed += 10;
+	switch(area->detail) {
+	case Unholy: chance_cursed += 10; break;
+	case Ancient: chance_power += 10; break;
+	}
+	if(site) {
+		switch(site->type) {
+		case TreasureRoom:
+			chance_blessed += 5;
+			chance_power += 10;
+			break;
+		case CursedGraveyard:
+			chance_cursed += 55;
+			break;
+		case CursedRoom:
+			chance_cursed += 45;
+			break;
+		case EvilTemple:
+			chance_cursed += 20;
+			break;
+		case GoodTemple:
+			chance_blessed += 20;
+			break;
+		}
+	}
 	item it(type);
 	it.loot();
 	it.create(chance_blessed, chance_cursed, chance_power);
@@ -151,8 +173,9 @@ static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;
+	auto ps = find_site(m.center());
 	for(auto i = 0; i < count; i++) {
-		auto it = create_item(type, power_bonus);
+		auto it = create_item(type, power_bonus, ps);
 		add_item(current_area, source.data[i], it);
 	}
 }
@@ -186,6 +209,10 @@ static void some_thorns(const abox& rc) {
 
 static void some_treasures(const abox& rc) {
 	area_set(rc, RandomTreasure, xrand(3, 8));
+}
+
+static void few_ignot(const abox& rc) {
+	area_set(rc, RandomIgnot, xrand(1, 2));
 }
 
 static void water_area(const abox& rc) {
@@ -989,10 +1016,12 @@ createsitei sites[] = {
 	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
 	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"ForgottenShrine", RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
+	{"AbandonedForge", Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot}},
+	{"FoodStorage", NoFeature, {}, Rat, {MarkMap}, RandomFood, {some_web, some_items}},
 	{"WaterCistern", NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
 	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood, one_item}},
-	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
+	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
 	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
 	{"GemDiposits", NoFeature, {}, {}, {MarkMap}, RandomGems, {some_items}},

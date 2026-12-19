@@ -70,7 +70,7 @@ enum siten : unsigned char {
 	MonstersLair, SwarmLair,
 	Lake, CursedGraveyard, CursedRoom,
 	EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
-	WaterCistern, SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
+	AbandonedForge, FoodStorage, WaterCistern, SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
@@ -239,6 +239,8 @@ int get_move_cost(featuren v);
 int get_overland_move_cost(landscapen v);
 
 directionn area_border(apos v);
+
+sitei* find_site(apos m);
 
 void area_change(tilen t1, tilen t2);
 void area_correct_tiles();

@@ -583,7 +583,7 @@ static void add_hits(creature* player, int value) {
 		player->damage(-value);
 }
 
-static sitei* find_site(apos m) {
+sitei* find_site(apos m) {
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
 			continue;

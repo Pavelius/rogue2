@@ -240,6 +240,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	static itemn random_common_mushroom[] = {FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind};
 	static itemn random_rare_mushroom[] = {MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight};
 	static itemn random_loot[] = {RandomTreasure, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag};
+	static itemn random_ignot[] = {IronIngot, IronIngot, IronIngot, IronIngot, IronIngot, GoldIngot, MithralIngot, AdamantiumIngot};
 	switch(v) {
 		// Herbs
 	case CommonHerbs: return common_herbs;
@@ -257,6 +258,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case RandomFood: return random_food;
 	case RandomGems: return random_gems;
 	case RandomGreenGem: return random_green_gem;
+	case RandomIgnot: return random_ignot;
 	case RandomJewelry: return random_jewelry;
 	case RandomLag: return random_lags;
 	case RandomLoot: return random_loot;
