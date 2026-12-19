@@ -102,6 +102,7 @@ void debug_keys();
 void end_game(messagen id);
 void game_autoload();
 void game_autosave();
+void game_continue();
 void initialize_gui();
 bool is_darktime();
 bool is_night();

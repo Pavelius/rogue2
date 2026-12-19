@@ -159,6 +159,8 @@ static LRESULT CALLBACK WndProc(HWND hwnd, unsigned uMsg, WPARAM wParam, LPARAM 
 			video_buffer.bits, &video_descriptor.bmp, DIB_RGB_COLORS);
 		return 1;
 	case WM_CLOSE:
+		if(pbeforequit)
+			pbeforequit();
 		PostQuitMessage(-1);
 		return 0;
 	case WM_EXITSIZEMOVE:

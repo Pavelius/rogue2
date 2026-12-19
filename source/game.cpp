@@ -702,7 +702,7 @@ static void pass_travel_time() {
 	player->wait(rounds);
 }
 
-static void continue_game() {
+void game_continue() {
 	while(checkalive() && running_scene())
 		play_minute();
 }
@@ -742,7 +742,7 @@ static void continue_enter_scene() {
 	need_update_items = true;
 	pass_travel_time();
 	check_monster_encounters(true);
-	next_scene(continue_game);
+	next_scene(game_continue);
 }
 
 static void end_game() {
@@ -865,6 +865,8 @@ static void start_game() {
 }
 
 static void continue_existing_game() {
+	game_autoload();
+	next_scene(game_continue);
 }
 
 static void quit_game_scene() {
@@ -873,6 +875,11 @@ static void quit_game_scene() {
 
 static void quit_game() {
 	next_scene(quit_game_scene);
+}
+
+static void before_quit_game() {
+	if(player && area)
+		game_autosave();
 }
 
 static void main_menu_scene() {
@@ -897,6 +904,7 @@ int main(int argc, char* argv[]) {
 	xrand_origin_seed = srand_time();
 #endif
 	xrand_seed = xrand_origin_seed;
+	pbeforequit = before_quit_game;
 	initialize_gui();
 	next_scene(main_menu_scene);
 	start_scene();

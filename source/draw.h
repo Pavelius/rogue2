@@ -167,7 +167,7 @@ extern unsigned	hkey; // if pressed key or mouse this field has key
 extern surface*	canvas; // Current output surface
 extern rect	clipping; // Clipping area
 extern const sprite* font; // Currently selected font
-extern fnevent domodal, ptips, pbeforemodal, pleavemodal;
+extern fnevent domodal, ptips, pbeforemodal, pleavemodal, pbeforequit;
 extern rect	hilite;
 extern const void* hilite_object;
 extern cursor hcursor; // set this mouse cursor

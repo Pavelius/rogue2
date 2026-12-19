@@ -18,6 +18,8 @@
 
 #include "stream.h"
 
+template<typename T> struct bsdata; // Externally declared class of data storage
+
 // Fast and simple driver for streaming binary data.
 // Allow arrays and simple collections.
 struct archive {
@@ -37,6 +39,10 @@ struct archive {
 	// All simple types and requisites
 	template<class T> void set(T& value) {
 		set(&value, sizeof(value));
+	}
+	// References to type
+	template<class T> void set(T*& value) {
+		set((void**)&value, bsdata<T>::elements, sizeof(T));
 	}
 	// Fixed data collection
 	template<typename T> void setv(T* source, unsigned& count) {

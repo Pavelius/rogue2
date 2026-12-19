@@ -52,7 +52,7 @@ int	width, height, dialog_width = 500, fsize = 32;
 unsigned hkey;
 const sprite* font;
 rect hilite, clipping, sys_static_area;
-fnevent	domodal, ptips, pbeforemodal, pleavemodal;
+fnevent	domodal, ptips, pbeforemodal, pleavemodal, pbeforequit;
 unsigned char alpha = 255;
 const void* hilite_object;
 cursor hcursor;
