@@ -663,7 +663,7 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 		if(landscape == NoLandscape)
 			landscape = Plains;
 	} else
-		landscape = Mines;
+		landscape = Caves;
 	area_generate(landscape, world_index, level);
 }
 
@@ -744,10 +744,7 @@ void area_enter(short unsigned index, unsigned char level, short unsigned start,
 	enter_world_level = level;
 	enter_area_start = start;
 	enter_travel_hours = travel_hours;
-	if(area)
-		last_area_landscape = area->type;
-	else
-		last_area_landscape = Plains;
+	last_area_landscape = area ? area->type : Plains;
 	next_scene(continue_enter_scene);
 }
 

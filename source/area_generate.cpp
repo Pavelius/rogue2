@@ -84,7 +84,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_cave_sites[] = {
 		StatueRoom, HerbsPlace, RatFilled, MonstersLair, MonstersLair,
 		OreDiposits, GemDiposits, SwarmLair,
-		EvilTemple,NeutralTemple, GoodTemple,
+		EvilTemple,NeutralTemple, GoodTemple, ForgottenShrine,
 		SpiderNest,
 	};
 	switch(v) {
@@ -985,6 +985,7 @@ createsitei sites[] = {
 	{"EvilTemple", AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
 	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"ForgottenShrine", RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
 	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},

@@ -61,15 +61,16 @@ enum featuren : unsigned char {
 	GreenPool, RedPool,
 	GatePortal, OpenedGatePortal,
 	Furnance,
-	Chest, LockedChest, ChestOpen
+	Chest, LockedChest, ChestOpen,
+	LastFeature = ChestOpen, RandomAltar,
 };
 enum siten : unsigned char {
 	EmptyRoom,
 	StairsUpRoom, StairsDownRoom, StatueRoom,
 	MonstersLair, SwarmLair,
 	Lake, CursedGraveyard, CursedRoom,
-	EvilTemple, NeutralTemple, GoodTemple, SpiderNest,
-	DarkenedRoom, TreasureRoom, HerbsPlace,
+	EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
+	SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,

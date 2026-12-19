@@ -20,6 +20,7 @@
 #include "creaturea.h"
 #include "direction.h"
 #include "game.h"
+#include "generate.h"
 #include "indexa.h"
 #include "math.h"
 #include "rand.h"
@@ -44,6 +45,14 @@ static const directionn orientations_7b7[49] = {
 	SouthWest, SouthWest, South, South, South, SouthEast, SouthEast,
 };
 static directionn all_directions[] = {West, East, North, South, NorthWest, NorthEast, SouthWest, SouthEast};
+
+template<> slice<featuren> random_group<featuren>(featuren v) {
+	static featuren random_altar[] = {AltarEvil, AltarGood, AltarNeutral};
+	switch(v) {
+	case RandomAltar: return random_altar;
+	default: return {};
+	}
+}
 
 int get_overland_move_cost(landscapen v) {
 	switch(v) {
@@ -280,7 +289,7 @@ void area_set(short unsigned m, tilen v) {
 }
 
 void area_set(short unsigned i, featuren v) {
-	area->features[i] = v;
+	area->features[i] = random(v);
 }
 
 void area_set(const abox& m, featuren v) {
