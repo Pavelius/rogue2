@@ -223,6 +223,10 @@ static void some_blood(const abox& rc) {
 	area_set(rc, Blood, 5);
 }
 
+static void unnatural_dark(const abox& rc) {
+	area_set(rc, Darkened);
+}
+
 static void some_bones(const abox& rc) {
 	area_set(rc, Bones, xrand(1, 3));
 }
@@ -1020,7 +1024,7 @@ createsitei sites[] = {
 	{"FoodStorage", NoFeature, {}, Rat, {MarkMap}, RandomFood, {some_web, some_items}},
 	{"WaterCistern", NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
 	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
-	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {some_blood, one_item}},
+	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, one_item}},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
 	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
