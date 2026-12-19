@@ -714,6 +714,15 @@ static short unsigned get_area_index(short unsigned index) {
 	}
 }
 
+static void party_enter_area(short unsigned index) {
+	player->setindex(index);
+	auto id = getbsi(player);
+	for(auto& e : bsdata<creature>()) {
+		if(e && e.boss_id == id)
+			e.setindex(area_free(get_area_index(index), is_free_no_creature));
+	}
+}
+
 static void continue_enter_scene() {
 	remove_all_locals();
 	area = find_area(enter_world_index, enter_world_level);
@@ -726,7 +735,7 @@ static void continue_enter_scene() {
 	if(enter_area_start == Blocked)
 		return;
 	player = human;
-	player->setindex(enter_area_start);
+	party_enter_area(enter_area_start);
 	need_update_creatures = true;
 	need_update_items = true;
 	pass_travel_time();
@@ -858,8 +867,8 @@ int main(int argc, char* argv[]) {
 	main_util();
 	if(!pass_all_test())
 		return -1;
-	xrand_origin_seed = srand_time();
-	// xrand_origin_seed = 1797612091;
+	// xrand_origin_seed = srand_time();
+	xrand_origin_seed = 1797672571;
 #else
 	xrand_origin_seed = srand_time();
 #endif

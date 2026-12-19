@@ -417,11 +417,41 @@ bool is_free_no_creature(short unsigned index) {
 	return true;
 }
 
+static item* find_item(creature* player, itemn type, magicn magic, int identified) {
+	for(auto& e : player->wears) {
+		if(e.type == type && e.magic == magic && e.identified == identified)
+			return &e;
+	}
+	auto index = getbsi(player);
+	for(auto& e : bsdata<itemlay>()) {
+		if(e.area_index==0xFFFF && e.index==index && e.type == type && e.magic == magic && e.identified == identified)
+			return &e;
+	}
+	return 0;
+}
+
+static creature* find_companion(creature* player, monstern type) {
+	auto index = getbsi(player);
+	for(auto& e : bsdata<creature>()) {
+		if(e && e.boss_id==index && e.type==type)
+			return &e;
+	}
+	return 0;
+}
+
 static void update_legacy() {
-	if(player->inheritance) {
+	if(player->inheritance && !find_item(player, player->inheritance, Blessed, 1)) {
 		item it(player->inheritance);
+		it.identified = 1;
 		it.create(100, 0, 100);
 		player->equip(it);
+	}
+	if(player->boss_id ==0xFFFF && player->companion && !find_companion(player, player->companion)) {
+		pushvalue<player> push;
+		auto index = getbsi(player);
+		create_creature(player->companion);
+		if(player)
+			player->boss_id = index;
 	}
 }
 
@@ -1354,7 +1384,7 @@ static bool follow_master() {
 	auto boss = player->getboss();
 	if(!boss)
 		return false;
-	if(distance(boss->index, player->index) < 3)
+	if(area_range(boss->index, player->index) < 3)
 		return false;
 	return player->moveto(boss->index);
 }

@@ -210,11 +210,11 @@ void player_apply(monstern type) {
 	apply_stats(e.stats);
 	// Random gender depended ability raise
 	if(chance(40))
-		player->basic.abilities[Dexterity] += xrand(1, 3);
+		player->basic.abilities[Dexterity] += xrand(2, 5);
 	else if(player->is(Female))
-		player->basic.abilities[Wits] += xrand(1, 3);
+		player->basic.abilities[Wits] += xrand(3, 6);
 	else
-		player->basic.abilities[Strenght] += xrand(1, 3);
+		player->basic.abilities[Strenght] += xrand(2, 5);
 	// Separate known skill progress by levels
 	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 		if(player->basic.abilities[v])
