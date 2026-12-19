@@ -185,6 +185,8 @@ static void check_monster_encounters(bool when_area_enter) {
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
 			continue;
+		if(e.killed)
+			continue; // Fresh body is here
 		auto center = e.center();
 		auto range = area_range(human->index, center);
 		if(when_area_enter) {
@@ -248,10 +250,12 @@ void sitei::update() {
 
 static void update_all_sites() {
 	for(auto& e : bsdata<sitei>()) {
-		if(e.refresh > game.minutes)
-			continue;
-		e.update();
-		e.wait();
+		if(e.refresh < game.minutes) {
+			e.update();
+			e.wait();
+		}
+		if(e.killed && chance(50))
+			e.killed--; // Remove bodies.
 	}
 }
 

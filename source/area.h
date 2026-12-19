@@ -175,6 +175,7 @@ struct sitei : abox {
 	short unsigned	owner; // Creature owner
 	unsigned		refresh; // Wait to this time until next spam
 	sitefc			flags;
+	unsigned char	killed; // Fresh body. If have one, random encounter banned. Each hour is 50% that body elliminated.
 	creature*		getowner() const;
 	bool			is(sitef v) const { return flags.is(v); }
 	bool			ispresent() const { return area_index == current_area; }

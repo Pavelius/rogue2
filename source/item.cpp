@@ -641,16 +641,10 @@ void item::create(int chance_blessed, int chance_cursed, int chance_power) {
 
 void item::loot() {
 	switch(type) {
-	case Arrow: case Bolt:
-		count = xrand(3, 18);
-		break;
-	case GP: case SP:
-		count = xrand(4, 24);
-		break;
-	case Torch:
-		count = xrand(1, 3);
-	default:
-		break;
+	case Arrow: case Bolt: count = xrand(3, 18); break;
+	case GP: case SP: count = xrand(4, 24); break;
+	case Torch: count = xrand(1, 3); break;
+	default: break;
 	}
 }
 
@@ -658,16 +652,14 @@ int item::price(int skill, int shop_skill) const {
 	return price() * (160 + shop_skill - skill) / 100;
 }
 
-item citem(itemn type) {
-	item it(random(type));
-	it.loot();
-	it.create();
-	return it;
-}
-
 void add_equipment(itemn type) {
 	type = random(type);
-	player->equip(citem(type));
+	item it(type);
+	it.loot();
+	it.create();
+	player->equip(it);
+	if(it)
+		add_item(player, it);
 	auto ammo = get_ammo(type);
 	if(ammo)
 		add_equipment(ammo);

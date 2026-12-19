@@ -201,8 +201,6 @@ struct wearable {
 	int totalweight() const;
 };
 
-item citem(itemn v);
-
 item* choose_backpack();
 item* choose_backpack(wearn wear);
 item* choose_ground();

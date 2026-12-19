@@ -82,7 +82,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
 	static siten random_cave_sites[] = {
-		ChanceLootRoom, ChanceLootRoom,
+		EmptyRoom, ChanceLootRoom, ChanceLootRoom,
 		RatFilled, MonstersLair, MonstersLair, SwarmLair, SpiderNest,
 		WaterCistern, StatueRoom, HerbsPlace,
 		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
@@ -189,6 +189,18 @@ static void drop_tiles(const abox& m, tilen type, int count) {
 		count = source.count;
 	for(auto i = 0; i < count; i++)
 		area_set(source.data[i], type);
+}
+
+void area_set(const abox& m, itemn v, int count) {
+	indexa source;
+	source.select(m);
+	source.shuffle();
+	if(source.count < unsigned(count))
+		count = source.count;
+	for(auto i = 0; i < count; i++) {
+		auto it = create_item(v);
+		add_item(current_area, source.data[i], it);
+	}
 }
 
 static void set_herbs(short unsigned i) {
@@ -992,11 +1004,11 @@ void area_generate(landscapen type, short unsigned index, unsigned char level) {
 
 detaili details[] = {
 	{"General"},
-	{"Ancient", {}, {}, some_web},
-	{"Dark", {DarkenedRoom}},
-	{"Unholy", {EvilTemple}, {CursedGraveyard, CursedRoom}},
-	{"Cold", {}, {}, some_ice},
-	{"Massive"},
+	{"Ancient", {EmptyRoom}, {}, some_web},
+	{"Dark", {EmptyRoom, DarkenedRoom}},
+	{"Unholy", {EmptyRoom, EvilTemple}, {CursedGraveyard, CursedRoom}},
+	{"Cold", {EmptyRoom}, {}, some_ice},
+	{"Massive", {EmptyRoom}, {EmptyRoom, ChanceLootRoom}},
 }; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {
 	{"Plains", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0, {HerdAnimals}, RandomWilderness, 3},
@@ -1010,11 +1022,11 @@ landscapei landscapes[] = {
 	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites},
 	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_cave, place_cave, 2, {}, RandomCaveSites},
 	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
-	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 8, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
+	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 4, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
-	{"EmptyRoom"},
-	{"ChanceLootRoom", NoFeature, {}, Human, {}, RandomLoot, {chance_loot}},
+	{"EmptyRoom", NoFeature, {}, Human, {EncounterNPC}, NoItem, {}},
+	{"ChanceLootRoom", NoFeature, {}, Human, {EncounterNPC}, RandomLoot, {chance_loot}},
 	{"StairsUpRoom", StairsUp, {}, Human, {MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, Human, {MarkMap}},
 	{"StatueRoom", Statue, {}, Human, {MarkMap}, RandomLoot},

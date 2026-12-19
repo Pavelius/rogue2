@@ -351,6 +351,8 @@ static void permanent_effect(variant v) {
 	case Feat: player->featable::set((featn)v.value); break;
 	case Monster: player->companion = (monstern)v.value; break;
 	case Spell: player->known.set((spelln)v.value); break;
+	case Item: player->inheritance = (itemn)v.value; break;
+	default: break;
 	}
 }
 
@@ -415,6 +417,14 @@ bool is_free_no_creature(short unsigned index) {
 	return true;
 }
 
+static void update_legacy() {
+	if(player->inheritance) {
+		item it(player->inheritance);
+		it.create(100, 0, 100);
+		player->equip(it);
+	}
+}
+
 void create_creature(monstern type) {
 	player = bsdata<creature>::addz();
 	if(!player)
@@ -439,8 +449,9 @@ void create_creature(monstern race, backgroundn background, int level) {
 	player->basic.abilities[BalisticSkill] += 5;
 	player->basic.abilities[Hits] += 10;
 	// Heroic template
-	player_apply(background);
 	player_story();
+	update_legacy();
+	player_apply(background);
 	update_player_full_hits();
 	random_name();
 	player->experience = get_experience_need(level);
@@ -1642,6 +1653,9 @@ static void drop_remains(creature* player, creature* killer) {
 		item it = get_remains(player->type);
 		drop_item(player->index, it);
 	}
+	auto ps = player->getsite();
+	if(ps && ps->killed < 250)
+		ps->killed++; // Add bodies in this site
 }
 
 void creature::kill() {
@@ -2122,7 +2136,7 @@ void creature::raise(abilityn v) {
 		break;
 	default:
 		if(basic.abilities[v])
-			basic.abilities[v] += xrand(3, 6);
+			basic.abilities[v] += xrand(4, 8);
 		else
 			basic.abilities[v] += xrand(8, 18);
 		break;

@@ -11,4 +11,14 @@
 - Every trade good or equipment have basic cost.
 - Player character buying cost basically is [250%] of basic cost and will be in range of 100 - 500.
 - Player character selling cost basically is [70%] of basic cost and will be in range of 10 - 100.
-- **Haggle** skill add to cost. For seller or buyer. 
+- **Haggle** skill add to cost. For seller or buyer.
+
+# Rooms
+
+### Empty Room
+
+This room is absolutely empty. Some quest monster appear here. In each caves, dungeons there is at least one empty room.
+
+### Empty Room with chance of loot
+
+Same as above, but we have 30% chance to random loot appear here.
