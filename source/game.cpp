@@ -714,12 +714,10 @@ static short unsigned get_area_index(short unsigned index) {
 	}
 }
 
-static void party_enter_area(short unsigned index) {
-	player->setindex(index);
-	auto id = getbsi(player);
+static void join_followers(short unsigned boss_id, short unsigned index) {
 	for(auto& e : bsdata<creature>()) {
-		if(e && e.boss_id == id)
-			e.setindex(area_free(get_area_index(index), is_free_no_creature));
+		if(e && e.boss_id == boss_id)
+			e.setindex(area_free(index, is_free_no_creature));
 	}
 }
 
@@ -735,7 +733,8 @@ static void continue_enter_scene() {
 	if(enter_area_start == Blocked)
 		return;
 	player = human;
-	party_enter_area(enter_area_start);
+	player->setindex(enter_area_start);
+	join_followers(getbsi(player), player->index);
 	need_update_creatures = true;
 	need_update_items = true;
 	pass_travel_time();
