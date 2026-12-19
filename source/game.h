@@ -51,6 +51,7 @@ enum messagen : unsigned char {
 	TasteBad, TasteNormal, TasteGood,
 	PlayerEat, PlayerReadTome, PlayerKilled,
 	PlayerFoundNothing, PlayerFoundItem, PlayerFoundSecretDoor, PlayerFoundTrap,
+	PlayerDropInPit, PlayerStickInPit,
 	PlayerCutGems, PlayerLearnStatue, PlayerLearnForgottenKnowledge,
 	PlayerBlock, PlayerDodge,
 	PlayerPickUpItem, PlayerDropItem,

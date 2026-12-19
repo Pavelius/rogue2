@@ -898,8 +898,8 @@ int main(int argc, char* argv[]) {
 	main_util();
 	if(!pass_all_test())
 		return -1;
-	xrand_origin_seed = srand_time();
-	// xrand_origin_seed = 1797672571;
+	// xrand_origin_seed = srand_time();
+	xrand_origin_seed = 1797709877;
 #else
 	xrand_origin_seed = srand_time();
 #endif

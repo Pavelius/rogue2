@@ -119,7 +119,7 @@ static monsteri monsters[] = {
 	{"Zombie", 2, Zombie, 30, 10, 8, Bones, "16", {Dagger}},
 	{"Ghoul", 3, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit}},
 	{"GhoulFemale", 3, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit}},
-	{"PriestOfGod", 10, Human, 25, 10, 40, BloodyRemains, "307", {Staff}},
+	{"PriestOfGod", 10, Human, 25, 10, 40, BloodyRemains, "307", {Staff, CureLightWounds, CureSeriousWounds, CureDisease, CurePoison}},
 	{"DwarfSmith", 10, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, PoisonResistance, Metallurgy, Metallurgy}},
 	{"DwarfBartender", 10, Dwarf, 25, 10, 30, BloodyRemains, "130", {PoisonResistance, Haggling}},
 	{"DwarfJeweller", 10, Dwarf, 25, 10, 30, BloodyRemains, "374", {PoisonResistance, Gemcutting, Gemcutting}},

@@ -55,14 +55,15 @@ enum featuren : unsigned char {
 	Statue, HiveHole, Hive, Hole,
 	Plant, HerbsEmpty, HerbsFew, HerbsMany,
 	AltarGood, AltarNeutral, AltarEvil,
-	Pit, AcidTrap,
+	Pit, AcidTrap, FireTrap,
 	Door, OpenedDoor, HiddenDoor, LockedDoor, StuckDoor,
 	StairsUp, StairsDown,
 	GreenPool, RedPool,
 	GatePortal, OpenedGatePortal,
 	Furnance,
 	Chest, LockedChest, ChestOpen,
-	LastFeature = ChestOpen, RandomAltar,
+	FirstTrap = Pit, LastTrap = FireTrap, LastFeature = ChestOpen,
+	RandomAltar, RandomTrap,
 };
 enum siten : unsigned char {
 	EmptyRoom, ChanceLootRoom,
@@ -277,6 +278,8 @@ void block_zero();
 void clear_path();
 void explore_all_area();
 bool is_area_road(short unsigned i);
+bool is_corridor(short unsigned i);
+bool is_feature(short unsigned i);
 bool is_overland(landscapen v);
 bool is_trap(featuren v);
 bool is_free(featuren v, bool ignore_doors);

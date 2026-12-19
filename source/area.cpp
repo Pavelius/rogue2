@@ -48,8 +48,10 @@ static directionn all_directions[] = {West, East, North, South, NorthWest, North
 
 template<> slice<featuren> random_group<featuren>(featuren v) {
 	static featuren random_altar[] = {AltarEvil, AltarGood, AltarNeutral};
+	static featuren random_trap[] = {Pit, FireTrap, AcidTrap};
 	switch(v) {
 	case RandomAltar: return random_altar;
+	case RandomTrap: return random_trap;
 	default: return {};
 	}
 }
@@ -113,11 +115,35 @@ bool is_wall(tilen v) {
 }
 
 bool is_trap(featuren v) {
-	return v == AcidTrap;
+	return v >= FirstTrap && v <= LastTrap;
 }
 
 bool is_area_road(short unsigned v) {
 	return area->tiles[v] == Rock;
+}
+
+static bool iswall(short unsigned v) {
+	if(v == Blocked)
+		return true;
+	auto t = area->tiles[v];
+	return t == NoTile || t >= WallCave;
+}
+
+bool is_feature(short unsigned i) {
+	return i != Blocked && area->features[i] != NoFeature;
+}
+
+bool is_corridor(short unsigned v) {
+	if(iswall(v))
+		return false;
+	auto vn = to(v, North);
+	auto vs = to(v, South);
+	auto ve = to(v, East);
+	auto vw = to(v, West);
+	if(iswall(vn)) // Walls is north and south
+		return iswall(vs) && !iswall(ve) && !iswall(vw);
+	else // Walls is east and west
+		return !iswall(vs) && iswall(ve) && iswall(vw);
 }
 
 bool is_overland(landscapen v) {
@@ -624,13 +650,13 @@ short unsigned area_free(short unsigned index, fnareais test_free, int max_radiu
 
 static featuren compare_feature;
 
-static bool is_feature(short unsigned i) {
+static bool is_compare_feature(short unsigned i) {
 	return area->features[i] == compare_feature;
 }
 
 short unsigned area_nearest(short unsigned center, featuren v, int max_radius) {
 	compare_feature = v;
-	return area_free(center, is_feature, 1);
+	return area_free(center, is_compare_feature, 1);
 }
 
 directionn area_border(apos v) {

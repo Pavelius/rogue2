@@ -74,6 +74,7 @@ struct detaili {
 	const char*		id;
 	adat<siten, 8>	fixed, random; // Fixed sites present here
 	fnroom			rooms;
+	fnevent			prepare;
 };
 extern detaili details[];
 
@@ -129,6 +130,23 @@ void sitei::wait() {
 
 creature* sitei::getowner() const {
 	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
+}
+
+static void place_traps_in_corridors(int count, featuren traps, bool hidden) {
+	if(!count)
+		return;
+	indexa source;
+	source.select(is_corridor, true);
+	source.match(is_feature, false);
+	if(!source)
+		return;
+	source.shuffle();
+	source.top(count);
+	for(auto v : source) {
+		area_set(v, random(traps));
+		if(hidden)
+			area_set(v, Hidden);
+	}
 }
 
 static item create_item(itemn type, int bonus = 0, sitei* site = 0) {
@@ -287,6 +305,10 @@ static void many_treasures(const abox& rc) {
 
 static void some_items(const abox& rc) {
 	drop_items(rc, sites[site->type].items, xrand(2, 4));
+}
+
+static void place_usual_traps() {
+	place_traps_in_corridors(xrand(6, 12), RandomTrap, false);
 }
 
 static void chance_loot(const abox& rc) {
@@ -969,7 +991,8 @@ static void area_generate_treasure_rooms(const landscapei& e) {
 }
 
 static void area_generate_finale(const landscapei& e) {
-	// Finish touching
+	if(details[area->detail].prepare)
+		details[area->detail].prepare();
 	for(auto proc : e.prepare) {
 		if(proc)
 			proc();
@@ -1032,7 +1055,7 @@ landscapei landscapes[] = {
 	{"Mountains", Grass, WallBuilding, WoodenFloor, General, 3, 30, 1, gen_overland, place_none, 0},
 	{"Peaks", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
-	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites},
+	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites, 0, RandomCaveSites, {place_usual_traps}},
 	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_cave, place_cave, 2, {}, RandomCaveSites},
 	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
 	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 4, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},

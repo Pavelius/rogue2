@@ -62,7 +62,7 @@ enum formulan : unsigned char {
 	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
 	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,
-	ChanceFreeMovement,
+	ChanceFreeMovement, ChanceClimbPit,
 	ChanceGatherInformation,
 	ChanceStealMoney, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,

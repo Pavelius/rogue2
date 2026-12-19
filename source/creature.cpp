@@ -139,6 +139,7 @@ formulai formulas[] = {
 	{BonusDamageAnimals, Hunting, 1, 10},
 	{ChanceGainHuntingTrophy, Hunting},
 	{ChanceFreeMovement, Strenght},
+	{ChanceClimbPit, Climbing},
 	{ChanceGatherInformation, Wits},
 	{ChanceStealMoney, Thievery},
 	{PenaltyTheivery, Alertness, 1, 3},
@@ -982,7 +983,6 @@ static bool player_interact(short unsigned i, directionn d) {
 			opponent->say(DontPushMe);
 		pay_movement();
 	}
-
 	return true;
 }
 
@@ -1080,6 +1080,45 @@ static bool check_stairs_interact(directionn d) {
 	return true;
 }
 
+static void traps_interact() {
+	auto i = player->index;
+	auto f = area->features[i];
+	if(!is_trap(f))
+		return;
+	if(area_is(i, Visible)) {
+		if(player->roll(ChanceDodgeVisibleTraps))
+			return;
+	} else {
+		area_remove(i, Hidden);
+		player->act(PlayerFoundTrap);
+		if(player->roll(ChanceDodgeTraps))
+			return;
+	}
+	switch(f) {
+	case Pit:
+		player->harm(xrand(3, 12), HitResistance, 0);
+		player->act(PlayerDropInPit);
+		break;
+	default:
+		break;
+	}
+}
+
+static bool check_climb_pit() {
+	auto i = player->index;
+	if(i == Blocked)
+		return true;
+	auto f = area->features[i];
+	if(f == Pit) {
+		if(!player->roll(ChanceClimbPit)) {
+			player->act(PlayerStickInPit);
+			player->wait();
+			return false;
+		}
+	}
+	return true;
+}
+
 void player_move(directionn d) {
 	player->look(d);
 	// If web present test to move
@@ -1092,6 +1131,8 @@ void player_move(directionn d) {
 			return;
 		}
 	}
+	if(!check_climb_pit())
+		return;
 	if(check_leave_area(d))
 		return;
 	if(check_stairs_interact(d))
@@ -1111,6 +1152,7 @@ void player_move(directionn d) {
 	player_examine_items();
 	pay_movement();
 	update_site(player);
+	traps_interact();
 }
 
 static bool is_free_light_set(short unsigned i) {
@@ -1213,25 +1255,30 @@ static void check_recovery(short& result, short maximum) {
 }
 
 static void detect_hidden_objects() {
-	if(!site)
-		return;
 	indexa source;
 	source.select(player->index, imin(player->getlos(), 2));
 	source.match(Hidden, true);
+	source.match(Visible, true);
 	source.shuffle();
 	// Secrect doors
 	for(auto i : source) {
-		if(!player->roll(Alertness))
-			continue;
 		auto f = area->features[i];
-		if(f == HiddenDoor)
-			player->act(PlayerFoundSecretDoor);
-		else if(is_trap(f))
-			player->act(PlayerFoundTrap);
-		area_remove(i, Hidden);
-		if(f == HiddenDoor)
+		if(f == HiddenDoor) {
+			if(!player->roll(ChanceFindSecretDoor))
+				continue;
+			area_remove(i, Hidden);
 			area_set(i, Door);
-		break;
+			player->act(PlayerFoundSecretDoor);
+			player->experience += 10;
+			break;
+		} else if(is_trap(f)) {
+			if(!player->roll(ChanceFindTraps))
+				continue;
+			area_remove(i, Hidden);
+			player->act(PlayerFoundTrap);
+			player->experience += 5;
+			break;
+		}
 	}
 }
 
@@ -1276,9 +1323,12 @@ static bool is_visible(const void* object) {
 	return ((creature*)object)->isvisible();
 }
 
-static void ready_spells() {
+static bool ready_spells(bool combat_spells) {
 	select(allowed_spells, player->known);
 	allowed_spells.match(is_enough_mana, true);
+	if(combat_spells)
+		allowed_spells.match(spell_is_combat, true);
+	return allowed_spells.operator bool();
 }
 
 static void ready_actions() {
@@ -1430,7 +1480,6 @@ void make_move() {
 	check_level_up();
 	check_human_turn();
 	ready_actions();
-	ready_spells();
 	// check_horror();
 	if(player->ishuman()) {
 		ready_skills();
@@ -1442,8 +1491,7 @@ void make_move() {
 		if(!player->moveaway(master->index))
 			pay_action();
 	} else if(opponent) {
-		allowed_spells.match(spell_is_combat, true);
-		if(allowed_spells && d100() < 70) {
+		if(chance(70) && ready_spells(true)) {
 			auto n = (spelln)allowed_spells.random();
 			player->cast(n, get_mana(n), true);
 		} else if(make_attack_missile(false))
@@ -1459,25 +1507,18 @@ void make_move() {
 				player->move_index = 0xFFFF;
 			else if(!player->moveto(player->move_index))
 				player->move_index = 0xFFFF;
-		} else if(d100() < 20 && ready_skills())
-			use_random_action();
-		else if(follow_master()) {
+		} else if(follow_master()) {
 			// Just moved to master
-		}
-		//	player->moveto(player->getowner()->getposition());
-		//else if(allowed_spells && d100() < 20)
-		//	cast_spell(*((spelli*)allowed_spells.random()));
-		//else if(area->isvalid(player->moveorder)) {
-		//	if(player->moveorder == player->getposition())
-		//		player->moveorder = {-1000, -1000};
-		//	else if(!player->moveto(player->moveorder))
-		//		player->moveorder = {-1000, -1000};
-		//} else if(area->isvalid(player->guardorder)) {
-		//	if(player->guardorder != player->getposition())
-		//		player->moveorder = player->guardorder;
-		//} else if(d100() < 20 && use_items()) {
-		//	// Nothing to do
-		else
+		} else if(player->guard_index != 0xFFFF && player->guard_index != player->index)
+			player->move_index = player->index; 
+		else if(chance(20) && ready_skills())
+			use_random_action();
+		else if(chance(20) && ready_spells(false)) {
+			auto n = (spelln)allowed_spells.random();
+			player->cast(n, get_mana(n), true);
+		} else if(chance(20) && use_items()) {
+			// Just use item
+		} else
 			random_walk();
 	}
 	check_blooding();
