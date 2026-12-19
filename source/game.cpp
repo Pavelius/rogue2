@@ -716,8 +716,10 @@ static short unsigned get_area_index(short unsigned index) {
 
 static void join_followers(short unsigned boss_id, short unsigned index) {
 	for(auto& e : bsdata<creature>()) {
-		if(e && e.boss_id == boss_id)
+		if(e && e.boss_id == boss_id) {
+			need_update_creatures = true; // Rebuild cashed values, because companion can be from outside area.
 			e.setindex(area_free(index, is_free_no_creature));
+		}
 	}
 }
 
