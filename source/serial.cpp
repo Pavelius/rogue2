@@ -14,8 +14,12 @@
 static unsigned long checksum() {
 	unsigned long i = 1, m = 0;
 	m += (i++) * sizeof(creature);
-	m += (i++) * sizeof(item);
+	m += (i++) * sizeof(itemlay);
 	m += (i++) * sizeof(areai);
+	m += (i++) * sizeof(sitei);
+	m += (i++) * sizeof(enchanti);
+	m += (i++) * sizeof(job);
+	m += (i++) * sizeof(historyi);
 	return m;
 }
 
@@ -61,6 +65,7 @@ static const char* game_serial(const char* id, bool write_mode) {
 	a.setv(bsdata<sitei>::elements, bsdata<sitei>::count);
 	a.setv(bsdata<enchanti>::elements, bsdata<enchanti>::count);
 	a.setv(bsdata<job>::elements, bsdata<job>::count);
+	a.setv(bsdata<historyi>::elements, bsdata<historyi>::count);
 	a.set(player);
 	a.set(human);
 	a.set(current_area);

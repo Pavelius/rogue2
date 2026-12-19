@@ -1933,10 +1933,10 @@ bool creature::isowner() const {
 	return bsdata<sitei>::elements[site_id].owner == getbsi(this);
 }
 
-static bool drink_potion(item& v, bool run) {
-	auto power = v.getpower();
-	auto magic = v.magic;
-	v.clear();
+static bool drink_potion(bool run) {
+	auto power = last_item->getpower();
+	auto magic = last_item->magic;
+	last_item->consume();
 	switch(power.type) {
 	case Ability: return player->apply((abilityn)power.value, magic, run);
 	case Feat: return player->apply((featn)power.value, magic, run);
@@ -1958,23 +1958,24 @@ static void read_effect(spelln v) {
 	player->known.set(v);
 }
 
-static bool read_tome(item& v, bool run) {
-	auto power = v.getpower();
+static bool read_tome(bool run) {
+	auto power = last_item->getpower();
 	if(!power)
 		return false;
-	auto literacy_bonus = 0;
-	switch(v.magic) {
-	case Cursed:
-		literacy_bonus -= 20;
-		break;
-	case Blessed:
-		literacy_bonus += 10;
-		break;
-	case Artifact:
-		literacy_bonus += 40;
-		break;
-	}
 	if(run) {
+		auto magic = last_item->magic;
+		auto literacy_bonus = 0;
+		switch(magic) {
+		case Cursed:
+			literacy_bonus -= 20;
+			break;
+		case Blessed:
+			literacy_bonus += 10;
+			break;
+		case Artifact:
+			literacy_bonus += 40;
+			break;
+		}
 		player->act(PlayerReadTome);
 		if(player->roll(Literacy, literacy_bonus)) {
 			switch(power.type) {
@@ -1990,13 +1991,13 @@ static bool read_tome(item& v, bool run) {
 			// Lose hits
 			// Lose time
 		}
-		v.consume(TomeReaded);
+		last_item->consume(TomeReaded);
 		player->spend(xrand(20, 40));
 	}
 	return true;
 }
 
-static bool eat_edible(item& v, bool run) {
+static bool eat_edible(bool run) {
 	auto chance_disease = 0;
 	auto chance_poison = 0;
 	auto chance_raise_ability = 0;
@@ -2007,7 +2008,7 @@ static bool eat_edible(item& v, bool run) {
 	player->actn(TasteNormal);
 	if(chance(40))
 		add_hits += 1;
-	switch(v.type) {
+	switch(last_item->type) {
 	case BloodyRemains:
 		if(player->type != Goblin)
 			chance_disease += 30;
@@ -2030,7 +2031,7 @@ static bool eat_edible(item& v, bool run) {
 	if(chance(chance_poison) && !player->resist(PoisonResistance))
 		player->add(Poison, 1); // Catch poison
 	player->addhits(add_hits);
-	v.clear();
+	last_item->consume();
 	return true;
 }
 
@@ -2071,20 +2072,17 @@ static bool use_enchant(spelln value, unsigned minutes, bool run) {
 	return true;
 }
 
-static bool rod_use(item& it, bool run) {
-	auto power = it.getpower();
+static bool rod_use(bool run) {
+	auto power = last_item->getpower();
 	if(!power)
 		return false;
-	switch(power.type) {
-	case Spell:
+	if(power.type == Spell) {
 		if(!player->cast((spelln)power.value, 0, run))
 			return false;
-		break;
-	default:
+	} else
 		return false;
-	}
 	if(run) {
-		it.consume(PlayerUseLastRodCharge);
+		last_item->consume(PlayerUseLastRodCharge);
 		player->wait();
 	}
 	return true;
@@ -2094,13 +2092,14 @@ bool item::use(bool run) {
 	pushvalue<last_item> push(this);
 	switch(type) {
 	case RedPotion: case BluePotion: case GreenPotion:
-		return drink_potion(*this, run);
-	case Ration: case BloodyRemains:
-		return eat_edible(*this, run);
+		return drink_potion(run);
+	case Ration: case Apple: case BloodyRemains:
+	case Meat: case CoockedMeat:
+		return eat_edible(run);
 	case RedTome: case BlueTome: case GreenTome:
-		return read_tome(*this, run);
+		return read_tome(run);
 	case RedRod: case BlueRod: case GreenRod:
-		return rod_use(*this, true);
+		return rod_use(run);
 	case Torch: return use_enchant(LightSpell, 20, run);
 	default:
 		return false;
