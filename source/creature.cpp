@@ -1080,6 +1080,25 @@ static bool check_stairs_interact(directionn d) {
 	return true;
 }
 
+static abox around(short unsigned i, int r) {
+	if(i == Blocked)
+		return {};
+	apos m = i;
+	auto x1 = m.x - r;
+	if(x1 < 0)
+		x1 = 0;
+	auto x2 = m.x + r;
+	if(x2 > mps - 1)
+		x2 = mps - 1;
+	auto y1 = m.y - r;
+	if(y1 < 0)
+		y1 = 0;
+	auto y2 = m.y + r;
+	if(y2 > mps - 1)
+		y2 = mps - 1;
+	return {x1, y1, x2 - x1, y2 - y1};
+}
+
 static void traps_interact() {
 	auto i = player->index;
 	auto f = area->features[i];
@@ -1098,6 +1117,12 @@ static void traps_interact() {
 	case Pit:
 		player->harm(xrand(3, 12), HitResistance, 0);
 		player->act(PlayerDropInPit);
+		break;
+	case AcidTrap:
+		player->harm(xrand(2, 5), AcidResistance);
+		break;
+	case FireTrap:
+		area_damage(around(player->index, 1), FireResistance, 6);
 		break;
 	default:
 		break;
@@ -2215,6 +2240,13 @@ bool creature::harm(int v, featn resistance, int armor) {
 	}
 	if(armor == -10000)
 		armor = get(Armor);
+	// Visual effect
+	switch(resistance) {
+	case AcidResistance: fixact(CorrosionVisual); armor /= 2; break;
+	case FireResistance: fixact(FireVisual); armor /= 2; break;
+	case ColdResistance: fixact(ColdVisual); armor /= 2; break;
+	default: break;
+	}
 	v -= armor;
 	if(v > 0)
 		damage(v);

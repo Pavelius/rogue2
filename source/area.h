@@ -20,6 +20,7 @@ typedef bool(*fnareais)(short unsigned i);
 typedef void(*fnarea)(short unsigned i);
 
 enum directionn : unsigned char;
+enum featn : unsigned char;
 enum monstern : unsigned char;
 
 struct creature;
@@ -246,6 +247,7 @@ sitei* find_site(apos m);
 
 void area_change(tilen t1, tilen t2);
 void area_correct_tiles();
+void area_damage(const abox& m, featn type, int value);
 void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours = 8);
 void area_generate(landscapen type, short unsigned index, unsigned char level);
 bool area_is(short unsigned i, areafn f);

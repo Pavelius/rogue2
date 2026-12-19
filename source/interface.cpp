@@ -843,6 +843,8 @@ void creature::fixact(directionn d) {
 }
 
 void creature::fixact(visualn v) {
+	if(!area_is(index, Visible))
+		return;
 	add_effect(position + point(0, -32), v);
 }
 
