@@ -545,12 +545,25 @@ static void prepare_corridor_wave(const abox& bounds, bool extra) {
 		block_box(e.resize(-1, -1));
 }
 
+static bool wallwe(short unsigned n, directionn d) {
+	auto dw = round(d, West);
+	if(dw != Blocked && !area_iswall(to(n, dw)))
+		return false;
+	auto de = round(d, East);
+	if(de != Blocked && !area_iswall(to(n, de)))
+		return false;
+	return true;
+}
+
 static unsigned short corridor_port(const abox& rc) {
 	auto d = maprnd(strait_direction);
-	auto pt = side(rc, d);
-	if(!pt)
+	auto n = side(rc, d);
+	if(!n)
 		return Blocked;
-	return to(pt, d, Blocked);
+	n = to(n, d, Blocked);
+	if(!wallwe(n, d))
+		return Blocked;
+	return n;
 }
 
 static unsigned short corridor_next(unsigned short i) {
