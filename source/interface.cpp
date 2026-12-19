@@ -1385,9 +1385,9 @@ static void paint_actions() {
 }
 
 static void paint_legends(point origin, int z) {
-	auto push_caret = caret;
-	auto push_fore = fore;
-	auto push_font = font;
+	pushvalue<caret> push;
+	pushfore push_fore;
+	pushfont push_font;
 	font = metrics::font;
 	auto index = 1;
 	for(auto& e : bsdata<sitei>()) {
@@ -1400,25 +1400,22 @@ static void paint_legends(point origin, int z) {
 		caret.x = origin.x + e.center().x * z + z / 2;
 		caret.y = origin.y + e.center().y * z + z / 2;
 		fore = colors::white;
-		circlef(7);
+		circlef(8);
 		fore = colors::black;
-		circle(7);
+		circle(8);
 		char temp[260]; stringbuilder sb(temp);
 		sb.add("%1i", index);
-		caret.y -= texth() / 2;
 		caret.x -= textw(temp) / 2;
+		caret.y -= texth() / 2;
 		text(temp);
 		index++;
 	}
-	font = push_font;
-	fore = push_fore;
-	caret = push_caret;
 }
 
 static void paint_legends_text(point origin) {
-	auto push_caret = caret;
-	auto push_fore = fore;
-	auto push_font = font;
+	pushvalue<caret> push;
+	pushfore push_fore;
+	pushfont push_font;
 	font = metrics::font;
 	caret = origin;
 	auto index = 1;
@@ -1426,9 +1423,9 @@ static void paint_legends_text(point origin) {
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
 			continue;
-		if(!e.ismarkable())
-			continue;
 		if(!area_is(e.center(), Explored))
+			continue;
+		if(!e.ismarkable())
 			continue;
 		caret.x = origin.x;
 		sb.clear(); sb.add("%1i.", index);
@@ -1438,9 +1435,6 @@ static void paint_legends_text(point origin) {
 		caret.y += texth();
 		index++;
 	}
-	font = push_font;
-	fore = push_fore;
-	caret = push_caret;
 }
 
 static void press_key_exit() {

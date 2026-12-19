@@ -70,7 +70,7 @@ enum siten : unsigned char {
 	MonstersLair, SwarmLair,
 	Lake, CursedGraveyard, CursedRoom,
 	EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
-	SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
+	WaterCistern, SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,

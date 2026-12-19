@@ -57,6 +57,12 @@ static const char* test_random_monsters() {
 	return test_random<monstern, FirstRandomMonster, LastRandomMonster>();
 }
 
+static const char* test_locale_text() {
+	auto t1 = bsenum<siten>::names[WaterCistern];
+	auto t2 = bsenum<siten>::names[HerdAnimals];
+	return 0;
+}
+
 static void pass(const char* id, const char* (*proc)()) {
 	auto result = proc();
 	if(result) {
@@ -75,5 +81,6 @@ bool pass_all_test() {
 	pass("random_item", test_random_items);
 	pass("random_monster", test_random_monsters);
 	pass("area_shapes", test_shapes);
+	pass("locale_text", test_locale_text);
 	return test_failed;
 }

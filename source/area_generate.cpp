@@ -82,9 +82,9 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
 	static siten random_cave_sites[] = {
-		StatueRoom, HerbsPlace, RatFilled, MonstersLair, MonstersLair,
+		WaterCistern, StatueRoom, HerbsPlace, RatFilled, MonstersLair, MonstersLair,
 		OreDiposits, GemDiposits, SwarmLair,
-		EvilTemple,NeutralTemple, GoodTemple, ForgottenShrine,
+		EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
 		SpiderNest,
 	};
 	switch(v) {
@@ -186,6 +186,10 @@ static void some_thorns(const abox& rc) {
 
 static void some_treasures(const abox& rc) {
 	area_set(rc, RandomTreasure, xrand(3, 8));
+}
+
+static void water_area(const abox& rc) {
+	area_set(rc.resize(1, 1), DeepWater);
 }
 
 static void some_blood(const abox& rc) {
@@ -986,6 +990,7 @@ createsitei sites[] = {
 	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
 	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"ForgottenShrine", RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
+	{"WaterCistern", NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
 	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
 	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, some_web}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
