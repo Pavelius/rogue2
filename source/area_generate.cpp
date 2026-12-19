@@ -82,6 +82,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
 	static siten random_cave_sites[] = {
+		ChanceLootRoom, ChanceLootRoom,
 		RatFilled, MonstersLair, MonstersLair, SwarmLair, SpiderNest,
 		WaterCistern, StatueRoom, HerbsPlace,
 		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
@@ -274,6 +275,11 @@ static void many_treasures(const abox& rc) {
 
 static void some_items(const abox& rc) {
 	drop_items(rc, sites[site->type].items, xrand(2, 4));
+}
+
+static void chance_loot(const abox& rc) {
+	if(chance(30))
+		drop_items(rc, RandomLoot, 1);
 }
 
 static abox random(abox e) {
@@ -1008,6 +1014,7 @@ landscapei landscapes[] = {
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom"},
+	{"ChanceLootRoom", NoFeature, {}, Human, {}, RandomLoot, {chance_loot}},
 	{"StairsUpRoom", StairsUp, {}, Human, {MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, Human, {MarkMap}},
 	{"StatueRoom", Statue, {}, Human, {MarkMap}, RandomLoot},
@@ -1021,7 +1028,7 @@ createsitei sites[] = {
 	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"ForgottenShrine", RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
 	{"AbandonedForge", Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot}},
-	{"FoodStorage", NoFeature, {}, Rat, {MarkMap}, RandomFood, {some_web, some_items}},
+	{"FoodStorage", NoFeature, {}, Rat, {MarkMap, HostileEncounter}, RandomFood, {some_web, some_items}},
 	{"WaterCistern", NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
 	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
 	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, one_item}},

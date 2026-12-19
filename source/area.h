@@ -65,7 +65,7 @@ enum featuren : unsigned char {
 	LastFeature = ChestOpen, RandomAltar,
 };
 enum siten : unsigned char {
-	EmptyRoom,
+	EmptyRoom, ChanceLootRoom,
 	StairsUpRoom, StairsDownRoom, StatueRoom,
 	MonstersLair, SwarmLair,
 	Lake, CursedGraveyard, CursedRoom,
