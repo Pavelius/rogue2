@@ -424,7 +424,7 @@ static item* find_item(creature* player, itemn type, magicn magic, int identifie
 	}
 	auto index = getbsi(player);
 	for(auto& e : bsdata<itemlay>()) {
-		if(e.area_index==0xFFFF && e.index==index && e.type == type && e.magic == magic && e.identified == identified)
+		if(e.area_index == 0xFFFF && e.index == index && e.type == type && e.magic == magic && e.identified == identified)
 			return &e;
 	}
 	return 0;
@@ -433,7 +433,7 @@ static item* find_item(creature* player, itemn type, magicn magic, int identifie
 static creature* find_companion(creature* player, monstern type) {
 	auto index = getbsi(player);
 	for(auto& e : bsdata<creature>()) {
-		if(e && e.boss_id==index && e.type==type)
+		if(e && e.boss_id == index && e.type == type)
 			return &e;
 	}
 	return 0;
@@ -446,7 +446,7 @@ static void update_legacy() {
 		it.create(100, 0, 100);
 		player->equip(it);
 	}
-	if(player->boss_id ==0xFFFF && player->companion && !find_companion(player, player->companion)) {
+	if(player->boss_id == 0xFFFF && player->companion && !find_companion(player, player->companion)) {
 		pushvalue<player> push;
 		auto index = getbsi(player);
 		create_creature(player->companion);
@@ -1342,11 +1342,31 @@ static bool check_levelup_possible() {
 	return false;
 }
 
+static void raise_all_known_skills(int count) {
+	for(auto i = FirstSkill; i <= LastSkill; i = (abilityn)(i + 1)) {
+		if(player->basic.abilities[i]) {
+			auto value = count + player->basic.abilities[i];
+			if(value > 120)
+				value = 120;
+			else if(value < 0)
+				value = 0;
+			player->basic.abilities[i] = value;
+		}
+	}
+}
+
 static void skills_level_up() {
 	auto count = 3;
+	if(player->is(Human))
+		count++;
+	if(player->get(Wits) >= 60)
+		count++;
 	while(count > 0) {
-		if(!check_levelup_possible())
-			break; // No allowed variants present
+		if(!check_levelup_possible()) {
+			// Jackpot. Your attemp is more that need. Increase all.
+			raise_all_known_skills(count);
+			break;
+		}
 		abilityn skill = Strenght;
 		if(player->ishuman() && interactive)
 			skill = choose_levelup_skill(count);
