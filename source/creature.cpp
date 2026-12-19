@@ -1350,6 +1350,15 @@ static void random_walk() {
 	player->wait(xrand(100, 300)); // All NPC creatures must move not in same time.
 }
 
+static bool follow_master() {
+	auto boss = player->getboss();
+	if(!boss)
+		return false;
+	if(distance(boss->index, player->index) < 3)
+		return false;
+	return player->moveto(boss->index);
+}
+
 void make_move() {
 	// Recoil form action
 	if(player->wait_refresh > 0) {
@@ -1402,7 +1411,9 @@ void make_move() {
 				player->move_index = 0xFFFF;
 		} else if(d100() < 20 && ready_skills())
 			use_random_action();
-		//if(player->isfollowmaster())
+		else if(follow_master()) {
+			// Just moved to master
+		}
 		//	player->moveto(player->getowner()->getposition());
 		//else if(allowed_spells && d100() < 20)
 		//	cast_spell(*((spelli*)allowed_spells.random()));

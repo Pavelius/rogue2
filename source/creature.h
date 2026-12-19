@@ -177,7 +177,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	backgroundn		background; // Character profession (commoner if default)
 	statable		basic; // Raw ability before any modification
 	spellable		known; // Known spells
-	monstern		companion; // If defined, then this creature is player companion. Level depends on player level.
+	monstern		companion, familiar; // If defined, then this creature is player companion. Level depends on player level.
 	itemn			inheritance; // Can be found or obtain later. Blessed item.
 	unsigned char	story[4]; // Character story. If story[1]==0 then story is not defined.
 	short unsigned	fear_id, boss_id;
