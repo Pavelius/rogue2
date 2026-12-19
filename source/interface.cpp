@@ -1864,7 +1864,8 @@ long choose_main_menu() {
 
 void choose_next_scene() {
 	auto proc = (fnevent)choose_main_menu();
-	next_scene(proc);
+	if(proc)
+		proc();
 }
 
 bool confirm(const char* format) {

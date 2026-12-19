@@ -42,7 +42,7 @@ enum glown : unsigned char {
 };
 enum messagen : unsigned char {
 	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory, Skills,
-	StartNewGame, ContinueExistingGame, QuitGame,
+	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	LevelUp, MsgMultiplyChoose,
 	MsgHeal, MsgCurePoison, MsgTwoHands,

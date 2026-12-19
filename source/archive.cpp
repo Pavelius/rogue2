@@ -70,12 +70,12 @@ void archive::set(void* value, unsigned size) {
 }
 
 void archive::set(void** p, void* source, unsigned size) {
-	unsigned char index;
+	unsigned short index;
 	if(writemode) {
-		index = (*p) ? ((unsigned char*)(*p) - (unsigned char*)source) / size : 0xFF;
+		index = (*p) ? ((unsigned char*)(*p) - (unsigned char*)source) / size : 0xFFFF;
 		set(index);
 	} else {
 		set(index);
-		*p = (index == 0xFF) ? 0 : (unsigned char*)source + index * size;
+		*p = (index == 0xFFFF) ? 0 : (unsigned char*)source + index * size;
 	}
 }

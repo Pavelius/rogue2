@@ -19,6 +19,8 @@ static unsigned long checksum() {
 	return m;
 }
 
+template<> void archive::set<creature*>(creature*& v) { set((void**)&v, bsdata<creature>::elements, sizeof(creature)); }
+
 void game_file(char* result, const char* folder, const char* name, const char* ext, int index) {
 	iofile::home(result);
 	stringbuilder sb(result, result + 511); sb.setend();
@@ -61,6 +63,8 @@ static const char* game_serial(const char* id, bool write_mode) {
 	a.setv(bsdata<sitei>::elements, bsdata<sitei>::count);
 	a.setv(bsdata<enchanti>::elements, bsdata<enchanti>::count);
 	a.setv(bsdata<job>::elements, bsdata<job>::count);
+	a.set(player);
+	a.set(human);
 	need_update_items = true;
 	need_update_creatures = true;
 	return 0;

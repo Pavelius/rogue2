@@ -28,6 +28,7 @@
 #include "generate.h"
 #include "itemlay.h"
 #include "indexa.h"
+#include "manual.h"
 #include "politic.h"
 #include "print.h"
 #include "pushvalue.h"
@@ -866,14 +867,22 @@ static void start_game() {
 static void continue_existing_game() {
 }
 
+static void quit_game_scene() {
+	// Must be empty
+}
+
 static void quit_game() {
+	next_scene(quit_game_scene);
 }
 
 static void main_menu_scene() {
 	an.add((long)start_game, getnm(StartNewGame));
 	an.add((long)continue_existing_game, getnm(ContinueExistingGame));
+	an.add((long)(fnevent)open_manual, getnm(OpenManual));
 	an.add((long)quit_game, getnm(QuitGame));
 	choose_next_scene();
+	if(running_scene())
+		next_scene(main_menu_scene);
 }
 
 int main(int argc, char* argv[]) {
@@ -882,8 +891,8 @@ int main(int argc, char* argv[]) {
 	main_util();
 	if(!pass_all_test())
 		return -1;
-	// xrand_origin_seed = srand_time();
-	xrand_origin_seed = 1797672571;
+	xrand_origin_seed = srand_time();
+	// xrand_origin_seed = 1797672571;
 #else
 	xrand_origin_seed = srand_time();
 #endif
