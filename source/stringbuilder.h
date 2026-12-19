@@ -115,6 +115,7 @@ public:
 	void left(unsigned value) { auto pn = pb + value; if(p > pn) { p = pn; p[0] = 0; }}
 	void lower() { szlower(pb); }
 	void set(char* v) { p = v; p[0] = 0; }
+	void setend() { p = (char*)zend(pb); }
 	void trimr();
 	void upper() { szupper(pb); }
 	unsigned maximum() const { return (unsigned)(pe - pb - 1); }

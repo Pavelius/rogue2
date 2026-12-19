@@ -42,6 +42,7 @@ enum glown : unsigned char {
 };
 enum messagen : unsigned char {
 	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory, Skills,
+	StartNewGame, ContinueExistingGame, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	LevelUp, MsgMultiplyChoose,
 	MsgHeal, MsgCurePoison, MsgTwoHands,
@@ -92,11 +93,15 @@ void answer(long param, speechn v, ...);
 void add_answer_items(short unsigned area_index, short unsigned index, fnvisible filter);
 void choose_player_move();
 void choose_player_world_move();
+long choose_main_menu();
+void choose_next_scene();
 long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280, bool auto_choose = true);
 bool confirm(const char* format);
 void console_clear();
 void debug_keys();
 void end_game(messagen id);
+void game_autoload();
+void game_autosave();
 void initialize_gui();
 bool is_darktime();
 bool is_night();

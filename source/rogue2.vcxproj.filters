@@ -270,6 +270,12 @@
     <ClCompile Include="bin_wmp_water.cpp">
       <Filter>Resources</Filter>
     </ClCompile>
+    <ClCompile Include="serial.cpp">
+      <Filter>Logic</Filter>
+    </ClCompile>
+    <ClCompile Include="archive.cpp">
+      <Filter>Support</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
@@ -415,6 +421,9 @@
     </ClInclude>
     <ClInclude Include="politic.h">
       <Filter>Logic</Filter>
+    </ClInclude>
+    <ClInclude Include="archive.h">
+      <Filter>Support</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

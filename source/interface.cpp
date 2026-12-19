@@ -767,7 +767,7 @@ static void paint_health_bar() {
 }
 
 static void paint_button(const char* format, bool pressed) {
-	auto push_caret = caret;
+	pushvalue<caret> push_caret;
 	height = texth() + 1;
 	if(width == -1)
 		width = textw(format) + 6;
@@ -786,17 +786,14 @@ static void paint_button(const char* format, bool pressed) {
 		caret.y += 1;
 	pushstroke push_stroke(colors::button.mix(colors::form));
 	text(format, -1, TextBold);
-	caret = push_caret;
 }
 
 static void button(const char* title, unsigned key, int format_width) {
-	auto push_width = width;
 	if(format_width == -1)
 		format_width = textw(title) + metrics::padding * 2;
-	width = format_width;
+	pushvalue<width> push(format_width);
 	button_check(key, false);
 	paint_button(title, button_pressed);
-	width = push_width;
 	caret.x += format_width + metrics::padding;
 }
 
@@ -1046,7 +1043,6 @@ static void paint_area(point origin, int z) {
 static void paint_area_screen(point origin, int z) {
 	if(!player)
 		return;
-	// auto pc = point(player->index % mps, player->index / mps);
 	auto s1 = point(camera.x / tsx, camera.y / tsy);
 	pushrect push;
 	pushfore push_fore;
@@ -1643,7 +1639,7 @@ static void show_game(fnevent proc) {
 	}
 }
 
-static void show_game_no_Status(fnevent proc) {
+static void show_game_no_status(fnevent proc) {
 	while(ismodal()) {
 		fillform();
 		proc();
@@ -1652,7 +1648,7 @@ static void show_game_no_Status(fnevent proc) {
 }
 
 void show_area_map() {
-	show_game_no_Status(paint_area_map);
+	show_game_no_status(paint_area_map);
 }
 
 static void show_skills() {
@@ -1840,6 +1836,35 @@ short unsigned choose_indecies(const char* header, bool can_cancel) {
 		}
 	}
 	return (short unsigned)getresult();
+}
+
+static void button_vertical(const char* title, unsigned key) {
+	button_check(key, false);
+	paint_button(title, button_pressed);
+}
+
+static void paint_main_menu() {
+	pushrect push;
+	auto button_width = 200;
+	auto button_height = texth() + metrics::padding;
+	auto index = 0;
+	setpos((getwidth() - button_width) / 2, getheight() - button_height * (an.elements.count + 1), button_width, button_height);
+	for(auto& e : an) {
+		button_vertical(e.text, answer_key(index++));
+		caret.y += button_height;
+		fire(buttonparam, e.value);
+	}
+}
+
+long choose_main_menu() {
+	show_game_no_status(paint_main_menu);
+	an.clear();
+	return getresult();
+}
+
+void choose_next_scene() {
+	auto proc = (fnevent)choose_main_menu();
+	next_scene(proc);
 }
 
 bool confirm(const char* format) {

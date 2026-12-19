@@ -754,6 +754,7 @@ void end_game(messagen id) {
 }
 
 void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours) {
+	game_autosave();
 	enter_world_index = index;
 	enter_world_level = level;
 	enter_area_start = start;
@@ -862,6 +863,19 @@ static void start_game() {
 	area_enter(game.start_area, 0, bsdata<sitei>::elements[0].center(), 0); // area_index m2i(mps / 2, mps - 1));
 }
 
+static void continue_existing_game() {
+}
+
+static void quit_game() {
+}
+
+static void main_menu_scene() {
+	an.add((long)start_game, getnm(StartNewGame));
+	an.add((long)continue_existing_game, getnm(ContinueExistingGame));
+	an.add((long)quit_game, getnm(QuitGame));
+	choose_next_scene();
+}
+
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
@@ -875,7 +889,7 @@ int main(int argc, char* argv[]) {
 #endif
 	xrand_seed = xrand_origin_seed;
 	initialize_gui();
-	start_game();
+	next_scene(main_menu_scene);
 	start_scene();
 	return 0;
 }

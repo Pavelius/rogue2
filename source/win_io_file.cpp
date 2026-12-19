@@ -20,6 +20,10 @@
 
 #define INVALID_SET_FILE_POINTER ((DWORD)-1)
 
+void iofile::home(char* result) {
+	result[0] = 0;
+	SHGetFolderPathA(0, CSIDL_PERSONAL, 0, SHGFP_TYPE_CURRENT, result);
+}
 
 iofile::find::find(const char* url) {
 	stringbuilder sp(path);

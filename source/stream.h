@@ -16,6 +16,8 @@
 
 #pragma once
 
+#define FILE_SEP "\\"
+
 enum ioseekf { SeekSet, SeekCur, SeekEnd };
 enum iostreamf {
 	StreamRead = 1,
@@ -64,6 +66,7 @@ struct iofile : stream {
 	static char*		getdir(char* url, int size);
 	static char*		getmodule(char* url, int size);
 	static bool			getfullurl(const char* short_url, char* url, int size);
+	static void			home(char* result);
 	static bool			makedir(const char* url);
 	int					read(void* result, int count) override;
 	static bool			remove(const char* url);
