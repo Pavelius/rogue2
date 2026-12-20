@@ -1532,7 +1532,7 @@ void make_move() {
 	} else if(opponent) {
 		if(chance(70) && ready_spells(true)) {
 			auto n = (spelln)allowed_spells.random();
-			player->cast(n, get_mana(n), true);
+			player->cast(n, get_mana(n), get_action_cost(n), true);
 		} else if(make_attack_missile(false))
 			make_attack_missile(true);
 		else if(d100() < 20 && use_items()) {
@@ -1554,7 +1554,7 @@ void make_move() {
 			use_random_action();
 		else if(chance(20) && ready_spells(false)) {
 			auto n = (spelln)allowed_spells.random();
-			player->cast(n, get_mana(n), true);
+			player->cast(n, get_mana(n), get_action_cost(n), true);
 		} else if(chance(20) && use_items()) {
 			// Just use item
 		} else
@@ -2195,7 +2195,7 @@ static bool rod_use(bool run) {
 	if(!power)
 		return false;
 	if(power.type == Spell) {
-		if(!player->cast((spelln)power.value, 0, run))
+		if(!player->cast((spelln)power.value, 0, 0, run))
 			return false;
 	} else
 		return false;

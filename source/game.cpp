@@ -390,7 +390,7 @@ void cast_last_spell() {
 	auto spell = game.last.spell;
 	if(!player->known.is(spell))
 		return;
-	player->cast(spell, get_mana(spell), true);
+	player->cast(spell, get_mana(spell), get_action_cost(spell), true);
 }
 
 void cast_spell() {

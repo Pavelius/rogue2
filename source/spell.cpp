@@ -55,6 +55,10 @@ int get_mana(spelln v) {
 	return spell_data[v].mana;
 }
 
+int get_action_cost(spelln v) {
+	return 150;
+}
+
 static variantn get_target(spelln v) {
 	return spell_data[v].target;
 }
@@ -73,17 +77,7 @@ bool spell_is_combat(unsigned char v) {
 }
 
 static bool is_close(unsigned char v) {
-	switch(v) {
-	case BurningHands:
-	case CureLightWounds:
-	case CureSeriousWounds:
-	case CureCriticalWounds:
-	case CureDisease:
-	case CurePoison:
-		return true;
-	default:
-		return false;
-	}
+	return spell_data[v].flags.is(Local);
 }
 
 static void area_set_near(short unsigned i, areafn v, int maximum) {
@@ -278,7 +272,7 @@ void choose_spell_targets(spelln spell) {
 	}
 }
 
-bool creature::cast(spelln spell, int mana_cost, bool run) {
+bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
 	pushvalue<player> push(this);
 	if(mana_cost > 0) {
 		if(mana < mana_cost) {
@@ -301,10 +295,8 @@ bool creature::cast(spelln spell, int mana_cost, bool run) {
 	if(run) {
 		switch(target) {
 		case Monster: case Spell:
-			for(auto p : targets.records<creature>()) {
-				if(p->apply(spell, true))
-					p->update();
-			}
+			for(auto p : targets.records<creature>())
+				p->apply(spell, true);
 			break;
 		case Item:
 			for(auto p : targets.records<item>())
@@ -321,6 +313,8 @@ bool creature::cast(spelln spell, int mana_cost, bool run) {
 		}
 		if(mana_cost)
 			mana -= mana_cost;
+		if(action_cost)
+			wait(action_cost);
 	}
 	return true;
 }

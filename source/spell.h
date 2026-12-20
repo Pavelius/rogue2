@@ -22,6 +22,7 @@ struct spellable {
 	constexpr void remove(spelln v) { spells &= ~(1 << v); }
 };
 
+int get_action_cost(spelln v);
 int get_mana(spelln v);
 
 bool area_apply(short unsigned index, spelln spell, bool run);
