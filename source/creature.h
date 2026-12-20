@@ -202,7 +202,6 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void act(char separator, const char* format, ...) const;
 	void actn(messagen v) const;
 	void add(abilityn v, int i);
-	void addhits(int value) { if(value > 0) heal(value); else damage(-value); }
 	bool apply(abilityn v, magicn magic, bool run);
 	bool apply(featn v, magicn magic, bool run);
 	bool apply(spelln v, bool run);

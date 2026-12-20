@@ -325,7 +325,7 @@ static void some_items(const abox& rc) {
 }
 
 static void place_usual_traps() {
-	place_traps_in_corridors(xrand(6, 12), RandomTrap, false);
+	place_traps_in_corridors(xrand(6, 12), RandomTrap, true);
 }
 
 static void chance_loot(const abox& rc) {

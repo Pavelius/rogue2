@@ -1005,7 +1005,7 @@ void console_clear() {
 	console.clear();
 }
 
-static void paint_answer_footer(const char* footer, const char* cancel) {
+static void paint_answer_footer(const char* footer, const char* cancel, long cancel_value) {
 	auto push_caret = caret;
 	caret.x += 2; width -= 2;
 	caret.y += 2; height -= 2;
@@ -1015,7 +1015,7 @@ static void paint_answer_footer(const char* footer, const char* cancel) {
 	auto push_width = width; width = -1;
 	if(cancel) {
 		button(cancel, KeyEscape, -1);
-		fire(buttoncancel);
+		fire(buttonparam, cancel_value);
 	}
 	width = push_width;
 	caret = push_caret;
@@ -1542,6 +1542,15 @@ static void paint_skills_block() {
 	}
 }
 
+static void paint_spells_block() {
+	pushvalue<width> push(panel_width + 32);
+	for(auto v = FirstSpell; v <= LastSpell; v = spelln(v + 1)) {
+		if(!player->known.is(v))
+			continue;
+		paint_field(getnm(v));
+	}
+}
+
 static void paint_story_block() {
 	pushvalue<width> push(width - caret.x);
 	char temp[4096]; stringbuilder sb(temp);
@@ -1555,7 +1564,9 @@ static void paint_story_block() {
 static void paint_skills() {
 	paint_header(getnm(Skills));
 	pushvalue<caret> push;
-	caret.x += metrics::padding; paint_skills_block();
+	caret.x += metrics::padding;
+	paint_skills_block();
+	paint_spells_block();
 	caret = push.value; caret.x += panel_width + 32 + metrics::padding * 2; paint_story_block();
 	press_key_exit();
 }
@@ -1672,6 +1683,8 @@ static void standart_keys() {
 	case 'U': execute(open_backpack); break;
 	case 'M': execute(show_area_map); break;
 	case 'X': execute(show_skills); break;
+	case 'S': execute(cast_last_spell); break;
+	case Ctrl + 'S': execute(cast_spell); break;
 	case Ctrl + 'M': execute(open_manual); break;
 	default:
 #ifdef _DEBUG
@@ -1801,7 +1814,7 @@ void choose_player_move() {
 	}
 }
 
-long choose_menu(const char* cancel, const char* footer, int menu_width, int menu_height, bool auto_choose) {
+long choose_menu(const char* cancel, const char* footer, int menu_width, int menu_height, bool auto_choose, long cancel_value) {
 	if(auto_choose) {
 		if(!an)
 			return 0;
@@ -1814,7 +1827,7 @@ long choose_menu(const char* cancel, const char* footer, int menu_width, int men
 	if(menu_height == -1) {
 		menu_height = (an.elements.count) * (texth() + metrics::padding) + metrics::padding;
 		if(answers::header)
-			menu_height += gres(Font2)->height + metrics::padding;
+			menu_height += gres(Font2)->height + metrics::padding * 3;
 	}
 	pushrect push;
 	while(ismodal()) {
@@ -1822,7 +1835,7 @@ long choose_menu(const char* cancel, const char* footer, int menu_width, int men
 		paint_area();
 		paint_window(answers::header, menu_width, menu_height);
 		paint_answers();
-		paint_answer_footer(footer, cancel);
+		paint_answer_footer(footer, cancel, cancel_value);
 		paint_message(console_text);
 		domodal();
 		update_message();

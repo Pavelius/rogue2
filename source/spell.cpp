@@ -13,34 +13,54 @@
 
 static short unsigned start_index;
 
+struct spelli {
+	spelln		id;
+	variantn	target;
+	int			mana;
+	featable	flags;
+};
+static spelli spell_data[] = {
+	{CureLightWounds, Monster, 5, {Local}},
+	{CureSeriousWounds, Monster, 8, {Local}},
+	{CureCriticalWounds, Monster, 11, {Local}},
+	{CureDisease, Monster, 20, {Local}},
+	{CurePoison, Monster, 20, {Local}},
+	{MageArmor, Spell, 10},
+	{MageShield, Monster, 5},
+	{LightSpell, Spell, 5},
+	{Mending, Item, 10},
+	{Sleep, Monster, 7, {All, Enemy}},
+	{Web, Tile, 7},
+	{SummonAnimals, Spell, 20},
+	{SummonMinions, Spell, 8},
+	{SummonUndead, Spell, 15},
+	{BlessItem, Item, 100},
+	{DetectMagicItem, Item, 10},
+	{IdentifyItem, Item, 10},
+	{UncurseItem, Item, 20},
+	{EnchantItem, Item, 300},
+	{CreateArtifact, Item, 1000},
+	{BurningHands, Monster, 5, {All, Enemy, Local}},
+	{FireBolt, Monster, 8, {Enemy}},
+	{IceSpear, Monster, 8, {Enemy}},
+	{MagicMissile, Monster, 4, {Enemy}},
+	{Entaglement, Tile, 5, {Enemy}},
+	{HorrorScare, Monster, 6, {All, Enemy, Local}},
+	{TurnUndead, Monster, 7, {All, Enemy}},
+	{Gate, Tile, 50},
+	{Teleport, Tile, 40},
+};
+
 int get_mana(spelln v) {
-	switch(v) {
-	case CureLightWounds: return 5;
-	case CureSeriousWounds: return 8;
-	case CureCriticalWounds: return 11;
-	case CureDisease: return 20;
-	case CurePoison: return 10;
-	case SummonMinions: return 8;
-	case SummonUndead: return 10;
-	case SummonAnimals: return 10;
-	case Teleport: return 40;
-	case Gate: return 50;
-	default: return 3;
-	}
+	return spell_data[v].mana;
+}
+
+static variantn get_target(spelln v) {
+	return spell_data[v].target;
 }
 
 bool spell_is_hostile(unsigned char v) {
-	switch(v) {
-	case BurningHands:
-	case FireBolt:
-	case IceSpear:
-	case MagicMissile:
-	case Entaglement:
-	case HorrorScare:
-		return true;
-	default:
-		return false;
-	}
+	return spell_data[v].flags.is(Enemy);
 }
 
 bool spell_is_combat(unsigned char v) {
@@ -66,28 +86,13 @@ static bool is_close(unsigned char v) {
 	}
 }
 
-static variantn get_target(spelln v) {
-	switch(v) {
-	case CureLightWounds: case CureSeriousWounds: case CureCriticalWounds:
-	case MageArmor: case LightSpell: case Sleep: case Web:
-	case BurningHands: case FireBolt: case IceSpear:
-		return Monster; // Target creature
-	case MageShield:
-		return Spell; // Self only
-	case EnchantItem: case CreateArtifact: case UncurseItem:
-		return Item;
-	default:
-		return Variant;
-	}
-}
-
 static void area_set_near(short unsigned i, areafn v, int maximum) {
 	directionn source[] = {North, South, East, West, NorthEast, SouthEast, NorthWest, SouthWest};
 	zshuffle(source, lenghtof(source));
 	if(maximum > lenghtof(source))
 		maximum = lenghtof(source);
-	for(auto i = 0; i < 2; i++)
-		area_set(to(i, source[i], i), Webbed);
+	for(auto i = 0; i < maximum; i++)
+		area_set(to(i, source[i], i), v);
 }
 
 bool area_apply(short unsigned index, spelln spell, bool run) {
@@ -269,8 +274,6 @@ void choose_spell_targets(spelln spell) {
 	case Spell:
 		if(player->apply(spell, false))
 			targets.add(player);
-		//if(close_range)
-		//	targets.match(match_close, true);
 		break;
 	}
 }
@@ -278,8 +281,11 @@ void choose_spell_targets(spelln spell) {
 bool creature::cast(spelln spell, int mana_cost, bool run) {
 	pushvalue<player> push(this);
 	if(mana_cost > 0) {
-		if(mana < mana_cost)
+		if(mana < mana_cost) {
+			if(player->ishuman())
+				act(MsgNoMana);
 			return false;
+		}
 	}
 	choose_spell_targets(spell);
 	if(!targets) {
@@ -289,13 +295,16 @@ bool creature::cast(spelln spell, int mana_cost, bool run) {
 		}
 		return false;
 	}
-	auto maximum_targets = 1;
 	auto target = get_target(spell);
+	if(!spell_data[spell].flags.is(All))
+		targets.top(1);
 	if(run) {
 		switch(target) {
-		case Monster:
-			for(auto p : targets.records<creature>())
-				p->apply(spell, true);
+		case Monster: case Spell:
+			for(auto p : targets.records<creature>()) {
+				if(p->apply(spell, true))
+					p->update();
+			}
 			break;
 		case Item:
 			for(auto p : targets.records<item>())

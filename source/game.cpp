@@ -48,6 +48,8 @@ BSDATAC(sitei, 2048)
 
 collectionv<actioni> actions;
 
+gamei game;
+
 static wearn last_wear;
 static short unsigned enter_world_index;
 static short unsigned enter_area_start;
@@ -382,6 +384,26 @@ item* choose_inventory() {
 	char footer[260]; stringbuilder sb(footer); sb.clear();
 	sb.add(getnm(ItemWearTotal), str_weight(player->totalweight(), "0"));
 	return (item*)choose_menu(getnm(Cancel), footer);
+}
+
+void cast_last_spell() {
+	auto spell = game.last.spell;
+	if(!player->known.is(spell))
+		return;
+	player->cast(spell, get_mana(spell), true);
+}
+
+void cast_spell() {
+	pushvalue<answers::header> push(getnm(ChooseFavorSpell));
+	for(auto i = FirstSpell; i <= LastSpell; i = (spelln)(i + 1)) {
+		if(player->known.is(i))
+			an.add(i, getnm(i));
+	}
+	auto result = choose_menu(getnm(Cancel), 0, 200, -1, true, -1);
+	if(result == -1)
+		return;
+	game.last.spell = (spelln)result;
+	cast_last_spell();
 }
 
 abilityn choose_levelup_skill(int times) {
@@ -775,6 +797,16 @@ void player_move_world(directionn d) {
 	player->wait();
 }
 
+void update_favor() {
+	// Determine default spell
+	for(auto i = FirstSpell; i <= LastSpell; i = (spelln)(i + 1)) {
+		if(player->known.is(i)) {
+			game.last.spell = i;
+			break;
+		}
+	}
+}
+
 static void game_clear() {
 	memset(&game, 0, sizeof(game));
 	memset(world_tiles, NoLandscape, sizeof(world_tiles));
@@ -836,7 +868,7 @@ static item create(itemn type) {
 }
 
 static void test_player() {
-	create_creature(Human, Fighter, 1);
+	create_creature(Human, Mage, 1);
 	add_equipment(LeatherBoots);
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
@@ -858,6 +890,7 @@ static void start_game() {
 	game_clear();
 	game_create();
 	test_player();
+	update_favor();
 	area_enter(game.start_area, 0, bsdata<sitei>::elements[0].center(), 0); // area_index m2i(mps / 2, mps - 1));
 }
 

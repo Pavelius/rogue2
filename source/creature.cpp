@@ -278,6 +278,8 @@ static void update_abilities() {
 	add_value(Armor, player->wears[Head].armor());
 	add_value(Armor, player->wears[Elbows].armor());
 	add_value(Armor, player->wears[Legs].armor());
+	if(player->is(MageArmor))
+		add_value(Armor, 2);
 	// Block
 	add_value(Block, player->wears[MeleeWeapon].block());
 	add_value(Block, player->wears[Torso].block());
@@ -286,6 +288,8 @@ static void update_abilities() {
 	add_value(Block, player->wears[Head].block());
 	add_value(Block, player->wears[Elbows].block());
 	add_value(Block, player->wears[Legs].block());
+	if(player->is(MageShield))
+		add_value(Block, 3);
 	// Parry bonuses
 	add_value(Parry, player->wears[MeleeWeapon].parry());
 	add_value(Parry, player->wears[Torso].parry());
@@ -2097,34 +2101,54 @@ static bool eat_edible(bool run) {
 	auto chance_raise_ability = 0;
 	auto add_hits = 0;
 	auto add_mana = 0;
+	auto taste = TasteNormal;
 	abilityn ability = Strenght;
 	player->act(' ', getnm(PlayerEat), last_item->name());
-	player->act(TasteNormal);
 	if(chance(40))
 		add_hits += 1;
 	switch(last_item->type) {
 	case BloodyRemains:
-		if(player->type != Goblin)
+		if(player->is(Goblin) || player->is(Troll))
+			chance_disease += 10;
+		else if(player->is(Dwarf) || player->is(Ratling))
 			chance_disease += 30;
+		else
+			chance_disease += 40;
+		add_hits += xrand(0, 2);
+		chance_poison += 10;
 		break;
 	case Meat:
-		chance_disease += 5;
-		chance_raise_ability += 1;
+		add_hits += xrand(0, 2);
+		chance_disease += 10;
+		chance_raise_ability += 5;
 		break;
 	case Apple:
-		chance_raise_ability += 2;
+		chance_raise_ability += 10;
 		break;
 	case Ration:
-		add_hits += xrand(1, 2);
+		add_hits += xrand(1, 3);
+		break;
+	case IronRation:
+		add_hits += xrand(2, 5);
+		break;
+	case ElvenBread:
+		chance_raise_ability += 5;
 		break;
 	default:
 		break;
 	}
-	if(chance(chance_disease) && !player->resist(DiseaseResist))
+	if(chance(chance_disease) && !player->resist(DiseaseResist)) {
+		taste = TasteBad;
 		player->add(Illness, 1); // Catch disease
-	if(chance(chance_poison) && !player->resist(PoisonResistance))
+	}
+	if(chance(chance_poison) && !player->resist(PoisonResistance)) {
+		taste = TasteBad;
 		player->add(Poison, 1); // Catch poison
-	player->addhits(add_hits);
+	}
+	player->heal(add_hits);
+	player->act(taste);
+	if(chance(chance_raise_ability))
+		player->major(ability, 1, true);
 	last_item->consume();
 	return true;
 }
@@ -2176,7 +2200,8 @@ static bool rod_use(bool run) {
 	} else
 		return false;
 	if(run) {
-		last_item->consume(ItemLastAmmo);
+		if(chance(40)) // Rods are used longer
+			last_item->consume(ItemUseLastCharge);
 		player->wait();
 	}
 	return true;

@@ -190,7 +190,7 @@ static void apply_stats(const statblock& e) {
 	// Feats by template
 	player->featable::add(e);
 	// Spells by template
-	player->spellable::add(e);
+	player->known.add(e);
 	// Items equip by template
 	for(auto v : e.items)
 		add_equipment(v);

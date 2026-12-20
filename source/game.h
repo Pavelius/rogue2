@@ -21,6 +21,7 @@ typedef bool(*fnvisible)(const void* object);
 
 enum directionn : unsigned char;
 enum speechn : unsigned char;
+enum spelln : unsigned char;
 
 enum resid : unsigned char {
 	FontT, Font1, Font2, Font3,
@@ -44,10 +45,10 @@ enum messagen : unsigned char {
 	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory, Skills,
 	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
-	LevelUp, MsgMultiplyChoose,
+	LevelUp, MsgMultiplyChoose, ChooseFavorSpell,
 	MsgHeal, MsgCurePoison, MsgTwoHands,
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
-	NotEnoughMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,
+	MsgNoMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,
 	TasteBad, TasteNormal, TasteGood,
 	PlayerEat, PlayerDrink, PlayerReadTome, PlayerKilled,
 	PlayerFoundNothing, PlayerFoundItem, PlayerFoundSecretDoor, PlayerFoundTrap,
@@ -69,6 +70,11 @@ enum messagen : unsigned char {
 };
 
 struct sprite;
+
+struct currenti {
+	spelln			spell;
+};
+
 struct gamei {
 	unsigned		restore_half_turn, restore_turn, restore_half_hour, restore_hour, restore_day_part, restore_day, restore_several_days;
 	unsigned		minutes; // Current turn counter
@@ -76,8 +82,10 @@ struct gamei {
 	short unsigned	world_index; // Human position on world map
 	unsigned char	statues; // Find messages on statue
 	messagen		end; // End game message. If filled - this is finale.
+	currenti		last; // Curently selected values
 };
-inline gamei game;
+extern gamei game;
+
 extern sprite* resid_data[];
 extern bool interactive;
 
@@ -92,11 +100,13 @@ inline sprite* gres(resid id) { return resid_data[id]; }
 
 void answer(long param, speechn v, ...);
 void add_answer_items(short unsigned area_index, short unsigned index, fnvisible filter);
+void cast_spell();
+void cast_last_spell();
 void choose_player_move();
 void choose_player_world_move();
 long choose_main_menu();
 void choose_next_scene();
-long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280, bool auto_choose = true);
+long choose_menu(const char* cancel, const char* footer = 0, int menu_width = 420, int menu_height = 280, bool auto_choose = true, long cance_value = 0);
 bool confirm(const char* format);
 void console_clear();
 void debug_keys();
@@ -121,4 +131,5 @@ void show_area_map();
 void show_message(const char* header, const char* subheader, const char* message, const char* cancel);
 void show_scene(fnevent proc, const char* header, const char* cancel);
 void update_every_serveral_days();
+void update_favor();
 void wait_all();
