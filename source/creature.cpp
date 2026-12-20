@@ -2034,7 +2034,10 @@ bool creature::isowner() const {
 static bool drink_potion(bool run) {
 	auto power = last_item->getpower();
 	auto magic = last_item->magic;
-	last_item->consume();
+	if(run) {
+		player->act(' ', getnm(PlayerDrink), last_item->name());
+		last_item->clear();
+	}
 	switch(power.type) {
 	case Ability: return player->apply((abilityn)power.value, magic, run);
 	case Feat: return player->apply((featn)power.value, magic, run);
@@ -2095,8 +2098,8 @@ static bool eat_edible(bool run) {
 	auto add_hits = 0;
 	auto add_mana = 0;
 	abilityn ability = Strenght;
-	player->actn(PlayerEat);
-	player->actn(TasteNormal);
+	player->act(' ', getnm(PlayerEat), last_item->name());
+	player->act(TasteNormal);
 	if(chance(40))
 		add_hits += 1;
 	switch(last_item->type) {
@@ -2173,7 +2176,7 @@ static bool rod_use(bool run) {
 	} else
 		return false;
 	if(run) {
-		last_item->consume(PlayerUseLastRodCharge);
+		last_item->consume(ItemLastAmmo);
 		player->wait();
 	}
 	return true;

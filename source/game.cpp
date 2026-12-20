@@ -529,25 +529,24 @@ static bool confirm_sell(item& it) {
 }
 
 void open_drop_item() {
-	auto p = choose_backpack(getnm(DropDown));
-	if(!p)
+	auto pi = choose_backpack(getnm(DropDown));
+	if(!pi)
 		return;
-	if(!confirm_sell(*p))
+	if(!confirm_sell(*pi))
 		return;
-	add_item(current_area, player->index, *p);
-	player->actn(PlayerDropItem);
+	player->act('\n', getnm(PlayerDropItem), pi->name());
+	add_item(current_area, player->index, *pi);
 	update_player();
 }
 
 void open_ground() {
-	pushvalue<last_item> push;
-	last_item = choose_ground();
-	if(!last_item)
+	auto pi = choose_ground();
+	if(!pi)
 		return;
-	if(!confirm_buy(*last_item))
+	if(!confirm_buy(*pi))
 		return;
-	player->actn(PlayerPickUpItem);
-	player->additem(*last_item);
+	player->act('\n', getnm(PlayerPickUpItem), pi->name());
+	player->additem(*pi);
 	update_player();
 }
 
