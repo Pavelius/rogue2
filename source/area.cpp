@@ -688,8 +688,8 @@ short unsigned area_border(short unsigned index, directionn d) {
 	switch(d) {
 	case North: return m2i(index % mps, 0);
 	case South: return m2i(index % mps, mps - 1);
-	case East: return m2i(0, index / mps);
-	case West: return m2i(mps - 1, index / mps);
+	case East: return m2i(mps - 1, index / mps);
+	case West: return m2i(0, index / mps);
 	default: return index;
 	}
 }
