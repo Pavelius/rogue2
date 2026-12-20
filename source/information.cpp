@@ -29,35 +29,12 @@ static void print_time(stringbuilder& sb) {
 	sb.add("%1.2i:%2.2i", get_hour(), get_minute());
 }
 
-static void player_name(stringbuilder& sb) {
-	sb.add(player->name());
-}
-
-static void item_name(stringbuilder& sb) {
-	sb.add(last_item->namefull());
-}
-
-static void item_short_name(stringbuilder& sb) {
-	sb.add(last_item->name());
-}
-
 static void heroes_count(stringbuilder& sb) {
 	sb.add("%1i", get_heroes_count());
 }
 
-static void addv(stringbuilder& sb, const char* header, int value) {
-	sb.addn("%1: %2i", header, value);
-}
-
-static void addv(stringbuilder& sb, abilityn id) {
-	addv(sb, getnm(id), player->abilities[id]);
-}
-
 BSDATA(stringvari) = {
-	{ "Item", item_name },
-	{ "ItemSN", item_short_name },
-	{ "HeroesCount", heroes_count },
-	{ "Player", player_name },
-	{ "Time", print_time },
+	{"HeroesCount", heroes_count},
+	{"Time", print_time},
 };
 BSDATAF(stringvari)

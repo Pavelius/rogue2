@@ -140,7 +140,7 @@ bool creature::apply(spelln v, bool run) {
 		break;
 	case MageArmor:
 		if(run)
-			enchant(MageArmor, xrand(3 * Hour, 5 * Hour));
+			enchant(MageArmor, (xrand(3, 5) + player->get(Level) / 3) * Hour);
 		break;
 	case Web:
 		if(area_is(index, Webbed))
@@ -154,19 +154,19 @@ bool creature::apply(spelln v, bool run) {
 		if(is(FireImmunity))
 			return false;
 		if(run)
-			harm(xrand(1, 4), FireResistance);
+			damage(xrand(1, 4) + player->get(Level) / 4, FireResistance);
 		break;
 	case FireBolt:
 		if(is(FireImmunity))
 			return false;
 		if(run)
-			harm(xrand(1, 6), FireResistance);
+			damage(xrand(1, 6) + player->get(Level) / 3, FireResistance);
 		break;
 	case IceSpear:
 		if(is(ColdImmunity))
 			return false;
 		if(run)
-			harm(xrand(1, 8), ColdResistance);
+			damage(xrand(1, 8) + player->get(Level) / 2, ColdResistance);
 		break;
 	case LightSpell:
 		if(area->darkness() < 2)

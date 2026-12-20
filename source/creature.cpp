@@ -32,6 +32,7 @@
 #include "pushvalue.h"
 #include "rand.h"
 #include "stringbuilder.h"
+#include "stringvar.h"
 
 creature* human;
 creature* player;
@@ -864,7 +865,6 @@ rangei creature::damage(const item& weapon, const creature* opponent) const {
 static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(!opponent)
 		return;
-	auto attack_type = weapon.geti().combat.type;
 	auto weapon_ability = weapon_skill(weapon);
 	auto is_melee = (weapon_ability == WeaponSkill);
 	auto damage = player->damage(weapon, opponent).roll();
@@ -906,7 +906,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	}
 	if(player->is(CorrozionHit, weapon))
 		acid_attack(opponent);
-	if(opponent->harm(damage, attack_type, armor)) {
+	damage -= armor;
+	if(damage > 0) {
+		opponent->damage(damage);
 		poison_attack(weapon);
 		if(critical_hit)
 			critical_effect(weapon, opponent);
@@ -1116,16 +1118,16 @@ static void traps_interact() {
 	}
 	switch(f) {
 	case Pit:
-		player->harm(xrand(3, 12), HitResistance, 0);
+		player->damage(xrand(4, 8));
 		player->act(PlayerDropInPit);
 		player->set(NeedClimb);
 		break;
 	case AcidTrap:
-		player->harm(xrand(1, 4), AcidResistance);
+		player->damage(xrand(1, 4), AcidResistance);
 		player->add(Corrosion, xrand(2, 3));
 		break;
 	case FireTrap:
-		area_damage(around(player->index, 1), FireResistance, 6);
+		area_damage(around(player->index, 1), 6, FireResistance);
 		break;
 	default:
 		break;
@@ -1604,7 +1606,7 @@ bool creature::minor(abilityn v, int bonus, bool run) {
 				heal(bonus);
 		} else {
 			if(run)
-				harm(-bonus, HitResistance, 0);
+				damage(-bonus);
 		}
 		break;
 	case Mana:
@@ -1937,6 +1939,8 @@ void creature::act(char separator, const char* format, ...) const {
 	if(!ispresent() || !area_is(index, Visible))
 		return;
 	XVA_FORMAT(format);
+	pushvalue<stringvar_gender> push_gender(is(Female) ? 0 : 1);
+	pushvalue<stringvar_name> push_name(name());
 	printv(separator, format, format_param);
 }
 
@@ -2231,7 +2235,7 @@ void creature::heal(int v) {
 		fixmsg("%1i", hits - last_hits, GlowGreen);
 }
 
-bool creature::harm(int v, featn resistance, int armor) {
+bool creature::damage(int v, featn resistance) {
 	if(resistance) {
 		auto immunity = get_immunity(resistance);
 		if(is(immunity))
@@ -2239,21 +2243,17 @@ bool creature::harm(int v, featn resistance, int armor) {
 		if(is(resistance))
 			v /= 2;
 	}
-	if(armor == -10000)
-		armor = get(Armor);
+	auto armor = get(Armor) / 2;
 	// Visual effect
 	switch(resistance) {
 	case AcidResistance:
 		fixact(CorrosionVisual);
-		armor /= 2;
 		break;
 	case FireResistance:
 		fixact(FireVisual);
-		armor /= 2;
 		break;
 	case ColdResistance:
 		fixact(ColdVisual);
-		armor /= 2;
 		break;
 	default:
 		break;

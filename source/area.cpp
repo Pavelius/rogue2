@@ -736,10 +736,10 @@ int areai::darkness() const {
 	return result;
 }
 
-void area_damage(const abox& m, featn type, int value) {
+void area_damage(const abox& m, int value, featn type) {
 	update_creatures();
 	for(auto p : creatures) {
 		if(m.have(p->index))
-			p->harm(xrand(1, value), type);
+			p->damage(xrand(1, value), type);
 	}
 }

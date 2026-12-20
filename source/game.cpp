@@ -803,13 +803,11 @@ static void put_item(short unsigned i, itemn v) {
 }
 
 static void game_string(stringbuilder& sb, const char* id) {
-	if(gender_identifier(sb, id, player->isfemale()))
+	if(gender_identifier(sb, id))
 		return;
 	if(stringvar_identifier(sb, id))
 		return;
 	if(stringset_identifier(sb, id))
-		return;
-	if(stringparam_identifier(sb, id))
 		return;
 	sb.add(id);
 }

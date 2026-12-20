@@ -784,15 +784,16 @@ void stringbuilder::addto(const char* s) {
 
 int gender_by_name(const char* s) {
 	static genderi source[] = {
-		{"à", 1},
-		{"ÿ", 1},
-		{"î", 2},
+		{"à", 0},
+		{"è", 3},
 		{"å", 2},
 		{"¸", 2},
+		{"î", 2},
 		{"û", 3},
-		{"ü", 1},
-		{"üå", 2},
+		{"ü", 0},
+		{"ÿ", 0},
 		{"ìÿ", 2},
+		{"üå", 2},
 	};
 	auto ps = skip_space(s);
 	auto pw = zend(ps);
@@ -804,7 +805,7 @@ int gender_by_name(const char* s) {
 		if(memcmp(pw - s2, e.name, s2) == 0)
 			return e.value;
 	}
-	return 0;
+	return 1;
 }
 
 void stringbuilder::adjective(const char* name, int m) {

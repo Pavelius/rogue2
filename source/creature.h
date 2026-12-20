@@ -211,11 +211,11 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool cast(spelln spell, int mana_cost, bool run);
 	void clear();
 	void damage(int v);
+	bool damage(int v, featn resistance);
 	void enchant(spelln spell, unsigned duration);
 	void fixact(directionn d);
 	void fixact(visualn v);
 	void fixmsg(const char* format, int param, glown color);
-	bool harm(int value, featn resistance = HitResistance, int armor = -10000);
 	void heal(int value);
 	bool is(abilityn v) const { return abilities[v] > 0; }
 	bool is(featn v) const { return featable::is(v); }

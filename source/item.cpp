@@ -14,6 +14,7 @@
 //  See the License for the specific language governing permissions and
 //  limitations under the License.
 
+#include "area.h"
 #include "bsdata.h"
 #include "creature.h"
 #include "collectiona.h"
@@ -21,10 +22,12 @@
 #include "game.h"
 #include "generate.h"
 #include "math.h"
+#include "print.h"
 #include "pushvalue.h"
 #include "rand.h"
 #include "slice.h"
 #include "stringbuilder.h"
+#include "stringvar.h"
 #include "variant.h"
 
 const int sp = 1;
@@ -57,40 +60,40 @@ static variant boots_powers[mp] = {Variant, Dexterity, StunImmunity, Dodge, Aler
 const int gmw = lb / 10;
 
 itemi item_data[LastItem + 1] = {
-	{Backpack, NoItem, 0, 0, "item-1", {}, {HitResistance, 0, 2}},
-	{MeleeWeapon, Bite, 0, 0, "item-1", {PierceHit}, {HitResistance, 0, 5, 7, 1}},
-	{MeleeWeapon, Claws, 0, 0, "item-1", {SlashingHit, BleedingHit}, {HitResistance, 3, 4, 8, 3}},
-	{MeleeWeapon, Slam, 0, 0, "item-1", {StunningHit, MightyHit}, {HitResistance, 0, 6, 5, 1}},
-	{MeleeWeapon, Staff, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {HitResistance, 2, 6, 7, 5}, swords_powers},
-	{MeleeWeapon, Spear, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {HitResistance, 0, 6, 6, 7}, pierce_melee_weapon_powers},
-	{MeleeWeapon, Axe, 2 * lb, 5 * gp, "item3", {MightyHit}, {HitResistance, 0, 6, 5, 0}, swords_powers},
-	{MeleeWeapon, Mace, 5 * lb, 1 * gp, "item7", {StunningHit}, {HitResistance, 0, 6, 4, 0}, swords_powers},
-	{MeleeWeapon, WarHammer, 5 * lb, 4 * gp, "item42", {StunningHit}, {HitResistance, 0, 7, 4, 1}, swords_powers},
-	{MeleeWeapon, PickAxe, 5 * lb, 4 * gp, "item195", {PierceHit}, {HitResistance, 0, 6, 4, 0}, swords_powers},
-	{MeleeWeapon, Mace, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {HitResistance, -2, 10, 2, 0}, swords_powers},
-	{MeleeWeapon, Axe, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {HitResistance, 0, 11, 2, 0}, swords_powers},
-	{MeleeWeapon, Dagger, 1 * lb, 5 * gp, "item0", {PierceHit}, {HitResistance, 5, 4, 10, 3}, swords_powers},
-	{MeleeWeapon, ShortSword, 2 * lb, 5 * gp, "item2", {SlashingHit}, {HitResistance, 3, 6, 6, 2}, swords_powers},
-	{MeleeWeapon, ShortSword, 3 * lb, 5 * gp, "item4", {SlashingHit}, {HitResistance, 2, 8, 5, 3}, swords_powers},
-	{MeleeWeapon, ShortSword, 2 * lb, 6 * gp, "item36", {SlashingHit}, {HitResistance, 1, 7, 6, 2}, swords_powers},
-	{MeleeWeapon, ShortSword, 10 * lb, 40 * gp, "item190", {SlashingHit, BleedingHit, Large}, {HitResistance, -3, 12, 2, 0}, swords_powers},
-	{RangedWeapon, ShortBow, 1 * lb, 10 * gp, "item50", {Large}, {HitResistance, 0, 6, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
-	{RangedWeapon, ShortBow, 2 * lb, 20 * gp, "item76", {Large}, {HitResistance, 0, 7, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
-	{RangedWeapon, Crossbow, 3 * lb, 20 * gp, "item67", {Large}, {HitResistance, 0, 7, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
-	{RangedWeapon, Crossbow, 5 * lb, 30 * gp, "item77", {Large}, {HitResistance, 0, 10, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
-	{Torso, Robe, 10 * lb, 5 * gp, "item8", {}, {(featn)0, 0, 0, 0, 0, 0}},
-	{Torso, LeatherArmor, 15 * lb, 10 * gp, "item10", {}, {(featn)0, 0, 0, 0, 0, 1, 0}},
-	{Torso, StuddedArmor, 25 * lb, 15 * gp, "item43", {}, {(featn)0, 0, 0, 1, 0, 1, 1}},
-	{Torso, HideArmor, 30 * lb, 30 * gp, "item29", {}, {(featn)0, -1, 0, -2, 2, 1, 2}},
-	{Torso, ScaleMail, 45 * lb, 70 * gp, "item11", {}, {(featn)0, -2, 0, -4, 4, 2, 1}},
-	{Torso, ChainMail, 35 * lb, 100 * gp, "item12", {}, {(featn)0, 0, 0, -4, 4, 2}},
-	{Torso, PlateMail, 50 * lb, 300 * gp, "item13", {}, {(featn)0, -3, 0, -6, 5, 3}},
-	{MeleeDefence, ShieldMedium, 5 * lb, 10 * gp, "item16", {}, {(featn)0, 0, 0, 0, 2, 0, 1}},
-	{MeleeDefence, ShieldMedium, 10 * lb, 10 * gp, "item17", {}, {(featn)0, 0, 0, 0, 3, 0, 2}},
-	{MeleeDefence, ShieldMedium, 15 * lb, 10 * gp, "item18", {}, {(featn)0, -1, 0, 0, 4, 0, 3}},
-	{MeleeDefence, ShieldMedium, 20 * lb, 10 * gp, "item19", {}, {(featn)0, -2, -1, 0, 5, 1, 3}},
-	{Legs, LeatherBoots, 3 * lb, 10 * gp, "item40", {}, {(featn)0, 0, 0, 0, 1}, boots_powers},
-	{Legs, LeatherBoots, 7 * lb, 10 * gp, "item58", {}, {(featn)0, 0, 0, 1, 0}, boots_powers},
+	{Backpack, NoItem, 0, 0, "item-1", {}, {0, 2}},
+	{MeleeWeapon, Bite, 0, 0, "item-1", {PierceHit}, {0, 5, 7, 1}},
+	{MeleeWeapon, Claws, 0, 0, "item-1", {SlashingHit, BleedingHit}, {3, 4, 8, 3}},
+	{MeleeWeapon, Slam, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 6, 5, 1}},
+	{MeleeWeapon, Staff, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {2, 6, 7, 5}, swords_powers},
+	{MeleeWeapon, Spear, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6, 7}, pierce_melee_weapon_powers},
+	{MeleeWeapon, Axe, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5, 0}, swords_powers},
+	{MeleeWeapon, Mace, 5 * lb, 1 * gp, "item7", {StunningHit}, {0, 6, 4, 0}, swords_powers},
+	{MeleeWeapon, WarHammer, 5 * lb, 4 * gp, "item42", {StunningHit}, {0, 7, 4, 1}, swords_powers},
+	{MeleeWeapon, PickAxe, 5 * lb, 4 * gp, "item195", {PierceHit}, {0, 6, 4, 0}, swords_powers},
+	{MeleeWeapon, Mace, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {-2, 10, 2, 0}, swords_powers},
+	{MeleeWeapon, Axe, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {0, 11, 2, 0}, swords_powers},
+	{MeleeWeapon, Dagger, 1 * lb, 5 * gp, "item0", {PierceHit}, {5, 4, 10, 3}, swords_powers},
+	{MeleeWeapon, ShortSword, 2 * lb, 5 * gp, "item2", {SlashingHit}, {3, 6, 6, 2}, swords_powers},
+	{MeleeWeapon, ShortSword, 3 * lb, 5 * gp, "item4", {SlashingHit}, {2, 8, 5, 3}, swords_powers},
+	{MeleeWeapon, ShortSword, 2 * lb, 6 * gp, "item36", {SlashingHit}, {1, 7, 6, 2}, swords_powers},
+	{MeleeWeapon, ShortSword, 10 * lb, 40 * gp, "item190", {SlashingHit, BleedingHit, Large}, {-3, 12, 2, 0}, swords_powers},
+	{RangedWeapon, ShortBow, 1 * lb, 10 * gp, "item50", {Large}, {0, 6, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
+	{RangedWeapon, ShortBow, 2 * lb, 20 * gp, "item76", {Large}, {0, 7, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
+	{RangedWeapon, Crossbow, 3 * lb, 20 * gp, "item67", {Large}, {0, 7, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
+	{RangedWeapon, Crossbow, 5 * lb, 30 * gp, "item77", {Large}, {0, 10, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
+	{Torso, Robe, 10 * lb, 5 * gp, "item8", {}, {0, 0, 0, 0, 0}},
+	{Torso, LeatherArmor, 15 * lb, 10 * gp, "item10", {}, {0, 0, 0, 0, 1, 0}},
+	{Torso, StuddedArmor, 25 * lb, 15 * gp, "item43", {}, {0, 0, 1, 0, 1, 1}},
+	{Torso, HideArmor, 30 * lb, 30 * gp, "item29", {}, {-1, 0, -2, 2, 1, 2}},
+	{Torso, ScaleMail, 45 * lb, 70 * gp, "item11", {}, {-2, 0, -4, 4, 2, 1}},
+	{Torso, ChainMail, 35 * lb, 100 * gp, "item12", {}, {0, 0, -4, 4, 2}},
+	{Torso, PlateMail, 50 * lb, 300 * gp, "item13", {}, {-3, 0, -6, 5, 3}},
+	{MeleeDefence, ShieldMedium, 5 * lb, 10 * gp, "item16", {}, {0, 0, 0, 2, 0, 1}},
+	{MeleeDefence, ShieldMedium, 10 * lb, 10 * gp, "item17", {}, {0, 0, 0, 3, 0, 2}},
+	{MeleeDefence, ShieldMedium, 15 * lb, 10 * gp, "item18", {}, {-1, 0, 0, 4, 0, 3}},
+	{MeleeDefence, ShieldMedium, 20 * lb, 10 * gp, "item19", {}, {-2, -1, 0, 5, 1, 3}},
+	{Legs, LeatherBoots, 3 * lb, 10 * gp, "item40", {}, {0, 0, 0, 1}, boots_powers},
+	{Legs, LeatherBoots, 7 * lb, 10 * gp, "item58", {}, {0, 0, 1, 0}, boots_powers},
 	{Backpack, BluePotion, 1 * lb, 10 * gp, "item488", {}, {}, blue_potion_powers},
 	{Backpack, BluePotion, 1 * lb, 10 * gp, "item482", {}, {}, green_potion_powers},
 	{Backpack, BluePotion, 1 * lb, 10 * gp, "item567", {}, {}, red_potion_powers},
@@ -451,7 +454,7 @@ void item::consume(messagen msg_broke_away) {
 	if(isnatural())
 		return;
 	if(countable()) {
-		if(msg_broke_away && owner() == player)
+		if(msg_broke_away)
 			act(msg_broke_away, GlowBlack);
 		if(count)
 			count--;
@@ -476,8 +479,8 @@ void item::consume(messagen msg_broke_away) {
 			break;
 		}
 		if(hits == 3) {
-			if(msg_broke_away && owner() == player)
-				act(msg_broke_away, GlowBlack);
+			if(msg_broke_away)
+				act(msg_broke_away);
 			clear();
 		} else
 			hits++;
@@ -691,8 +694,12 @@ bool item::unequip() {
 }
 
 void item::act(messagen v, glown glow) const {
-	pushvalue<last_item> push(const_cast<item*>(this));
-	player->act(' ', getnm(v), getnm(glow));
+	auto p = owner();
+	if(!p || !p->ispresent() || !area_is(p->index, Visible))
+		return;
+	pushvalue<stringvar_name> push(getnm(type));
+	pushvalue<stringvar_gender> push_gender(gender_by_name(stringvar_name));
+	print(getnm(v), getnm(glow));
 }
 
 void item::create(int chance_blessed, int chance_cursed, int chance_power) {

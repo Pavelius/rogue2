@@ -87,7 +87,7 @@ enum featn : unsigned char {
 	BleedingHit, CorrozionHit, MightyHit, ParalizeHit, SlashingHit, PierceHit,
 	StunningHit, PushHit, VorpalHit, RetaliateHit,
 	WeakPoison, StrongPoison, DeathPoison, ColdDamage, FireDamage,
-	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance, HitResistance,
+	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity, WebImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,
 	Blooding, Regenerating, Boosting, Stunning, Lighted,
@@ -111,7 +111,6 @@ struct featable {
 	constexpr void set(featn v) { data[v / 32] |= (1 << (v % 32)); }
 };
 struct attacki {
-	featn		type; // This is resistance feat.
 	char		attack, damage, speed, parry, armor, block;
 	itemn		ammo;
 };
@@ -162,7 +161,7 @@ struct item {
 	const char* name() const;
 	const char* namefull() const;
 	variant getpower() const;
-	void act(messagen v, glown glow) const;
+	void act(messagen v, glown glow = (glown)0) const;
 	bool apply(spelln v, bool run = true);
 	void clear() { count = 0; type = (itemn)0; need_update_items = true; }
 	void consume(messagen msg = (messagen)0);

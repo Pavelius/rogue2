@@ -98,7 +98,10 @@ static int get_total_alive() {
 }
 
 static void debug_information() {
-	println("Creatures %1i of %2i", get_total_alive(), bsdata<creature>::count);
+	println("Creatures %1i of %2i.", get_total_alive(), bsdata<creature>::count);
+	player->wears[MeleeWeapon].act(ItemCrumbleToDust);
+	player->wears[Torso].act(ItemBurnAway);
+	player->wears[Legs].act(ItemMeldDown);
 }
 
 static void debug_possession() {
