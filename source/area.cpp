@@ -146,6 +146,14 @@ bool is_corridor(short unsigned v) {
 		return !iswall(vs) && iswall(ve) && iswall(vw);
 }
 
+bool is_up_wall(short unsigned v) {
+	if(iswall(v))
+		return false;
+	auto vn = to(v, North);
+	auto vs = to(v, South);
+	return iswall(vn) && !iswall(vs);
+}
+
 bool is_overland(landscapen v) {
 	switch(v) {
 	case Caves:
@@ -511,6 +519,7 @@ bool is_free(featuren v, bool ignore_doors) {
 	case Grave:
 	case Statue:
 	case Furnance:
+	case Chest: case LockedChest:
 		return false;
 	case Door: case LockedDoor: case StuckDoor:
 		if(ignore_doors)

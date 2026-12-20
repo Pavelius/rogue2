@@ -166,6 +166,7 @@ formulai formulas[] = {
 	{ChanceFindOre, Metallurgy, 1, 2},
 	{ChanceMeldOre, Metallurgy},
 	{ChanceBackstabbing, Backstabbing},
+	{ChanceReadTome, Literacy},
 	{ChanceMineWall, Mining},
 	{ChanceFindStones, Mining, 1, 3},
 	{ChanceFindBoulder, Mining, 1, 5},
@@ -1117,6 +1118,7 @@ static void traps_interact() {
 	case Pit:
 		player->harm(xrand(3, 12), HitResistance, 0);
 		player->act(PlayerDropInPit);
+		player->set(NeedClimb);
 		break;
 	case AcidTrap:
 		player->harm(xrand(2, 5), AcidResistance);
@@ -1129,14 +1131,27 @@ static void traps_interact() {
 	}
 }
 
-static bool check_climb_pit() {
-	auto i = player->index;
-	if(i == Blocked)
-		return true;
-	auto f = area->features[i];
-	if(f == Pit) {
+static bool check_climb() {
+	if(player->is(NeedClimb)) {
 		if(!player->roll(ChanceClimbPit)) {
+			player->fixact(player->sight);
 			player->act(PlayerStickInPit);
+			player->wait();
+			return false;
+		}
+		player->remove(NeedClimb);
+	}
+	return true;
+}
+
+static bool check_web() {
+	if(area_is(player->index, Webbed)) {
+		if(player->is(WebImmunity))
+			return true; // Not affected by web.
+		if(player->roll(ChanceFreeMovement))
+			area_remove(player->index, Webbed);
+		else {
+			player->fixact(player->sight);
 			player->wait();
 			return false;
 		}
@@ -1147,16 +1162,9 @@ static bool check_climb_pit() {
 void player_move(directionn d) {
 	player->look(d);
 	// If web present test to move
-	if(area_is(player->index, Webbed)) {
-		if(player->roll(ChanceFreeMovement))
-			area_remove(player->index, Webbed);
-		else {
-			player->fixact(d);
-			player->wait();
-			return;
-		}
-	}
-	if(!check_climb_pit())
+	if(!check_web())
+		return;
+	if(!check_climb())
 		return;
 	if(check_leave_area(d))
 		return;
@@ -2030,52 +2038,45 @@ static bool drink_potion(bool run) {
 	}
 }
 
-static void read_effect(abilityn v) {
-	player->act(' ', getnm(TomeLearnSkill), getnm(v));
-	if(v >= FirstSkill && v <= LastSkill) {
-		if(!player->basic.abilities[v])
-			player->basic.add(v, xrand(1, 6));
-	}
-	player->update();
-}
-
 static void read_effect(spelln v) {
-	player->act(' ', getnm(TomeLearnSpell), getnm(v));
-	player->known.set(v);
+	if(!player->known.is(v)) {
+		player->act(' ', getnm(TomeLearnSpell), getnm(v));
+		player->known.set(v);
+	} else {
+		static abilityn effect[] = {Mana, Mana, Experience};
+		player->major(maprnd(effect), 1, true);
+	}
 }
 
 static bool read_tome(bool run) {
+	static abilityn bad_effect[] = {Mana, Mana, Hits};
 	auto power = last_item->getpower();
 	if(!power)
 		return false;
 	if(run) {
 		auto magic = last_item->magic;
-		auto literacy_bonus = 0;
-		switch(magic) {
-		case Cursed:
-			literacy_bonus -= 20;
-			break;
-		case Blessed:
-			literacy_bonus += 10;
-			break;
-		case Artifact:
-			literacy_bonus += 40;
-			break;
-		}
 		player->act(PlayerReadTome);
-		if(player->roll(Literacy, literacy_bonus)) {
+		if(player->roll(ChanceReadTome)) {
 			switch(power.type) {
-			case Ability: read_effect((abilityn)power.value); break;
+			case Ability: player->major((abilityn)power.value, 1, true); break;
 			case Spell: read_effect((spelln)power.value); break;
 				// Gain experience
 				// Change alignment
 			default: break;
 			}
+		} else if(magic == Cursed) {
+			// Cursed tome lower ability
+			if(chance(60))
+				player->minor(maprnd(bad_effect), -1, true);
+			else if(power.type==Ability)
+				player->minor((abilityn)power.value, -1, true);
+			else
+				player->act(TomeLearnNothing);
 		} else {
-			player->act(TomeLearnNothing);
-			// Lose mana
-			// Lose hits
-			// Lose time
+			if(chance(20))
+				player->minor(maprnd(bad_effect), -1, true);
+			else
+				player->act(TomeLearnNothing);
 		}
 		last_item->consume(TomeReaded);
 		player->spend(xrand(20, 40));

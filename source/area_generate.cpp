@@ -83,7 +83,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
 	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
 	static siten random_cave_sites[] = {
-		EmptyRoom, ChanceLootRoom, ChanceLootRoom,
+		EmptyRoom, LootRoom, LootRoom,
 		RatFilled, MonstersLair, MonstersLair, SwarmLair, SpiderNest,
 		WaterCistern, StatueRoom, HerbsPlace,
 		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
@@ -130,6 +130,18 @@ void sitei::wait() {
 
 creature* sitei::getowner() const {
 	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
+}
+
+static void place_up_wall(const abox& rc, featuren feature, int count) {
+	indexa source;
+	source.select(rc);
+	source.match(is_up_wall, true);
+	if(!source)
+		return;
+	source.shuffle();
+	source.top(count);
+	for(auto v : source)
+		area_set(v, feature);
 }
 
 static void place_traps_in_corridors(int count, featuren traps, bool hidden) {
@@ -187,12 +199,21 @@ static item create_item(itemn type, int bonus = 0, sitei* site = 0) {
 }
 
 static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0) {
+	auto center = m.center();
+	auto ps = find_site(m.center());
+	if(count == 1) {
+		// One item appear right in central part
+		if(is_free(area->tiles[center], false) && !area->features[center]) {
+			auto it = create_item(type, power_bonus, ps);
+			add_item(current_area, center, it);
+			return;
+		}
+	}
 	indexa source;
 	source.select(m);
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;
-	auto ps = find_site(m.center());
 	for(auto i = 0; i < count; i++) {
 		auto it = create_item(type, power_bonus, ps);
 		add_item(current_area, source.data[i], it);
@@ -244,6 +265,14 @@ static void some_treasures(const abox& rc) {
 
 static void few_ignot(const abox& rc) {
 	area_set(rc, RandomIgnot, xrand(1, 2));
+}
+
+static void one_chest(const abox& rc) {
+	place_up_wall(rc, Chest, 1);
+}
+
+static void some_chest(const abox& rc) {
+	place_up_wall(rc, Chest, xrand(2, 3));
 }
 
 static void water_area(const abox& rc) {
@@ -1044,7 +1073,7 @@ detaili details[] = {
 	{"Dark", {EmptyRoom, DarkenedRoom}},
 	{"Unholy", {EmptyRoom, EvilTemple}, {CursedGraveyard, CursedRoom}},
 	{"Cold", {EmptyRoom}, {}, some_ice},
-	{"Massive", {EmptyRoom}, {EmptyRoom, ChanceLootRoom}},
+	{"Massive", {EmptyRoom}, {EmptyRoom, LootRoom}},
 }; static_assert(lenghtof(details) == LastDetail + 1);
 landscapei landscapes[] = {
 	{"Plains", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0, {HerdAnimals}, RandomWilderness, 3},
@@ -1062,25 +1091,25 @@ landscapei landscapes[] = {
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom", NoFeature, {}, Human, {EncounterNPC}, NoItem, {}},
-	{"ChanceLootRoom", NoFeature, {}, Human, {EncounterNPC}, RandomLoot, {chance_loot}},
+	{"LootRoom", NoFeature, {}, Human, {EncounterNPC}, RandomLoot, {chance_loot}},
 	{"StairsUpRoom", StairsUp, {}, Human, {MarkMap}},
 	{"StairsDownRoom", StairsDown, {}, Human, {MarkMap}},
 	{"StatueRoom", Statue, {}, Human, {MarkMap}, RandomLoot},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomTreasure, {some_blood, one_treasure}},
-	{"SwarmLair", NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomTreasure, {some_bones, one_treasure}},
+	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomLoot, {some_blood, one_chest}},
+	{"SwarmLair", NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomLoot, {some_bones, one_treasure}},
 	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
-	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot},
+	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {one_chest}},
 	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"EvilTemple", AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
-	{"GoodTemple", AltarGood, {}, Human, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"GoodTemple", AltarGood, {}, Human, {MarkMap}, RandomLoot, {}},
 	{"ForgottenShrine", RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
-	{"AbandonedForge", Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot}},
+	{"AbandonedForge", Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot, one_chest}},
 	{"FoodStorage", NoFeature, {}, Rat, {MarkMap, HostileEncounter}, RandomFood, {some_web, some_items}},
 	{"WaterCistern", NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
 	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
-	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, one_item}},
-	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web}},
+	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, chance_loot}},
+	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web, some_chest}},
 	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
 	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
 	{"GemDiposits", NoFeature, {}, {}, {MarkMap}, RandomGem, {some_items}},

@@ -67,7 +67,7 @@ enum featuren : unsigned char {
 	RandomAltar, RandomTrap,
 };
 enum siten : unsigned char {
-	EmptyRoom, ChanceLootRoom,
+	EmptyRoom, LootRoom,
 	StairsUpRoom, StairsDownRoom, StatueRoom,
 	MonstersLair, SwarmLair,
 	Lake, CursedGraveyard, CursedRoom,
@@ -287,6 +287,7 @@ bool is_trap(featuren v);
 bool is_free(featuren v, bool ignore_doors);
 bool is_free(tilen v, bool water_free);
 bool is_free_light(short unsigned i);
+bool is_up_wall(short unsigned v);
 bool is_wall(tilen v);
 bool line_los(int x0, int y0, int x1, int y1, fnareais test);
 void make_wave(short unsigned start, short unsigned goal, bool diagonal = true);
