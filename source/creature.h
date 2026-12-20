@@ -66,7 +66,7 @@ enum formulan : unsigned char {
 	ChanceGatherInformation,
 	ChanceStealMoney, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
-	ChanceRepairWeapon,
+	ChanceRepairWeapon, ChanceSwimWater,
 	ChanceFindTraps, ChanceFindSecretDoor,
 	ChanceHitMelee, ChanceHitShooting,
 	ChanceRideSafe, ChanceRideGood,
@@ -296,6 +296,7 @@ void create_monster(short unsigned index_position, monstern type, bool enemy = t
 void creature_every_minute();
 void creature_every_5_minutes();
 void creature_every_10_minutes();
+void creature_every_hour();
 bool is_creature_hidden(const void* object);
 bool is_present(short unsigned i, int radius, monstern type);
 bool is_female(monstern type);

@@ -36,7 +36,8 @@ enum itemn : unsigned char {
 	Staff, Spear, Axe, Mace, WarHammer, PickAxe, GreatMace, GreatAxe,
 	Dagger, ShortSword, LongSword, Scimitar, GreatSword,
 	ShortBow, LongBow, Crossbow, HeavyCrossbow,
-	Robe, LeatherArmor, StuddedArmor, HideArmor, ScaleMail, ChainMail, PlateMail,
+	Clothes, ClothesFancy, ClothesUgly, Robe,
+	LeatherArmor, StuddedArmor, HideArmor, ScaleMail, ChainMail, PlateMail,
 	ShieldSmall, ShieldMedium, ShieldLarge, ShieldTower,
 	LeatherBoots, IronBoots,
 	BluePotion, GreenPotion, RedPotion,
@@ -90,7 +91,7 @@ enum featn : unsigned char {
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity, WebImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,
-	All, Blooding, Regenerating, Boosting, Stunning, Lighted,
+	All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
 	NothingToSay, Mirrorred, NeedClimb, Enemy, Local,
 	LastFeat = Local,
 };

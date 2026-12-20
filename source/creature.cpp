@@ -148,6 +148,7 @@ formulai formulas[] = {
 	{ChanceDodgeVisibleTraps, Dodge},
 	{ChanceDodgeBlow, Dodge, 1, 3},
 	{ChanceRepairWeapon, Metallurgy},
+	{ChanceSwimWater, Swimming},
 	{ChanceFindTraps, Alertness},
 	{ChanceFindSecretDoor, Alertness, 1, 2},
 	{ChanceHitMelee, WeaponSkill},
@@ -251,11 +252,21 @@ static void apply_boost(variant v, magicn magic) {
 	}
 }
 
+static void update_wear(itemn type, magicn magic) {
+	switch(type) {
+	case ClothesFancy: add_value(Wits, 1); break;
+	case ClothesUgly: add_value(Wits, -1); break;
+	default: break;
+	}
+}
+
 static void update_wear_items() {
 	for(auto& e : player->wears) {
-		if(!e || !e.identified)
+		if(!e)
 			continue;
-		apply_boost(e.getpower(), e.magic);
+		if(e.identified)
+			apply_boost(e.getpower(), e.magic);
+		update_wear(e.type, e.magic);
 	}
 }
 
@@ -605,7 +616,7 @@ creature* find_creature(short unsigned i) {
 }
 
 bool is_free(short unsigned i) {
-	if(!is_free(area->tiles[i], player->is(Fly)))
+	if(!is_free(area->tiles[i], true))
 		return false;
 	if(!is_free(area->features[i], false))
 		return false;
@@ -747,6 +758,19 @@ static void damage_equipment() {
 			continue;
 		player->wears[w].consume(ItemMeldDown);
 		break;
+	}
+}
+
+static void dretch_equipment_and_backpack(int count) {
+	static wearn order[] = {Torso, Head, MeleeDefence, MeleeWeapon, Legs};
+	for(auto w : order) {
+		if(!player->wears[w])
+			continue;
+		if(chance(35))
+			continue;
+		player->wears[w].consume(ItemMeldDown);
+		if(--count <= 0)
+			break;
 	}
 }
 
@@ -1166,9 +1190,26 @@ static bool check_web() {
 	return true;
 }
 
+static bool check_swimming() {
+	auto i = player->index;
+	if(i == Blocked)
+		return true;
+	auto t = area->tiles[i];
+	if(t >= FirstWater && t <= LastWater) {
+		if(!player->roll(ChanceSwimWater)) {
+			// Drown effect
+			auto effect = 1 + player->get(Armor) + player->get(Block);
+			player->damage(xrand(1, effect));
+		}
+	}
+	return true;
+}
+
 void player_move(directionn d) {
 	player->look(d);
 	if(!check_web())
+		return;
+	if(!check_swimming())
 		return;
 	if(!check_climb())
 		return;
@@ -1276,7 +1317,7 @@ static void check_illness_cure() {
 	if(player->abilities[Illness] > 0) {
 		if(player->resist(DiseaseResist, DiseaseImmunity) || player->roll(Strenght))
 			player->abilities[Illness]--;
-		else if(d100() < 20)
+		else if(chance(20))
 			illness_attack(player, 1); // Disease have 20% chance to progress
 	}
 }
@@ -1574,13 +1615,18 @@ void creature_every_minute() {
 		check_recovery(player->hits, player->hits_maximum);
 }
 
+void creature_every_5_minutes() {
+}
+
 void creature_every_10_minutes() {
 	check_illness_effect();
-	check_illness_cure();
+	if(player->is(Rotting) && chance(60))
+		return; // Rotting slow hit recovering
 	check_recovery(player->hits, player->hits_maximum, Strenght, 0);
 }
 
-void creature_every_5_minutes() {
+void creature_every_hour() {
+	check_illness_cure();
 }
 
 static int get_experience_reward(const creature* player) {

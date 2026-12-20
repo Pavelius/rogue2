@@ -47,7 +47,8 @@ enum tilen : unsigned char {
 	NoTile,
 	WoodenFloor, Cave, Dungeon, Grass, GrassCorupted, Rock, Sand, Snow, Lava,
 	Water, DarkWater, DeepWater,
-	WallCave, WallBuilding, WallDungeon, WallFire, WallIce
+	WallCave, WallBuilding, WallDungeon, WallFire, WallIce,
+	FirstWater = Water, LastWater = DeepWater
 };
 enum featuren : unsigned char {
 	NoFeature,

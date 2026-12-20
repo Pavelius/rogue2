@@ -625,6 +625,7 @@ static void pass_minute() {
 	while(game.restore_hour < game.minutes) {
 		game.restore_hour += Hour;
 		update_all_sites();
+		all(creature_every_hour);
 	}
 	while(game.restore_day_part < game.minutes) {
 		game.restore_day_part = (game.restore_day_part / (60 * 4) + 1) * (60 * 4) + xrand(60 * 4);
