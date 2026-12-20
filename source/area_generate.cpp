@@ -230,18 +230,6 @@ static void drop_tiles(const abox& m, tilen type, int count) {
 		area_set(source.data[i], type);
 }
 
-void area_set(const abox& m, itemn v, int count) {
-	indexa source;
-	source.select(m);
-	source.shuffle();
-	if(source.count < unsigned(count))
-		count = source.count;
-	for(auto i = 0; i < count; i++) {
-		auto it = create_item(v);
-		add_item(current_area, source.data[i], it);
-	}
-}
-
 static void set_herbs(short unsigned i) {
 	if(chance(50))
 		area_set(i, HerbsEmpty);
@@ -260,11 +248,11 @@ static void some_thorns(const abox& rc) {
 }
 
 static void some_treasures(const abox& rc) {
-	area_set(rc, RandomTreasure, xrand(3, 8));
+	drop_items(rc, RandomTreasure, xrand(3, 8));
 }
 
 static void few_ignot(const abox& rc) {
-	area_set(rc, RandomIgnot, xrand(1, 2));
+	drop_items(rc, RandomIgnot, xrand(1, 2));
 }
 
 static void one_chest(const abox& rc) {
@@ -288,7 +276,7 @@ static void unnatural_dark(const abox& rc) {
 }
 
 static void some_bones(const abox& rc) {
-	area_set(rc, Bones, xrand(1, 3));
+	drop_items(rc, Bones, xrand(1, 3));
 }
 
 static void some_ice(const abox& rc) {
@@ -329,7 +317,7 @@ static void many_trees(const abox& rc) {
 }
 
 static void many_treasures(const abox& rc) {
-	area_set(rc, RandomTreasure, xrand(12, 18));
+	drop_items(rc, RandomTreasure, xrand(12, 18));
 }
 
 static void some_items(const abox& rc) {
@@ -761,9 +749,35 @@ static void connect_dungeon_extra(int count, featuren door) {
 }
 
 static bool validate_dungeon() {
+	if(!area->stats.rooms)
+		return false;
+	auto start = locations.data[0].center();
+	if(area_iswall(start))
+		return false;
+	clear_path();
+	block_tiles(false);
+	block_features(true);
+	make_wave(start, start, true);
+	for(unsigned n = 0; n < locations.count; n++) {
+		auto& rc = locations.data[n];
+		auto secret = (n >= area->stats.rooms);
+		bool has_floor = false;
+		for(int y = rc.y; y < rc.y + rc.h; y++) {
+			for(int x = rc.x; x < rc.x + rc.w; x++) {
+				auto i = m2i(x, y);
+				if(area_iswall(i))
+					continue;
+				has_floor = true;
+				auto reachable = movement_rate[i] != Blocked;
+				if(reachable == secret)
+					return false;
+			}
+		}
+		if(!has_floor)
+			return false;
+	}
 	return true;
 }
-
 static void create_room_locations(int minimum, int maximum) {
 	locations.sort(compare_location);
 	area->stats.rooms = xrand(minimum, maximum);
@@ -912,7 +926,7 @@ static void create_site(siten type) {
 	if(details[area->detail].rooms)
 		details[area->detail].rooms(*site);
 	if(site->is(TradeGoods))
-		area_set(*site, e.items, xrand(3, 8));
+		drop_items(*site, e.items, xrand(3, 8));
 	auto center = site->center();
 	if(e.owner) {
 		create_creature(center, e.owner);

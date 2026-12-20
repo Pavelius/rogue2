@@ -267,13 +267,13 @@ static void update_abilities() {
 	// Weapon skill
 	add_value(WeaponSkill, player->wears[Torso].attack());
 	add_value(WeaponSkill, player->wears[MeleeWeapon].attack());
-	add_value(WeaponSkill, player->wears[MeleeWeaponOffhand].attack());
+	add_value(WeaponSkill, player->wears[MeleeDefence].attack());
 	add_value(BalisticSkill, player->wears[RangedWeapon].attack());
 	// Armor
 	add_value(Armor, player->get(AdditionalArmor));
 	add_value(Armor, player->wears[Torso].armor());
 	add_value(Armor, player->wears[Backward].armor());
-	add_value(Armor, player->wears[MeleeWeaponOffhand].armor());
+	add_value(Armor, player->wears[MeleeDefence].armor());
 	add_value(Armor, player->wears[Head].armor());
 	add_value(Armor, player->wears[Elbows].armor());
 	add_value(Armor, player->wears[Legs].armor());
@@ -281,7 +281,7 @@ static void update_abilities() {
 	add_value(Block, player->wears[MeleeWeapon].block());
 	add_value(Block, player->wears[Torso].block());
 	add_value(Block, player->wears[Backward].block());
-	add_value(Block, player->wears[MeleeWeaponOffhand].block());
+	add_value(Block, player->wears[MeleeDefence].block());
 	add_value(Block, player->wears[Head].block());
 	add_value(Block, player->wears[Elbows].block());
 	add_value(Block, player->wears[Legs].block());
@@ -289,7 +289,7 @@ static void update_abilities() {
 	add_value(Parry, player->wears[MeleeWeapon].parry());
 	add_value(Parry, player->wears[Torso].parry());
 	add_value(Parry, player->wears[Backward].parry());
-	add_value(Parry, player->wears[MeleeWeaponOffhand].parry());
+	add_value(Parry, player->wears[MeleeDefence].parry());
 	add_value(Parry, player->wears[Head].parry());
 	add_value(Parry, player->wears[Elbows].parry());
 	add_value(Parry, player->wears[Legs].parry());
@@ -734,7 +734,7 @@ static void damage_player_items(itemn v, int chance_consume, messagen id) {
 }
 
 static void damage_equipment() {
-	static wearn order[] = {Torso, Head, MeleeWeaponOffhand, MeleeWeapon, Legs};
+	static wearn order[] = {Torso, Head, MeleeDefence, MeleeWeapon, Legs};
 	for(auto w : order) {
 		if(!player->wears[w])
 			continue;
@@ -1097,7 +1097,7 @@ static abox around(short unsigned i, int r) {
 	auto y2 = m.y + r;
 	if(y2 > mps - 1)
 		y2 = mps - 1;
-	return {x1, y1, x2 - x1, y2 - y1};
+	return {x1, y1, x2 - x1 + 1, y2 - y1 + 1};
 }
 
 static void traps_interact() {
@@ -1105,7 +1105,7 @@ static void traps_interact() {
 	auto f = area->features[i];
 	if(!is_trap(f))
 		return;
-	if(area_is(i, Visible)) {
+	if(!area_is(i, Hidden)) {
 		if(player->roll(ChanceDodgeVisibleTraps))
 			return;
 	} else {
@@ -1121,7 +1121,8 @@ static void traps_interact() {
 		player->set(NeedClimb);
 		break;
 	case AcidTrap:
-		player->harm(xrand(2, 5), AcidResistance);
+		player->harm(xrand(1, 4), AcidResistance);
+		player->add(Corrosion, xrand(2, 3));
 		break;
 	case FireTrap:
 		area_damage(around(player->index, 1), FireResistance, 6);
@@ -1161,7 +1162,6 @@ static bool check_web() {
 
 void player_move(directionn d) {
 	player->look(d);
-	// If web present test to move
 	if(!check_web())
 		return;
 	if(!check_climb())
@@ -1543,7 +1543,7 @@ void make_move() {
 		} else if(follow_master()) {
 			// Just moved to master
 		} else if(player->guard_index != 0xFFFF && player->guard_index != player->index)
-			player->move_index = player->index; 
+			player->move_index = player->index;
 		else if(chance(20) && ready_skills())
 			use_random_action();
 		else if(chance(20) && ready_spells(false)) {
@@ -2068,7 +2068,7 @@ static bool read_tome(bool run) {
 			// Cursed tome lower ability
 			if(chance(60))
 				player->minor(maprnd(bad_effect), -1, true);
-			else if(power.type==Ability)
+			else if(power.type == Ability)
 				player->minor((abilityn)power.value, -1, true);
 			else
 				player->act(TomeLearnNothing);
@@ -2243,10 +2243,20 @@ bool creature::harm(int v, featn resistance, int armor) {
 		armor = get(Armor);
 	// Visual effect
 	switch(resistance) {
-	case AcidResistance: fixact(CorrosionVisual); armor /= 2; break;
-	case FireResistance: fixact(FireVisual); armor /= 2; break;
-	case ColdResistance: fixact(ColdVisual); armor /= 2; break;
-	default: break;
+	case AcidResistance:
+		fixact(CorrosionVisual);
+		armor /= 2;
+		break;
+	case FireResistance:
+		fixact(FireVisual);
+		armor /= 2;
+		break;
+	case ColdResistance:
+		fixact(ColdVisual);
+		armor /= 2;
+		break;
+	default:
+		break;
 	}
 	v -= armor;
 	if(v > 0)

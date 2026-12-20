@@ -52,6 +52,7 @@ static variant blue_tome[mp] = {CureLightWounds, MageArmor, LightSpell, Mending,
 static variant blue_rod[mp] = {CureSeriousWounds, CureDisease, CurePoison, IceSpear, HorrorScare, LightSpell, SummonUndead};
 static variant green_rod[mp] = {Sleep, Entaglement, MageArmor, Web};
 static variant red_rod[mp] = {BurningHands, FireBolt};
+static variant boots_powers[mp] = {Variant, Dexterity, StunImmunity, Dodge, Alertness, Survival, Riding, Mining};
 
 const int gmw = lb / 10;
 
@@ -84,12 +85,12 @@ itemi item_data[LastItem + 1] = {
 	{Torso, ScaleMail, 45 * lb, 70 * gp, "item11", {}, {(featn)0, -2, 0, -4, 4, 2, 1}},
 	{Torso, ChainMail, 35 * lb, 100 * gp, "item12", {}, {(featn)0, 0, 0, -4, 4, 2}},
 	{Torso, PlateMail, 50 * lb, 300 * gp, "item13", {}, {(featn)0, -3, 0, -6, 5, 3}},
-	{MeleeWeaponOffhand, ShieldMedium, 5 * lb, 10 * gp, "item16", {}, {(featn)0, 0, 0, 0, 2, 0, 1}},
-	{MeleeWeaponOffhand, ShieldMedium, 10 * lb, 10 * gp, "item17", {}, {(featn)0, 0, 0, 0, 3, 0, 2}},
-	{MeleeWeaponOffhand, ShieldMedium, 15 * lb, 10 * gp, "item18", {}, {(featn)0, -1, 0, 0, 4, 0, 3}},
-	{MeleeWeaponOffhand, ShieldMedium, 20 * lb, 10 * gp, "item19", {}, {(featn)0, -2, -1, 0, 5, 1, 3}},
-	{Legs, LeatherBoots, 3 * lb, 10 * gp, "item40", {}, {(featn)0, 0, 0, 0, 1}},
-	{Legs, LeatherBoots, 7 * lb, 10 * gp, "item58", {}, {(featn)0, 0, 0, 1, 0}},
+	{MeleeDefence, ShieldMedium, 5 * lb, 10 * gp, "item16", {}, {(featn)0, 0, 0, 0, 2, 0, 1}},
+	{MeleeDefence, ShieldMedium, 10 * lb, 10 * gp, "item17", {}, {(featn)0, 0, 0, 0, 3, 0, 2}},
+	{MeleeDefence, ShieldMedium, 15 * lb, 10 * gp, "item18", {}, {(featn)0, -1, 0, 0, 4, 0, 3}},
+	{MeleeDefence, ShieldMedium, 20 * lb, 10 * gp, "item19", {}, {(featn)0, -2, -1, 0, 5, 1, 3}},
+	{Legs, LeatherBoots, 3 * lb, 10 * gp, "item40", {}, {(featn)0, 0, 0, 0, 1}, boots_powers},
+	{Legs, LeatherBoots, 7 * lb, 10 * gp, "item58", {}, {(featn)0, 0, 0, 1, 0}, boots_powers},
 	{Backpack, BluePotion, 1 * lb, 10 * gp, "item488", {}, {}, blue_potion_powers},
 	{Backpack, BluePotion, 1 * lb, 10 * gp, "item482", {}, {}, green_potion_powers},
 	{Backpack, BluePotion, 1 * lb, 10 * gp, "item567", {}, {}, red_potion_powers},
@@ -551,7 +552,7 @@ const char* item::description() const {
 	stringbuilder sb(temp); sb.clear();
 	auto w = wear();
 	switch(w) {
-	case MeleeWeapon: case MeleeWeaponOffhand: case RangedWeapon:
+	case MeleeWeapon: case MeleeDefence: case RangedWeapon:
 		if(type >= ShieldSmall && type <= ShieldTower)
 			add_info(sb, attack(), parry(), armor(), block());
 		else

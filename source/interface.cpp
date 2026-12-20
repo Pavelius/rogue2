@@ -351,7 +351,7 @@ static void paint_creature() {
 		if(p->wears[MeleeWeapon].is(Large))
 			image(pa, get_arms(p->wears[MeleeWeapon].type), feats);
 		else
-			image(pa, get_arms(p->wears[MeleeWeaponOffhand].type) - 36 + 10, feats);
+			image(pa, get_arms(p->wears[MeleeDefence].type) - 36 + 10, feats);
 	} else
 		image(gres(ResMonsters), p->type - FirstMonster, feats);
 }

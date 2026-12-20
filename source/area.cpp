@@ -607,6 +607,8 @@ short unsigned area_find(featuren v) {
 }
 
 short unsigned area_free(short unsigned index, fnareais test_free, int max_radius) {
+	if(index >= mps * mps)
+		return Blocked;
 	if(test_free(index))
 		return index;
 	apos m = index;

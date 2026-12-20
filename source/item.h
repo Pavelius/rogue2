@@ -24,7 +24,7 @@ enum messagen : unsigned char;
 enum glown : unsigned char;
 
 enum wearn : unsigned char {
-	MeleeWeapon, MeleeWeaponOffhand, RangedWeapon, Ammunition,
+	MeleeWeapon, MeleeDefence, RangedWeapon, Ammunition,
 	Torso, Head, Neck, Backward, Girdle, Gloves, FingerRight, FingerLeft, Elbows, Legs,
 	Backpack
 };
