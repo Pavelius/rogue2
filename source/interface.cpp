@@ -98,17 +98,17 @@ static tilei feature_frames[] = {
 	{10, {43, 2}, {}}, // Statue
 	{5, {18, 1}, {}}, // HiveHole
 	{10, {19, 1}, {}}, // Hive
-	{10, {20, 1}, {}}, // Hole
+	{0, {20, 1}, {}}, // Hole
 	{10, {21, 3}, {}, color(77, 111, 62)}, // Plant power(2)
-	{6, {24, 1}, {}, color(77, 111, 62)}, // Herbs (none)
-	{6, {25, 1}, {}, color(77, 111, 62)}, // Herbs (few)
-	{6, {26, 1}, {}, color(77, 111, 62)}, // Herbs (many)
+	{0, {24, 1}, {}, color(77, 111, 62)}, // Herbs (none)
+	{0, {25, 1}, {}, color(77, 111, 62)}, // Herbs (few)
+	{0, {26, 1}, {}, color(77, 111, 62)}, // Herbs (many)
 	{6, {56, 1}, {}}, // AltarGood
 	{6, {57, 1}, {}}, // AltarNeutral
 	{6, {58, 1}, {}}, // AltarEvil
-	{6, {76, 1}, {}}, // Pit
-	{6, {37, 1}, {}, color(151, 28, 70)}, // AcidTrap
-	{6, {32, 1}, {}, color(189, 106, 45)}, // FireTrap
+	{0, {76, 1}, {}}, // Pit
+	{0, {37, 1}, {}, color(151, 28, 70)}, // AcidTrap
+	{0, {32, 1}, {}, color(189, 106, 45)}, // FireTrap
 	{7, {39, 1}, {}, color(102, 70, 18)}, // Door
 	{7, {41, 1}, {}, color(102, 70, 18)}, // OpenedDoor
 	{7, {}}, // HiddenDoor
@@ -116,8 +116,8 @@ static tilei feature_frames[] = {
 	{7, {39, 1}, {}, color(102, 70, 18)}, // StuckDoor
 	{4, {52, 1}}, // StairsUp
 	{4, {53, 1}}, // StairsDown
-	{3, {77, 1}}, // GreenPool
-	{3, {78, 1}}, // RedPool
+	{0, {77, 1}}, // GreenPool
+	{0, {78, 1}}, // RedPool
 	{10, {54, 1}}, // GatePortal
 	{10, {55, 1}}, // OpenedGatePortal
 	{10, {71, 1}}, // Furnance
@@ -538,6 +538,7 @@ static void paint_floor() {
 static void paint_features() {
 	pushrect push;
 	auto pw = gres(ResWalls);
+	auto pf = gres(ResFeatures);
 	auto mb = camera_box();
 	auto y2 = mb.y + mb.h;
 	for(auto y = mb.y; y < y2; y++) {
@@ -555,7 +556,9 @@ static void paint_features() {
 				auto f = area->features[i];
 				if(f && !area_is(i, Hidden)) {
 					auto& ei = feature_frames[f];
-					if(is_between_walls(f)) {
+					if(ei.priority == 0)
+						image(pf, ei.frame.get(r), 0); // Pirority 0 draw before items, right on floor
+					else if(is_between_walls(f)) {
 						if(iswall(i, East) && iswall(i, West))
 							add_object(RenderFeature, pt, ei.frame.start, ei.priority);
 						else if(iswall(i, North) && iswall(i, South))
@@ -1501,8 +1504,8 @@ static void paint_area_noclip() {
 	clear_objects();
 	add_creatures();
 	paint_floor();
-	paint_items();
 	paint_features();
+	paint_items();
 	sort_objects();
 	paint_objects();
 	paint_effects();

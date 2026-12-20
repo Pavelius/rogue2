@@ -78,9 +78,9 @@ itemi item_data[LastItem + 1] = {
 	{RangedWeapon, Crossbow, 3 * lb, 20 * gp, "item67", {Large}, {HitResistance, 0, 7, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
 	{RangedWeapon, Crossbow, 5 * lb, 30 * gp, "item77", {Large}, {HitResistance, 0, 10, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
 	{Torso, Robe, 10 * lb, 5 * gp, "item8", {}, {(featn)0, 0, 0, 0, 0, 0}},
-	{Torso, LeatherArmor, 15 * lb, 10 * gp, "item29", {}, {(featn)0, 0, 0, 0, 0, 1, 0}},
+	{Torso, LeatherArmor, 15 * lb, 10 * gp, "item10", {}, {(featn)0, 0, 0, 0, 0, 1, 0}},
 	{Torso, StuddedArmor, 25 * lb, 15 * gp, "item43", {}, {(featn)0, 0, 0, 1, 0, 1, 1}},
-	{Torso, HideArmor, 30 * lb, 30 * gp, "item10", {}, {(featn)0, -1, 0, -2, 2, 1, 2}},
+	{Torso, HideArmor, 30 * lb, 30 * gp, "item29", {}, {(featn)0, -1, 0, -2, 2, 1, 2}},
 	{Torso, ScaleMail, 45 * lb, 70 * gp, "item11", {}, {(featn)0, -2, 0, -4, 4, 2, 1}},
 	{Torso, ChainMail, 35 * lb, 100 * gp, "item12", {}, {(featn)0, 0, 0, -4, 4, 2}},
 	{Torso, PlateMail, 50 * lb, 300 * gp, "item13", {}, {(featn)0, -3, 0, -6, 5, 3}},
@@ -100,8 +100,9 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, BlueRod, 1 * lb, 10 * gp, "item364", {}, {}, green_rod},
 	{Backpack, BlueRod, 1 * lb, 10 * gp, "item231", {}, {}, red_rod},
 	// Countable
-	{Backpack, Ration, 1 * lb, 10 * gp, "item21"},
-	{Backpack, Apple, 1 * lb, 3 * gp, "item55"},
+	{Backpack, Ration, 1 * lb, gp, "item21"},
+	{Backpack, IronRation, 1 * lb, 3 * gp, "item444"},
+	{Backpack, Apple, lb / 5, 3 * sp, "item55"},
 	{Backpack, Bread, 1 * lb, 10 * gp, "item240"},
 	{Backpack, SpiderBread, 1 * lb, 5 * gp, "item57"},
 	{Backpack, ElvenBread, 1 * lb, 15 * gp, "item56"},
@@ -200,64 +201,115 @@ itemi item_data[LastItem + 1] = {
 };
 
 template<> slice<itemn> random_group<itemn>(itemn v) {
-	static itemn random_gems[] = {
-		WhiteGem, WhiteGem, WhiteGem, WhiteGem,
-		WhiteGem, WhiteGem, WhiteGem, WhiteGem,
-		YellowGem, YellowGem, YellowGem,
-		YellowGem, YellowGem,
+	static itemn random_armor[] = {
+		Robe, Robe, Robe, Robe,
+		LeatherArmor, LeatherArmor, LeatherArmor, LeatherArmor, LeatherArmor, LeatherArmor,
+		StuddedArmor, StuddedArmor, StuddedArmor,
+		HideArmor, HideArmor,
+		ScaleMail, ScaleMail,
+		ChainMail,
+		PlateMail
+	};
+	static itemn random_armor_or_shield[] = {
+		RandomArmor, RandomArmor, RandomArmor,
+		RandomShield
+	};
+	static itemn random_food[] = {
+		Ration,
+		Bread, Bread, SpiderBread, ElvenBread,
+		Apple, Meat, SaltedMeat,
+	};
+	static itemn random_gem[] = {
+		WhiteGem, WhiteGem, WhiteGem, WhiteGem, WhiteGem, WhiteGem, WhiteGem, WhiteGem,
+		YellowGem, YellowGem, YellowGem, YellowGem, YellowGem,
 		BlueGem, BlueGem, BlueGem, BlueGem,
 		GreenGem, GreenGem,
-		RedGem};
+		RedGem
+	};
+	static itemn random_gem_white[] = {
+		RockCrystal, RockCrystal, RockCrystal, RockCrystal, RockCrystal, RockCrystal, RockCrystal, RockCrystal, RockCrystal,
+		MilkyQuartz, MilkyQuartz, MilkyQuartz, MilkyQuartz, MilkyQuartz,
+		WhiteAgate, WhiteAgate, WhiteAgate,
+		Moonstone, Moonstone,
+		WhiteOpal
+	};
+	static itemn random_gem_green[] = {
+		GreenAventurine, GreenAventurine, GreenAventurine, GreenAventurine,
+		Malachite, Malachite, Malachite,
+		Peridot, Peridot,
+		Jadeite,
+		Emerald
+	};
+	static itemn random_herbs[] = {
+		RandomHerbCommon, RandomHerbCommon, RandomHerbCommon, RandomHerbCommon, RandomHerbCommon, RandomHerbCommon,
+		RandomHerbUncommon, RandomHerbUncommon, RandomHerbUncommon,
+		RandomHerbRare
+	};
+	static itemn random_ignot[] = {
+		IronIngot, IronIngot, IronIngot, IronIngot, IronIngot, IronIngot, IronIngot, IronIngot,
+		GoldIngot, GoldIngot, GoldIngot, GoldIngot,
+		MithralIngot, MithralIngot,
+		AdamantiumIngot
+	};
+	static itemn random_jewelry[] = {
+		RandomGemWhite, RandomGemWhite, RandomGemWhite, RandomGemWhite, RandomGemWhite, RandomGemWhite, RandomGemWhite, RandomGemWhite,
+		RandomYellowGem, RandomYellowGem, RandomYellowGem, RandomYellowGem, RandomYellowGem,
+		RandomGemBlue, RandomGemBlue, RandomGemBlue, RandomGemBlue,
+		RandomGemGreen, RandomGemGreen
+	};
+	static itemn random_loot[] = {
+		RandomArmorOrShield, RandomWeapon, RandomFood, RandomPotion,
+	};
 	static itemn random_ore[] = {
 		IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre,
 		GoldOre, GoldOre, GoldOre, GoldOre, GoldOre,
 		MithralOre, MithralOre,
 		AdamantiumOre,
 	};
-	static itemn random_jewelry[] = {RandomWhiteGem, RandomWhiteGem, RandomWhiteGem, RandomWhiteGem, RandomYellowGem, RandomYellowGem, RandomYellowGem, RandomBlueGem, RandomBlueGem, RandomGreenGem};
-	static itemn random_white_gem[] = {RockCrystal, RockCrystal, RockCrystal, RockCrystal, MilkyQuartz, MilkyQuartz, MilkyQuartz, WhiteAgate, WhiteAgate, Moonstone, WhiteOpal};
+	static itemn random_potion[] = {
+		BluePotion, BluePotion, BluePotion, BluePotion, BluePotion, BluePotion, BluePotion, BluePotion,
+		GreenPotion, GreenPotion, GreenPotion, GreenPotion,
+		RedPotion
+	};
+	static itemn random_tome[] = {
+		BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome,
+		GreenTome, GreenTome, GreenTome, GreenTome,
+		RedTome,
+	};
 	static itemn random_yellow_gem[] = {YellowJasper, YellowJasper, YellowJasper, YellowJasper, Citrine, Citrine, Citrine, YellowGarnet, YellowGarnet, GoldenTopaz, Heliodor};
-	static itemn random_blue_gem[] = {Sodalite, Sodalite, Sodalite, Sodalite, LapisLazuli, LapisLazuli, LapisLazuli, Aquamarine, Aquamarine, Tanzanite, BlueSapphire};
-	static itemn random_green_gem[] = {GreenAventurine, GreenAventurine, GreenAventurine, GreenAventurine, Malachite, Malachite, Malachite, Peridot, Peridot, Jadeite, Emerald};
+	static itemn random_gem_blue[] = {Sodalite, Sodalite, Sodalite, Sodalite, LapisLazuli, LapisLazuli, LapisLazuli, Aquamarine, Aquamarine, Tanzanite, BlueSapphire};
 	static itemn random_red_gems[] = {RedJasper, RedJasper, RedJasper, Carnelian, Carnelian, RedGarnet, RedGarnet, RedSpinel, Ruby};
 	static itemn random_coins[] = {SP, SP, SP, GP};
 	static itemn random_lags[] = {Lag, Lag, Lag, Lag, LagBig};
-	static itemn random_treasure[] = {RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomGems};
+	static itemn random_treasure[] = {RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomGem};
 	static itemn random_small_blades[] = {Dagger, Dagger, ShortSword, Scimitar};
 	static itemn random_blades[] = {ShortSword, LongSword, GreatSword};
 	static itemn random_martial_weapons[] = {Staff, Spear, Spear, Axe, Axe, Mace, Mace, WarHammer, WarHammer, GreatMace, GreatAxe};
 	static itemn random_missile_weapons[] = {ShortBow, ShortBow, LongBow, Crossbow, HeavyCrossbow};
-	static itemn random_armors[] = {Robe, LeatherArmor, LeatherArmor, LeatherArmor, StuddedArmor, StuddedArmor, HideArmor, HideArmor, ScaleMail, ChainMail, PlateMail, RandomShield};
 	static itemn random_shield[] = {ShieldSmall, ShieldMedium, ShieldMedium, ShieldMedium, ShieldLarge, ShieldLarge, ShieldTower};
-	static itemn random_armor_or_shield[] = {RandomArmor, RandomArmor, RandomArmor, RandomShield};
 	static itemn random_weapon[] = {RandomBladesSmall, RandomBlades, RandomMartialWeapon, RandomMartialWeapon, RandomMissileWeapon};
-	static itemn random_food[] = {Meat, Ration, Bread};
 	static itemn common_herbs[] = {BurbRoot, PepperPetal, Stomafillia, Stomacemptia};
 	static itemn uncommon_herbs[] = {AlrauniaAntidote, MorgiaRoot, MossOfMareilon, Spenseweed};
 	static itemn rare_herbs[] = {CurariaMancox, DemonDaisy, DevilsRose};
-	static itemn random_herbs[] = {CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, CommonHerbs, UncommonHerbs, UncommonHerbs, UncommonHerbs, RareHerbs};
 	static itemn random_mushroom[] = {RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomRareMushroom};
 	static itemn random_common_mushroom[] = {FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind};
 	static itemn random_rare_mushroom[] = {MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight};
-	static itemn random_loot[] = {RandomTreasure, RandomArmorOrShield, RandomWeapon, RandomFood, RandomLag};
-	static itemn random_ignot[] = {IronIngot, IronIngot, IronIngot, IronIngot, IronIngot, GoldIngot, MithralIngot, AdamantiumIngot};
 	switch(v) {
-		// Herbs
-	case CommonHerbs: return common_herbs;
-	case UncommonHerbs: return uncommon_herbs;
-	case RareHerbs: return rare_herbs;
-		//
-	case RandomArmor: return random_armors;
+	case RandomArmor: return random_armor;
 	case RandomArmorOrShield: return random_armor_or_shield;
 	case RandomBlades: return random_blades;
 	case RandomBladesSmall: return random_small_blades;
-	case RandomBlueGem: return random_blue_gem;
 	case RandomCoins: return random_coins;
 	case RandomCommonMushroom: return random_common_mushroom;
-	case RandomHerbs: return random_herbs;
 	case RandomFood: return random_food;
-	case RandomGems: return random_gems;
-	case RandomGreenGem: return random_green_gem;
+	case RandomGem: return random_gem;
+	case RandomGemBlue: return random_gem_blue;
+	case RandomGemGreen: return random_gem_green;
+	case RandomGemWhite: return random_gem_white;
+	case RandomHerb: return random_herbs;
+	case RandomHerbCommon: return common_herbs;
+	case RandomHerbRare: return rare_herbs;
+	case RandomHerbUncommon: return uncommon_herbs;
 	case RandomIgnot: return random_ignot;
 	case RandomJewelry: return random_jewelry;
 	case RandomLag: return random_lags;
@@ -266,11 +318,12 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case RandomMissileWeapon: return random_missile_weapons;
 	case RandomMushroom: return random_mushroom;
 	case RandomOre: return random_ore;
+	case RandomPotion: return random_potion;
 	case RandomRareMushroom: return random_rare_mushroom;
 	case RandomShield: return random_shield;
+	case RandomTome: return random_tome;
 	case RandomTreasure: return random_treasure;
 	case RandomWeapon: return random_weapon;
-	case RandomWhiteGem: return random_white_gem;
 	case RandomYellowGem: return random_yellow_gem;
 	default: return {};
 	}

@@ -231,11 +231,11 @@ static void gain_herb_pass() {
 
 static void gain_herb() {
 	if(area->features[last_index] == HerbsFew)
-		drop_item(last_index, RandomHerbs);
+		drop_item(last_index, RandomHerb);
 	else {
-		drop_item(last_index, RandomHerbs);
+		drop_item(last_index, RandomHerb);
 		if(chance(60))
-			drop_item(last_index, RandomHerbs);
+			drop_item(last_index, RandomHerb);
 	}
 	player->experience += 10;
 	gain_herb_pass();
@@ -310,7 +310,7 @@ static void mine_cave_success() {
 		player->experience += 10;
 	}
 	if(player->roll(ChanceFindGem)) {
-		drop_item(last_index, RandomGems, 1);
+		drop_item(last_index, RandomGem, 1);
 		player->experience += 10;
 	}
 	if(player->roll(ChanceFindStones)) {

@@ -43,7 +43,7 @@ enum itemn : unsigned char {
 	BlueTome, GreenTome, RedTome,
 	BlueRod, GreenRod, RedRod,
 	// Countable items start here
-	Ration, Apple, Bread, SpiderBread, ElvenBread, Meat, CoockedMeat, SaltedMeat,
+	Ration, IronRation, Apple, Bread, SpiderBread, ElvenBread, Meat, CoockedMeat, SaltedMeat,
 	Shell, Bones, BoneSkull, DeadWorm, FrogLegs, LiverRest, TailRest, HornRest, StoneHeart, BloodyRemains,
 	Arrow, Bolt, Stone, Boulder,
 	Torch,
@@ -74,9 +74,10 @@ enum itemn : unsigned char {
 	LastItem = GP,
 	// Random items set
 	RandomTreasure, RandomCoins, RandomLoot,
-	RandomGems, RandomWhiteGem, RandomYellowGem, RandomBlueGem, RandomGreenGem, RandomJewelry,
+	RandomGem, RandomGemWhite, RandomYellowGem, RandomGemBlue, RandomGemGreen, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
-	RandomHerbs, CommonHerbs, UncommonHerbs, RareHerbs,
+	RandomPotion, RandomTome,
+	RandomHerb, RandomHerbCommon, RandomHerbUncommon, RandomHerbRare,
 	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
 	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomOre, RandomIgnot, RandomLag,
 	LastRandomItem = RandomLag,
