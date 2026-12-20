@@ -153,7 +153,7 @@ bool creature::apply(spelln v, bool run) {
 		if(is(FireImmunity))
 			return false;
 		if(run)
-			damage(xrand(1, 4) + player->get(Level) / 4, FireResistance);
+			damage(xrand(2, 5) + player->get(Level) / 5, FireResistance);
 		break;
 	case FireBolt:
 		if(is(FireImmunity))

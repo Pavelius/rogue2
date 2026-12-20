@@ -2271,7 +2271,6 @@ bool creature::damage(int v, featn resistance) {
 		if(is(resistance))
 			v /= 2;
 	}
-	auto armor = get(Armor) / 2;
 	// Visual effect
 	switch(resistance) {
 	case AcidResistance:
@@ -2286,7 +2285,6 @@ bool creature::damage(int v, featn resistance) {
 	default:
 		break;
 	}
-	v -= armor;
 	if(v > 0)
 		damage(v);
 	return v > 0;
