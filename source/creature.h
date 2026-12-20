@@ -180,7 +180,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	monstern		companion, familiar; // If defined, then this creature is player companion. Level depends on player level.
 	itemn			inheritance; // Can be found or obtain later. Blessed item.
 	unsigned char	story[4]; // Character story. If story[1]==0 then story is not defined.
-	short unsigned	fear_id, boss_id;
+	short unsigned	fear_id, boss_id, charm_id; // Boss or best fear of this creature.
 	short unsigned	site_id; // Current site of 0xFFFF
 	short unsigned	move_index, guard_index; // Move to this point
 	short			hits, hits_maximum, mana, mana_maximum;

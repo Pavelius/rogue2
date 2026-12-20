@@ -1741,13 +1741,13 @@ bool creature::apply(abilityn v, magicn magic, bool run) {
 			if(hits >= hits_maximum)
 				return false;
 			if(run)
-				heal(xrand(3, 12) * multiply);
+				heal(xrand(4, 12) * multiply);
 			break;
 		case Mana:
 			if(mana >= get(Mana))
 				return false;
 			if(run) {
-				mana += xrand(3, 18) * multiply;
+				mana += xrand(6, 18) * multiply;
 				if(mana > mana_maximum)
 					mana = mana_maximum;
 			}
@@ -1957,9 +1957,12 @@ creature* creature::getfear() const {
 }
 
 creature* creature::getboss() const {
-	if(boss_id == 0xFFFF)
-		return 0;
-	return bsdata<creature>::elements + boss_id;
+	creature* p = 0;
+	if(boss_id != 0xFFFF)
+		p = bsdata<creature>::elements + boss_id;
+	if(charm_id != 0xFFFF)
+		p = bsdata<creature>::elements + charm_id;
+	return p;
 }
 
 sitei* creature::getsite() const {
