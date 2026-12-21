@@ -230,11 +230,19 @@ void creature::applyfail(spelln v) {
 bool item::apply(spelln v, bool run) {
 	switch(v) {
 	case BlessItem:
-		if(magic != Mundane || !identified)
+		if(!identified || magic != Mundane)
 			return false;
 		if(run) {
-			identified = 1;
+			act(ItemGrowColor, GlowGreen);
 			magic = Blessed;
+		}
+		break;
+	case CreateArtifact:
+		if(!identified || !getpower() || magic != Blessed)
+			return false;
+		if(run) {
+			act(ItemGrowColor, GlowYellow);
+			magic = Artifact;
 		}
 		break;
 	case DetectMagicItem:
@@ -261,14 +269,6 @@ bool item::apply(spelln v, bool run) {
 		if(run) {
 			act(ItemGrowColor, GlowBlue);
 			magic = Mundane;
-		}
-		break;
-	case CreateArtifact:
-		if(!identified || !getpower() || magic != Blessed)
-			return false;
-		if(run) {
-			act(ItemGrowColor, GlowYellow);
-			magic = Artifact;
 		}
 		break;
 	default:
