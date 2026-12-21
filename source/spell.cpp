@@ -24,7 +24,9 @@ struct spelli {
 	variantn	target;
 	int			mana;
 	featable	flags;
-	formulan	skill, penalty;
+	formulan	check;
+	itemn		tool;
+	formulan	penalty;
 };
 static spelli spell_data[] = {
 	{CureLightWounds, Monster, 5, {Local}},
@@ -137,6 +139,14 @@ static bool summon_monsters(monstern monster, short unsigned index, bool check_p
 	return true;
 }
 
+static void consume_tool(itemn type, int chance_degrade = 15) {
+	if(chance(chance_degrade)) {
+		auto wear = item_data[type].wear;
+		if(player->wears[wear])
+			player->wears[wear].consume(ItemCrushingOut);
+	}
+}
+
 static itemn get_ingot(itemn ore) {
 	switch(ore) {
 	case IronOre: return IronIngot;
@@ -240,6 +250,25 @@ bool creature::canuse(spelln v) const {
 	default:
 		return true;
 	}
+}
+
+bool creature::cando(spelln v) const {
+	auto& ei = spell_data[v];
+	if(!ei.flags.is(UseUntrained) && !istrain(formulas[spell_data[v].check].ability))
+		return false;
+	if(ei.flags.is(ToolRequired)) {
+		if(!ei.tool)
+			return false;
+		if(!wears[item_data[ei.tool].wear].is(ei.tool))
+			return false;
+	}
+	if(ei.flags.is(HumanOnly) && !ishuman())
+		return false;
+	if(ei.flags.is(NpcOnly) && player->ishuman())
+		return false;
+	if(!player->canuse(v))
+		return false;
+	return true;
 }
 
 bool creature::apply(spelln v, bool run) {
