@@ -319,5 +319,6 @@ void select_heroes(collectiona& source);
 void update_creatures();
 void update_player();
 void update_player_full_hits();
+void use_action(spelln spell);
 bool use_area(short unsigned i);
 void use_random_action();

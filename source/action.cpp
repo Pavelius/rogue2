@@ -1,3 +1,4 @@
+/*
 #include "action.h"
 #include "area.h"
 #include "bsdata.h"
@@ -48,10 +49,10 @@ static bool human_character(const void* object) {
 	return ((creature*)object)->ishuman();
 }
 
-/*static void speak(tipn v) {
+static void speak(tipn v) {
 	auto pn = game_tips + v;
 	player->say(pn->names[xrand() % pn->count]);
-}*/
+}
 
 static bool speech_help(helpn type, bool run) {
 	collectiona source;
@@ -388,4 +389,4 @@ BSDATA(actioni) = {
 	{ActionLearnStatue, Site, ChanceLearnForgottenStory, {HumanOnly, LongTimeAction}, 0, learn_status_allow, learn_statue, learn_statue_fail},
 	{ActionTalkNpc, Monster, ChanceGatherInformation, {NpcOnly}, 0, human_character, npc_see_player, 0},
 }; BSDATATC(actioni, ActionTalkNpc + 1);
-BSDATAF(actioni)
+BSDATAF(actioni)*/

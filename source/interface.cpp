@@ -17,6 +17,7 @@
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
+#include "collection.h"
 #include "creature.h"
 #include "creaturea.h"
 #include "direction.h"
@@ -137,6 +138,8 @@ static unsigned long last_message_tick;
 
 bool show_floor_rect;
 drawcolumn* last_columns;
+
+extern collection actions;
 
 stringbuilder console(console_text);
 
@@ -1349,21 +1352,21 @@ void show_message(const char* header, const char* subheader, const char* message
 }
 
 static void execute_action() {
-	((actioni*)hobject)->apply();
+	use_action((spelln)hparam);
 }
 
-static void paint_element(void* data, int index, const char* name, unsigned key) {
+static void paint_element(unsigned char data, int index, const char* name, unsigned key) {
 	auto push_caret = caret;
 	button(key, 32);
 	text(name);
-	fire(execute_action, index, 0, data);
+	fire(execute_action, data, 0, 0);
 	caret = push_caret;
 }
 
 static int get_actions_width() {
 	auto result = 0;
-	for(auto p : actions) {
-		auto w = textw(p->name());
+	for(auto n : actions.records<spelln>()) {
+		auto w = textw(getnm(n));
 		if(result < w)
 			result = w;
 	}
@@ -1381,8 +1384,8 @@ static void paint_actions() {
 	strokeout(fillwindow, metrics::padding, 192);
 	strokeout(strokeborder, metrics::padding);
 	auto index = 0;
-	for(auto p : actions) {
-		paint_element(p, p->index, p->name(), answer_key(index));
+	for(auto n : actions.records<spelln>()) {
+		paint_element(n, index, getnm(n), answer_key(index));
 		caret.y += dy;
 		index++;
 	}

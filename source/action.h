@@ -1,5 +1,5 @@
 #pragma once
-
+/*
 #include "item.h"
 
 enum itemn: unsigned char;
@@ -40,3 +40,4 @@ struct actioni {
 	void apply(void* object) const;
 	bool cando() const;
 };
+*/

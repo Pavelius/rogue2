@@ -14,7 +14,9 @@ enum spelln : unsigned char {
 	MineCave, MeldOre, KillInnocent,
 	SearchRoom, LearnStatue,
 	TalkQuest, TalkToNpc, TalkToPlayer,
-	FirstSpell = CureLightWounds, LastSpell = Teleport, LastEffect = TalkToPlayer,
+	FirstSpell = CureLightWounds, LastSpell = Teleport,
+	FirstAction = StealCoins, LastAction = TalkToPlayer,
+	LastEffect = TalkToPlayer,
 };
 extern const char* spell_power_names[LastSpell + 1];
 
@@ -31,5 +33,6 @@ int get_mana(spelln v);
 
 bool area_apply(short unsigned index, spelln spell, bool run);
 void choose_spell_targets(spelln spell);
+bool player_cando(spelln v);
 bool spell_is_combat(unsigned char v);
 bool spell_is_hostile(unsigned char v);

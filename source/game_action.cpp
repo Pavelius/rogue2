@@ -1,3 +1,4 @@
+/*
 #include "action.h"
 #include "area.h"
 #include "bsdata.h"
@@ -129,13 +130,11 @@ static void apply_targets(variantn target, void* object, fnevent effect) {
 	}
 }
 
-/*
 static int compare_actions(const void* v1, const void* v2) {
 	auto p1 = *((actioni**)v1);
 	auto p2 = *((actioni**)v2);
 	return p1->hotkey - p2->hotkey;
 }
-*/
 
 bool actioni::cando() const {
 	if(!flags.is(UseUntrained) && !player->istrain(formulas[check].ability))
@@ -249,4 +248,4 @@ bool make_action_by_tool(short unsigned index, directionn d, bool run) {
 			return true;
 	}
 	return false;
-}
+}*/

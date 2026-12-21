@@ -16,6 +16,7 @@
 #include "stringset.h"
 #include "variant.h"
 
+collection actions;
 static short unsigned start_index;
 extern const char* statue_history[100];
 
@@ -114,6 +115,17 @@ bool spell_is_combat(unsigned char v) {
 
 static bool is_close(unsigned char v) {
 	return spell_data[v].flags.is(Local);
+}
+
+static bool is_kickable(spelln spell) {
+	if(!spell_data[spell].tool)
+		return false; // Only action with tool is valid
+	if(!spell_data[spell].flags.is(ToolRequired))
+		return false; // Tool must be required
+	auto target = get_target(spell);
+	if(target != Tile && target != Feature)
+		return false; // Only area target is valid
+	return true;
 }
 
 static void area_set_near(short unsigned i, areafn v, int maximum) {
@@ -664,6 +676,26 @@ void choose_spell_targets(spelln spell) {
 	targets.clear();
 	switch(target) {
 	case Tile:
+		for(auto d : all_around) {
+			auto i1 = to(start_index, d);
+			if(i1 == 0xFFFF)
+				continue;
+			if(!area_apply(i1, spell, false))
+				continue;
+			targets.add(i2p(i1));
+		}
+		break;
+	case Feature:
+		for(auto d : all_around) {
+			auto i1 = to(start_index, d);
+			if(i1 == 0xFFFF)
+				continue;
+			if(!area->features[i1])
+				continue;
+			if(!area_apply(i1, spell, false))
+				continue;
+			targets.add(i2p(i1));
+		}
 		break;
 	case Item:
 		for(auto& e : player->wears) {
@@ -692,7 +724,64 @@ void choose_spell_targets(spelln spell) {
 		if(player->apply(spell, false))
 			targets.add(player);
 		break;
+	case Site:
+		if(player->site_id == 0xFFFF)
+			break;
+		targets.add(bsdata<sitei>::elements + player->site_id);
+		break;
 	}
+}
+
+static void apply_effect(void* object, spelln spell) {
+	auto target = get_target(spell);
+	switch(target) {
+	case Monster: case Spell: ((creature*)object)->apply(spell, true); break;
+	case Item: ((item*)object)->apply(spell, true); break;
+	case Site: ((sitei*)object)->apply(spell, true); break;
+	case Tile: case Feature: area_apply(p2i(object), spell, true); break;
+	default: break;
+	}
+}
+
+static void apply_effect_fail(void* object, spelln spell) {
+	auto target = get_target(spell);
+	switch(target) {
+	case Monster: case Spell: ((creature*)object)->applyfail(spell); break;
+	case Item: ((item*)object)->applyfail(spell); break;
+	case Site: ((sitei*)object)->applyfail(spell); break;
+	case Tile: case Feature: area_apply_fail(p2i(object), spell); break;
+	default: break;
+	}
+}
+
+static void player_apply(spelln spell) {
+	auto target = get_target(spell);
+	auto roll_success = false;
+	auto chance_success = player->get(spell_data[spell].check);
+	if(chance(chance_success)) {
+		for(auto p : targets)
+			apply_effect(p, spell);
+		roll_success = true;
+	} else {
+		for(auto p : targets)
+			apply_effect_fail(p, spell);
+	}
+	auto tool = spell_data[spell].tool;
+	if(tool) {
+		if(!is_kickable(spell) || !roll_success)
+			consume_tool(tool);
+	}
+	if(spell_data[spell].flags.is(LongTimeAction))
+		player->spend(xrand(2, 5));
+	else
+		player->wait();
+}
+
+bool player_cando(spelln v) {
+	if(!player->cando(v))
+		return false;
+	choose_spell_targets(v);
+	return targets.operator bool();
 }
 
 bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
@@ -716,28 +805,56 @@ bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
 	if(!spell_data[spell].flags.is(All))
 		targets.top(1);
 	if(run) {
-		switch(target) {
-		case Monster: case Spell:
-			for(auto p : targets.records<creature>())
-				p->apply(spell, true);
-			break;
-		case Item:
-			for(auto p : targets.records<item>())
-				p->apply(spell, true);
-			break;
-		case Feature:
-			for(auto p : targets.records<unsigned char>()) {
-				auto index = p2i(p);
-				area_apply(index, spell, true);
-			}
-			break;
-		default:
-			break;
-		}
+		for(auto p : targets)
+			apply_effect(p, spell);
 		if(mana_cost)
 			mana -= mana_cost;
 		if(action_cost)
 			wait(action_cost);
 	}
 	return true;
+}
+
+static bool make_action_by_tool(spelln spell, short unsigned index, directionn d, bool run) {
+	auto& e = spell_data[spell];
+	if(!is_kickable(spell))
+		return false;
+	if(!player->cando(spell))
+		return false;
+	if(!area_apply(index, spell, false))
+		return false;
+	if(run)
+		area_apply(index, spell, true);
+	return true;
+}
+
+bool make_action_by_tool(short unsigned index, directionn d, bool run) {
+	if(index == Blocked)
+		return false;
+	for(auto n = FirstAction; n<=LastAction; n = (spelln)(n+1)) {
+		if(make_action_by_tool(n, index, d, run))
+			return true;
+	}
+	return false;
+}
+
+bool ready_skills() {
+	actions.clear();
+	if(enemies)
+		return false;
+	for(auto action = FirstAction; action <= LastAction; action = (spelln)(action + 1)) {
+		if(player_cando(action))
+			actions.add(action);
+	}
+	return actions.operator bool();
+}
+
+void use_random_action() {
+	if(actions)
+		use_action((spelln)actions.random());
+}
+
+void use_action(spelln spell) {
+	if(player_cando(spell))
+		player_apply(spell);
 }
