@@ -366,7 +366,7 @@ bool creature::apply(spelln v, bool run) {
 		}
 		break;
 	case TalkToNpc:
-		if(!canspeak())
+		if(!canspeak() || player == this)
 			return false;
 		if(run) {
 			if(isunaware()) {
@@ -385,7 +385,7 @@ bool creature::apply(spelln v, bool run) {
 		}
 		break;
 	case TalkQuest:
-		if(!canspeak() || !isowner())
+		if(!canspeak() || !isowner() || player == this)
 			return false;
 		if(run) {
 			auto p = find_job(getbsi(this));
@@ -589,7 +589,7 @@ bool area_apply(short unsigned index, spelln spell, bool run) {
 		}
 		break;
 	case MineCave:
-		if(t != Cave)
+		if(t != WallCave)
 			return false;
 		if(run) {
 			auto floor = floor_tile();
@@ -727,7 +727,8 @@ void choose_spell_targets(spelln spell) {
 	case Site:
 		if(player->site_id == 0xFFFF)
 			break;
-		targets.add(bsdata<sitei>::elements + player->site_id);
+		if(bsdata<sitei>::elements[player->site_id].apply(spell, false))
+			targets.add(bsdata<sitei>::elements + player->site_id);
 		break;
 	}
 }
@@ -831,7 +832,7 @@ static bool make_action_by_tool(spelln spell, short unsigned index, directionn d
 bool make_action_by_tool(short unsigned index, directionn d, bool run) {
 	if(index == Blocked)
 		return false;
-	for(auto n = FirstAction; n<=LastAction; n = (spelln)(n+1)) {
+	for(auto n = FirstAction; n <= LastAction; n = (spelln)(n + 1)) {
 		if(make_action_by_tool(n, index, d, run))
 			return true;
 	}
