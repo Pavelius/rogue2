@@ -14,7 +14,6 @@
 	limitations under the License.
 */
 
-#include "action.h"
 #include "area.h"
 #include "bsdata.h"
 #include "creature.h"
@@ -54,6 +53,7 @@ BSENUM(messagen) = {
 	"%Name наш%ла %1.",
 	"%Name наш%ла секретную дверь.",
 	"%Name наш%ла ловушку.",
+	"%Name открыл%а сундук.",
 	"%Name упал%а в яму.",
 	"%Name не выбрал%ась из ямы.",
 	"%Name добыл%а %-1.",

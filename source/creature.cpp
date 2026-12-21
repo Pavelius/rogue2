@@ -1209,8 +1209,23 @@ static bool check_swimming() {
 	return true;
 }
 
+static bool check_chest(short unsigned i) {
+	if(i == Blocked)
+		return false;
+	auto f = area->features[i];
+	if(f == Chest) {
+		area->features[i] = ChestOpen;
+		player->act(PlayerOpenChest);
+		player->fixact();
+		player->wait();
+		return true;
+	}
+	return false;
+}
+
 void player_move(directionn d) {
 	player->look(d);
+	auto i1 = to(player->index, d);
 	if(!check_web())
 		return;
 	if(!check_swimming())
@@ -1219,9 +1234,10 @@ void player_move(directionn d) {
 		return;
 	if(check_leave_area(d))
 		return;
+	if(check_chest(i1))
+		return;
 	if(check_stairs_interact(d))
 		return;
-	auto i1 = to(player->index, d);
 	if(player_interact(i1, d))
 		return;
 	if(make_action_by_tool(i1, d, true))
@@ -2001,10 +2017,6 @@ void creature::act(char separator, const char* format, ...) const {
 	printv(separator, format, format_param);
 }
 
-void creature::actn(messagen v) const {
-	act('\n', getnm(v));
-}
-
 bool creature::moveto(short unsigned ni) {
 	clear_path();
 	block_tiles(is(Fly));
@@ -2272,7 +2284,8 @@ bool item::use(bool run) {
 	case RedPotion: case BluePotion: case GreenPotion:
 		return drink_potion(run);
 	case Ration: case Apple: case BloodyRemains:
-	case Meat: case CoockedMeat:
+	case Meat: case CoockedMeat: case SaltedMeat:
+	case ElvenBread: case SpiderBread: case Bread:
 		return eat_edible(run);
 	case RedTome: case BlueTome: case GreenTome:
 		return read_tome(run);

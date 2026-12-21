@@ -13,7 +13,6 @@
 //  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 //  limitations under the License.
 
-#include "action.h"
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
@@ -124,7 +123,7 @@ static tilei feature_frames[] = {
 	{10, {71, 1}}, // Furnance
 	{6, {106, 1}}, // Chest
 	{6, {106, 1}}, // LockedChest random_count(6)
-	{6, {107, 1}}, // ChestOpen
+	{0, {107, 1}}, // ChestOpen
 };
 static_assert(lenghtof(feature_frames) == (ChestOpen + 1), "Invalid feature frames data count");
 static point next_tile[] = {
@@ -1687,6 +1686,7 @@ static void standart_keys() {
 	case 'M': execute(show_area_map); break;
 	case 'X': execute(show_skills); break;
 	case 'S': execute(cast_last_spell); break;
+	case Ctrl + 'Q': execute(game_autosave); break;
 	case Ctrl + 'S': execute(cast_spell); break;
 	case Ctrl + 'M': execute(open_manual); break;
 	default:

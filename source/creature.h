@@ -200,7 +200,6 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	int sellprice(int shop_skill) const { return imax(20, 50 - (shop_skill - get(Haggling))); }
 	void act(messagen v) const;
 	void act(char separator, const char* format, ...) const;
-	void actn(messagen v) const;
 	void add(abilityn v, int i);
 	bool apply(abilityn v, magicn magic, bool run);
 	bool apply(featn v, magicn magic, bool run);
@@ -215,6 +214,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void damage(int v);
 	bool damage(int v, featn resistance);
 	void enchant(spelln spell, unsigned duration);
+	void fixact() { fixact(sight); }
 	void fixact(directionn d);
 	void fixact(visualn v);
 	void fixmsg(const char* format, int param, glown color);

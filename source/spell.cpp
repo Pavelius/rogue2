@@ -704,6 +704,12 @@ void choose_spell_targets(spelln spell) {
 			if(e.apply(spell, false))
 				targets.add(&e);
 		}
+		if(!player->is(Local)) { // Optimization. In 90% not locals not possesed items.
+			for(auto p = player->nextitem(0); p; p = player->nextitem(p)) {
+				if(p->apply(spell, false))
+					targets.add(p);
+			}
+		}
 		break;
 	case Monster:
 		if(spell_is_hostile(spell)) {
@@ -793,6 +799,48 @@ bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
 	return true;
 }
 
+static int get_penalty(variantn target, void* object, formulan formula) {
+	if(!formula)
+		return 0;
+	switch(target) {
+	case Monster: return ((creature*)object)->get(formula);
+	default: return 0;
+	}
+}
+
+static void make_action(void* object, spelln spell) {
+	auto target = get_target(spell);
+	auto roll_success = true;
+	auto target_index = (short unsigned)Blocked;
+	if(target == Monster)
+		target_index = ((creature*)object)->index;
+	else if(target == Tile || target == Feature)
+		target_index = p2i(object);
+	if(target_index != Blocked)
+		player->look(area_look(player->index, target_index));
+	if(is_kickable(spell))
+		player->fixact();
+	if(spell_data[spell].check) {
+		auto chance_success = player->get(spell_data[spell].check) - get_penalty(target, object, spell_data[spell].penalty);
+		if(chance(chance_success))
+			apply_effect(object, spell);
+		else {
+			apply_effect_fail(object, spell);
+			auto roll_success = false;
+		}
+	} else
+		apply_effect(object, spell);
+	auto tool = spell_data[spell].tool;
+	if(tool) {
+		if(!is_kickable(spell) || !roll_success)
+			consume_tool(tool);
+	}
+	if(spell_data[spell].flags.is(LongTimeAction))
+		player->spend(xrand(2, 5));
+	else
+		player->wait();
+}
+
 static bool make_action_by_tool(spelln spell, short unsigned index, directionn d, bool run) {
 	auto& e = spell_data[spell];
 	if(!is_kickable(spell))
@@ -802,7 +850,7 @@ static bool make_action_by_tool(spelln spell, short unsigned index, directionn d
 	if(!area_apply(index, spell, false))
 		return false;
 	if(run)
-		area_apply(index, spell, true);
+		make_action(i2p(index), spell);
 	return true;
 }
 
@@ -835,30 +883,5 @@ void use_random_action() {
 void use_action(spelln spell) {
 	if(!player_cando(spell))
 		return;
-	auto target = get_target(spell);
-	auto roll_success = false;
-	if(spell_data[spell].check) {
-		auto chance_success = player->get(spell_data[spell].check);
-		if(chance(chance_success)) {
-			for(auto p : targets)
-				apply_effect(p, spell);
-			roll_success = true;
-		} else {
-			for(auto p : targets)
-				apply_effect_fail(p, spell);
-		}
-	} else {
-		for(auto p : targets)
-			apply_effect(p, spell);
-		roll_success = true;
-	}
-	auto tool = spell_data[spell].tool;
-	if(tool) {
-		if(!is_kickable(spell) || !roll_success)
-			consume_tool(tool);
-	}
-	if(spell_data[spell].flags.is(LongTimeAction))
-		player->spend(xrand(2, 5));
-	else
-		player->wait();
+	make_action(targets.data[0], spell);
 }

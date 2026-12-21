@@ -1138,7 +1138,7 @@ createsitei sites[] = {
 	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
 	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
 	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}},
+	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {one_chest}},
 	{"PeasantHouse", NoFeature, {}, RandomFamily, {}},
 	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
 	{"RatFilledHouse", NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},

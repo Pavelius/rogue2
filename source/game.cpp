@@ -14,7 +14,6 @@
 	limitations under the License.
 */
 
-#include "action.h"
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
@@ -556,7 +555,7 @@ void open_drop_item() {
 		return;
 	if(!confirm_sell(*pi))
 		return;
-	player->act('\n', getnm(PlayerDropItem), pi->name());
+	player->act(' ', getnm(PlayerDropItem), pi->name());
 	add_item(current_area, player->index, *pi);
 	update_player();
 }
@@ -567,7 +566,7 @@ void open_ground() {
 		return;
 	if(!confirm_buy(*pi))
 		return;
-	player->act('\n', getnm(PlayerPickUpItem), pi->name());
+	player->act(' ', getnm(PlayerPickUpItem), pi->name());
 	player->additem(*pi);
 	update_player();
 }
@@ -777,7 +776,7 @@ void end_game(messagen id) {
 }
 
 void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours) {
-	game_autosave();
+	// game_autosave();
 	enter_world_index = index;
 	enter_world_level = level;
 	enter_area_start = start;
@@ -935,7 +934,7 @@ int main(int argc, char* argv[]) {
 	xrand_origin_seed = srand_time();
 #endif
 	xrand_seed = xrand_origin_seed;
-	pbeforequit = before_quit_game;
+	// pbeforequit = before_quit_game;
 	initialize_gui();
 	next_scene(main_menu_scene);
 	start_scene();
