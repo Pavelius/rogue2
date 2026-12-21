@@ -31,6 +31,11 @@ enum wearn : unsigned char {
 enum magicn : unsigned char {
 	Mundane, Cursed, Blessed, Artifact,
 };
+enum materialn : unsigned char {
+	Organic, Paper, Cloth, Leather, Hide, Wood, Bone, StoneMaterial, Glass, Crystal,
+	Iron, Silver, Gold, Mithral, Adamantium,
+	LastMaterial = Adamantium
+};
 enum itemn : unsigned char {
 	NoItem, Bite, Claws, Slam,
 	Staff, Spear, Axe, Mace, WarHammer, PickAxe, GreatMace, GreatAxe,
@@ -121,6 +126,7 @@ struct attacki {
 struct itemi {
 	wearn		wear;
 	itemn		basic; // Basic item type
+	materialn	material; // Material of this item
 	int			weight, cost;
 	const char* id; // Avatar
 	featable	feats;
