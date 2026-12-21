@@ -174,6 +174,7 @@ struct item {
 	variant getpower() const;
 	void act(messagen v, glown glow = (glown)0) const;
 	bool apply(spelln v, bool run = true);
+	void applyfail(spelln spell);
 	void clear() { count = 0; type = (itemn)0; need_update_items = true; }
 	void consume(messagen msg = (messagen)0);
 	void create(int chance_blessed = 10, int chance_cursed = 5, int chance_power = 10);

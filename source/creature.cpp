@@ -32,6 +32,7 @@
 #include "pushvalue.h"
 #include "rand.h"
 #include "stringbuilder.h"
+#include "stringset.h"
 #include "stringvar.h"
 
 creature* human;
@@ -46,6 +47,7 @@ char levelup_skills[Experience + 1];
 
 static collection allowed_spells;
 static short unsigned compare_index;
+extern const stringset game_tips[];
 
 static variant story_effect[] = {
 	// 0 - Parents (Civilized)
@@ -2050,6 +2052,12 @@ void creature::damage(int v) {
 	hits -= v;
 	if(hits <= 0)
 		kill();
+}
+
+void creature::say(tipn v) const {
+	auto pn = game_tips + v;
+	if(pn)
+		player->say(pn->names[xrand() % pn->count]);
 }
 
 void creature::say(const char* format, ...) const {

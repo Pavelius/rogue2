@@ -1,17 +1,23 @@
 #include "area.h"
+#include "bsdata.h"
 #include "collectiona.h"
+#include "collection.h"
 #include "creature.h"
 #include "creaturea.h"
 #include "draw_effect.h"
 #include "game.h"
+#include "generate.h"
 #include "pushvalue.h"
+#include "quest.h"
 #include "rand.h"
 #include "slice.h"
 #include "spell.h"
 #include "stringbuilder.h"
+#include "stringset.h"
 #include "variant.h"
 
 static short unsigned start_index;
+extern const char* statue_history[100];
 
 struct spelli {
 	spelln		id;
@@ -56,7 +62,7 @@ static spelli spell_data[] = {
 	{CraftWeapon, Spell, 0, {}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
 	{GemCutting, Item, 0, {}},
-	{CutWoods, Feature, 0, {Local}, ChanceCutTree},
+	{CutWoods, Feature, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceCutTree},
 	{GainHerbs, Feature, 0, {}, ChanceGainHerb},
 	{MineCave, Tile, 0, {Local}},
 	{MeldOre, Item, 0, {}},
@@ -67,6 +73,17 @@ static spelli spell_data[] = {
 	{TalkToNpc, Monster, 0, {Local}, ChanceGatherInformation},
 	{TalkToPlayer, Monster, 0, {Local}},
 }; static_assert(sizeof(spell_data) / sizeof(spell_data[0]) == LastEffect + 1);
+
+static void add_backpack(itemn type) {
+	item it(type);
+	it.loot();
+	it.create();
+	add_item(player, it);
+}
+
+static bool is_near(short unsigned index, featuren v) {
+	return area_nearest(index, v, 1) != 0xFFFF;
+}
 
 int get_mana(spelln v) {
 	return spell_data[v].mana;
@@ -106,10 +123,6 @@ static void area_set_near(short unsigned i, areafn v, int maximum) {
 		area_set(to(i, source[i], i), v);
 }
 
-bool area_apply(short unsigned index, spelln spell, bool run) {
-	return false;
-}
-
 static bool summon_monsters(monstern monster, short unsigned index, bool check_presence, bool is_hostile, bool run) {
 	if(!monster)
 		return false; // You don't have any minions
@@ -122,6 +135,111 @@ static bool summon_monsters(monstern monster, short unsigned index, bool check_p
 			create_monster(index, monster, is_hostile);
 	}
 	return true;
+}
+
+static itemn get_ingot(itemn ore) {
+	switch(ore) {
+	case IronOre: return IronIngot;
+	case GoldOre: return GoldIngot;
+	case MithralOre: return MithralIngot;
+	case AdamantiumOre: return AdamantiumIngot;
+	default: return NoItem;
+	}
+}
+
+static unsigned char craft_item(formulan id) {
+	unsigned char result = 0;
+	if(player->roll(id)) {
+		result++;
+		if(player->roll(id, -10)) {
+			result++;
+			if(player->roll(id, -20)) {
+				result++;
+				if(player->roll(id, -30))
+					result++;
+			}
+		}
+	}
+	return result;
+}
+
+static bool speech_help(creature* player, helpn type, bool run) {
+	collectiona source;
+	switch(type) {
+	case HelpHeroesCount:
+		select_heroes(source);
+		if(!source)
+			return false;
+		if(run)
+			player->say(str(getnm(type), source.count));
+		break;
+	case HelpHeroRecognize:
+		select_heroes(source);
+		if(!source)
+			return false;
+		if(run) {
+			auto p = (creature*)source.random();
+			player->say(str(getnm(type), p->name(), getnm(get_race(p->type)), getnm(p->background)));
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+static bool speech_help(creature* player) {
+	collection source;
+	for(auto n = (helpn)0; n <= LastHelp; n = helpn(n + 1)) {
+		if(speech_help(player, n, false))
+			source.add(n);
+	}
+	if(!source)
+		return false;
+	auto n = (helpn)source.random();
+	return speech_help(player, n, true);
+}
+
+static slice<tipn> get_tips(monstern type) {
+	static tipn dwarven_smith_tips[] = {TipsArmor, TipsMagicItem, TipsWeapon};
+	static tipn beggar_tips[] = {TipsAdventure, TipsRace};
+	switch(player->type) {
+	case DwarfSmith: return dwarven_smith_tips;
+	case Beggar: case BeggarFemale: return beggar_tips;
+	default: return {};
+	}
+}
+
+static bool speak_tips(creature* player) {
+	auto source = get_tips(player->type);
+	if(!source)
+		return false;
+	player->say(source.data[xrand() % source.count]);
+	return true;
+}
+
+static void learn_statue_text(bool pass_test) {
+	player->act(' ', getnm(PlayerLearnStatue));
+	if(pass_test) {
+		static abilityn effect[] = {History, Mana, Wits, Experience};
+		player->major(maprnd(effect), 1, true);
+	}
+	player->act('\n', "[%1]", statue_history[game.statues++]);
+	if(game.statues >= lenghtof(statue_history))
+		end_game(WinStatuesHistory);
+}
+
+bool creature::canuse(spelln v) const {
+	switch(v) {
+	case RepairWeapon: case CraftWeapon:
+		return is_near(index, Furnance);
+	case Donate:
+		return is_near(index, AltarGood) || is_near(index, AltarEvil) || is_near(index, AltarNeutral);
+	case LearnStatue:
+		return is_near(index, Statue);
+	default:
+		return true;
+	}
 }
 
 bool creature::apply(spelln v, bool run) {
@@ -206,6 +324,58 @@ bool creature::apply(spelln v, bool run) {
 			player->money += steal_coins;
 		}
 		break;
+	case TalkToNpc:
+		if(!canspeak())
+			return false;
+		if(run) {
+			if(isunaware()) {
+				say(SayIamBusy);
+				break;
+			}
+			if(is(NothingToSay)) {
+				say(SayNothingToSay);
+				break;
+			}
+			if(speak_tips(this))
+				break;
+			if(chance(40) && speech_help(this))
+				break;
+			say(SayHello);
+		}
+		break;
+	case TalkQuest:
+		if(!canspeak() || !isowner())
+			return false;
+		if(run) {
+			auto p = find_job(getbsi(this));
+			auto pretender = getbsi(player);
+			if(!p)
+				say(NoQuestForYou);
+			else if(p->is(QuestKnown) && p->pass(pretender, true)) {
+				auto& e = quests[p->type];
+				if(e.success)
+					e.success();
+				say(quest_finish[p->type], p->counter, p->reward);
+				mark_history(p->type, p->owner, pretender);
+				p->clear();
+			} else {
+				say(quest_intro[p->type], p->counter, p->reward);
+				p->flags.set(QuestKnown);
+			}
+		}
+		break;
+	case RepairWeapon:
+		break;
+	case CraftWeapon:
+		break;
+	case Donate:
+		break;
+	case GemCutting:
+		break;
+	case CutWoods:
+		break;
+	case GainHerbs:
+		break;
 	default:
 		return false;
 	}
@@ -221,6 +391,10 @@ void creature::applyfail(spelln v) {
 			set(Enemy);
 		} else
 			say(SayThisIsStupid);
+		break;
+	case TalkToNpc:
+		apply(v, true);
+		set(NothingToSay);
 		break;
 	default:
 		break;
@@ -271,10 +445,182 @@ bool item::apply(spelln v, bool run) {
 			magic = Mundane;
 		}
 		break;
+	case GemCutting:
+		if(type < WhiteGem || type > RedGem)
+			return false;
+		if(run) {
+			auto item_type = type;
+			auto item_count = count;
+			clear();
+			unsigned char results[5] = {};
+			for(unsigned char i = 0; i < item_count; i++)
+				results[craft_item(ChanceGemCutting)]++;
+			for(unsigned i = 0; i < 5; i++) {
+				if(!results[i])
+					continue;
+				auto result = (itemn)(WhiteGem + (item_type - WhiteGem + 1) * 5 + i);
+				item v(result);
+				v.count = results[i];
+				player->additem(v);
+				player->act(' ', getnm(PlayerCutGems), getnm(result));
+				player->experience += 5 * (i + 1) * v.count;
+			}
+		}
+		break;
+	case MeldOre:
+		if(!get_ingot(type))
+			return false;
+		if(run) {
+			auto ignot_type = get_ingot(type);
+			item ingot(ignot_type, count);
+			clear();
+			player->additem(ingot);
+			player->experience += 4 * ingot.getcount();
+		}
+		break;
 	default:
 		return false;
 	}
 	return true;
+}
+
+void item::applyfail(spelln spell) {
+	switch(spell) {
+	case MeldOre:
+		if(!type)
+			return;
+		if(getcount() <= 1)
+			clear(); // One ore just destroyed
+		else {
+			item ingot(get_ingot(type), count / 2);
+			clear();
+			player->additem(ingot);
+			player->experience += 2 * ingot.getcount();
+		}
+		break;
+	default:
+		break;
+	}
+
+}
+
+void area_apply_fail(short unsigned index, spelln spell) {
+	auto f = area->features[index];
+	auto t = area->tiles[index];
+	switch(spell) {
+	case GainHerbs:
+		area->features[index] = HerbsEmpty;
+		break;
+	default:
+		break;
+	}
+}
+
+bool area_apply(short unsigned index, spelln spell, bool run) {
+	auto f = area->features[index];
+	auto t = area->tiles[index];
+	switch(spell) {
+	case CutWoods:
+		if(f != Tree && f != TreePalm)
+			return false;
+		if(run) {
+			area->features[index] = NoFeature;
+			player->experience += 4;
+			if(player->roll(ChanceFindLags)) {
+				drop_item(index, Lag);
+				player->experience += 5;
+			}
+		}
+		break;
+	case GainHerbs:
+		if(f != HerbsFew && f != HerbsMany)
+			return false;
+		if(run) {
+			if(f == HerbsFew)
+				add_backpack(RandomHerb);
+			else {
+				add_backpack(RandomHerb);
+				if(chance(60))
+					add_backpack(RandomHerb);
+			}
+			player->experience += 10;
+			area_apply_fail(index, spell);
+		}
+		break;
+	case MineCave:
+		if(t != Cave)
+			return false;
+		if(run) {
+			auto floor = floor_tile();
+			area_set(index, floor);
+			area_correct_tiles();
+			if(player->roll(ChanceFindOre)) {
+				drop_item(index, RandomOre, 1);
+				player->experience += 10;
+			}
+			if(player->roll(ChanceFindGem)) {
+				drop_item(index, RandomGem, 1);
+				player->experience += 10;
+			}
+			if(player->roll(ChanceFindStones)) {
+				drop_item(index, Stone, xrand(1, 3));
+				player->experience += 5;
+			}
+			if(player->roll(ChanceFindBoulder)) {
+				drop_item(index, Boulder, 1);
+				player->experience += 5;
+			}
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+bool sitei::apply(spelln spell, bool run) {
+	switch(spell) {
+	case SearchRoom:
+		if(flags.is(SiteSearched))
+			return false;
+		if(!sites[type].items)
+			return false;
+		if(run) {
+			set(SiteSearched);
+			player->experience += 50;
+			auto item_type = random(sites[type].items);
+			player->act(' ', getnm(PlayerFoundItem), getnm(item_type));
+			drop_item(player->index, item_type);
+		}
+		break;
+	case LearnStatue:
+		if(type != StatueRoom || is(SiteLearned) || game.statues >= lenghtof(statue_history))
+			return false;
+		if(run) {
+			flags.set(SiteLearned);
+			learn_statue_text(true);
+			player->experience += 50;
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+void sitei::applyfail(spelln spell) {
+	switch(spell) {
+	case SearchRoom:
+		set(SiteSearched);
+		player->act(PlayerFoundNothing);
+		break;
+	case LearnStatue:
+		flags.set(SiteLearned);
+		learn_statue_text(false);
+		break;
+	default:
+		break;
+	}
 }
 
 static bool match_close(const void* object) {

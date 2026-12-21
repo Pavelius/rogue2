@@ -48,14 +48,10 @@ static bool human_character(const void* object) {
 	return ((creature*)object)->ishuman();
 }
 
-static bool npc_only(const void* object) {
-	return !((creature*)object)->ishuman();
-}
-
-static void speak(tipn v) {
+/*static void speak(tipn v) {
 	auto pn = game_tips + v;
 	player->say(pn->names[xrand() % pn->count]);
-}
+}*/
 
 static bool speech_help(helpn type, bool run) {
 	collectiona source;
@@ -108,7 +104,7 @@ static bool speak_tips() {
 	auto source = get_tips(player->type);
 	if(!source)
 		return false;
-	speak(source.data[xrand() % source.count]);
+	player->say(source.data[xrand() % source.count]);
 	return true;
 }
 

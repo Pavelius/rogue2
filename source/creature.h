@@ -208,6 +208,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void applyfail(spelln v);
 	bool canhear(short unsigned i) const;
 	bool canspeak() const { return get(Wits) >= 10; }
+	bool canuse(spelln v) const;
 	bool cast(spelln spell, int mana_cost, int action_cost, bool run);
 	void clear();
 	void damage(int v);
@@ -255,6 +256,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool roll(formulan v) const;
 	bool roll(formulan v, int bonus) const;
 	void say(speechn v) const;
+	void say(tipn v) const;
 	void say(const char* format, ...) const;
 	void set(abilityn v, int i) { if(v <= Drunk) abilities[v] = (char)i; }
 	void set(featn v) { featable::set(v); }
