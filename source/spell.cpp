@@ -65,13 +65,13 @@ static spelli spell_data[] = {
 	{CraftWeapon, Spell, 0, {}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
 	{GemCutting, Item, 0, {}},
-	{CutWoods, Feature, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceCutTree},
+	{CutWoods, Feature, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceCutTree, Axe},
 	{GainHerbs, Feature, 0, {}, ChanceGainHerb},
-	{MineCave, Tile, 0, {Local}},
-	{MeldOre, Item, 0, {}},
-	{KillInnocent, Monster, 0, {Local}},
-	{SearchRoom, Site, 0, {}},
-	{LearnStatue, Feature, 0, {Local}},
+	{MineCave, Tile, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceMineWall, PickAxe},
+	{MeldOre, Item, 0, {}, ChanceMeldOre},
+	{KillInnocent, Monster, 0, {Local}, ChanceBackstabbing},
+	{SearchRoom, Site, 0, {LongTimeAction}, ChanceFindItems},
+	{LearnStatue, Feature, 0, {Local, LongTimeAction}, ChanceLearnForgottenStory},
 	{TalkQuest, Monster, 0, {Local}},
 	{TalkToNpc, Monster, 0, {Local}, ChanceGatherInformation},
 	{TalkToPlayer, Monster, 0, {Local}},
@@ -755,29 +755,6 @@ static void apply_effect_fail(void* object, spelln spell) {
 	}
 }
 
-static void player_apply(spelln spell) {
-	auto target = get_target(spell);
-	auto roll_success = false;
-	auto chance_success = player->get(spell_data[spell].check);
-	if(chance(chance_success)) {
-		for(auto p : targets)
-			apply_effect(p, spell);
-		roll_success = true;
-	} else {
-		for(auto p : targets)
-			apply_effect_fail(p, spell);
-	}
-	auto tool = spell_data[spell].tool;
-	if(tool) {
-		if(!is_kickable(spell) || !roll_success)
-			consume_tool(tool);
-	}
-	if(spell_data[spell].flags.is(LongTimeAction))
-		player->spend(xrand(2, 5));
-	else
-		player->wait();
-}
-
 bool player_cando(spelln v) {
 	if(!player->cando(v))
 		return false;
@@ -856,6 +833,32 @@ void use_random_action() {
 }
 
 void use_action(spelln spell) {
-	if(player_cando(spell))
-		player_apply(spell);
+	if(!player_cando(spell))
+		return;
+	auto target = get_target(spell);
+	auto roll_success = false;
+	if(spell_data[spell].check) {
+		auto chance_success = player->get(spell_data[spell].check);
+		if(chance(chance_success)) {
+			for(auto p : targets)
+				apply_effect(p, spell);
+			roll_success = true;
+		} else {
+			for(auto p : targets)
+				apply_effect_fail(p, spell);
+		}
+	} else {
+		for(auto p : targets)
+			apply_effect(p, spell);
+		roll_success = true;
+	}
+	auto tool = spell_data[spell].tool;
+	if(tool) {
+		if(!is_kickable(spell) || !roll_success)
+			consume_tool(tool);
+	}
+	if(spell_data[spell].flags.is(LongTimeAction))
+		player->spend(xrand(2, 5));
+	else
+		player->wait();
 }
