@@ -10,7 +10,11 @@ enum spelln : unsigned char {
 	BlessItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead,
 	Gate, Teleport,
-	FirstSpell = CureLightWounds, LastSpell = Teleport,
+	StealCoins, RepairWeapon, CraftWeapon, Donate, GemCutting, CutWoods, GainHerbs,
+	MineCave, MeldOre, KillInnocent,
+	SearchRoom, LearnStatue,
+	TalkQuest, TalkToNpc, TalkToPlayer,
+	FirstSpell = CureLightWounds, LastSpell = Teleport, LastEffect = TalkToPlayer,
 };
 extern const char* spell_power_names[LastSpell + 1];
 

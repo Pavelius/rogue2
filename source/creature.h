@@ -205,6 +205,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool apply(abilityn v, magicn magic, bool run);
 	bool apply(featn v, magicn magic, bool run);
 	bool apply(spelln v, bool run);
+	void applyfail(spelln v);
 	bool canhear(short unsigned i) const;
 	bool canspeak() const { return get(Wits) >= 10; }
 	bool cast(spelln spell, int mana_cost, int action_cost, bool run);

@@ -18,6 +18,7 @@ struct spelli {
 	variantn	target;
 	int			mana;
 	featable	flags;
+	formulan	skill, penalty;
 };
 static spelli spell_data[] = {
 	{CureLightWounds, Monster, 5, {Local}},
@@ -49,7 +50,23 @@ static spelli spell_data[] = {
 	{TurnUndead, Monster, 7, {All, Enemy}},
 	{Gate, Tile, 50},
 	{Teleport, Tile, 40},
-};
+	// Actions
+	{StealCoins, Monster, 0, {Local}, ChanceStealMoney},
+	{RepairWeapon, Item, 0, {}, ChanceRepairWeapon},
+	{CraftWeapon, Spell, 0, {}, ChanceRepairWeapon},
+	{Donate, Feature, 0, {Local}},
+	{GemCutting, Item, 0, {}},
+	{CutWoods, Feature, 0, {Local}, ChanceCutTree},
+	{GainHerbs, Feature, 0, {}, ChanceGainHerb},
+	{MineCave, Tile, 0, {Local}},
+	{MeldOre, Item, 0, {}},
+	{KillInnocent, Monster, 0, {Local}},
+	{SearchRoom, Site, 0, {}},
+	{LearnStatue, Feature, 0, {Local}},
+	{TalkQuest, Monster, 0, {Local}},
+	{TalkToNpc, Monster, 0, {Local}, ChanceGatherInformation},
+	{TalkToPlayer, Monster, 0, {Local}},
+}; static_assert(sizeof(spell_data) / sizeof(spell_data[0]) == LastEffect + 1);
 
 int get_mana(spelln v) {
 	return spell_data[v].mana;
@@ -171,12 +188,43 @@ bool creature::apply(spelln v, bool run) {
 		if(area->darkness() < 2)
 			return false;
 		break;
-	case SummonMinions: return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
-	case SummonUndead: return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
-	case SummonAnimals: break;
-	default: return false;
+	case SummonMinions:
+		return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
+	case SummonUndead:
+		return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
+	case SummonAnimals:
+		break;
+	case StealCoins:
+		if(money <= 0)
+			return false;
+		if(run) {
+			player->say(SayPickPockets);
+			auto steal_coins = xrand(6, 36);
+			if(steal_coins > money)
+				steal_coins = money;
+			money -= steal_coins;
+			player->money += steal_coins;
+		}
+		break;
+	default:
+		return false;
 	}
 	return true;
+}
+
+void creature::applyfail(spelln v) {
+	switch(v) {
+	case StealCoins:
+		player->say(SayPickPockets);
+		if(chance(25)) {
+			say(SayCatchTheives);
+			set(Enemy);
+		} else
+			say(SayThisIsStupid);
+		break;
+	default:
+		break;
+	}
 }
 
 bool item::apply(spelln v, bool run) {

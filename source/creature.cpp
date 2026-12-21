@@ -256,6 +256,8 @@ static void update_wear(itemn type, magicn magic) {
 	switch(type) {
 	case ClothesFancy: add_value(Wits, 1); break;
 	case ClothesUgly: add_value(Wits, -1); break;
+	case ShieldLarge: add_value(BlockRanged, 1); break;
+	case ShieldTower: add_value(BlockRanged, 2); break;
 	default: break;
 	}
 }
