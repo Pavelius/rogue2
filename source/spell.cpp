@@ -60,7 +60,7 @@ static spelli spell_data[] = {
 	{Teleport, Tile, 40},
 	// Actions
 	{StealCoins, Monster, 0, {Local}, ChanceStealMoney},
-	{OpenChestLock, Feature, 0, {Local}, ChancePickChestLock},
+	{OpenChestLock, Feature, 0, {Local, LongTimeAction}, ChancePickChestLock},
 	{RepairWeapon, Item, 0, {}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
@@ -364,7 +364,7 @@ bool creature::apply(effectn v, bool run) {
 	case SummonAnimals:
 		break;
 	case StealCoins:
-		if(money <= 0)
+		if(money <= 0 || this == player)
 			return false;
 		if(run) {
 			player->say(SayPickPockets);
@@ -637,8 +637,9 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		if(f != ChestLocked)
 			return false;
 		if(run) {
-			area_set(index, ChestOpen);
+			// player->fixact();
 			player->experience += 10;
+			area_set(index, ChestOpen);
 		}
 		break;
 	default:

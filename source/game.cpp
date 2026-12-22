@@ -490,10 +490,9 @@ void open_inventory() {
 }
 
 void open_backpack() {
-	pushvalue<last_item> push;
-	last_item = choose_backpack(getnm(Backpack));
-	if(last_item)
-		last_item->use(true);
+	auto pi = choose_backpack(getnm(Backpack));
+	if(pi)
+		pi->use(true);
 }
 
 void answer(long param, speechn v, ...) {

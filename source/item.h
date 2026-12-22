@@ -196,7 +196,6 @@ struct item {
 	bool use(bool run);
 	bool use(itemn type, int& count);
 };
-extern item* last_item;
 
 struct wearable {
 	item wears[Legs + 1];

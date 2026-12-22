@@ -41,7 +41,6 @@ static_assert(sizeof(item) == 2, "Structure `item` must 2 bytes");
 
 collectionv<itemlay> items;
 bool need_update_items;
-item* last_item;
 
 static variant no_powers[mp] = {Variant};
 static variant swords_powers[mp] = {Variant, WeaponSkill, DamageMelee, Dexterity, ColdDamage, FireDamage, StrongPoison, VorpalHit};
@@ -516,7 +515,6 @@ void item::setslot(item& v) {
 		join(v);
 	else {
 		iswap(*this, v);
-		last_item = this;
 		need_update_items = true;
 	}
 }
@@ -541,7 +539,6 @@ void item::join(item& v) {
 		}
 		need_update_items = true;
 	}
-	last_item = this;
 }
 
 static const char* get_power_name(variant v) {

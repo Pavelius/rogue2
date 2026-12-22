@@ -44,6 +44,7 @@ struct monsteri {
 struct backgroundi {
 	const char*	id;
 	statblock	stats;
+	abilityn	random[4]; // Get from this list 2 random raises.
 };
 static monsteri monsters[] = {
 	{"Human", 0, Human, 20, 20, 20, BloodyRemains, "human", {Climbing, FoodReservation, Haggling, Swimming}},
@@ -144,10 +145,10 @@ static monsteri monsters[] = {
 static_assert(lenghtof(monsters) == (LastMonster + 1), "Invalid monsters count");
 static backgroundi backgrounds[] = {
 	{"Commoner"},
-	{"Fighter", {Strenght, Riding, Survival, LongSword, ChainMail, ShieldMedium}},
-	{"Rogue", {Dexterity, Dagger, LeatherArmor, Stealth, Thievery, Thievery}},
-	{"Cleric", {Wits, Mace, ScaleMail, ShieldMedium, Religion, CureLightWounds, CureDisease}},
-	{"Mage", {Wits, Staff, Robe, Literacy, MageArmor, Mending, LightSpell, BurningHands}},
+	{"Fighter", {Strenght, Survival, Riding, Riding, LongSword, ChainMail, ShieldMedium}, {Metallurgy, Hunting, Climbing, Dodge}},
+	{"Rogue", {Dexterity, Stealth, Thievery, Thievery, Dagger, LeatherArmor}, {Dodge, Alertness, Haggling, Cooking}},
+	{"Cleric", {Wits, Religion, Religion, Mace, ScaleMail, ShieldMedium, CureLightWounds, CureDisease}},
+	{"Mage", {Wits, History, Literacy, Literacy, Staff, Robe, MageArmor, Mending, LightSpell, BurningHands}, {History, Religion, Literacy, Alchemy}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
 
@@ -230,4 +231,6 @@ void player_apply(monstern type) {
 void player_apply(backgroundn type) {
 	player->background = random(type);
 	apply_stats(backgrounds[player->background].stats);
+	for(auto i = 2; i > 0; i--)
+		player->raise(maprnd(backgrounds[player->background].random));
 }
