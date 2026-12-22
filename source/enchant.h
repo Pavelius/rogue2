@@ -2,7 +2,7 @@
 
 #include "variant.h"
 
-enum spelln : unsigned char;
+enum effectn : unsigned char;
 
 struct enchanti {
 	unsigned		stop;

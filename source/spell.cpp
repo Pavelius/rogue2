@@ -20,7 +20,7 @@ collection actions;
 extern const char* statue_history[100];
 
 struct spelli {
-	spelln		id;
+	effectn		id;
 	variantn	target;
 	int			mana;
 	featable	flags;
@@ -88,15 +88,15 @@ static bool is_near(short unsigned index, featuren v) {
 	return area_nearest(index, v, 1) != 0xFFFF;
 }
 
-int get_mana(spelln v) {
+int get_mana(effectn v) {
 	return spell_data[v].mana;
 }
 
-int get_action_cost(spelln v) {
+int get_action_cost(effectn v) {
 	return 150;
 }
 
-static variantn get_target(spelln v) {
+static variantn get_target(effectn v) {
 	return spell_data[v].target;
 }
 
@@ -117,7 +117,7 @@ static bool is_close(unsigned char v) {
 	return spell_data[v].flags.is(Local);
 }
 
-static bool is_kickable(spelln spell) {
+static bool is_kickable(effectn spell) {
 	if(!spell_data[spell].tool)
 		return false; // Only action with tool is valid
 	if(!spell_data[spell].flags.is(ToolRequired))
@@ -260,7 +260,7 @@ static void learn_statue_text(bool pass_test) {
 		end_game(WinStatuesHistory);
 }
 
-bool creature::canuse(spelln v) const {
+bool creature::canuse(effectn v) const {
 	switch(v) {
 	case RepairWeapon: case CraftWeapon:
 		return is_near(index, Furnance);
@@ -271,7 +271,7 @@ bool creature::canuse(spelln v) const {
 	}
 }
 
-bool creature::cando(spelln v) const {
+bool creature::cando(effectn v) const {
 	auto& ei = spell_data[v];
 	if(!ei.flags.is(UseUntrained) && !istrain(formulas[spell_data[v].check].ability))
 		return false;
@@ -290,7 +290,7 @@ bool creature::cando(spelln v) const {
 	return true;
 }
 
-bool creature::apply(spelln v, bool run) {
+bool creature::apply(effectn v, bool run) {
 	if(is(v))
 		return false;
 	switch(v) {
@@ -424,7 +424,7 @@ bool creature::apply(spelln v, bool run) {
 	return true;
 }
 
-void creature::applyfail(spelln v) {
+void creature::applyfail(effectn v) {
 	switch(v) {
 	case StealCoins:
 		player->say(SayPickPockets);
@@ -443,7 +443,7 @@ void creature::applyfail(spelln v) {
 	}
 }
 
-bool item::apply(spelln v, bool run) {
+bool item::apply(effectn v, bool run) {
 	switch(v) {
 	case BlessItem:
 		if(!identified || magic != Mundane)
@@ -526,7 +526,7 @@ bool item::apply(spelln v, bool run) {
 	return true;
 }
 
-void item::applyfail(spelln spell) {
+void item::applyfail(effectn spell) {
 	switch(spell) {
 	case MeldOre:
 		if(!type)
@@ -546,7 +546,7 @@ void item::applyfail(spelln spell) {
 
 }
 
-static void area_apply_fail(short unsigned index, spelln spell) {
+static void area_apply_fail(short unsigned index, effectn spell) {
 	auto f = area->features[index];
 	auto t = area->tiles[index];
 	switch(spell) {
@@ -558,7 +558,7 @@ static void area_apply_fail(short unsigned index, spelln spell) {
 	}
 }
 
-static bool area_apply(short unsigned index, spelln spell, bool run) {
+static bool area_apply(short unsigned index, effectn spell, bool run) {
 	auto f = area->features[index];
 	auto t = area->tiles[index];
 	switch(spell) {
@@ -635,7 +635,7 @@ static bool area_apply(short unsigned index, spelln spell, bool run) {
 	return true;
 }
 
-bool sitei::apply(spelln spell, bool run) {
+bool sitei::apply(effectn spell, bool run) {
 	switch(spell) {
 	case SearchRoom:
 		if(flags.is(SiteSearched))
@@ -665,7 +665,7 @@ bool sitei::apply(spelln spell, bool run) {
 	return true;
 }
 
-void sitei::applyfail(spelln spell) {
+void sitei::applyfail(effectn spell) {
 	switch(spell) {
 	case SearchRoom:
 		set(SiteSearched);
@@ -691,7 +691,7 @@ static void creature_range(collectiona& source, short unsigned start_index, shor
 	source.count = ps - source.data;
 }
 
-static void choose_spell_targets(spelln spell) {
+static void choose_spell_targets(effectn spell) {
 	auto start_index = player->index;
 	auto close_range = is_close(spell);
 	auto target = get_target(spell);
@@ -761,7 +761,7 @@ static void choose_spell_targets(spelln spell) {
 	}
 }
 
-static void apply_effect(void* object, spelln spell) {
+static void apply_effect(void* object, effectn spell) {
 	auto target = get_target(spell);
 	switch(target) {
 	case Monster: case Spell: ((creature*)object)->apply(spell, true); break;
@@ -772,7 +772,7 @@ static void apply_effect(void* object, spelln spell) {
 	}
 }
 
-static void apply_effect_fail(void* object, spelln spell) {
+static void apply_effect_fail(void* object, effectn spell) {
 	auto target = get_target(spell);
 	switch(target) {
 	case Monster: case Spell: ((creature*)object)->applyfail(spell); break;
@@ -783,14 +783,14 @@ static void apply_effect_fail(void* object, spelln spell) {
 	}
 }
 
-static bool player_cando(spelln v) {
+static bool player_cando(effectn v) {
 	if(!player->cando(v))
 		return false;
 	choose_spell_targets(v);
 	return targets.operator bool();
 }
 
-bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
+bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 	pushvalue<player> push(this);
 	if(mana_cost > 0) {
 		if(mana < mana_cost) {
@@ -821,7 +821,7 @@ bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
 	return true;
 }
 
-static void make_action(void* object, spelln spell) {
+static void make_action(void* object, effectn spell) {
 	auto target = get_target(spell);
 	auto roll_success = true;
 	auto target_index = (short unsigned)Blocked;
@@ -854,7 +854,7 @@ static void make_action(void* object, spelln spell) {
 		player->wait();
 }
 
-static bool make_action_by_tool(spelln spell, short unsigned index, directionn d, bool run) {
+static bool make_action_by_tool(effectn spell, short unsigned index, directionn d, bool run) {
 	auto& e = spell_data[spell];
 	if(!is_kickable(spell))
 		return false;
@@ -870,7 +870,7 @@ static bool make_action_by_tool(spelln spell, short unsigned index, directionn d
 bool make_action_by_tool(short unsigned index, directionn d, bool run) {
 	if(index == Blocked)
 		return false;
-	for(auto n = FirstAction; n <= LastAction; n = (spelln)(n + 1)) {
+	for(auto n = FirstAction; n <= LastAction; n = (effectn)(n + 1)) {
 		if(make_action_by_tool(n, index, d, run))
 			return true;
 	}
@@ -881,7 +881,7 @@ bool ready_skills() {
 	actions.clear();
 	if(enemies)
 		return false;
-	for(auto action = FirstAction; action <= LastAction; action = (spelln)(action + 1)) {
+	for(auto action = FirstAction; action <= LastAction; action = (effectn)(action + 1)) {
 		if(player_cando(action))
 			actions.add(action);
 	}
@@ -890,10 +890,10 @@ bool ready_skills() {
 
 void use_random_action() {
 	if(actions)
-		use_action((spelln)actions.random());
+		use_action((effectn)actions.random());
 }
 
-void use_action(spelln spell) {
+void use_action(effectn spell) {
 	if(!player_cando(spell))
 		return;
 	make_action(targets.data[0], spell);

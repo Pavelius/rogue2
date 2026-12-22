@@ -368,7 +368,7 @@ static void paint_items() {
 		if(!area_is(p->index, Explored))
 			continue;
 		auto f = area->features[p->index];
-		if(f == Chest)
+		if(f == LockedChest || f==Chest)
 			continue;
 		point pt = i2s(p->index) - camera;
 		image(pt.x, pt.y, pi, p->type, 0);
@@ -1351,7 +1351,7 @@ void show_message(const char* header, const char* subheader, const char* message
 }
 
 static void execute_action() {
-	use_action((spelln)hparam);
+	use_action((effectn)hparam);
 }
 
 static void paint_element(unsigned char data, int index, const char* name, unsigned key) {
@@ -1364,7 +1364,7 @@ static void paint_element(unsigned char data, int index, const char* name, unsig
 
 static int get_actions_width() {
 	auto result = 0;
-	for(auto n : actions.records<spelln>()) {
+	for(auto n : actions.records<effectn>()) {
 		auto w = textw(getnm(n));
 		if(result < w)
 			result = w;
@@ -1383,7 +1383,7 @@ static void paint_actions() {
 	strokeout(fillwindow, metrics::padding, 192);
 	strokeout(strokeborder, metrics::padding);
 	auto index = 0;
-	for(auto n : actions.records<spelln>()) {
+	for(auto n : actions.records<effectn>()) {
 		paint_element(n, index, getnm(n), answer_key(index));
 		caret.y += dy;
 		index++;
@@ -1546,7 +1546,7 @@ static void paint_skills_block() {
 
 static void paint_spells_block() {
 	pushvalue<width> push(panel_width + 32);
-	for(auto v = FirstSpell; v <= LastSpell; v = spelln(v + 1)) {
+	for(auto v = FirstSpell; v <= LastSpell; v = effectn(v + 1)) {
 		if(!player->known.is(v))
 			continue;
 		paint_field(getnm(v));

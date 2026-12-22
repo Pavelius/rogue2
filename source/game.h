@@ -21,7 +21,7 @@ typedef bool(*fnvisible)(const void* object);
 
 enum directionn : unsigned char;
 enum speechn : unsigned char;
-enum spelln : unsigned char;
+enum effectn : unsigned char;
 
 enum resid : unsigned char {
 	FontT, Font1, Font2, Font3,
@@ -46,7 +46,7 @@ enum messagen : unsigned char {
 	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	LevelUp, MsgMultiplyChoose, ChooseFavorSpell,
-	MsgHeal, MsgCurePoison, MsgTwoHands,
+	MsgHeal, MsgCurePoison, MsgTwoHands, MsgLocked,
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
 	MsgNoMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,
 	TasteBad, TasteNormal, TasteGood,
@@ -72,7 +72,7 @@ enum messagen : unsigned char {
 struct sprite;
 
 struct currenti {
-	spelln			spell;
+	effectn			spell;
 };
 
 struct gamei {

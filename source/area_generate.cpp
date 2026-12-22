@@ -132,16 +132,17 @@ creature* sitei::getowner() const {
 	return (owner == 0xFFFF) ? 0 : bsdata<creature>::ptr(owner);
 }
 
-static void place_up_wall(const abox& rc, featuren feature, int count) {
+static void place(const abox& rc, fnarea proc, fnareais ifproc, int count) {
 	indexa source;
 	source.select(rc);
-	source.match(is_up_wall, true);
+	source.match(is_feature, false);
+	source.match(ifproc, true);
 	if(!source)
 		return;
 	source.shuffle();
 	source.top(count);
 	for(auto v : source)
-		area_set(v, feature);
+		proc(v);
 }
 
 static void place_traps_in_corridors(int count, featuren traps, bool hidden) {
@@ -196,6 +197,12 @@ static item create_item(itemn type, int bonus = 0, sitei* site = 0) {
 	it.loot();
 	it.create(chance_blessed, chance_cursed, chance_power);
 	return it;
+}
+
+static void drop_item(short unsigned i, itemn type, int bonus = 0) {
+	auto ps = find_site(i);
+	auto it = create_item(type, bonus, ps);
+	add_item(current_area, i, it);
 }
 
 static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0) {
@@ -255,12 +262,30 @@ static void few_ignot(const abox& rc) {
 	drop_items(rc, RandomIgnot, xrand(1, 2));
 }
 
+static void area_chest(short unsigned i) {
+	if(chance(30)) {
+		area_set(i, Chest);
+		if(chance(70)) {
+			drop_item(i, RandomLoot, 10);
+			if(chance(30))
+				drop_item(i, RandomLoot, 20);
+		}
+	} else {
+		area_set(i, LockedChest);
+		drop_item(i, RandomLoot, 20);
+		if(chance(50))
+			drop_item(i, RandomLoot, 20);
+		if(chance(20))
+			drop_item(i, RandomLoot, 20);
+	}
+}
+
 static void one_chest(const abox& rc) {
-	place_up_wall(rc, Chest, 1);
+	place(rc, area_chest, is_up_wall, 1);
 }
 
 static void some_chest(const abox& rc) {
-	place_up_wall(rc, Chest, xrand(2, 3));
+	place(rc, area_chest, is_up_wall, xrand(2, 3));
 }
 
 static void water_area(const abox& rc) {

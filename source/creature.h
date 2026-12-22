@@ -64,7 +64,7 @@ enum formulan : unsigned char {
 	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,
 	ChanceFreeMovement, ChanceClimbPit,
 	ChanceGatherInformation,
-	ChanceStealMoney, PenaltyTheivery,
+	ChanceStealMoney, ChancePickChestLock, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
 	ChanceRepairWeapon, ChanceSwimWater,
 	ChanceFindTraps, ChanceFindSecretDoor,
@@ -203,17 +203,17 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void add(abilityn v, int i);
 	bool apply(abilityn v, magicn magic, bool run);
 	bool apply(featn v, magicn magic, bool run);
-	bool apply(spelln v, bool run);
-	void applyfail(spelln v);
-	bool cando(spelln v) const;
+	bool apply(effectn v, bool run);
+	void applyfail(effectn v);
+	bool cando(effectn v) const;
 	bool canhear(short unsigned i) const;
 	bool canspeak() const { return get(Wits) >= 10; }
-	bool canuse(spelln v) const;
-	bool cast(spelln spell, int mana_cost, int action_cost, bool run);
+	bool canuse(effectn v) const;
+	bool cast(effectn spell, int mana_cost, int action_cost, bool run);
 	void clear();
 	void damage(int v);
 	bool damage(int v, featn resistance);
-	void enchant(spelln spell, unsigned duration);
+	void enchant(effectn spell, unsigned duration);
 	void fixact() { fixact(sight); }
 	void fixact(directionn d);
 	void fixact(visualn v);
@@ -222,7 +222,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool is(abilityn v) const { return abilities[v] > 0; }
 	bool is(featn v) const { return featable::is(v); }
 	bool is(featn v, const item& m) const { return featable::is(v) || m.is(v) || m.ispower(v); }
-	bool is(spelln v) const { return spellable::is(v); }
+	bool is(effectn v) const { return spellable::is(v); }
 	bool is(monstern v) const;
 	bool isanimal() const;
 	bool ischaracter() const { return type <= LastRace; }
@@ -250,7 +250,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void spend(int minutes) { wait(moves_per_minute * refresh_per_move * minutes); }
 	void raise(abilityn v);
 	void remove(featn v) { featable::remove(v); }
-	void remove(spelln v) { spellable::remove(v); }
+	void remove(effectn v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
 	bool resist(featn resistane) const;
 	bool roll(abilityn v, int bonus = 0) const;
@@ -319,6 +319,6 @@ void select_heroes(collectiona& source);
 void update_creatures();
 void update_player();
 void update_player_full_hits();
-void use_action(spelln spell);
+void use_action(effectn spell);
 bool use_area(short unsigned i);
 void use_random_action();

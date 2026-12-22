@@ -22,7 +22,7 @@ typedef void(*fnarea)(short unsigned i);
 enum directionn : unsigned char;
 enum featn : unsigned char;
 enum monstern : unsigned char;
-enum spelln : unsigned char;
+enum effectn : unsigned char;
 
 struct creature;
 struct item;
@@ -180,8 +180,8 @@ struct sitei : abox {
 	unsigned		refresh; // Wait to this time until next spam
 	sitefc			flags;
 	unsigned char	killed; // Fresh body. If have one, random encounter banned. Each hour is 50% that body elliminated.
-	bool			apply(spelln spell, bool run);
-	void			applyfail(spelln spell);
+	bool			apply(effectn spell, bool run);
+	void			applyfail(effectn spell);
 	creature*		getowner() const;
 	bool			is(sitef v) const { return flags.is(v); }
 	bool			ispresent() const { return area_index == current_area; }

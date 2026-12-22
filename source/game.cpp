@@ -394,14 +394,14 @@ void cast_last_spell() {
 
 void cast_spell() {
 	pushvalue<answers::header> push(getnm(ChooseFavorSpell));
-	for(auto i = FirstSpell; i <= LastSpell; i = (spelln)(i + 1)) {
+	for(auto i = FirstSpell; i <= LastSpell; i = (effectn)(i + 1)) {
 		if(player->known.is(i))
 			an.add(i, getnm(i));
 	}
 	auto result = choose_menu(getnm(Cancel), 0, 200, -1, true, -1);
 	if(result == -1)
 		return;
-	game.last.spell = (spelln)result;
+	game.last.spell = (effectn)result;
 	cast_last_spell();
 }
 
@@ -799,7 +799,7 @@ void player_move_world(directionn d) {
 
 void update_favor() {
 	// Determine default spell
-	for(auto i = FirstSpell; i <= LastSpell; i = (spelln)(i + 1)) {
+	for(auto i = FirstSpell; i <= LastSpell; i = (effectn)(i + 1)) {
 		if(player->known.is(i)) {
 			game.last.spell = i;
 			break;

@@ -27,7 +27,7 @@ struct statblock : featable, statable, spellable {
 	constexpr statblock() = default;
 	template<typename... Ts> constexpr statblock(Ts... args) { (set(args), ...); }
 	constexpr void set(featn v) { featable::set(v); }
-	constexpr void set(spelln v) { spellable::set(v); }
+	constexpr void set(effectn v) { spellable::set(v); }
 	constexpr void set(abilityn v) { abilities[v]++; }
 	constexpr void set(itemn v) { items.add(v); }
 };

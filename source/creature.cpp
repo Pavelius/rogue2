@@ -145,6 +145,7 @@ formulai formulas[] = {
 	{ChanceClimbPit, Climbing},
 	{ChanceGatherInformation, Wits},
 	{ChanceStealMoney, Thievery},
+	{ChancePickChestLock, Thievery},
 	{PenaltyTheivery, Alertness, 1, 3},
 	{ChanceDodgeTraps, Dodge, 1, 2},
 	{ChanceDodgeVisibleTraps, Dodge},
@@ -231,7 +232,7 @@ static void apply_boost(variant v) {
 	switch(v.type) {
 	case Ability: player->add((abilityn)v.value, 5); break;
 	case Feat: player->set((featn)v.value); break;
-	case Spell: player->spellable::set((spelln)v.value); break;
+	case Spell: player->spellable::set((effectn)v.value); break;
 	default: break;
 	}
 }
@@ -240,7 +241,7 @@ static void apply_cursed(variant v) {
 	switch(v.type) {
 	case Ability: player->add((abilityn)v.value, -10); break;
 	case Feat: player->set((featn)v.value); break;
-	case Spell: player->spellable::set((spelln)v.value); break;
+	case Spell: player->spellable::set((effectn)v.value); break;
 	default: break;
 	}
 }
@@ -372,7 +373,7 @@ static void permanent_effect(variant v) {
 	case Ability: player->raise((abilityn)v.value); break;
 	case Feat: player->featable::set((featn)v.value); break;
 	case Monster: player->companion = (monstern)v.value; break;
-	case Spell: player->known.set((spelln)v.value); break;
+	case Spell: player->known.set((effectn)v.value); break;
 	case Item: player->inheritance = (itemn)v.value; break;
 	default: break;
 	}
@@ -1213,14 +1214,22 @@ static bool check_chest(short unsigned i) {
 	if(i == Blocked)
 		return false;
 	auto f = area->features[i];
-	if(f == Chest) {
+	switch(f) {
+	case Chest:
 		area->features[i] = ChestOpen;
 		player->act(PlayerOpenChest);
 		player->fixact();
 		player->wait();
-		return true;
+		break;
+	case LockedChest:
+		player->act(' ', "%1.", getnm(MsgLocked));
+		player->fixact();
+		player->wait();
+		break;
+	default:
+		return false;
 	}
-	return false;
+	return true;
 }
 
 void player_move(directionn d) {
@@ -1404,14 +1413,14 @@ static void check_freezing() {
 
 static void select(collection& result, const spellable& known) {
 	allowed_spells.clear();
-	for(auto i = FirstSpell; i <= LastSpell; i = spelln(i + 1)) {
+	for(auto i = FirstSpell; i <= LastSpell; i = effectn(i + 1)) {
 		if(known.is(i))
 			allowed_spells.add(i);
 	}
 }
 
 static bool is_enough_mana(unsigned char v) {
-	auto mana = get_mana(spelln(v));
+	auto mana = get_mana(effectn(v));
 	return player->mana >= mana;
 }
 
@@ -1592,7 +1601,7 @@ void make_move() {
 			pay_action();
 	} else if(opponent) {
 		if(chance(70) && ready_spells(true)) {
-			auto n = (spelln)allowed_spells.random();
+			auto n = (effectn)allowed_spells.random();
 			player->cast(n, get_mana(n), get_action_cost(n), true);
 		} else if(make_attack_missile(false))
 			make_attack_missile(true);
@@ -1614,7 +1623,7 @@ void make_move() {
 		else if(chance(20) && ready_skills())
 			use_random_action();
 		else if(chance(20) && ready_spells(false)) {
-			auto n = (spelln)allowed_spells.random();
+			auto n = (effectn)allowed_spells.random();
 			player->cast(n, get_mana(n), get_action_cost(n), true);
 		} else if(chance(20) && use_items()) {
 			// Just use item
@@ -2120,7 +2129,7 @@ static bool drink_potion(bool run) {
 	}
 }
 
-static void read_effect(spelln v) {
+static void read_effect(effectn v) {
 	if(!player->known.is(v)) {
 		player->act(' ', getnm(TomeLearnSpell), getnm(v));
 		player->known.set(v);
@@ -2141,7 +2150,7 @@ static bool read_tome(bool run) {
 		if(player->roll(ChanceReadTome)) {
 			switch(power.type) {
 			case Ability: player->major((abilityn)power.value, 1, true); break;
-			case Spell: read_effect((spelln)power.value); break;
+			case Spell: read_effect((effectn)power.value); break;
 				// Gain experience
 				// Change alignment
 			default: break;
@@ -2253,7 +2262,7 @@ static bool eat_herb(item& v, bool run) {
 		use_herb_effect(v.type);
 }
 
-static bool use_enchant(spelln value, unsigned minutes, bool run) {
+static bool use_enchant(effectn value, unsigned minutes, bool run) {
 	if(!run) // Only test, then enchant with different durations
 		return player->apply(value, run);
 	player->enchant(value, minutes);
@@ -2266,7 +2275,7 @@ static bool rod_use(bool run) {
 	if(!power)
 		return false;
 	if(power.type == Spell) {
-		if(!player->cast((spelln)power.value, 0, 0, run))
+		if(!player->cast((effectn)power.value, 0, 0, run))
 			return false;
 	} else
 		return false;
@@ -2317,7 +2326,7 @@ bool item::use(itemn type, int& need_count) {
 	return true;
 }
 
-void creature::enchant(spelln spell, unsigned duration) {
+void creature::enchant(effectn spell, unsigned duration) {
 	fixmsg(getnm(spell), 0, GlowGreen);
 	add_enchant(getbsi(this), spell, game.minutes + duration);
 	update();
