@@ -30,18 +30,7 @@ enum armyordern : unsigned char {
     ArmyExplore,
 };
 
-enum factionn : unsigned char {
-    NeutralFaction,
-    KingdomFaction,
-    DwarfFaction,
-    DarkElfFaction,
-    OrkFaction,
-    GoblinFaction,
-    UndeadFaction,
-    DragonFaction,
-    BanditFaction,
-    LastFaction = BanditFaction,
-};
+enum factionn : unsigned char;
 
 struct army {
     factionn        owner;

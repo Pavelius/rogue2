@@ -2,13 +2,13 @@
 #include "archive.h"
 #include "bsdata.h"
 #include "creature.h"
+#include "effect.h"
 #include "enchant.h"
 #include "game.h"
 #include "itemlay.h"
 #include "pushvalue.h"
 #include "quest.h"
 #include "rand.h"
-#include "spell.h"
 #include "stringbuilder.h"
 
 static unsigned long checksum() {

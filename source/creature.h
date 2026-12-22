@@ -19,11 +19,11 @@
 #include "direction.h"
 #include "draw_object.h"
 #include "draw_floatinfo.h"
+#include "effect.h"
 #include "item.h"
 #include "math.h"
 #include "posable.h"
 #include "range.h"
-#include "spell.h"
 
 const int locale_remove_range = 19;
 const int locale_appear_range = locale_remove_range - 2;
@@ -52,7 +52,7 @@ enum abilityn : unsigned char {
 	Mining, Stealth, Smithing, Survival, Swimming, Haggling, Herbalism, History, Hunting, Religion,
 	Woodcutting,
 	CarryCapacity,
-	Hits, Mana, Faith, Mood, Reputation,
+	Hits, Mana, Faith,
 	Poison, Illness, Corrosion, Burning, Freezing, Drunk,
 	Experience,
 	LastAbility = Experience,
@@ -289,6 +289,7 @@ int get_experience_need(int level);
 int get_heroes_count();
 
 void add_equipment(itemn type);
+void add_value(abilityn v, int value, int minimum, int maximum);
 void player_apply(monstern type);
 void player_apply(backgroundn type);
 void check_human_turn();

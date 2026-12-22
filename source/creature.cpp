@@ -228,6 +228,15 @@ static void add_value(abilityn v, int value, int minimum) {
 	player->abilities[v] = (char)value;
 }
 
+void add_value(abilityn v, int value, int minimum, int maximum) {
+	value += player->abilities[v];
+	if(value > maximum)
+		value = maximum;
+	else if(value < minimum)
+		value = minimum;
+	player->abilities[v] = (char)value;
+}
+
 static void apply_boost(variant v) {
 	switch(v.type) {
 	case Ability: player->add((abilityn)v.value, 5); break;

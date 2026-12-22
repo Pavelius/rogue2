@@ -132,7 +132,7 @@
     <ClCompile Include="indexa.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
-    <ClCompile Include="spell.cpp">
+    <ClCompile Include="effect.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
     <ClCompile Include="timer.cpp">
@@ -368,7 +368,7 @@
     <ClInclude Include="indexa.h">
       <Filter>Logic</Filter>
     </ClInclude>
-    <ClInclude Include="spell.h">
+    <ClInclude Include="effect.h">
       <Filter>Logic</Filter>
     </ClInclude>
     <ClInclude Include="draw_floatinfo.h">

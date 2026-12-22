@@ -5,13 +5,13 @@
 #include "creature.h"
 #include "creaturea.h"
 #include "draw_effect.h"
+#include "effect.h"
 #include "game.h"
 #include "generate.h"
 #include "pushvalue.h"
 #include "quest.h"
 #include "rand.h"
 #include "slice.h"
-#include "spell.h"
 #include "stringbuilder.h"
 #include "stringset.h"
 #include "variant.h"
@@ -557,6 +557,9 @@ static void area_apply_fail(short unsigned index, effectn spell) {
 	case OpenChestLock:
 		player->act(PlayerFailOpenLock);
 		break;
+	case Donate:
+		add_value(Faith, 1, 0, player->get(FaithMaximum));
+		break;
 	default:
 		break;
 	}
@@ -624,7 +627,11 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 			return false;
 		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
 			return false;
+		if(player->get(Faith) >= player->get(FaithMaximum))
+			return false;
 		if(run) {
+			player->money -= 500;
+			add_value(Faith, 2, 0, player->get(FaithMaximum));
 		}
 		break;
 	case Pray:

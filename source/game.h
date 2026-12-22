@@ -23,6 +23,19 @@ enum directionn : unsigned char;
 enum speechn : unsigned char;
 enum effectn : unsigned char;
 
+enum factionn : unsigned char {
+	NeutralFaction,
+	KingdomFaction,
+	DwarfFaction,
+	DarkElfFaction,
+	OrkFaction,
+	GoblinFaction,
+	UndeadFaction,
+	DragonFaction,
+	BanditFaction,
+	LastFaction = BanditFaction,
+};
+
 enum resid : unsigned char {
 	FontT, Font1, Font2, Font3,
 	ResPCBody, ResPCArms, ResPCAccessories,
@@ -32,15 +45,18 @@ enum resid : unsigned char {
 	ResWmpPlains, ResWmpPeaks, ResWmpRiver,
 	ResWalls, ResShadows,
 };
+
 enum durationn : unsigned {
 	Minute = 1, Hour = 60 * Minute, Day = 24 * Hour,
 };
+
 enum glown : unsigned char {
 	GlowGray, GlowBlack, GlowWhite,
 	GlowRed, GlowGreen, GlowBlue,
 	GlowBrown, GlowYellow,
 	LastGlow = GlowYellow,
 };
+
 enum messagen : unsigned char {
 	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory, Skills,
 	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,

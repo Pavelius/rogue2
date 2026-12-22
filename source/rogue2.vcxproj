@@ -104,7 +104,7 @@
     <ClCompile Include="screenshoot.cpp" />
     <ClCompile Include="area_shape.cpp" />
     <ClCompile Include="area_generate.cpp" />
-    <ClCompile Include="spell.cpp" />
+    <ClCompile Include="effect.cpp" />
     <ClCompile Include="sprite_util.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
@@ -173,7 +173,7 @@
     <ClInclude Include="rect.h" />
     <ClInclude Include="screenshoot.h" />
     <ClInclude Include="slice.h" />
-    <ClInclude Include="spell.h" />
+    <ClInclude Include="effect.h" />
     <ClInclude Include="sprite_util.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
