@@ -16,6 +16,10 @@
 
 #pragma once
 
+// Faith can be used to:
+// 1 - When inflict killing blow - you survive with 1-3 hit points.
+// 2 - When you are sick, there if 30% that you are healed.
+
 #include "direction.h"
 #include "draw_object.h"
 #include "draw_floatinfo.h"
@@ -183,7 +187,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	short unsigned	fear_id, boss_id, charm_id; // Boss or best fear of this creature.
 	short unsigned	site_id; // Current site of 0xFFFF
 	short unsigned	move_index, guard_index; // Move to this point
-	short			hits, hits_maximum, mana, mana_maximum;
+	short			hits, hits_maximum, mana, mana_maximum, alignment;
 	int				experience;
 	int				wait_refresh;
 	constexpr explicit operator bool() const { return hits > 0; }
@@ -288,10 +292,10 @@ int get_encounter_level(monstern type);
 int get_experience_need(int level);
 int get_heroes_count();
 
+void add_alignment(int value);
 void add_equipment(itemn type);
 void add_value(abilityn v, int value, int minimum, int maximum);
-void player_apply(monstern type);
-void player_apply(backgroundn type);
+void balance_alignment(int value);
 void check_human_turn();
 void check_level_up();
 void create_creature(monstern type);
@@ -302,6 +306,7 @@ void creature_every_minute();
 void creature_every_5_minutes();
 void creature_every_10_minutes();
 void creature_every_hour();
+void illness_attack(creature* player, int value, bool feel);
 bool is_creature_hidden(const void* object);
 bool is_present(short unsigned i, int radius, monstern type);
 bool is_female(monstern type);
@@ -311,6 +316,8 @@ bool is_skill(unsigned char v);
 void logs(messagen v);
 void logs(char separator, const char* format, ...);
 void make_move();
+void player_apply(monstern type);
+void player_apply(backgroundn type);
 void player_move(directionn d);
 void player_shoot();
 void random_name();

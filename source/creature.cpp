@@ -747,14 +747,15 @@ static void poison_attack(const item& weapon) {
 	poison_attack(opponent, strenght);
 }
 
-static void illness_attack(creature* player, int value) {
+void illness_attack(creature* player, int value, bool feel) {
 	if(value <= 0)
 		return;
 	if(player->resist(DiseaseResist, DiseaseImmunity))
 		return;
 	auto v = player->get(Illness) + value;
-	player->fixact(PoisonVisual);
-	if(v >= player->get(Strenght))
+	if(feel)
+		player->act(' ', get_feel(Illness, value));
+	if(v >= player->get(Strenght) / 2)
 		player->kill();
 	else
 		player->set(Illness, v);
@@ -1342,7 +1343,7 @@ static void check_illness_cure() {
 		if(player->resist(DiseaseResist, DiseaseImmunity) || player->roll(Strenght))
 			player->abilities[Illness]--;
 		else if(chance(20))
-			illness_attack(player, 1); // Disease have 20% chance to progress
+			illness_attack(player, 1, false); // Disease have 20% chance to progress
 	}
 }
 
@@ -2398,4 +2399,20 @@ const char* get_feel(abilityn v, int bonus) {
 	if(bonus < 0)
 		return ability_decrease[v];
 	return nullptr;
+}
+
+void add_alignment(int value) {
+	value += player->alignment + value;
+	if(value < -10000)
+		value = -10000;
+	else if(value > 6000)
+		value = 6000;
+	player->alignment = (short)value;
+}
+
+void balance_alignment(int value) {
+	if(player->alignment > 0)
+		add_alignment(-value);
+	else
+		add_alignment(value);
 }
