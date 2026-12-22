@@ -240,9 +240,6 @@
     <ClCompile Include="interface_debug.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
-    <ClCompile Include="game_action.cpp">
-      <Filter>Logic</Filter>
-    </ClCompile>
     <ClCompile Include="stringset.cpp">
       <Filter>Support</Filter>
     </ClCompile>

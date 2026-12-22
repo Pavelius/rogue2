@@ -31,8 +31,5 @@ struct spellable {
 int get_action_cost(spelln v);
 int get_mana(spelln v);
 
-bool area_apply(short unsigned index, spelln spell, bool run);
-void choose_spell_targets(spelln spell);
-bool player_cando(spelln v);
 bool spell_is_combat(unsigned char v);
 bool spell_is_hostile(unsigned char v);

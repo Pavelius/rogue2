@@ -17,7 +17,6 @@
 #include "variant.h"
 
 collection actions;
-static short unsigned start_index;
 extern const char* statue_history[100];
 
 struct spelli {
@@ -37,7 +36,7 @@ static spelli spell_data[] = {
 	{CurePoison, Monster, 20, {Local}},
 	{MageArmor, Spell, 10},
 	{MageShield, Monster, 5},
-	{LightSpell, Spell, 5},
+	{LightSpell, Spell, 3},
 	{Mending, Item, 10},
 	{Sleep, Monster, 7, {All, Enemy}},
 	{Web, Tile, 7},
@@ -50,7 +49,7 @@ static spelli spell_data[] = {
 	{UncurseItem, Item, 20},
 	{EnchantItem, Item, 300},
 	{CreateArtifact, Item, 1000},
-	{BurningHands, Monster, 5, {All, Enemy, Local}},
+	{BurningHands, Monster, 4, {All, Enemy, Local}},
 	{FireBolt, Monster, 8, {Enemy}},
 	{IceSpear, Monster, 8, {Enemy}},
 	{MagicMissile, Monster, 4, {Enemy}},
@@ -126,6 +125,15 @@ static bool is_kickable(spelln spell) {
 	if(target != Tile && target != Feature)
 		return false; // Only area target is valid
 	return true;
+}
+
+static int get_penalty(variantn target, void* object, formulan formula) {
+	if(!formula)
+		return 0;
+	switch(target) {
+	case Monster: return ((creature*)object)->get(formula);
+	default: return 0;
+	}
 }
 
 static void area_set_near(short unsigned i, areafn v, int maximum) {
@@ -255,8 +263,6 @@ bool creature::canuse(spelln v) const {
 	switch(v) {
 	case RepairWeapon: case CraftWeapon:
 		return is_near(index, Furnance);
-	case Donate:
-		return is_near(index, AltarGood) || is_near(index, AltarEvil) || is_near(index, AltarNeutral);
 	case LearnStatue:
 		return is_near(index, Statue);
 	default:
@@ -346,6 +352,8 @@ bool creature::apply(spelln v, bool run) {
 	case LightSpell:
 		if(area->darkness() < 2)
 			return false;
+		if(run)
+			enchant(LightSpell, (xrand(20, 40) + player->get(Level) * 2) * Minute);
 		break;
 	case SummonMinions:
 		return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
@@ -408,14 +416,6 @@ bool creature::apply(spelln v, bool run) {
 	case RepairWeapon:
 		break;
 	case CraftWeapon:
-		break;
-	case Donate:
-		break;
-	case GemCutting:
-		break;
-	case CutWoods:
-		break;
-	case GainHerbs:
 		break;
 	default:
 		return false;
@@ -545,7 +545,7 @@ void item::applyfail(spelln spell) {
 
 }
 
-void area_apply_fail(short unsigned index, spelln spell) {
+static void area_apply_fail(short unsigned index, spelln spell) {
 	auto f = area->features[index];
 	auto t = area->tiles[index];
 	switch(spell) {
@@ -557,7 +557,7 @@ void area_apply_fail(short unsigned index, spelln spell) {
 	}
 }
 
-bool area_apply(short unsigned index, spelln spell, bool run) {
+static bool area_apply(short unsigned index, spelln spell, bool run) {
 	auto f = area->features[index];
 	auto t = area->tiles[index];
 	switch(spell) {
@@ -595,6 +595,7 @@ bool area_apply(short unsigned index, spelln spell, bool run) {
 			auto floor = floor_tile();
 			area_set(index, floor);
 			area_correct_tiles();
+			player->experience += 2;
 			if(player->roll(ChanceFindOre)) {
 				drop_item(index, RandomOre, 1);
 				player->experience += 10;
@@ -611,6 +612,12 @@ bool area_apply(short unsigned index, spelln spell, bool run) {
 				drop_item(index, Boulder, 1);
 				player->experience += 5;
 			}
+		}
+		break;
+	case Donate:
+		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
+			return false;
+		if(run) {
 		}
 		break;
 	default:
@@ -664,13 +671,19 @@ void sitei::applyfail(spelln spell) {
 	}
 }
 
-static bool match_close(const void* object) {
-	auto p = (creature*)object;
-	return area_range(start_index, p->index) <= 1;
+static void creature_range(collectiona& source, short unsigned start_index, short unsigned range, bool keep) {
+	auto ps = source.data;
+	for(auto p : source.records<creature>()) {
+		auto n = area_range(start_index, p->index);
+		if((n <= range) != keep)
+			continue;
+		*ps++ = p;
+	}
+	source.count = ps - source.data;
 }
 
-void choose_spell_targets(spelln spell) {
-	pushvalue<start_index> push_start(player->index);
+static void choose_spell_targets(spelln spell) {
+	auto start_index = player->index;
 	auto close_range = is_close(spell);
 	auto target = get_target(spell);
 	targets.clear();
@@ -724,7 +737,7 @@ void choose_spell_targets(spelln spell) {
 			}
 		}
 		if(close_range)
-			targets.match(match_close, true);
+			creature_range(targets, start_index, 1, true);
 		break;
 	case Spell:
 		if(player->apply(spell, false))
@@ -761,7 +774,7 @@ static void apply_effect_fail(void* object, spelln spell) {
 	}
 }
 
-bool player_cando(spelln v) {
+static bool player_cando(spelln v) {
 	if(!player->cando(v))
 		return false;
 	choose_spell_targets(v);
@@ -797,15 +810,6 @@ bool creature::cast(spelln spell, int mana_cost, int action_cost, bool run) {
 			wait(action_cost);
 	}
 	return true;
-}
-
-static int get_penalty(variantn target, void* object, formulan formula) {
-	if(!formula)
-		return 0;
-	switch(target) {
-	case Monster: return ((creature*)object)->get(formula);
-	default: return 0;
-	}
 }
 
 static void make_action(void* object, spelln spell) {
