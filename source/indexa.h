@@ -30,7 +30,7 @@ struct indexa : adat<short unsigned, 512> {
 	void select(short unsigned i, int radius);
 	void select(short unsigned i, int radius, fnareais allow, bool keep);
 	void select(fnareais allow, bool keep);
-	void select(const abox& rc);
+	void select(const abox& rc, fnareais allow, bool keep);
 	void selectbox(short unsigned i, int radius);
 	void shuffle();
 	void sort(short unsigned i);

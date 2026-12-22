@@ -330,7 +330,7 @@ void area_set(const abox& m, featuren v) {
 	area->features[random_pos(m)] = v;
 }
 
-void indexa::select(const abox& m) {
+void indexa::select(const abox& m, fnareais allow, bool keep) {
 	auto x2 = m.x + m.w;
 	auto y2 = m.y + m.h;
 	for(auto y = m.y; y < y2; y++) {
@@ -340,6 +340,8 @@ void indexa::select(const abox& m) {
 				continue;
 			if(!is_free(area->features[i], false))
 				continue;
+			if(allow && allow(i) != keep)
+				continue;
 			add(i);
 		}
 	}
@@ -347,7 +349,7 @@ void indexa::select(const abox& m) {
 
 void area_set(const abox& m, fnarea proc, int count) {
 	indexa source;
-	source.select(m);
+	source.select(m, 0, false);
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;

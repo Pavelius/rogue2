@@ -134,9 +134,8 @@ creature* sitei::getowner() const {
 
 static void place(const abox& rc, fnarea proc, fnareais ifproc, int count) {
 	indexa source;
-	source.select(rc);
+	source.select(rc, ifproc, true);
 	source.match(is_feature, false);
-	source.match(ifproc, true);
 	if(!source)
 		return;
 	source.shuffle();
@@ -217,7 +216,7 @@ static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0
 		}
 	}
 	indexa source;
-	source.select(m);
+	source.select(m, is_feature, false);
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;
@@ -229,7 +228,7 @@ static void drop_items(const abox& m, itemn type, int count, int power_bonus = 0
 
 static void drop_tiles(const abox& m, tilen type, int count) {
 	indexa source;
-	source.select(m);
+	source.select(m, is_feature, false);
 	source.shuffle();
 	if(source.count < unsigned(count))
 		count = source.count;
@@ -263,12 +262,15 @@ static void few_ignot(const abox& rc) {
 }
 
 static void area_chest(short unsigned i) {
-	if(chance(30)) {
+	if(chance(60)) {
 		area_set(i, Chest);
 		if(chance(70)) {
+			// Not all chest is fulled with items
 			drop_item(i, RandomLoot, 10);
 			if(chance(30))
 				drop_item(i, RandomLoot, 20);
+		} else {
+			// Maybe mimic chest?
 		}
 	} else {
 		area_set(i, LockedChest);
@@ -285,7 +287,7 @@ static void one_chest(const abox& rc) {
 }
 
 static void some_chest(const abox& rc) {
-	place(rc, area_chest, is_up_wall, xrand(2, 3));
+	place(rc, area_chest, is_up_wall, xrand(1, 3));
 }
 
 static void water_area(const abox& rc) {
@@ -1163,7 +1165,7 @@ createsitei sites[] = {
 	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
 	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
 	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {one_chest}},
+	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {some_chest}},
 	{"PeasantHouse", NoFeature, {}, RandomFamily, {}},
 	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
 	{"RatFilledHouse", NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},
