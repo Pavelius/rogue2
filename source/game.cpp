@@ -877,6 +877,7 @@ static void test_player() {
 	player->additem(item(IronOre, 20));
 	player->additem(item(GoldOre, 10));
 	player->additem(item(Torch, xrand(2, 4)));
+	player->additem(item(KeyChest, xrand(2, 4)));
 	update_player();
 	human = player;
 	player->experience += 950;
@@ -924,11 +925,11 @@ static void main_menu_scene() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	// main_util();
+	main_util();
 	if(!pass_all_test())
 		return -1;
-	xrand_origin_seed = srand_time();
-	// xrand_origin_seed = 1797752661;
+	// xrand_origin_seed = srand_time();
+	xrand_origin_seed = 1799818181;
 #else
 	xrand_origin_seed = srand_time();
 #endif

@@ -328,5 +328,4 @@ void update_player();
 void update_player_full_hits();
 void use_action(effectn spell);
 bool use_action_by_tool(short unsigned index);
-bool use_area(short unsigned i);
 void use_random_action();

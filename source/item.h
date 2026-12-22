@@ -71,6 +71,8 @@ enum itemn : unsigned char {
 	MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity,
 	MushroomOfResilience, MushroomOfTheInnerLight,
 	FirstMushroom = FlyMushroom, GreatMushrooms = MuscleMushroom, LastMushroom = MushroomOfTheInnerLight,
+	// Keys
+	KeyDoor, KeyChest, KeyDoorChest, KeyDoorSpecial, KeyChestSpecial,
 	// Gems
 	WhiteGem, YellowGem, BlueGem, GreenGem, RedGem, // Not identified gems (mostly found in dungeons)
 	RockCrystal, MilkyQuartz, WhiteAgate, Moonstone, WhiteOpal, // White gems
@@ -88,7 +90,8 @@ enum itemn : unsigned char {
 	RandomPotion, RandomTome,
 	RandomHerb, RandomHerbCommon, RandomHerbUncommon, RandomHerbRare,
 	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
-	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomOre, RandomIgnot, RandomLag,
+	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomKey,
+	RandomOre, RandomIgnot, RandomLag,
 	LastRandomItem = RandomLag,
 };
 enum featn : unsigned char {

@@ -637,7 +637,47 @@ bool is_free(short unsigned i) {
 	return true;
 }
 
-bool use_area(short unsigned i) {
+static bool consume_item(short unsigned index, itemn type, itemn& result) {
+	for(auto& e : bsdata<itemlay>()) {
+		if(e && e.area_index == 0xFFFF && e.index == index && e.type == type) {
+			result = type;
+			e.consume();
+			return true;
+		}
+	}
+	return false;
+}
+
+static bool use_keys(short unsigned i) {
+	if(i >= mps * mps)
+		return false;
+	auto f = area->features[i];
+	auto u = getbsi(player);
+	auto t = NoItem;
+	switch(f) {
+	case DoorLocked:
+		if(!consume_item(u, KeyDoor, t)) {
+			if(!consume_item(u, KeyDoorChest, t))
+				return false;
+		}
+		player->act(' ', getnm(PlayerOpenLockByKey), getnm(t));
+		area->features[i] = OpenedDoor;
+		break;
+	case ChestLocked:
+		if(!consume_item(u, KeyChest, t)) {
+			if(!consume_item(u, KeyDoorChest, t))
+				return false;
+		}
+		player->act(' ', getnm(PlayerOpenLockByKey), getnm(t));
+		area->features[i] = ChestOpen;
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
+static bool use_area(short unsigned i) {
 	if(i >= mps * mps)
 		return false;
 	auto f = area->features[i];
@@ -1245,6 +1285,11 @@ void player_move(directionn d) {
 		return;
 	if(player_interact(i1, d))
 		return;
+	if(use_keys(i1)) {
+		player->fixact();
+		player->wait();
+		return;
+	}
 	if(use_action_by_tool(i1))
 		return;
 	if(i1 == Blocked || !is_free(i1)) {

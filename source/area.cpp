@@ -314,8 +314,7 @@ bool area_is(short unsigned i, areafn f) {
 }
 
 bool area_iswall(short unsigned i) {
-	return area->features[i]==DoorHidden
-		|| is_wall(area->tiles[i]);
+	return area->features[i]==DoorHidden || is_wall(area->tiles[i]);
 }
 
 void area_set(short unsigned m, tilen v) {

@@ -179,6 +179,12 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, MushroomOfPurity, Organic, lb / 10, 25 * sp, "item848"},
 	{Backpack, MushroomOfResilience, Organic, lb / 10, 25 * sp, "item846"},
 	{Backpack, MushroomOfTheInnerLight, Organic, lb / 10, 25 * sp, "item850"},
+	// Keys
+	{Backpack, KeyDoor, Iron, lb / 10, 2 * gp, "item350"}, // Key, that open locked door
+	{Backpack, KeyChest, Iron, lb / 10, 3 * gp, "item351"}, // Key, that open locked chest
+	{Backpack, KeyDoorChest, Iron, lb / 10, 10 * gp, "item352"}, // Universal key, that open any door or chest
+	{Backpack, KeyDoorSpecial, Iron, lb / 10, 20 * gp, "item353"}, // Key, that open special locked door
+	{Backpack, KeyChestSpecial, Iron, lb / 10, 20 * gp, "item354"}, // Key, that open special locked chest
 	// Gems
 	{Backpack, WhiteGem, Crystal, gmw, 5 * gp, "item402"},
 	{Backpack, YellowGem, Crystal, gmw, 15 * gp, "item406"},
@@ -294,7 +300,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 		RandomGemGreen, RandomGemGreen
 	};
 	static itemn random_loot[] = {
-		RandomArmorOrShield, RandomWeapon, RandomFood, RandomPotion, RandomTome,
+		RandomArmorOrShield, RandomWeapon, RandomFood, RandomPotion, RandomTome, RandomKey,
 	};
 	static itemn random_ore[] = {
 		IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre,
@@ -311,6 +317,9 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 		BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome,
 		GreenTome, GreenTome, GreenTome, GreenTome,
 		RedTome,
+	};
+	static itemn random_keys[] = {
+		KeyDoor, KeyDoor, KeyDoor, KeyChest, KeyChest, KeyChest, KeyDoorChest
 	};
 	static itemn random_lags[] = {Lag, Lag, Lag, Lag, LagBig};
 	static itemn random_treasure[] = {RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomCoins, RandomGem};
@@ -344,6 +353,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case RandomHerbUncommon: return uncommon_herbs;
 	case RandomIgnot: return random_ignot;
 	case RandomJewelry: return random_jewelry;
+	case RandomKey: return random_keys;
 	case RandomLag: return random_lags;
 	case RandomLoot: return random_loot;
 	case RandomMartialWeapon: return random_martial_weapons;
