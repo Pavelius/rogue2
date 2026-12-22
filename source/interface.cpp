@@ -759,7 +759,7 @@ static void paint_bars(const creature* player) {
 	bar(player->hits, player->hits_maximum, colors::red);
 	bar_shade(player->get(Poison), player->hits_maximum, colors::green);
 	caret.y += dy - 1;
-	bar(player->get(Mana), player->basic.abilities[Mana], colors::blue);
+	bar(player->mana, player->mana_maximum, colors::blue);
 	caret.y += dy - 1;
 	paint_statuses(player);
 }
