@@ -288,8 +288,11 @@ static void change(const abox& rc, featuren from, featuren to) {
 	for(auto y = rc.y; y < y2; y++) {
 		for(auto x = rc.x; x < x2; x++) {
 			auto i = m2i(x, y);
-			if(area->features[i] == from)
+			if(area->features[i] == from) {
 				area->features[i] = to;
+				if(to == DoorHidden)
+					area_set(i, Hidden);
+			}
 		}
 	}
 }
@@ -1185,7 +1188,7 @@ createsitei sites[] = {
 	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
 	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
 	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {some_chest, hidden_doors}},
+	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {some_chest}},
 	{"PeasantHouse", NoFeature, {}, RandomFamily, {}},
 	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
 	{"RatFilledHouse", NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},

@@ -261,6 +261,10 @@ static void learn_statue_text(bool pass_test) {
 		end_game(WinStatuesHistory);
 }
 
+static void pray_effect(bool success) {
+	static effectn source[] = {CureCriticalWounds, CureDisease, CurePoison, UncurseItem};
+}
+
 bool creature::canuse(effectn v) const {
 	switch(v) {
 	case RepairWeapon: case CraftWeapon:
@@ -710,7 +714,7 @@ static void creature_range(collectiona& source, short unsigned start_index, shor
 	source.count = ps - source.data;
 }
 
-static void choose_spell_targets(effectn spell) {
+static void select_targets(effectn spell) {
 	auto start_index = player->index;
 	auto close_range = is_close(spell);
 	auto target = get_target(spell);
@@ -805,7 +809,7 @@ static void apply_effect_fail(void* object, effectn spell) {
 static bool player_cando(effectn v) {
 	if(!player->cando(v))
 		return false;
-	choose_spell_targets(v);
+	select_targets(v);
 	return targets.operator bool();
 }
 
@@ -818,7 +822,7 @@ bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 			return false;
 		}
 	}
-	choose_spell_targets(spell);
+	select_targets(spell);
 	if(!targets) {
 		if(run) {
 			if(player->ishuman())

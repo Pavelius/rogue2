@@ -111,7 +111,7 @@ static short unsigned getwave() {
 }
 
 bool is_wall(tilen v) {
-	return v == NoTile || v == DoorHidden || v >= WallCave;
+	return v == NoTile || v >= WallCave;
 }
 
 bool is_trap(featuren v) {
@@ -314,7 +314,8 @@ bool area_is(short unsigned i, areafn f) {
 }
 
 bool area_iswall(short unsigned i) {
-	return is_wall(area->tiles[i]);
+	return area->features[i]==DoorHidden
+		|| is_wall(area->tiles[i]);
 }
 
 void area_set(short unsigned m, tilen v) {

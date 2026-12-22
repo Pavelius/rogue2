@@ -543,6 +543,7 @@ static void paint_features() {
 	auto pf = gres(ResFeatures);
 	auto mb = camera_box();
 	auto y2 = mb.y + mb.h;
+	auto wall = wall_tile();
 	for(auto y = mb.y; y < y2; y++) {
 		auto i2 = m2i(mb.x + mb.w, y);
 		for(auto i = m2i(mb.x, y); i < i2; i++) {
@@ -552,10 +553,12 @@ static void paint_features() {
 			caret = pt - camera;
 			auto r = area->params[i];
 			auto t = area->tiles[i];
-			if(is_wall(t))
+			auto f = area->features[i];
+			if(f==DoorHidden)
+				paint_wall(pw, pt, i, tile_frames[wall].frame.get(r), tile_frames[wall].frame.next());
+			else if(is_wall(t))
 				paint_wall(pw, pt, i, tile_frames[t].frame.get(r), tile_frames[t].frame.next());
 			else {
-				auto f = area->features[i];
 				if(f && !area_is(i, Hidden)) {
 					auto& ei = feature_frames[f];
 					if(ei.priority == 0)
