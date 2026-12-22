@@ -997,7 +997,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent parry damage
 	}
-	if(player->is(CorrozionHit, weapon))
+	if(player->is(AcidDamage, weapon))
 		acid_attack(opponent);
 	damage -= armor;
 	if(damage > 0) {
