@@ -10,7 +10,7 @@ enum spelln : unsigned char {
 	BlessItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead,
 	Gate, Teleport,
-	StealCoins, RepairWeapon, CraftWeapon, Donate, GemCutting, CutWoods, GainHerbs,
+	StealCoins, RepairWeapon, CraftWeapon, Donate, Pray, GemCutting, CutWoods, GainHerbs,
 	MineCave, MeldOre, KillInnocent,
 	SearchRoom, LearnStatue,
 	TalkQuest, TalkToNpc, TalkToPlayer,

@@ -63,6 +63,7 @@ static spelli spell_data[] = {
 	{RepairWeapon, Item, 0, {}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
+	{Pray, Feature, 0, {Local}},
 	{GemCutting, Item, 0, {}},
 	{CutWoods, Feature, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceCutTree, Axe},
 	{GainHerbs, Feature, 0, {}, ChanceGainHerb},
@@ -74,7 +75,7 @@ static spelli spell_data[] = {
 	{TalkQuest, Monster, 0, {Local}},
 	{TalkToNpc, Monster, 0, {Local}, ChanceGatherInformation},
 	{TalkToPlayer, Monster, 0, {Local}},
-}; static_assert(sizeof(spell_data) / sizeof(spell_data[0]) == LastEffect + 1);
+}; static_assert(sizeof(spell_data) / sizeof(spell_data[0]) == LastEffect + 1, "Invalid spells description count");
 
 static void add_backpack(itemn type) {
 	item it(type);
@@ -615,6 +616,14 @@ static bool area_apply(short unsigned index, spelln spell, bool run) {
 		}
 		break;
 	case Donate:
+		if(player->money < 500)
+			return false;
+		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
+			return false;
+		if(run) {
+		}
+		break;
+	case Pray:
 		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
 			return false;
 		if(run) {
