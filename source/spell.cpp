@@ -637,7 +637,6 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		if(f != ChestLocked)
 			return false;
 		if(run) {
-			// player->fixact();
 			player->experience += 10;
 			area_set(index, ChestOpen);
 		}
@@ -844,7 +843,7 @@ static void make_action(void* object, effectn spell) {
 		target_index = p2i(object);
 	if(target_index != Blocked)
 		player->look(area_look(player->index, target_index));
-	if(is_kickable(spell))
+	if(target == Tile || target == Feature)
 		player->fixact();
 	if(spell_data[spell].check) {
 		auto chance_success = player->get(spell_data[spell].check) - get_penalty(target, object, spell_data[spell].penalty);
@@ -867,24 +866,23 @@ static void make_action(void* object, effectn spell) {
 		player->wait();
 }
 
-static bool make_action_by_tool(effectn spell, short unsigned index, directionn d, bool run) {
-	auto& e = spell_data[spell];
-	if(!is_kickable(spell))
-		return false;
+static bool use_action(short unsigned index, effectn spell) {
+	auto target = get_target(spell);
+	if(target != Tile && target != Feature)
+		return false; // Only area target is valid
 	if(!player->cando(spell))
 		return false;
 	if(!area_apply(index, spell, false))
 		return false;
-	if(run)
-		make_action(i2p(index), spell);
+	make_action(i2p(index), spell);
 	return true;
 }
 
-bool make_action_by_tool(short unsigned index, directionn d, bool run) {
+bool use_action_by_tool(short unsigned index) {
 	if(index == Blocked)
 		return false;
 	for(auto n = FirstAction; n <= LastAction; n = (effectn)(n + 1)) {
-		if(make_action_by_tool(n, index, d, run))
+		if(use_action(index, n))
 			return true;
 	}
 	return false;

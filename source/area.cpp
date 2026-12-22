@@ -523,7 +523,7 @@ bool is_free(featuren v, bool ignore_doors) {
 	case Furnance:
 	case Chest: case ChestLocked:
 		return false;
-	case Door: case LockedDoor: case StuckDoor:
+	case Door: case DoorLocked: case StuckDoor:
 		if(ignore_doors)
 			break;
 		return false;

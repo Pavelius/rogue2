@@ -629,12 +629,22 @@ bool is_free(short unsigned i) {
 }
 
 bool use_area(short unsigned i) {
+	if(i >= mps * mps)
+		return false;
 	auto f = area->features[i];
 	switch(f) {
 	case Door:
 		area->features[i] = OpenedDoor;
+		player->wait();
 		break;
-	case LockedDoor:
+	case DoorLocked: case ChestLocked:
+		player->act(' ', "%1.", getnm(MsgLocked));
+		player->wait();
+		break;
+	case Chest:
+		area->features[i] = ChestOpen;
+		player->act(PlayerOpenChest);
+		player->wait();
 		break;
 	default:
 		return false;
@@ -1170,7 +1180,7 @@ static void traps_interact() {
 static bool check_climb() {
 	if(player->is(NeedClimb)) {
 		if(!player->roll(ChanceClimbPit)) {
-			player->fixact(player->sight);
+			player->fixact();
 			player->act(PlayerStickInPit);
 			player->wait();
 			return false;
@@ -1187,7 +1197,7 @@ static bool check_web() {
 		if(player->roll(ChanceFreeMovement))
 			area_remove(player->index, Webbed);
 		else {
-			player->fixact(player->sight);
+			player->fixact();
 			player->wait();
 			return false;
 		}
@@ -1210,28 +1220,6 @@ static bool check_swimming() {
 	return true;
 }
 
-static bool check_chest(short unsigned i) {
-	if(i == Blocked)
-		return false;
-	auto f = area->features[i];
-	switch(f) {
-	case Chest:
-		area->features[i] = ChestOpen;
-		player->act(PlayerOpenChest);
-		player->fixact();
-		player->wait();
-		break;
-	case ChestLocked:
-		player->act(' ', "%1.", getnm(MsgLocked));
-		player->fixact();
-		player->wait();
-		break;
-	default:
-		return false;
-	}
-	return true;
-}
-
 void player_move(directionn d) {
 	player->look(d);
 	auto i1 = to(player->index, d);
@@ -1243,16 +1231,14 @@ void player_move(directionn d) {
 		return;
 	if(check_leave_area(d))
 		return;
-	if(check_chest(i1))
-		return;
 	if(check_stairs_interact(d))
 		return;
 	if(player_interact(i1, d))
 		return;
-	if(make_action_by_tool(i1, d, true))
+	if(use_action_by_tool(i1))
 		return;
 	if(i1 == Blocked || !is_free(i1)) {
-		player->fixact(d);
+		player->fixact();
 		if(use_area(i1))
 			player->wait();
 		return;

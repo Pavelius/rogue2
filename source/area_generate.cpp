@@ -282,6 +282,22 @@ static void area_chest(short unsigned i) {
 	}
 }
 
+static void change(const abox& rc, featuren from, featuren to) {
+	auto x2 = rc.x + rc.w;
+	auto y2 = rc.y + rc.h;
+	for(auto y = rc.y; y < y2; y++) {
+		for(auto x = rc.x; x < x2; x++) {
+			auto i = m2i(x, y);
+			if(area->features[i] == from)
+				area->features[i] == to;
+		}
+	}
+}
+
+static void locked_doors(const abox& rc) {
+	change(rc, Door, DoorLocked);
+}
+
 static void one_chest(const abox& rc) {
 	place(rc, area_chest, is_up_wall, 1);
 }
