@@ -642,7 +642,7 @@ static void pass_minute() {
 }
 
 static void make_long_rest() {
-	if(player->wait_refresh > moves_per_minute * refresh_per_move)
+	if(player->isunaware())
 		player->wait_refresh -= moves_per_minute * refresh_per_move;
 }
 
