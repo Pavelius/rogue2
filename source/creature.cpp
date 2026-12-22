@@ -1358,7 +1358,7 @@ static void detect_hidden_objects() {
 	// Secrect doors
 	for(auto i : source) {
 		auto f = area->features[i];
-		if(f == HiddenDoor) {
+		if(f == DoorHidden) {
 			if(!player->roll(ChanceFindSecretDoor))
 				continue;
 			area_remove(i, Hidden);

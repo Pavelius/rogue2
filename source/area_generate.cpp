@@ -289,13 +289,17 @@ static void change(const abox& rc, featuren from, featuren to) {
 		for(auto x = rc.x; x < x2; x++) {
 			auto i = m2i(x, y);
 			if(area->features[i] == from)
-				area->features[i] == to;
+				area->features[i] = to;
 		}
 	}
 }
 
-static void locked_doors(const abox& rc) {
+static void lock_doors(const abox& rc) {
 	change(rc, Door, DoorLocked);
+}
+
+static void hidden_doors(const abox& rc) {
+	change(rc, Door, DoorHidden);
 }
 
 static void one_chest(const abox& rc) {
@@ -1181,11 +1185,11 @@ createsitei sites[] = {
 	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
 	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
 	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {some_chest}},
+	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {some_chest, hidden_doors}},
 	{"PeasantHouse", NoFeature, {}, RandomFamily, {}},
 	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
 	{"RatFilledHouse", NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},
-	{"LockedHouse", NoFeature, {}, {}, {MarkMap}, RandomTreasure},
+	{"LockedHouse", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {lock_doors}},
 	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {HostileEncounter}, RandomTreasure, {some_blood}},
 	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}},
 }; static_assert(lenghtof(sites) == LastSite + 1);

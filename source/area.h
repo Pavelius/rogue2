@@ -59,7 +59,7 @@ enum featuren : unsigned char {
 	Plant, HerbsEmpty, HerbsFew, HerbsMany,
 	AltarGood, AltarNeutral, AltarEvil,
 	Pit, AcidTrap, FireTrap,
-	Door, OpenedDoor, HiddenDoor, DoorLocked, StuckDoor,
+	Door, OpenedDoor, DoorHidden, DoorLocked, StuckDoor,
 	StairsUp, StairsDown,
 	GreenPool, RedPool,
 	GatePortal, OpenedGatePortal,
