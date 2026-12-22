@@ -270,6 +270,9 @@
     <ClCompile Include="archive.cpp">
       <Filter>Support</Filter>
     </ClCompile>
+    <ClCompile Include="politic.cpp">
+      <Filter>Logic</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">

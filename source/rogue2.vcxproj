@@ -78,6 +78,7 @@
     <ClCompile Include="indexa.cpp" />
     <ClCompile Include="information.cpp" />
     <ClCompile Include="interface_debug.cpp" />
+    <ClCompile Include="politic.cpp" />
     <ClCompile Include="quest.cpp" />
     <ClCompile Include="serial.cpp" />
     <ClCompile Include="stream.cpp" />

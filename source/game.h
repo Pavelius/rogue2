@@ -23,19 +23,6 @@ enum directionn : unsigned char;
 enum speechn : unsigned char;
 enum effectn : unsigned char;
 
-enum factionn : unsigned char {
-	NeutralFaction,
-	KingdomFaction,
-	DwarfFaction,
-	DarkElfFaction,
-	OrkFaction,
-	GoblinFaction,
-	UndeadFaction,
-	DragonFaction,
-	BanditFaction,
-	LastFaction = BanditFaction,
-};
-
 enum resid : unsigned char {
 	FontT, Font1, Font2, Font3,
 	ResPCBody, ResPCArms, ResPCAccessories,

@@ -20,7 +20,7 @@ enum effectn : unsigned char {
 	FirstAction = StealCoins, LastAction = TalkToPlayer,
 	LastEffect = TalkToPlayer,
 };
-extern const char* spell_power_names[LastSpell + 1];
+extern const char* spell_power_names[];
 
 struct spellable {
 	unsigned spells = 0;

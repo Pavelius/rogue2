@@ -109,6 +109,7 @@ enum featn : unsigned char {
 };
 
 extern const char* power_names[];
+extern const char* feat_power_names[];
 extern const char* item_state_names[4 * 2]; // Status: used and damaged
 
 struct creature;

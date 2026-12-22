@@ -812,6 +812,7 @@ static void game_clear() {
 }
 
 static void game_create() {
+	politic_create();
 	world_set(m2i(0, 0), Peaks, mps, 1);
 	world_set(m2i(0, 0), Peaks, 1, mps);
 	world_set(m2i(mps - 1, 0), Peaks, 1, mps);

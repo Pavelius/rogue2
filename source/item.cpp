@@ -554,6 +554,7 @@ void item::join(item& v) {
 static const char* get_power_name(variant v) {
 	switch(v.type) {
 	case Ability: return power_names[v.value];
+	case Feat: return feat_power_names[v.value];
 	case Spell: return spell_power_names[v.value];
 	default: return power_names[0];
 	}

@@ -11,15 +11,6 @@ enum crisisn : unsigned char {
     LastCrisis = CivilWar,
 };
 
-enum crisisstagen : unsigned char {
-    Dormant,
-    Awakening,
-    Expansion,
-    Invasion,
-    Domination,
-    Defeated,
-};
-
 enum armyordern : unsigned char {
     ArmyPatrol,
     ArmyRaid,
@@ -30,7 +21,27 @@ enum armyordern : unsigned char {
     ArmyExplore,
 };
 
-enum factionn : unsigned char;
+enum crisisstagen : unsigned char {
+    Dormant,
+    Awakening,
+    Expansion,
+    Invasion,
+    Domination,
+    Defeated,
+};
+
+enum factionn : unsigned char {
+    NeutralFaction,
+    KingdomFaction,
+    DwarfFaction,
+    DarkElfFaction,
+    OrkFaction,
+    GoblinFaction,
+    UndeadFaction,
+    DragonFaction,
+    BanditFaction,
+    LastFaction = BanditFaction,
+};
 
 struct army {
     factionn        owner;
@@ -44,13 +55,15 @@ struct army {
     unsigned        refresh;
 };
 
-struct crisis {
-    crisisn         type;
-    crisisstagen    stage;
+struct crisisi {
     factionn        owner;
+    crisisstagen    stage;
     short unsigned  origin;
     short unsigned  power;
     unsigned        started;
     unsigned        refresh;
     unsigned        flags;
 };
+extern crisisi		crisis; // Current game major threat
+
+void politic_create();
