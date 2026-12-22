@@ -60,6 +60,7 @@ static spelli spell_data[] = {
 	{Teleport, Tile, 40},
 	// Actions
 	{StealCoins, Monster, 0, {Local}, ChanceStealMoney},
+	{OpenChestLock, Feature, 0, {Local}, ChancePickChestLock},
 	{RepairWeapon, Item, 0, {}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
@@ -553,6 +554,9 @@ static void area_apply_fail(short unsigned index, effectn spell) {
 	case GainHerbs:
 		area->features[index] = HerbsEmpty;
 		break;
+	case OpenChestLock:
+		player->act(PlayerFailOpenLock);
+		break;
 	default:
 		break;
 	}
@@ -627,6 +631,14 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
 			return false;
 		if(run) {
+		}
+		break;
+	case OpenChestLock:
+		if(f != ChestLocked)
+			return false;
+		if(run) {
+			area_set(index, ChestOpen);
+			player->experience += 10;
 		}
 		break;
 	default:

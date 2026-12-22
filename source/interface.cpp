@@ -368,7 +368,7 @@ static void paint_items() {
 		if(!area_is(p->index, Explored))
 			continue;
 		auto f = area->features[p->index];
-		if(f == LockedChest || f==Chest)
+		if(f == ChestLocked || f==Chest)
 			continue;
 		point pt = i2s(p->index) - camera;
 		image(pt.x, pt.y, pi, p->type, 0);

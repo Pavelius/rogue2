@@ -273,7 +273,7 @@ static void area_chest(short unsigned i) {
 			// Maybe mimic chest?
 		}
 	} else {
-		area_set(i, LockedChest);
+		area_set(i, ChestLocked);
 		drop_item(i, RandomLoot, 20);
 		if(chance(50))
 			drop_item(i, RandomLoot, 20);

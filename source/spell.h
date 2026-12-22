@@ -12,7 +12,7 @@ enum effectn : unsigned char {
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead,
 	Gate, Teleport,
 	// Actions
-	StealCoins, RepairWeapon, CraftWeapon, Donate, Pray, GemCutting, CutWoods, GainHerbs,
+	StealCoins, OpenChestLock, RepairWeapon, CraftWeapon, Donate, Pray, GemCutting, CutWoods, GainHerbs,
 	MineCave, MeldOre, KillInnocent,
 	SearchRoom, LearnStatue,
 	TalkQuest, TalkToNpc, TalkToPlayer,

@@ -1221,7 +1221,7 @@ static bool check_chest(short unsigned i) {
 		player->fixact();
 		player->wait();
 		break;
-	case LockedChest:
+	case ChestLocked:
 		player->act(' ', "%1.", getnm(MsgLocked));
 		player->fixact();
 		player->wait();

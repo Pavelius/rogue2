@@ -64,7 +64,7 @@ enum featuren : unsigned char {
 	GreenPool, RedPool,
 	GatePortal, OpenedGatePortal,
 	Furnance,
-	Chest, LockedChest, ChestOpen,
+	Chest, ChestLocked, ChestOpen,
 	FirstTrap = Pit, LastTrap = FireTrap, LastFeature = ChestOpen,
 	RandomAltar, RandomTrap,
 };
