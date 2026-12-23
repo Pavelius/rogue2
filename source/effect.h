@@ -9,10 +9,11 @@ enum magicn : unsigned char;
 enum effectn : unsigned char {
 	// Spells
 	CureLightWounds, CureSeriousWounds, CureCriticalWounds, CureDisease, CurePoison,
+	TotalHeal, TotalRefresh,
 	MageArmor, MageShield, LightSpell, Mending, Sleep, Web,
 	SummonAnimals, SummonMinions, SummonUndead,
 	DarknessSpell,
-	BlessItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
+	BlessItem, CurseItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead,
 	Gate, Teleport,
 	// Actions

@@ -298,6 +298,7 @@ int get_heroes_count();
 
 void add_alignment(int value);
 void add_equipment(itemn type);
+void add_value(abilityn v, int value, int minimum);
 void add_value(abilityn v, int value, int minimum, int maximum);
 void balance_alignment(int value);
 void check_human_turn();

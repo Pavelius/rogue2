@@ -51,6 +51,7 @@ enum messagen : unsigned char {
 	LevelUp, MsgMultiplyChoose, ChooseFavorSpell,
 	MsgHeal, MsgCurePoison, MsgTwoHands, MsgLocked,
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
+	DietyNotAnswer,
 	MsgNoMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,
 	TasteBad, TasteNormal, TasteGood,
 	PlayerEat, PlayerDrink, PlayerReadTome, PlayerReadScroll, PlayerKilled,

@@ -79,7 +79,7 @@
     <ClCompile Include="indexa.cpp" />
     <ClCompile Include="information.cpp" />
     <ClCompile Include="interface_debug.cpp" />
-    <ClCompile Include="politic.cpp" />
+    <ClCompile Include="world.cpp" />
     <ClCompile Include="quest.cpp" />
     <ClCompile Include="serial.cpp" />
     <ClCompile Include="stream.cpp" />
@@ -145,7 +145,7 @@
     <ClInclude Include="color.h" />
     <ClInclude Include="creature.h" />
     <ClInclude Include="creaturea.h" />
-    <ClInclude Include="politic.h" />
+    <ClInclude Include="world.h" />
     <ClInclude Include="direction.h" />
     <ClInclude Include="draw.h" />
     <ClInclude Include="drawable.h" />

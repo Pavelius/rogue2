@@ -1,7 +1,10 @@
 #include "rand.h"
-#include "politic.h"
+#include "world.h"
 
 crisisi crisis;
+
+static void random_locations() {
+}
 
 void politic_create() {
 	static factionn source[] = {

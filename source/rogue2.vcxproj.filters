@@ -270,7 +270,7 @@
     <ClCompile Include="archive.cpp">
       <Filter>Support</Filter>
     </ClCompile>
-    <ClCompile Include="politic.cpp">
+    <ClCompile Include="world.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
   </ItemGroup>
@@ -413,7 +413,7 @@
     <ClInclude Include="range.h">
       <Filter>Support</Filter>
     </ClInclude>
-    <ClInclude Include="politic.h">
+    <ClInclude Include="world.h">
       <Filter>Logic</Filter>
     </ClInclude>
     <ClInclude Include="archive.h">

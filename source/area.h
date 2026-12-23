@@ -71,7 +71,7 @@ enum featuren : unsigned char {
 enum siten : unsigned char {
 	EmptyRoom, LootRoom,
 	StairsUpRoom, StairsDownRoom, StatueRoom,
-	MonstersLair, SwarmLair,
+	MonstersLair, SwarmLair, PeaceLair,
 	Lake, CursedGraveyard, CursedRoom,
 	EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
 	AbandonedForge, FoodStorage, WaterCistern, SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
@@ -217,7 +217,6 @@ struct areai {
 	bool isoverland() const { return level == 0; }
 };
 extern areai* area;
-extern short unsigned last_index;
 
 tilen floor_tile();
 tilen wall_tile();

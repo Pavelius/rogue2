@@ -27,7 +27,7 @@
 #include "slice.h"
 
 unsigned short current_area;
-short unsigned last_index;
+
 areai* area;
 sitei* site;
 

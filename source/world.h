@@ -66,4 +66,10 @@ struct crisisi {
 };
 extern crisisi		crisis; // Current game major threat
 
+struct dungeoni {
+    factionn        faction; // Faction belongs to dwelling
+    unsigned char   minimum, maximum; // Minimum and maximum level count
+    unsigned short  start, count; // First level and count
+};
+
 void politic_create();

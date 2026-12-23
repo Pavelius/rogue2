@@ -20,6 +20,8 @@
 collection actions;
 extern const char* statue_history[100];
 
+static void apply_effect(void* object, effectn spell);
+
 struct spelli {
 	effectn		id;
 	variantn	target;
@@ -35,6 +37,8 @@ static spelli spell_data[] = {
 	{CureCriticalWounds, Monster, 11, {Local}},
 	{CureDisease, Monster, 20, {Local}},
 	{CurePoison, Monster, 20, {Local}},
+	{TotalHeal, Monster, 30, {Local}},
+	{TotalRefresh, Monster, 0, {Local}},
 	{MageArmor, Spell, 10},
 	{MageShield, Monster, 5},
 	{LightSpell, Spell, 3},
@@ -46,6 +50,7 @@ static spelli spell_data[] = {
 	{SummonUndead, Spell, 15},
 	{DarknessSpell, Spell, 5},
 	{BlessItem, Item, 100},
+	{CurseItem, Item, 50},
 	{DetectMagicItem, Item, 10},
 	{IdentifyItem, Item, 10},
 	{UncurseItem, Item, 20},
@@ -66,7 +71,7 @@ static spelli spell_data[] = {
 	{RepairWeapon, Item, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
-	{Pray, Feature, 0, {Local, LongTimeAction}},
+	{Pray, Feature, 0, {Local, LongTimeAction}, ChanceGodBlessing},
 	{GemCutting, Item, 0, {LongTimeAction}},
 	{CutWoods, Feature, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceCutTree, Axe},
 	{GainHerbs, Feature, 0, {Local, LongTimeAction}, ChanceGainHerb},
@@ -152,13 +157,17 @@ static void area_set_near(short unsigned i, areafn v, int maximum) {
 static bool summon_monsters(monstern monster, short unsigned index, bool check_presence, bool is_hostile, bool run) {
 	if(!monster)
 		return false; // You don't have any minions
+	pushvalue<player> push;
+	auto master = getbsi(player);
 	if(check_presence) {
 		if(is_present(index, 3, monster))
 			return false; // Your minions already present in the sight.
 	}
 	if(run) {
-		for(auto i = xrand(1, 3); i > 0; i--)
+		for(auto i = xrand(1, 3); i > 0; i--) {
 			create_monster(index, monster, is_hostile);
+			player->boss_id = master;
+		}
 	}
 	return true;
 }
@@ -264,7 +273,33 @@ static void learn_statue_text(bool pass_test) {
 }
 
 static void pray_effect(bool success) {
-	static effectn source[] = {CureCriticalWounds, CureDisease, CurePoison, UncurseItem};
+	static effectn lesser_effect[] = {TotalHeal, TotalRefresh, UncurseItem};
+	static effectn greater_effect[] = {BlessItem, CreateArtifact};
+	adat<effectn, 16> effect;
+	if(success) {
+		for(auto v : lesser_effect)
+			if(player->apply(v, false))
+				effect.add(v);
+		if(!effect && player->get(Faith) > 0) {
+			for(auto v : greater_effect) {
+				if(player->apply(v, false))
+					effect.add(v);
+			}
+			if(effect) // Reduce Faith
+				add_value(Faith, -1, 0);
+		}
+		if(effect)
+			scroll_effect(effect.random(), Blessed, true);
+		else
+			player->act(DietyNotAnswer);
+	} else {
+		add_value(Faith, -1, 0);
+		if(chance(70))
+			player->act(DietyNotAnswer);
+		else {
+			// TODO: Diety is anger
+		}
+	}
 }
 
 static int get_duration(magicn magic) {
@@ -399,6 +434,21 @@ bool creature::apply(effectn v, bool run) {
 		return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
 	case SummonAnimals:
 		break;
+	case TotalHeal:
+		if(hits >= hits_maximum && abilities[Illness] == 0 && abilities[Poison] == 0)
+			return false;
+		if(run) {
+			hits = hits_maximum;
+			abilities[Illness] = 0;
+			abilities[Poison] = 0;
+		}
+		break;
+	case TotalRefresh:
+		if(mana >= mana_maximum)
+			return false;
+		if(run)
+			mana = mana_maximum;
+		break;
 	case StealCoins:
 		if(money <= 0 || this == player)
 			return false;
@@ -429,10 +479,14 @@ bool creature::apply(effectn v, bool run) {
 				say(SayNothingToSay);
 				break;
 			}
-			if(speak_tips(this))
-				break;
-			if(chance(40) && speech_help(this))
-				break;
+			if(type >= FirstMonster && type <= LastMonster) {
+				// TODO: Monster speak and help
+			} else {
+				if(speak_tips(this))
+					break;
+				if(chance(40) && speech_help(this))
+					break;
+			}
 			say(SayHello);
 		}
 		break;
@@ -589,6 +643,15 @@ void item::applyfail(effectn spell) {
 
 }
 
+static void add_alignment(featuren type, int value) {
+	switch(type) {
+	case AltarGood: add_alignment(value); break;
+	case AltarEvil: add_alignment(-value); break;
+	case AltarNeutral: add_alignment((player->alignment > 0) ? -value : value); break;
+	default: break;
+	}
+}
+
 static void area_apply_fail(short unsigned index, effectn spell) {
 	auto f = area->features[index];
 	auto t = area->tiles[index];
@@ -601,6 +664,10 @@ static void area_apply_fail(short unsigned index, effectn spell) {
 		break;
 	case Donate:
 		add_value(Faith, 1, 0, player->get(FaithMaximum));
+		add_alignment(f, 50);
+		break;
+	case Pray:
+		pray_effect(false);
 		break;
 	default:
 		break;
@@ -674,12 +741,14 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		if(run) {
 			player->money -= 500;
 			add_value(Faith, 2, 0, player->get(FaithMaximum));
+			add_alignment(f, 100);
 		}
 		break;
 	case Pray:
 		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
 			return false;
 		if(run) {
+
 		}
 		break;
 	case OpenChestLock:
@@ -994,28 +1063,35 @@ bool scroll_effect(featn type, magicn magic, bool run) {
 }
 
 bool scroll_effect(effectn spell, magicn magic, bool run) {
-	switch(spell) {
-	case LightSpell:
-		if(area->darkness() < 2)
-			return false;
-		if(run) {
-			area_set(player->index, remove_darkness, get_radius(magic));
-			player->enchant(LightSpell, get_duration(magic));
+	auto target = get_target(spell);
+	if(magic == Cursed) {
+		if(target==Item)
+			return scroll_item(CurseItem, magic, run);
+	} else {
+		switch(spell) {
+		case LightSpell:
+			if(area->darkness() < 2)
+				return false;
+			if(run) {
+				area_set(player->index, remove_darkness, get_radius(magic));
+				player->enchant(LightSpell, get_duration(magic));
+			}
+			break;
+		case DarknessSpell: // This effect like cursed scroll
+			if(run)
+				area_set(player->index, set_darkness, get_radius(magic));
+			break;
+		case MageArmor:
+			if(run)
+				player->enchant(MageArmor, get_duration(magic));
+			break;
+		default:
+			if(target == Item)
+				return scroll_item(spell, magic, run);
+			else if(target==Monster || target == Spell)
+				return player->apply(spell, true);
+			break;
 		}
-		break;
-	case DarknessSpell: // This effect like cursed scroll
-		if(run)
-			area_set(player->index, set_darkness, get_radius(magic));
-		break;
-	case MageArmor:
-		if(run)
-			player->enchant(MageArmor, get_duration(magic));
-		break;
-	case Mending: case UncurseItem: case DetectMagicItem: case IdentifyItem:
-	case BlessItem: case CreateArtifact:
-		return scroll_item(spell, magic, run);
-	default:
-		return false;
 	}
-	return true;
+	return false;
 }

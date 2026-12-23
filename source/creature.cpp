@@ -219,7 +219,7 @@ static void add_value(abilityn v, int value) {
 	player->abilities[v] = (char)value;
 }
 
-static void add_value(abilityn v, int value, int minimum) {
+void add_value(abilityn v, int value, int minimum) {
 	value += player->abilities[v];
 	if(value > 120)
 		value = 120;

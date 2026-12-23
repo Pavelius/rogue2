@@ -28,7 +28,6 @@
 #include "itemlay.h"
 #include "indexa.h"
 #include "manual.h"
-#include "politic.h"
 #include "print.h"
 #include "pushvalue.h"
 #include "quest.h"
@@ -38,6 +37,7 @@
 #include "stringset.h"
 #include "timer.h"
 #include "variant.h"
+#include "world.h"
 
 BSDATAC(areai, 512)
 BSDATAC(creature, 1024)
