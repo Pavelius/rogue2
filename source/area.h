@@ -102,6 +102,7 @@ const short mps = 64;
 const int wmp_ex = 64;
 const int wmp_ey = 48;
 
+extern const char* site_look[];
 extern unsigned short current_area;
 extern unsigned short movement_rate[mps * mps];
 extern landscapen world_tiles[mps * mps];

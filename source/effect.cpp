@@ -703,6 +703,8 @@ bool sitei::apply(effectn spell, bool run) {
 			return false;
 		if(!sites[type].items)
 			return false;
+		if(owner != 0xFFFF)
+			return false;
 		if(run) {
 			set(SiteSearched);
 			player->experience += 50;

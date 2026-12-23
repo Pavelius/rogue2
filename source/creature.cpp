@@ -723,6 +723,7 @@ static void update_site(creature* player) {
 		return;
 	if(pn) {
 		player->site_id = pn - bsdata<sitei>::elements;
+		player->act('\n', site_look[pn->type]);
 		// TODO: When enter site event
 	} else
 		player->site_id = 0xFFFF;
