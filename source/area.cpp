@@ -314,7 +314,7 @@ bool area_is(short unsigned i, areafn f) {
 }
 
 bool area_iswall(short unsigned i) {
-	return area->features[i]==DoorHidden || is_wall(area->tiles[i]);
+	return area->features[i] == DoorHidden || is_wall(area->tiles[i]);
 }
 
 void area_set(short unsigned m, tilen v) {
@@ -397,6 +397,20 @@ void area_set(const abox& m, areafn v) {
 		auto i2 = m2i(m.x + m.w, y);
 		for(auto i = m2i(m.x, y); i < i2; i++)
 			area_set(i, v);
+	}
+}
+
+void area_set(short unsigned i, fnarea proc, int radius) {
+	auto x0 = i % mps;
+	auto y0 = i / mps;
+	auto y2 = y0 + radius;
+	auto x2 = x0 + radius;
+	for(auto y = y0 - radius; y < y2; y++) {
+		for(auto x = x0 - radius; x < x2; x++) {
+			if(x < 0 || x >= mps || y < 0 || y >= mps)
+				continue;
+			proc(apos(x, y));
+		}
 	}
 }
 

@@ -2,7 +2,7 @@
 #include "enchant.h"
 #include "slice.h"
 
-static enchanti* find(short unsigned parent, variant value) {
+enchanti* find_enchant(short unsigned parent, variant value) {
 	for(auto& e : bsdata<enchanti>()) {
 		if(e.parent == parent && e.value == value)
 			return &e;
@@ -11,7 +11,7 @@ static enchanti* find(short unsigned parent, variant value) {
 }
 
 void add_enchant(short unsigned parent, variant value, unsigned stop) {
-	auto p = find(parent, value);
+	auto p = find_enchant(parent, value);
 	if(!p)
 		p = bsdata<enchanti>::addz();
 	if(!p)

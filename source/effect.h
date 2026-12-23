@@ -3,11 +3,15 @@
 struct creature;
 struct item;
 
+enum featn : unsigned char;
+enum magicn : unsigned char;
+
 enum effectn : unsigned char {
 	// Spells
 	CureLightWounds, CureSeriousWounds, CureCriticalWounds, CureDisease, CurePoison,
 	MageArmor, MageShield, LightSpell, Mending, Sleep, Web,
 	SummonAnimals, SummonMinions, SummonUndead,
+	DarknessSpell,
 	BlessItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead,
 	Gate, Teleport,
@@ -33,5 +37,7 @@ struct spellable {
 int get_action_cost(effectn v);
 int get_mana(effectn v);
 
+bool scroll_effect(effectn type, magicn magic, bool run);
+bool scroll_effect(featn type, magicn magic, bool run);
 bool spell_is_combat(unsigned char v);
 bool spell_is_hostile(unsigned char v);

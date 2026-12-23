@@ -262,6 +262,7 @@ void area_los(short unsigned i, int r, fnareais test);
 void area_hor(short unsigned i, tilen v, short unsigned count);
 void area_remove(short unsigned i, areafn f);
 void area_set(short unsigned i, areafn f);
+void area_set(short unsigned i, fnarea f, int radius);
 void area_set(short unsigned i, tilen v);
 void area_set(short unsigned i, featuren v);
 void area_set(const abox& m, areafn v);

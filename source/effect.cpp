@@ -6,6 +6,7 @@
 #include "creaturea.h"
 #include "draw_effect.h"
 #include "effect.h"
+#include "enchant.h"
 #include "game.h"
 #include "generate.h"
 #include "pushvalue.h"
@@ -43,6 +44,7 @@ static spelli spell_data[] = {
 	{SummonAnimals, Spell, 20},
 	{SummonMinions, Spell, 8},
 	{SummonUndead, Spell, 15},
+	{DarknessSpell, Spell, 5},
 	{BlessItem, Item, 100},
 	{DetectMagicItem, Item, 10},
 	{IdentifyItem, Item, 10},
@@ -263,6 +265,36 @@ static void learn_statue_text(bool pass_test) {
 
 static void pray_effect(bool success) {
 	static effectn source[] = {CureCriticalWounds, CureDisease, CurePoison, UncurseItem};
+}
+
+static int get_duration(magicn magic) {
+	switch(magic) {
+	case Blessed: return Hour * 6;
+	case Artifact: return Hour * 24 * 2;
+	default: return Hour;
+	}
+}
+
+static int get_radius(magicn magic) {
+	switch(magic) {
+	case Blessed: return 10;
+	case Artifact: return 30;
+	default: return 3;
+	}
+}
+
+static void set_darkness(short unsigned i) {
+	if(i >= mps * mps)
+		return;
+	if(is_wall(area->tiles[i]))
+		return;
+	area_set(i, Darkened);
+}
+
+static void remove_darkness(short unsigned i) {
+	if(i >= mps * mps)
+		return;
+	area_remove(i, Darkened);
 }
 
 bool creature::canuse(effectn v) const {
@@ -919,4 +951,63 @@ void use_action(effectn spell) {
 	if(!player_cando(spell))
 		return;
 	make_action(targets.data[0], spell);
+}
+
+static bool scroll_item(effectn spell, magicn magic, bool run) {
+	select_targets(spell);
+	if(!targets)
+		return false;
+	if(run) {
+		switch(magic) {
+		case Artifact:
+			break;
+		case Blessed:
+			targets.shuffle();
+			targets.top(3);
+			break;
+		default:
+			targets.shuffle();
+			targets.top(1);
+			break;
+		}
+		for(auto p : targets)
+			apply_effect(p, spell);
+	}
+	return true;
+}
+
+bool scroll_effect(featn type, magicn magic, bool run) {
+	auto index = getbsi(player);
+	if(find_enchant(index, type))
+		return false;
+	if(run)
+		add_enchant(getbsi(player), type, game.minutes + get_duration(magic));
+	return true;
+}
+
+bool scroll_effect(effectn spell, magicn magic, bool run) {
+	switch(spell) {
+	case LightSpell:
+		if(area->darkness() < 2)
+			return false;
+		if(run) {
+			area_set(player->index, remove_darkness, get_radius(magic));
+			player->enchant(LightSpell, get_duration(magic));
+		}
+		break;
+	case DarknessSpell: // This effect like cursed scroll
+		if(run)
+			area_set(player->index, set_darkness, get_radius(magic));
+		break;
+	case MageArmor:
+		if(run)
+			player->enchant(MageArmor, get_duration(magic));
+		break;
+	case Mending: case UncurseItem: case DetectMagicItem: case IdentifyItem:
+	case BlessItem: case CreateArtifact:
+		return scroll_item(spell, magic, run);
+	default:
+		return false;
+	}
+	return true;
 }

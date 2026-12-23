@@ -12,6 +12,8 @@ struct enchanti {
 	void clear();
 };
 
+enchanti* find_enchant(short unsigned parent, variant value);
+
 void add_enchant(short unsigned parent, variant value, unsigned stop);
 void remove_enchant(short unsigned parent);
 void remove_enchant(short unsigned parent, variant value);
