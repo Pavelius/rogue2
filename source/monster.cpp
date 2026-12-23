@@ -22,7 +22,7 @@
 #include "rand.h"
 #include "slice.h"
 
-struct statblock : featable, statable, spellable {
+struct statblock : statable, spellable {
 	adat<itemn, 8> items;
 	constexpr statblock() = default;
 	template<typename... Ts> constexpr statblock(Ts... args) { (set(args), ...); }

@@ -240,7 +240,7 @@ void add_value(abilityn v, int value, int minimum, int maximum) {
 static void apply_boost(variant v) {
 	switch(v.type) {
 	case Ability: player->add((abilityn)v.value, 5); break;
-	case Feat: player->set((featn)v.value); break;
+	case Feat: player->featable::set((featn)v.value); break;
 	case Spell: player->spellable::set((effectn)v.value); break;
 	default: break;
 	}
@@ -249,7 +249,7 @@ static void apply_boost(variant v) {
 static void apply_cursed(variant v) {
 	switch(v.type) {
 	case Ability: player->add((abilityn)v.value, -10); break;
-	case Feat: player->set((featn)v.value); break;
+	case Feat: player->featable::set((featn)v.value); break;
 	case Spell: player->spellable::set((effectn)v.value); break;
 	default: break;
 	}
@@ -370,6 +370,7 @@ static void update_skills() {
 
 void update_player() {
 	copy_stats(*player, player->basic, Strenght, Mana);
+	memcpy(player->data, player->basic.data, sizeof(player->basic.data));
 	update_abilities();
 	update_wear_items();
 	update_boost_effect();
@@ -2335,17 +2336,14 @@ static bool scroll_use(item& it, bool run) {
 	if(!power)
 		return false;
 	auto magic = it.magic;
-	if(run)
-		player->act(PlayerReadScroll);
-	if(magic == Cursed) {
-		// TODO: read cursed scroll
-	}
 	if(run) {
+		player->act(PlayerReadScroll);
 		it.clear();
 		player->wait();
 	}
 	switch(power.type) {
-	case Spell: return player->cast((effectn)power.value, 0, 0, run);
+	case Spell: return scroll_effect((effectn)power.type, magic, run);
+	case Feat: return scroll_effect((featn)power.type, magic, run);
 	default: return false;
 	}
 }

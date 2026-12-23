@@ -38,6 +38,7 @@ struct spellable {
 int get_action_cost(effectn v);
 int get_mana(effectn v);
 
+bool player_cando(effectn v);
 bool scroll_effect(effectn type, magicn magic, bool run);
 bool scroll_effect(featn type, magicn magic, bool run);
 bool spell_is_combat(unsigned char v);

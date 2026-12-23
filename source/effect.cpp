@@ -243,6 +243,17 @@ static bool speech_help(creature* player) {
 	return speech_help(player, n, true);
 }
 
+static magicn get_pray_power() {
+	auto magic = Mundane;
+	auto chance_god_blessing = player->get(ChanceGodBlessing) + player->get(Faith) * 3;
+	if(chance(chance_god_blessing / 2)) {
+		magic = Blessed;
+		if(chance(chance_god_blessing / 5))
+			magic = Artifact;
+	}
+	return magic;
+}
+
 static slice<tipn> get_tips(monstern type) {
 	static tipn dwarven_smith_tips[] = {TipsArmor, TipsMagicItem, TipsWeapon};
 	static tipn beggar_tips[] = {TipsAdventure, TipsRace};
@@ -273,23 +284,26 @@ static void learn_statue_text(bool pass_test) {
 }
 
 static void pray_effect(bool success) {
-	static effectn lesser_effect[] = {TotalHeal, TotalRefresh, UncurseItem};
-	static effectn greater_effect[] = {BlessItem, CreateArtifact};
 	adat<effectn, 16> effect;
 	if(success) {
-		for(auto v : lesser_effect)
-			if(player->apply(v, false))
+		static effectn lesser_effect[] = {TotalHeal, TotalRefresh};
+		static effectn greater_effect[] = {BlessItem, CreateArtifact, UncurseItem, IdentifyItem};
+		// First of all diety heal and restore creature.
+		for(auto v : lesser_effect) {
+			if(player_cando(v))
 				effect.add(v);
+		}
+		// Secondary (if creature have faith) give valuable gift.
 		if(!effect && player->get(Faith) > 0) {
 			for(auto v : greater_effect) {
-				if(player->apply(v, false))
+				if(player_cando(v))
 					effect.add(v);
 			}
 			if(effect) // Reduce Faith
 				add_value(Faith, -1, 0);
 		}
 		if(effect)
-			scroll_effect(effect.random(), Blessed, true);
+			scroll_effect(effect.random(), get_pray_power(), true);
 		else
 			player->act(DietyNotAnswer);
 	} else {
@@ -438,6 +452,7 @@ bool creature::apply(effectn v, bool run) {
 		if(hits >= hits_maximum && abilities[Illness] == 0 && abilities[Poison] == 0)
 			return false;
 		if(run) {
+			act(' ', get_feel(Hits, 1));
 			hits = hits_maximum;
 			abilities[Illness] = 0;
 			abilities[Poison] = 0;
@@ -446,8 +461,10 @@ bool creature::apply(effectn v, bool run) {
 	case TotalRefresh:
 		if(mana >= mana_maximum)
 			return false;
-		if(run)
+		if(run) {
+			act(' ', get_feel(Mana, 1));
 			mana = mana_maximum;
+		}
 		break;
 	case StealCoins:
 		if(money <= 0 || this == player)
@@ -543,7 +560,7 @@ void creature::applyfail(effectn v) {
 bool item::apply(effectn v, bool run) {
 	switch(v) {
 	case BlessItem:
-		if(!identified || magic != Mundane)
+		if(countable() || !identified || magic != Mundane)
 			return false;
 		if(run) {
 			act(ItemGrowColor, GlowGreen);
@@ -551,7 +568,7 @@ bool item::apply(effectn v, bool run) {
 		}
 		break;
 	case CreateArtifact:
-		if(!identified || !getpower() || magic != Blessed)
+		if(countable() || !identified || !getpower() || magic != Blessed)
 			return false;
 		if(run) {
 			act(ItemGrowColor, GlowYellow);
@@ -559,25 +576,27 @@ bool item::apply(effectn v, bool run) {
 		}
 		break;
 	case DetectMagicItem:
-		if(identified || magic != Blessed)
+		if(countable() || identified || magic != Blessed)
 			return false;
 		if(run)
 			identified = 1;
 		break;
 	case EnchantItem:
-		if(power || !identified)
+		if(countable() || power || !identified)
 			return false;
 		if(run) {
 		}
 		break;
 	case IdentifyItem:
-		if(identified)
+		if(countable() || identified)
 			return false;
-		if(run)
+		if(run) {
 			identified = 1;
+			act(ItemGrowColor, GlowWhite);
+		}
 		break;
 	case UncurseItem:
-		if(!identified || magic != Cursed)
+		if(countable() || !identified || magic != Cursed)
 			return false;
 		if(run) {
 			act(ItemGrowColor, GlowBlue);
@@ -747,9 +766,8 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 	case Pray:
 		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
 			return false;
-		if(run) {
-
-		}
+		if(run)
+			pray_effect(true);
 		break;
 	case OpenChestLock:
 		if(f != ChestLocked)
@@ -893,6 +911,13 @@ static void select_targets(effectn spell) {
 	}
 }
 
+bool player_cando(effectn v) {
+	if(!player->cando(v))
+		return false;
+	select_targets(v);
+	return targets.operator bool();
+}
+
 static void apply_effect(void* object, effectn spell) {
 	auto target = get_target(spell);
 	switch(target) {
@@ -915,13 +940,6 @@ static void apply_effect_fail(void* object, effectn spell) {
 	}
 }
 
-static bool player_cando(effectn v) {
-	if(!player->cando(v))
-		return false;
-	select_targets(v);
-	return targets.operator bool();
-}
-
 bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 	pushvalue<player> push(this);
 	if(mana_cost > 0) {
@@ -939,10 +957,9 @@ bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 		}
 		return false;
 	}
-	auto target = get_target(spell);
-	if(!spell_data[spell].flags.is(All))
-		targets.top(1);
 	if(run) {
+		if(!spell_data[spell].flags.is(All))
+			targets.top(1);
 		for(auto p : targets)
 			apply_effect(p, spell);
 		if(mana_cost)
@@ -1088,8 +1105,8 @@ bool scroll_effect(effectn spell, magicn magic, bool run) {
 		default:
 			if(target == Item)
 				return scroll_item(spell, magic, run);
-			else if(target==Monster || target == Spell)
-				return player->apply(spell, true);
+			else
+				return player->cast(spell, 0, 0, run);
 			break;
 		}
 	}

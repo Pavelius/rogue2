@@ -131,6 +131,7 @@ enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
 	SayPickPockets, SayCatchTheives, SayThisIsStupid,
 	SayRefuseBuy, SayConfirmBuy, SayYouMustLeave,
+	DietySayRefuse,
 	NoQuestForYou, YouReturnInQuest, DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
@@ -142,7 +143,7 @@ enum helpn : unsigned char {
 	LastHelp = HelpHeroesCount,
 };
 
-struct statable {
+struct statable : featable {
 	char abilities[Drunk + 1] = {};
 	void add(abilityn v, int i) { abilities[v] += i; }
 };
@@ -177,7 +178,7 @@ struct racenc {
 	constexpr bool is(monstern v) const { return (data & (1 << v)) != 0; }
 	constexpr void set(monstern v) { data |= (1 << v); }
 };
-struct creature : drawable, posable, statable, featable, spellable, wearable {
+struct creature : drawable, posable, statable, spellable, wearable {
 	directionn		sight; // Sight direction
 	namen			custom_name; // Random name seed or 0xFF if no name
 	monstern		type; // Character or Monster type
@@ -257,7 +258,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	bool moveaway(short unsigned ni);
 	void spend(int minutes) { wait(moves_per_minute * refresh_per_move * minutes); }
 	void raise(abilityn v);
-	void remove(featn v) { featable::remove(v); }
+	void remove(featn v) { basic.remove(v); }
 	void remove(effectn v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
 	bool resist(featn resistane) const;
@@ -268,7 +269,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	void say(tipn v) const;
 	void say(const char* format, ...) const;
 	void set(abilityn v, int i) { if(v <= Drunk) abilities[v] = (char)i; }
-	void set(featn v) { featable::set(v); }
+	void set(featn v) { basic.set(v); }
 	void setindex(short unsigned i);
 	void update();
 	void wait(int v) { wait_refresh += v; need_end_turn = true; }
