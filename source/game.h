@@ -53,7 +53,7 @@ enum messagen : unsigned char {
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
 	MsgNoMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,
 	TasteBad, TasteNormal, TasteGood,
-	PlayerEat, PlayerDrink, PlayerReadTome, PlayerKilled,
+	PlayerEat, PlayerDrink, PlayerReadTome, PlayerReadScroll, PlayerKilled,
 	PlayerFoundNothing, PlayerFoundItem, PlayerFoundSecretDoor, PlayerFoundTrap,
 	PlayerOpenLockByKey, PlayerOpenChest, PlayerFailOpenLock, PlayerDropInPit, PlayerStickInPit,
 	PlayerCutGems, PlayerLearnStatue, PlayerLearnForgottenKnowledge,

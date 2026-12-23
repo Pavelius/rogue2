@@ -813,18 +813,21 @@ static void game_clear() {
 
 static void game_create() {
 	politic_create();
+	// All region bordered by peaks
 	world_set(m2i(0, 0), Peaks, mps, 1);
 	world_set(m2i(0, 0), Peaks, 1, mps);
 	world_set(m2i(mps - 1, 0), Peaks, 1, mps);
 	world_set(m2i(0, mps - 1), Peaks, mps, 1);
+	// Start area
+	game.start_area = m2i(32, 32);
+	world_set(game.start_area, Village);
+	area_generate(game.start_area, 0);
+	// Test
 	world_set(m2i(4, 0), River);
 	world_set(m2i(4, 1), River);
 	world_set(m2i(4, 2), River);
 	world_set(m2i(4, 3), River);
 	world_set(m2i(5, 3), River);
-	game.start_area = m2i(32, 32);
-	world_set(game.start_area, Village);
-	area_generate(game.start_area, 0);
 }
 
 static void put_item(short unsigned i, itemn v) {
@@ -873,10 +876,7 @@ static void test_player() {
 	player->additem(create(BluePotion, Hits));
 	player->additem(create(RedRod));
 	player->additem(create(PickAxe));
-	player->additem(item(WhiteGem, 5));
 	player->additem(item(Meat, 20));
-	player->additem(item(IronOre, 20));
-	player->additem(item(GoldOre, 10));
 	player->additem(item(Torch, xrand(2, 4)));
 	player->additem(item(KeyChest, xrand(2, 4)));
 	update_player();

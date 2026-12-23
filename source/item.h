@@ -51,6 +51,7 @@ enum itemn : unsigned char {
 	BluePotion, GreenPotion, RedPotion,
 	BlueTome, GreenTome, RedTome,
 	BlueRod, GreenRod, RedRod,
+	ScrollLow, ScrollMedium, ScrollHigh, ScrollVeryHigh, ScrollPowerful,
 	// Countable items start here
 	Ration, IronRation, Apple, Bread, SpiderBread, ElvenBread, Meat, CoockedMeat, SaltedMeat,
 	Shell, Bones, BoneSkull, DeadWorm, FrogLegs, LiverRest, TailRest, HornRest, StoneHeart, BloodyRemains,
@@ -87,7 +88,7 @@ enum itemn : unsigned char {
 	RandomTreasure, RandomCoins, RandomLoot,
 	RandomGem, RandomGemWhite, RandomYellowGem, RandomGemBlue, RandomGemGreen, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
-	RandomPotion, RandomTome,
+	RandomPotion, RandomScroll, RandomTome,
 	RandomHerb, RandomHerbCommon, RandomHerbUncommon, RandomHerbRare,
 	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
 	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomKey,

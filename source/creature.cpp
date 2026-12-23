@@ -2329,6 +2329,26 @@ static bool rod_use(item& it, bool run) {
 	return true;
 }
 
+static bool scroll_use(item& it, bool run) {
+	auto power = it.getpower();
+	if(!power)
+		return false;
+	auto magic = it.magic;
+	if(run)
+		player->act(PlayerReadScroll);
+	if(magic == Cursed) {
+		// TODO: read cursed scroll
+	}
+	if(run) {
+		it.clear();
+		player->wait();
+	}
+	switch(power.type) {
+	case Spell: return player->cast((effectn)power.value, 0, 0, run);
+	default: return false;
+	}
+}
+
 bool item::use(bool run) {
 	switch(type) {
 	case RedPotion: case BluePotion: case GreenPotion:
@@ -2341,6 +2361,9 @@ bool item::use(bool run) {
 		return read_tome(*this, run);
 	case RedRod: case BlueRod: case GreenRod:
 		return rod_use(*this, run);
+	case ScrollLow: case ScrollMedium: case ScrollHigh:
+	case ScrollVeryHigh: case ScrollPowerful:
+		return scroll_use(*this, run);
 	case Torch: return use_enchant(*this, LightSpell, 20, run);
 	default:
 		return false;

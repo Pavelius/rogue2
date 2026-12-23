@@ -54,6 +54,9 @@ static variant blue_tome[mp] = {CureLightWounds, MageArmor, LightSpell, Mending,
 static variant blue_rod[mp] = {CureSeriousWounds, CureDisease, CurePoison, IceSpear, HorrorScare, LightSpell, SummonUndead};
 static variant green_rod[mp] = {Sleep, Entaglement, MageArmor, Web};
 static variant red_rod[mp] = {BurningHands, FireBolt};
+static variant scroll_low[mp] = {MageArmor, Mending, UncurseItem, CureDisease, LightSpell, SummonUndead, DetectMagicItem, IdentifyItem};
+static variant scroll_medium[mp] = {BlessItem};
+static variant scroll_high[mp] = {CreateArtifact};
 static variant boots_powers[mp] = {Variant, Dexterity, StunImmunity, Dodge, Alertness, Survival, Riding, Mining};
 
 const int gmw = lb / 10;
@@ -114,6 +117,12 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, BlueRod, Wood, 1 * lb, 10 * gp, "item230", {}, {}, blue_rod},
 	{Backpack, BlueRod, Bone, 1 * lb, 10 * gp, "item364", {}, {}, green_rod},
 	{Backpack, BlueRod, Wood, 1 * lb, 10 * gp, "item231", {}, {}, red_rod},
+	// Scrolls
+	{Backpack, ScrollMedium, Paper, lb / 10, 10 * gp, "item491", {}, {}, scroll_low},
+	{Backpack, ScrollMedium, Paper, lb / 10, 20 * gp, "item505", {}, {}, scroll_low},
+	{Backpack, ScrollMedium, Paper, lb / 10, 40 * gp, "item493", {}, {}, scroll_low},
+	{Backpack, ScrollMedium, Paper, lb / 10, 80 * gp, "item506", {}, {}, scroll_low},
+	{Backpack, ScrollMedium, Paper, lb / 10, 100 * gp, "item551", {}, {}, scroll_low},
 	// Countable
 	{Backpack, Ration, Organic, 1 * lb, gp, "item21"},
 	{Backpack, IronRation, Organic, 1 * lb, 3 * gp, "item444"},
@@ -300,7 +309,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 		RandomGemGreen, RandomGemGreen
 	};
 	static itemn random_loot[] = {
-		RandomArmorOrShield, RandomWeapon, RandomFood, RandomPotion, RandomTome, RandomKey,
+		RandomArmorOrShield, RandomWeapon, RandomFood, RandomPotion, RandomTome, RandomKey, RandomScroll,
 	};
 	static itemn random_ore[] = {
 		IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre, IronOre,
@@ -312,6 +321,13 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 		BluePotion, BluePotion, BluePotion, BluePotion, BluePotion, BluePotion, BluePotion, BluePotion,
 		GreenPotion, GreenPotion, GreenPotion, GreenPotion,
 		RedPotion
+	};
+	static itemn random_scroll[] = {
+		ScrollLow, ScrollLow, ScrollLow, ScrollLow, ScrollLow, ScrollLow, ScrollLow, ScrollLow,
+		ScrollMedium, ScrollMedium, ScrollMedium, ScrollMedium, ScrollMedium,
+		ScrollHigh, ScrollHigh, ScrollHigh, ScrollHigh,
+		ScrollVeryHigh, ScrollVeryHigh,
+		ScrollPowerful
 	};
 	static itemn random_tome[] = {
 		BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome, BlueTome,
@@ -362,6 +378,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case RandomOre: return random_ore;
 	case RandomPotion: return random_potion;
 	case RandomRareMushroom: return random_rare_mushroom;
+	case RandomScroll: return random_scroll;
 	case RandomShield: return random_shield;
 	case RandomTome: return random_tome;
 	case RandomTreasure: return random_treasure;
