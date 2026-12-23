@@ -44,6 +44,9 @@ struct creature;
 struct sitei;
 struct stringset;
 
+enum alignmentn : unsigned char {
+	Neutral, Chaotic, Lawful,
+};
 enum abilityn : unsigned char {
 	Level,
 	Strenght, Dexterity, Wits,
@@ -127,7 +130,7 @@ enum namen : unsigned char {
 enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
 	SayPickPockets, SayCatchTheives, SayThisIsStupid,
-	SayRefuseBuy, SayConfirmBuy,
+	SayRefuseBuy, SayConfirmBuy, SayYouMustLeave,
 	NoQuestForYou, YouReturnInQuest, DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
@@ -181,7 +184,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	backgroundn		background; // Character profession (commoner if default)
 	statable		basic; // Raw ability before any modification
 	spellable		known; // Known spells
-	monstern		companion, familiar; // If defined, then this creature is player companion. Level depends on player level.
+	monstern		companion; // If defined, then this creature is player companion. Level depends on player level.
 	itemn			inheritance; // Can be found or obtain later. Blessed item.
 	unsigned char	story[4]; // Character story. If story[1]==0 then story is not defined.
 	short unsigned	fear_id, boss_id, charm_id; // Boss or best fear of this creature.
@@ -197,6 +200,7 @@ struct creature : drawable, posable, statable, featable, spellable, wearable {
 	item* nextitem(item* previous) const;
 	sitei* getsite() const;
 	rangei damage(const item& weapon, const creature* opponent) const;
+	alignmentn getalignment() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
 	int	get(formulan v) const { auto& e = formulas[v]; return e.base + get(e.ability) * e.multiplier / e.divider; }
 	int getlos() const;

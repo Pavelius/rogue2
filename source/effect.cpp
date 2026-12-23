@@ -419,6 +419,12 @@ bool creature::apply(effectn v, bool run) {
 				say(SayIamBusy);
 				break;
 			}
+			auto alg = getalignment();
+			if((alg == Lawful && player->getalignment() == Chaotic)
+				|| (alg == Chaotic && player->getalignment() == Lawful)) {
+				say(SayYouMustLeave);
+				break;
+			}
 			if(is(NothingToSay)) {
 				say(SayNothingToSay);
 				break;

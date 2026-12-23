@@ -2458,6 +2458,14 @@ void creature::raise(abilityn v) {
 	}
 }
 
+alignmentn creature::getalignment() const {
+	if(alignment < -4000)
+		return Chaotic;
+	else if(alignment >= 2000)
+		return Lawful;
+	return Neutral;
+}
+
 extern const char* ability_increase[];
 extern const char* ability_decrease[];
 
