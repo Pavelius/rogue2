@@ -64,6 +64,7 @@ static spelli spell_data[] = {
 	{Entaglement, Tile, 5, {Enemy}},
 	{HorrorScare, Monster, 6, {All, Enemy, Local}},
 	{TurnUndead, Monster, 7, {All, Enemy}},
+	{MindBurn, Monster, 5, {Enemy}},
 	{Gate, Tile, 50},
 	{Teleport, Tile, 40},
 	// Actions
@@ -440,6 +441,20 @@ bool creature::apply(effectn v, bool run) {
 		if(run) {
 			area_set(index, Webbed);
 			area_set_near(index, Webbed, 1 + player->get(Level) / 4);
+		}
+		break;
+	case MindBurn:
+		if(get(Wits) < 5)
+			return false;
+		if(run) {
+			auto v = xrand(1, 10) + player->get(Level) / 3;
+			if(v > mana) {
+				v -= mana;
+				damage(v);
+			} else {
+				mana -= v;
+				fixmsg("%1i", v, GlowBlue);
+			}
 		}
 		break;
 	case BurningHands:
