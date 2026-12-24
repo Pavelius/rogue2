@@ -107,8 +107,9 @@ static tilei feature_frames[] = {
 	{6, {57, 1}, {}}, // AltarNeutral
 	{6, {58, 1}, {}}, // AltarEvil
 	{0, {76, 1}, {}}, // Pit
-	{0, {37, 1}, {}, color(151, 28, 70)}, // AcidTrap
+	{0, {28, 1}, {}, color(151, 28, 70)}, // AcidTrap
 	{0, {32, 1}, {}, color(189, 106, 45)}, // FireTrap
+	{0, {37, 1}, {}, color(189, 106, 45)}, // GasTrap
 	{7, {39, 1}, {}, color(102, 70, 18)}, // Door
 	{7, {41, 1}, {}, color(102, 70, 18)}, // OpenedDoor
 	{7, {}}, // HiddenDoor

@@ -90,7 +90,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 		EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
 		GateRoom, AlchemyLab, LivingStatuesRoom,
 		BleedingPlace, AncientLibrary, DeadlyRoom, ChargedRoom, CrackedRoom,
-		ManaFilledRoom,
+		ManaFilledRoom, GasRoom
 	};
 	switch(v) {
 	case RandomHouse: return random_house;
@@ -258,6 +258,15 @@ static void some_thorns(const abox& rc) {
 
 static void some_treasures(const abox& rc) {
 	drop_items(rc, RandomTreasure, xrand(3, 8));
+}
+
+static void set_gas_trap(short unsigned index) {
+	area_set(index, GasTrap);
+	area_set(index, Hidden);
+}
+
+static void gas_room_traps(const abox& rc) {
+	place(rc, set_gas_trap, 0, rc.w * rc.h);
 }
 
 static void few_ignot(const abox& rc) {
@@ -1194,6 +1203,7 @@ createsitei sites[] = {
 	{"ChargedRoom", NoFeature, {}, {}, {}, BlueRod, {}},
 	{"CrackedRoom", NoFeature, {}, {}, {}, RandomOre, {}},
 	{"ManaFilledRoom", NoFeature, {}, {}, {}, NoItem, {}},
+	{"GasRoom", NoFeature, {}, {}, {}, RandomLoot, {one_chest, gas_room_traps}},
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},

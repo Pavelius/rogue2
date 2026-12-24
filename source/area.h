@@ -58,14 +58,14 @@ enum featuren : unsigned char {
 	Statue, HiveHole, Hive, Hole,
 	Plant, HerbsEmpty, HerbsFew, HerbsMany,
 	AltarGood, AltarNeutral, AltarEvil,
-	Pit, AcidTrap, FireTrap,
+	Pit, AcidTrap, FireTrap, GasTrap,
 	Door, OpenedDoor, DoorHidden, DoorLocked, StuckDoor,
 	StairsUp, StairsDown,
 	GreenPool, RedPool,
 	GatePortal, OpenedGatePortal,
 	Furnance, Apparatus,
 	Chest, ChestLocked, ChestOpen,
-	FirstTrap = Pit, LastTrap = FireTrap, LastFeature = ChestOpen,
+	FirstTrap = Pit, LastTrap = GasTrap, LastFeature = ChestOpen,
 	RandomAltar, RandomTrap,
 };
 enum siten : unsigned char {
@@ -77,6 +77,7 @@ enum siten : unsigned char {
 	AbandonedForge, FoodStorage, WaterCistern, SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
 	OreDiposits, GemDiposits, GateRoom, AlchemyLab, LivingStatuesRoom,
 	BleedingPlace, AncientLibrary, DeadlyRoom, ChargedRoom, CrackedRoom, ManaFilledRoom,
+	GasRoom,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,
@@ -90,7 +91,7 @@ enum shapen : unsigned char {
 	ShapeCave, ShapeCircle,
 };
 enum sitef : unsigned char {
-	SiteSearched, SiteLearned, MarkMap, EncounterNPC, TradeGoods, HostileEncounter,
+	SiteSearched, SiteLearned, MarkMap, EncounterNPC, EncounterMonsters, TradeGoods, HostileEncounter,
 };
 enum indexn : unsigned short {
 	IndexStairsUp = 0xFF00, IndexStairsDown,

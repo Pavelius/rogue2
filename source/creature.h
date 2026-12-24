@@ -331,6 +331,7 @@ void player_apply(monstern type);
 void player_apply(backgroundn type);
 void player_move(directionn d);
 void player_shoot();
+void poison_attack(creature* player, int value);
 void random_name();
 bool ready_skills();
 void select_heroes(collectiona& source);

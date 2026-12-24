@@ -774,7 +774,7 @@ static void pay_attack(const item& weapon) {
 	player->wait(cost);
 }
 
-static void poison_attack(creature* player, int value) {
+void poison_attack(creature* player, int value) {
 	if(value <= 0 || player->isdead())
 		return;
 	if(player->resist(PoisonResistance, PoisonImmunity) || player->roll(Strenght, -value))
@@ -1238,6 +1238,9 @@ static void traps_interact() {
 	case AcidTrap:
 		player->damage(xrand(1, 4), AcidResistance);
 		player->add(Corrosion, xrand(2, 3));
+		break;
+	case GasTrap:
+		poison_attack(player, xrand(1, 3));
 		break;
 	case FireTrap:
 		area_damage(around(player->index, 1), 6, FireResistance);
