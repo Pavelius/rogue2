@@ -88,7 +88,9 @@ template<> slice<siten> random_group<siten>(siten v) {
 		WaterCistern, StatueRoom, HerbsPlace,
 		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
 		EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
-		GateRoom, AlchemyLab, LivingStatuesRoom, BleedingPlace,
+		GateRoom, AlchemyLab, LivingStatuesRoom,
+		BleedingPlace, AncientLibrary, DeadlyRoom, ChargedRoom, CrackedRoom,
+		ManaFilledRoom,
 	};
 	switch(v) {
 	case RandomHouse: return random_house;
@@ -1187,6 +1189,11 @@ createsitei sites[] = {
 	{"AlchemyLab", GatePortal, {}, {}, {MarkMap}, RandomPotion, {}},
 	{"LivingStatuesRoom", NoFeature, {}, {}, {}, RandomLoot, {}},
 	{"BleedingPlace", NoFeature, {}, {}, {}, NoItem, {many_blood}},
+	{"AncientLibrary", NoFeature, {}, {}, {}, RandomTome, {some_web}},
+	{"DeadlyRoom", NoFeature, {}, {}, {}, NoItem, {some_blood}},
+	{"ChargedRoom", NoFeature, {}, {}, {}, BlueRod, {}},
+	{"CrackedRoom", NoFeature, {}, {}, {}, RandomOre, {}},
+	{"ManaFilledRoom", NoFeature, {}, {}, {}, NoItem, {}},
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},

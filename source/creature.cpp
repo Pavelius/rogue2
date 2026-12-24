@@ -1006,6 +1006,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 			return;
 		}
 	}
+	// Special room effect
+	if(opponent->is(DeadlyRoom))
+		damage *= 2;
 	// Cursed weapon miss 50% times
 	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
 		return; // Miss if cursed
@@ -1697,6 +1700,8 @@ void creature_every_minute() {
 	check_poison();
 	check_recovery(player->mana, player->mana_maximum, Wits, 10);
 	if(player->is(Boosting))
+		check_recovery(player->mana, player->mana_maximum);
+	if(player->is(ChargedRoom))
 		check_recovery(player->mana, player->mana_maximum);
 	if(player->is(Regenerating))
 		check_recovery(player->hits, player->hits_maximum);

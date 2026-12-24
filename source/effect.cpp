@@ -978,6 +978,25 @@ bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 	return true;
 }
 
+static int get_site_bonus(abilityn skill) {
+	auto site = player->getsite();
+	if(!site)
+		return 0;
+	switch(site->type) {
+	case AncientLibrary:
+		if(skill == Literacy)
+			return 20;
+		break;
+	case CrackedRoom:
+		if(skill == Mining)
+			return 20;
+		break;
+	default:
+		break;
+	}
+	return 0;
+}
+
 static void make_action(void* object, effectn spell) {
 	auto target = get_target(spell);
 	auto roll_success = true;
@@ -991,7 +1010,10 @@ static void make_action(void* object, effectn spell) {
 	if(target == Tile || target == Feature)
 		player->fixact();
 	if(spell_data[spell].check) {
-		auto chance_success = player->get(spell_data[spell].check) - get_penalty(target, object, spell_data[spell].penalty);
+		auto rolled_skill = formulas[spell_data[spell].check].ability;
+		auto chance_success = player->get(spell_data[spell].check);
+		chance_success -= get_penalty(target, object, spell_data[spell].penalty);
+		chance_success += get_site_bonus(rolled_skill);
 		if(chance(chance_success))
 			apply_effect(object, spell);
 		else {

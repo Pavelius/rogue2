@@ -79,12 +79,19 @@ static void choose_images() {
 	an.add(ResPCBody, "Characters");
 	an.add(ResPCArms, "Arms");
 	an.add(ResStatus, "Status");
+	an.add(ResPCAccessories, "Accessories");
 	auto n = (resid)choose_menu(getnm(Cancel), 0, 140, -1);
 	switch(n) {
 	case 0: break;
-	case ResMonsters: case ResPCBody: case ResPCArms: show_images(gres(n), {64, 96}, 80); break;
-	case ResStatus: show_images(gres(n), {16, 16}); break;
-	default: show_images(gres(n), {64, 48}); break;
+	case ResMonsters: case ResPCBody: case ResPCArms: case ResPCAccessories:
+		show_images(gres(n), {64, 96}, 80);
+		break;
+	case ResStatus:
+		show_images(gres(n), {16, 16});
+		break;
+	default:
+		show_images(gres(n), {64, 48});
+		break;
 	}
 }
 
