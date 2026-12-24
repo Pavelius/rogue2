@@ -11,6 +11,7 @@
 #include "generate.h"
 #include "pushvalue.h"
 #include "rand.h"
+#include "world.h"
 
 // #define DEBUG_SHOW_SITE
 
@@ -1197,9 +1198,9 @@ createsitei sites[] = {
 	{"GateRoom", GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
 	{"AlchemyLab", GatePortal, {}, {}, {MarkMap}, RandomPotion, {}},
 	{"LivingStatuesRoom", NoFeature, {}, {}, {}, RandomLoot, {}},
-	{"BleedingPlace", NoFeature, {}, RandomGoblinoid, {}, NoItem, {many_blood}},
+	{"BleedingPlace", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
 	{"AncientLibrary", NoFeature, {}, {}, {}, RandomTome, {some_web}},
-	{"DeadlyRoom", NoFeature, {}, RandomGoblinoid, {}, NoItem, {some_blood}},
+	{"DeadlyRoom", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_blood}},
 	{"ChargedRoom", NoFeature, {}, {}, {}, BlueRod, {}},
 	{"CrackedRoom", NoFeature, {}, {}, {}, RandomOre, {}},
 	{"ManaFilledRoom", NoFeature, {}, {}, {}, NoItem, {}},

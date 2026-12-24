@@ -1045,6 +1045,8 @@ static void paint_area(point origin, int z) {
 		fore = tile_frames[t].minimap;
 		if(fore.u)
 			rectf();
+		if(area_is(i, Hidden))
+			continue;
 		auto f = area->features[i];
 		fore = feature_frames[f].minimap;
 		if(fore.u) {
