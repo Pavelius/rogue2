@@ -1376,12 +1376,9 @@ static void nullify_elements() {
 
 static void check_blooding() {
 	if(player->is(Blooding)) {
-		auto penalty = 0;
-		if(player->is(BleedingPlace))
-			penalty += 15;
 		player->damage(1);
 		area_set(player->index, Blood);
-		if(player->roll(Strenght, -penalty))
+		if(!player->is(BleedingPlace) && player->roll(Strenght))
 			player->remove(Blooding);
 	}
 }
