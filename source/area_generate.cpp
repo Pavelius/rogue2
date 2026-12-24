@@ -355,6 +355,10 @@ static void many_web(const abox& rc) {
 	area_set(rc, Webbed, 30);
 }
 
+static void many_blood(const abox& rc) {
+	area_set(rc, Blood, 80);
+}
+
 static void some_web(const abox& rc) {
 	area_set(rc, Webbed, 5);
 }
@@ -1182,7 +1186,7 @@ createsitei sites[] = {
 	{"GateRoom", GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
 	{"AlchemyLab", GatePortal, {}, {}, {MarkMap}, RandomPotion, {}},
 	{"LivingStatuesRoom", NoFeature, {}, {}, {}, RandomLoot, {}},
-	{"BleedingPlace", NoFeature, {}, {}, {}, NoItem, {}},
+	{"BleedingPlace", NoFeature, {}, {}, {}, NoItem, {many_blood}},
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
