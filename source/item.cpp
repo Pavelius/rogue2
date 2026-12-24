@@ -656,7 +656,11 @@ void wearable::additem(item& it, bool try_equip) {
 	}
 	if(try_equip && equip(it))
 		return;
-	add_item(owner(), it);
+	auto pc = owner();
+	if(!pc)
+		return;
+	pc->examine(it);
+	add_item(pc, it);
 }
 
 int wearable::totalweight() const {

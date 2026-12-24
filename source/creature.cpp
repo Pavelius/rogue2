@@ -138,6 +138,8 @@ formulai formulas[] = {
 	{AdditionalHitPoints, Strenght, 1, 3},
 	{BaseManaPoints, Wits, 1, 2},
 	{AdditionalManaPoints, Level},
+	{AlchemyIdentifyLevel, Alchemy, 1, 25},
+	{AlchemyReceiptCount, Alchemy, 1, 8},
 	{BonusAttackAnimals, Hunting, 1, 3},
 	{BonusDamageAnimals, Hunting, 1, 10},
 	{ChanceGainHuntingTrophy, Hunting},
@@ -2511,4 +2513,13 @@ void balance_alignment(int value) {
 		add_alignment(-value);
 	else
 		add_alignment(value);
+}
+
+void creature::examine(item& it) {
+	auto type = it.type;
+	if(type >= FirstPotion && type <= LastPotion) {
+		if(istrain(Alchemy)) {
+			auto level = get(AlchemyIdentifyLevel);
+		}
+	}
 }

@@ -83,6 +83,7 @@ enum itemn : unsigned char {
 	RedJasper, Carnelian, RedGarnet, RedSpinel, Ruby, // Red gems
 	// Coins
 	SP, GP,
+	FirstPotion = BluePotion, LastPotion = RedPotion,
 	LastItem = GP,
 	// Random items set
 	RandomTreasure, RandomCoins, RandomLoot,

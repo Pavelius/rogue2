@@ -304,7 +304,7 @@ static void pray_effect(bool success) {
 				if(player_cando(v))
 					effect.add(v);
 			}
-			if(effect) // Reduce Faith
+			if(effect) // ... and reduce faith
 				add_value(Faith, -1, 0);
 		}
 		if(effect)

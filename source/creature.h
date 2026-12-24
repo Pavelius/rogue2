@@ -68,6 +68,7 @@ enum abilityn : unsigned char {
 enum formulan : unsigned char {
 	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
+	AlchemyIdentifyLevel, AlchemyReceiptCount,
 	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,
 	ChanceFreeMovement, ChanceClimbPit,
 	ChanceGatherInformation,
@@ -223,6 +224,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	void damage(int v);
 	bool damage(int v, featn resistance);
 	void enchant(effectn spell, unsigned duration);
+	void examine(item& it);
 	void fixact() { fixact(sight); }
 	void fixact(directionn d);
 	void fixact(visualn v);
