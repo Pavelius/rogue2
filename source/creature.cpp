@@ -719,6 +719,19 @@ sitei* find_site(apos m) {
 	return 0;
 }
 
+static void when_enter_site(creature* player, sitei* site) {
+	switch(site->type) {
+	case LivingStatuesRoom:
+		if(site->killed)
+			return;
+		if(chance(30)) {
+			player->act(' ', getnm(SundellyStatueMakeAlive));
+			create_monster(site->center(), Skeleton, true);
+		}
+		break;
+	}
+}
+
 static void update_site(creature* player) {
 	auto pc = player->getsite();
 	auto pn = find_site(player->index);
@@ -727,7 +740,7 @@ static void update_site(creature* player) {
 	if(pn) {
 		player->site_id = pn - bsdata<sitei>::elements;
 		player->act('\n', site_look[pn->type]);
-		// TODO: When enter site event
+		when_enter_site(player, pn);
 	} else
 		player->site_id = 0xFFFF;
 	player->update();

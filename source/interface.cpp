@@ -103,7 +103,7 @@ static tilei feature_frames[] = {
 	{0, {24, 1}, {}, color(77, 111, 62)}, // Herbs (none)
 	{0, {25, 1}, {}, color(77, 111, 62)}, // Herbs (few)
 	{0, {26, 1}, {}, color(77, 111, 62)}, // Herbs (many)
-	{6, {56, 1}, {}}, // AltarGood
+	{6, {56, 1}, {}, color(176, 167, 0)}, // AltarGood
 	{6, {57, 1}, {}}, // AltarNeutral
 	{6, {58, 1}, {}}, // AltarEvil
 	{0, {76, 1}, {}}, // Pit
@@ -121,6 +121,7 @@ static tilei feature_frames[] = {
 	{10, {54, 1}}, // GatePortal
 	{10, {55, 1}}, // OpenedGatePortal
 	{10, {71, 1}}, // Furnance
+	{10, {62, 1}}, // Apparatus
 	{6, {106, 1}}, // Chest
 	{6, {106, 1}}, // LockedChest random_count(6)
 	{0, {107, 1}}, // ChestOpen
