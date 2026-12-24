@@ -75,7 +75,7 @@ enum siten : unsigned char {
 	Lake, CursedGraveyard, CursedRoom,
 	EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
 	AbandonedForge, FoodStorage, WaterCistern, SpiderNest, DarkenedRoom, TreasureRoom, HerbsPlace,
-	OreDiposits, GemDiposits, GateRoom, AlchemyLab, LivingStatuesRoom,
+	OreDiposits, GemDiposits, GateRoom, AlchemyLab, LivingStatuesRoom, BleedingPlace,
 	ThornedArea, LightTreeArea, DeepTreeArea,
 	Blacksmith, Temple, Barracs, Tavern,
 	ArmoryShop, WeaponSmith, GeneralShop, JewellerShop,

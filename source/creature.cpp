@@ -1376,9 +1376,12 @@ static void nullify_elements() {
 
 static void check_blooding() {
 	if(player->is(Blooding)) {
+		auto penalty = 0;
+		if(player->is(BleedingPlace))
+			penalty += 15;
 		player->damage(1);
 		area_set(player->index, Blood);
-		if(player->roll(Strenght))
+		if(player->roll(Strenght, -penalty))
 			player->remove(Blooding);
 	}
 }
@@ -2169,6 +2172,13 @@ bool creature::is(monstern v) const {
 	if(v >= FirstRandomMonster)
 		return monster_inside(type, v);
 	return false;
+}
+
+bool creature::is(siten v) const {
+	auto p = getsite();
+	if(!p)
+		return false;
+	return p->type == v;
 }
 
 bool creature::isanimal() const {

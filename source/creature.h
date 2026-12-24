@@ -235,6 +235,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	bool is(featn v, const item& m) const { return featable::is(v) || m.is(v) || m.ispower(v); }
 	bool is(effectn v) const { return spellable::is(v); }
 	bool is(monstern v) const;
+	bool is(siten v) const;
 	bool isanimal() const;
 	bool ischaracter() const { return type <= LastRace; }
 	bool isdead() const { return hits <= 0; }

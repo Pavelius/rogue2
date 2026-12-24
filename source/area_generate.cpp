@@ -88,7 +88,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 		WaterCistern, StatueRoom, HerbsPlace,
 		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
 		EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
-		GateRoom, AlchemyLab, LivingStatuesRoom,
+		GateRoom, AlchemyLab, LivingStatuesRoom, BleedingPlace,
 	};
 	switch(v) {
 	case RandomHouse: return random_house;
@@ -1182,6 +1182,7 @@ createsitei sites[] = {
 	{"GateRoom", GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
 	{"AlchemyLab", GatePortal, {}, {}, {MarkMap}, RandomPotion, {}},
 	{"LivingStatuesRoom", NoFeature, {}, {}, {}, RandomLoot, {}},
+	{"BleedingPlace", NoFeature, {}, {}, {}, NoItem, {}},
 	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
 	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
