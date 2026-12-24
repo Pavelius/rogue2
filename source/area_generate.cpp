@@ -1170,7 +1170,7 @@ landscapei landscapes[] = {
 	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites, 0, RandomCaveSites, {place_usual_traps}},
 	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_cave, place_cave, 2, {}, RandomCaveSites},
 	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
-	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 4, gen_city, place_house, 0, {CharacterHouse, ElderHouse}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
+	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 4, gen_city, place_house, 0, {CharacterHouse, ElderHouse, AlchemyLab}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
 	{"EmptyRoom", NoFeature, {}, Human, {EncounterNPC}, NoItem, {}},
@@ -1198,7 +1198,7 @@ createsitei sites[] = {
 	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
 	{"GemDiposits", NoFeature, {}, {}, {MarkMap}, RandomGem, {some_items}},
 	{"GateRoom", GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
-	{"AlchemyLab", GatePortal, {}, {}, {MarkMap}, RandomPotion, {}},
+	{"AlchemyLab", AlchemyTable, {}, {}, {MarkMap}, RandomPotion, {}},
 	{"LivingStatuesRoom", NoFeature, {}, {}, {}, RandomLoot, {}},
 	{"BleedingPlace", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
 	{"AncientLibrary", NoFeature, {}, {}, {}, RandomTome, {some_web}},

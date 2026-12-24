@@ -926,7 +926,7 @@ static void main_menu_scene() {
 int main(int argc, char* argv[]) {
 	initialize_strings();
 #ifdef _DEBUG
-	// main_util();
+	main_util();
 	if(!pass_all_test())
 		return -1;
 	// xrand_origin_seed = srand_time();

@@ -119,17 +119,6 @@ template<> slice<monstern> random_group(monstern v) {
 	}
 }
 
-static bool monster_inside(monstern value, monstern records) {
-	auto e = random_group(records);
-	while(e) {
-		for(auto v : e) {
-			if(monster_inside(value, v))
-				return true;
-		}
-	}
-	return value == records;
-}
-
 formulai formulas[] = {
 	{AdditionalArmor, Strenght, 1, 20},
 	{AdditionalDamageMelee, Strenght, 1, 15},
@@ -152,6 +141,7 @@ formulai formulas[] = {
 	{ChanceDodgeTraps, Dodge, 1, 2},
 	{ChanceDodgeVisibleTraps, Dodge},
 	{ChanceDodgeBlow, Dodge, 1, 3},
+	{ChanceCreatePotion, Alchemy},
 	{ChanceRepairWeapon, Metallurgy},
 	{ChanceSwimWater, Swimming},
 	{ChanceFindTraps, Alertness},
@@ -2183,7 +2173,7 @@ bool creature::is(monstern v) const {
 	if(get_race(type) == v)
 		return true;
 	if(v >= FirstRandomMonster)
-		return monster_inside(type, v);
+		return is_inside(type, v);
 	return false;
 }
 
@@ -2206,10 +2196,11 @@ bool creature::isowner() const {
 }
 
 static bool drink_potion(item& it, bool run) {
+	auto type = it.type;
 	auto power = it.getpower();
 	auto magic = it.magic;
 	if(run) {
-		player->act(' ', getnm(PlayerDrink), it.name());
+		player->act(' ', getnm(PlayerDrink), getnm(type));
 		it.clear();
 	}
 	switch(power.type) {

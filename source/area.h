@@ -64,8 +64,8 @@ enum featuren : unsigned char {
 	GreenPool, RedPool,
 	GatePortal, OpenedGatePortal,
 	Furnance, Apparatus,
-	Chest, ChestLocked, ChestOpen,
-	FirstTrap = Pit, LastTrap = GasTrap, LastFeature = ChestOpen,
+	Chest, ChestLocked, ChestOpen, AlchemyTable,
+	FirstTrap = Pit, LastTrap = GasTrap, LastFeature = AlchemyTable,
 	RandomAltar, RandomTrap,
 };
 enum siten : unsigned char {

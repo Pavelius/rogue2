@@ -83,6 +83,7 @@ static spelli spell_data[] = {
 	{KillInnocent, Monster, 0, {Local}, ChanceBackstabbing},
 	{SearchRoom, Site, 0, {LongTimeAction}, ChanceFindItems},
 	{LearnStatue, Feature, 0, {Local, LongTimeAction}, ChanceLearnForgottenStory},
+	{CreatePotion, Spell, 0, {LongTimeAction}, ChanceCreatePotion},
 	{TalkQuest, Monster, 0, {Local, HumanOnly}},
 	{TalkToNpc, Monster, 0, {Local, HumanOnly}, ChanceGatherInformation},
 	{TalkToPlayer, Monster, 0, {Local, NpcOnly}},

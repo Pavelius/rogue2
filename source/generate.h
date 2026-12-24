@@ -15,6 +15,18 @@ T random(T v) {
 	return v;
 }
 
+template<typename T>
+bool is_inside(T v, T random_records) {
+	auto source = random_group(random_records);
+	while(source) {
+		for(auto e : source) {
+			if(is_inside(v, e))
+				return true;
+		}
+	}
+	return v == random_records;
+}
+
 template<typename T, int t1, int t2>
 const char* test_random() {
 	for(auto i = (T)t1; i <= (T)t2; i = (T)(i + 1)) {

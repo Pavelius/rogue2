@@ -42,6 +42,8 @@ static_assert(sizeof(item) == 2, "Structure `item` must 2 bytes");
 collectionv<itemlay> items;
 bool need_update_items;
 
+variant alchemy_potions[10] = {Mana, Hits, AcidImmunity, Poison, ColdImmunity, Illness, PoisonImmunity, Strenght, Dexterity, Wits};
+
 static variant no_powers[mp] = {Variant};
 static variant swords_powers[mp] = {Variant, WeaponSkill, DamageMelee, Dexterity, ColdDamage, FireDamage, StrongPoison, VorpalHit};
 static variant pierce_melee_weapon_powers[mp] = {Variant, WeaponSkill, DamageMelee, Dexterity};
@@ -123,6 +125,13 @@ itemi item_data[LastItem + 1] = {
 	{Backpack, ScrollMedium, Paper, lb / 10, 40 * gp, "item493", {}, {}, scroll_low},
 	{Backpack, ScrollMedium, Paper, lb / 10, 80 * gp, "item506", {}, {}, scroll_low},
 	{Backpack, ScrollMedium, Paper, lb / 10, 100 * gp, "item551", {}, {}, scroll_low},
+	// Tools
+	{Backpack, CookingSet, Iron, 20 * lb, 10 * gp, "item463"},
+	{Backpack, FletcherySet, Wood, 20 * lb, 10 * gp, "item468"},
+	{Backpack, Forge, Iron, 50 * lb, 50 * gp, "item72"},
+	{Backpack, WritingSet, Wood, 1 * lb, 3 * gp, "item679"},
+	{Backpack, ClimbingSet, Wood, 20 * lb, 30 * gp, "item522"},
+	{Backpack, TheifTools, Leather, 5 * lb, 25 * gp, "item23"},
 	// Countable
 	{Backpack, Ration, Organic, 1 * lb, gp, "item21"},
 	{Backpack, IronRation, Organic, 1 * lb, 3 * gp, "item444"},
@@ -777,4 +786,23 @@ void add_equipment(itemn type) {
 	auto ammo = get_ammo(type);
 	if(ammo)
 		add_equipment(ammo);
+}
+
+static bool item_inside(itemn value, itemn records) {
+	auto e = random_group(records);
+	while(e) {
+		for(auto v : e) {
+			if(item_inside(value, v))
+				return true;
+		}
+	}
+	return value == records;
+}
+
+bool item::is(itemn v) const {
+	if(type == v || item_data[type].basic == v)
+		return true;
+	if(v >= LastItem + 1 && (is_inside(type, v) || is_inside(item_data[type].basic, v)))
+		return true;
+	return false;
 }

@@ -126,8 +126,9 @@ static tilei feature_frames[] = {
 	{6, {106, 1}}, // Chest
 	{6, {106, 1}}, // LockedChest random_count(6)
 	{0, {107, 1}}, // ChestOpen
+	{0, {108, 1}}, // AlchemyTable
 };
-static_assert(lenghtof(feature_frames) == (ChestOpen + 1), "Invalid feature frames data count");
+static_assert(lenghtof(feature_frames) == (LastFeature + 1), "Invalid feature frames data count");
 static point next_tile[] = {
 	{0, -tsy}, {tsx, 0}, {0, tsy}, {-tsx, 0},
 	{tsx, -tsy}, {tsx, tsy}, {-tsx, tsy}, {-tsx, -tsy},

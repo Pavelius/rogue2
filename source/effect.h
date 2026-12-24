@@ -19,7 +19,7 @@ enum effectn : unsigned char {
 	// Actions
 	StealCoins, OpenChestLock, RepairWeapon, CraftWeapon, Donate, Pray, GemCutting, CutWoods, GainHerbs,
 	MineCave, MeldOre, KillInnocent,
-	SearchRoom, LearnStatue,
+	SearchRoom, LearnStatue, CreatePotion,
 	TalkQuest, TalkToNpc, TalkToPlayer,
 	FirstSpell = CureLightWounds, LastSpell = Teleport,
 	FirstAction = StealCoins, LastAction = TalkToPlayer,

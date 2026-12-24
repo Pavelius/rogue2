@@ -52,6 +52,7 @@ enum itemn : unsigned char {
 	BlueTome, GreenTome, RedTome,
 	BlueRod, GreenRod, RedRod,
 	ScrollLow, ScrollMedium, ScrollHigh, ScrollVeryHigh, ScrollPowerful,
+	CookingSet, FletcherySet, Forge, WritingSet, ClimbingSet, TheifTools,
 	// Countable items start here
 	Ration, IronRation, Apple, Bread, SpiderBread, ElvenBread, Meat, CoockedMeat, SaltedMeat,
 	Shell, Bones, BoneSkull, DeadWorm, FrogLegs, LiverRest, TailRest, HornRest, StoneHeart, BloodyRemains,
@@ -187,7 +188,7 @@ struct item {
 	bool is(magicn v) const { return magic == v; }
 	bool is(wearn v) const;
 	bool is(featn v) const;
-	bool is(itemn v) const { return type == v || item_data[type].basic == v; }
+	bool is(itemn v) const;
 	bool iscoins() const { return type >= SP && type <= GP; }
 	bool isherb() const { return type >= FirstHerb && type <= LastHerb; }
 	bool ismagical() const;
@@ -223,6 +224,8 @@ item* choose_backpack(wearn wear);
 item* choose_ground();
 item* choose_inventory();
 item* next_item(item* previous, creature* owner);
+
+extern variant alchemy_potions[10];
 
 int decoy_chance(itemn v);
 int area_count(short unsigned area_index, short unsigned index, itemn type);

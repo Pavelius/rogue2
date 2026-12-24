@@ -74,7 +74,7 @@ enum formulan : unsigned char {
 	ChanceGatherInformation,
 	ChanceStealMoney, ChancePickChestLock, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
-	ChanceRepairWeapon, ChanceSwimWater,
+	ChanceCreatePotion,	ChanceRepairWeapon, ChanceSwimWater,
 	ChanceFindTraps, ChanceFindSecretDoor,
 	ChanceHitMelee, ChanceHitShooting,
 	ChanceRideSafe, ChanceRideGood,
