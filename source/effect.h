@@ -14,6 +14,7 @@ enum effectn : unsigned char {
 	DarknessSpell,
 	BlessItem, CurseItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead, MindBurn,
+	CharmPerson,
 	Gate, Teleport,
 	// Actions
 	StealCoins, OpenChestLock, RepairWeapon, CraftWeapon, Donate, Pray, GemCutting, CutWoods, GainHerbs,

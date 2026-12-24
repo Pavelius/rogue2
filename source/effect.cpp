@@ -65,6 +65,7 @@ static spelli spell_data[] = {
 	{HorrorScare, Monster, 6, {All, Enemy, Local}},
 	{TurnUndead, Monster, 7, {All, Enemy}},
 	{MindBurn, Monster, 5, {Enemy}},
+	{CharmPerson, Monster, 20},
 	{Gate, Tile, 50},
 	{Teleport, Tile, 40},
 	// Actions
