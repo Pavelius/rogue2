@@ -185,10 +185,10 @@ static item create_item(itemn type, int bonus = 0, sitei* site = 0) {
 			chance_power += 10;
 			break;
 		case CursedGraveyard:
-			chance_cursed += 55;
+			chance_cursed += 45;
 			break;
 		case CursedRoom:
-			chance_cursed += 45;
+			chance_cursed += 35;
 			break;
 		case EvilTemple:
 			chance_cursed += 20;

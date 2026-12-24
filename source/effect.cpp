@@ -104,7 +104,7 @@ int get_mana(effectn v) {
 }
 
 int get_action_cost(effectn v) {
-	return 150;
+	return 100;
 }
 
 static variantn get_target(effectn v) {
