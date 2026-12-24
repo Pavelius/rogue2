@@ -9,6 +9,7 @@
 #include "enchant.h"
 #include "game.h"
 #include "generate.h"
+#include "print.h"
 #include "pushvalue.h"
 #include "quest.h"
 #include "rand.h"
@@ -35,10 +36,10 @@ static spelli spell_data[] = {
 	{CureLightWounds, Monster, 5, {Local}},
 	{CureSeriousWounds, Monster, 8, {Local}},
 	{CureCriticalWounds, Monster, 11, {Local}},
+	{CureAll, Monster, 30, {Local}},
 	{CureDisease, Monster, 20, {Local}},
 	{CurePoison, Monster, 20, {Local}},
-	{TotalHeal, Monster, 30, {Local}},
-	{TotalRefresh, Monster, 0, {Local}},
+	{RestoreMana, Monster, 0, {Local}},
 	{MageArmor, Spell, 10},
 	{MageShield, Monster, 5},
 	{LightSpell, Spell, 3},
@@ -283,10 +284,14 @@ static void learn_statue_text(bool pass_test) {
 		end_game(WinStatuesHistory);
 }
 
+static void diety_say(speechn v) {
+	player->voice(PlayerHearVoice, getnm(speechn(v * 3 + xrand() % 3)), 0);
+}
+
 static void pray_effect(bool success) {
 	adat<effectn, 16> effect;
 	if(success) {
-		static effectn lesser_effect[] = {TotalHeal, TotalRefresh};
+		static effectn lesser_effect[] = {CureAll, RestoreMana, CureDisease, CurePoison};
 		static effectn greater_effect[] = {BlessItem, CreateArtifact, UncurseItem, IdentifyItem};
 		// First of all diety heal and restore creature.
 		for(auto v : lesser_effect) {
@@ -310,9 +315,8 @@ static void pray_effect(bool success) {
 		add_value(Faith, -1, 0);
 		if(chance(70))
 			player->act(DietyNotAnswer);
-		else {
-			// TODO: Diety is anger
-		}
+		else
+			diety_say(DietySayRefuse);
 	}
 }
 
@@ -398,13 +402,33 @@ bool creature::apply(effectn v, bool run) {
 		if(run)
 			heal(xrand(3, 18) + 5);
 		break;
+	case CureAll:
+		if(hits >= hits_maximum)
+			return false;
+		if(run)
+			heal(10000);
+		break;
 	case CurePoison:
-		if(!abilities[Poison])
+		if(abilities[Poison]<=0)
 			return false;
 		if(run) {
-			auto v = xrand(2, 12);
-			fixmsg(getnm(MsgCurePoison), v, GlowGreen);
+			fixmsg(getnm(MsgCurePoison), abilities[Poison], GlowGreen);
+			abilities[Poison] = 0;
 		}
+		break;
+	case CureDisease:
+		if(abilities[Illness] <= 0)
+			return false;
+		if(run) {
+			fixmsg(getnm(MsgCurePoison), abilities[Illness], GlowGreen);
+			abilities[Illness] = 0;
+		}
+		break;
+	case RestoreMana:
+		if(mana >= mana_maximum)
+			return false;
+		if(run)
+			restore(10000);
 		break;
 	case MageArmor:
 		if(run)
@@ -447,24 +471,6 @@ bool creature::apply(effectn v, bool run) {
 	case SummonUndead:
 		return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
 	case SummonAnimals:
-		break;
-	case TotalHeal:
-		if(hits >= hits_maximum && abilities[Illness] == 0 && abilities[Poison] == 0)
-			return false;
-		if(run) {
-			act(' ', get_feel(Hits, 1));
-			hits = hits_maximum;
-			abilities[Illness] = 0;
-			abilities[Poison] = 0;
-		}
-		break;
-	case TotalRefresh:
-		if(mana >= mana_maximum)
-			return false;
-		if(run) {
-			act(' ', get_feel(Mana, 1));
-			mana = mana_maximum;
-		}
 		break;
 	case StealCoins:
 		if(money <= 0 || this == player)
@@ -527,8 +533,6 @@ bool creature::apply(effectn v, bool run) {
 				p->flags.set(QuestKnown);
 			}
 		}
-		break;
-	case RepairWeapon:
 		break;
 	case CraftWeapon:
 		break;

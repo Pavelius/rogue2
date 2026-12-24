@@ -2133,6 +2133,15 @@ void creature::say(const char* format, ...) const {
 	printv(0, "\"", 0);
 }
 
+void creature::voice(messagen header, const char* format, const char* format_param) {
+	pushvalue<stringvar_gender> push_gender(is(Female) ? 0 : 1);
+	pushvalue<stringvar_name> push_name(name());
+	print(getnm(header));
+	print(": \"");
+	printv(0, format, format_param);
+	print("\"");
+}
+
 void creature::say(speechn v) const {
 	say(getnm(speechn(v * 3 + xrand() % 3)));
 }
@@ -2405,6 +2414,18 @@ void creature::heal(int v) {
 	hits = v;
 	if(hits > last_hits)
 		fixmsg("%1i", hits - last_hits, GlowGreen);
+}
+
+void creature::restore(int v) {
+	if(v <= 0)
+		return;
+	auto last = mana;
+	v += mana;
+	if(v >= mana_maximum)
+		v = mana_maximum;
+	mana = v;
+	if(mana > last)
+		fixmsg("%1i", mana - last, GlowBlue);
 }
 
 bool creature::damage(int v, featn resistance) {

@@ -8,8 +8,7 @@ enum magicn : unsigned char;
 
 enum effectn : unsigned char {
 	// Spells
-	CureLightWounds, CureSeriousWounds, CureCriticalWounds, CureDisease, CurePoison,
-	TotalHeal, TotalRefresh,
+	CureLightWounds, CureSeriousWounds, CureCriticalWounds, CureDisease, CurePoison, CureAll, RestoreMana,
 	MageArmor, MageShield, LightSpell, Mending, Sleep, Web,
 	SummonAnimals, SummonMinions, SummonUndead,
 	DarknessSpell,

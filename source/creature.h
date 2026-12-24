@@ -262,6 +262,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	void remove(effectn v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
 	bool resist(featn resistane) const;
+	void restore(int v);
 	bool roll(abilityn v, int bonus = 0) const;
 	bool roll(formulan v) const;
 	bool roll(formulan v, int bonus) const;
@@ -272,6 +273,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	void set(featn v) { basic.set(v); }
 	void setindex(short unsigned i);
 	void update();
+	void voice(messagen header, const char* format, const char* format_param);
 	void wait(int v) { wait_refresh += v; need_end_turn = true; }
 	void wait() { wait(100); }
 };
