@@ -330,8 +330,8 @@ static int get_duration(magicn magic) {
 
 static int get_radius(magicn magic) {
 	switch(magic) {
-	case Blessed: return 10;
-	case Artifact: return 30;
+	case Blessed: return 6;
+	case Artifact: return 20;
 	default: return 3;
 	}
 }
@@ -409,7 +409,7 @@ bool creature::apply(effectn v, bool run) {
 			heal(10000);
 		break;
 	case CurePoison:
-		if(abilities[Poison]<=0)
+		if(abilities[Poison] <= 0)
 			return false;
 		if(run) {
 			fixmsg(getnm(MsgCurePoison), abilities[Poison], GlowGreen);
@@ -464,12 +464,16 @@ bool creature::apply(effectn v, bool run) {
 		if(area->darkness() < 2)
 			return false;
 		if(run)
-			enchant(LightSpell, (xrand(20, 40) + player->get(Level) * 2) * Minute);
+			enchant(LightSpell, (xrand(20, 40) + get(Level) * 2) * Minute);
+		break;
+	case DarknessSpell:
+		if(run)
+			area_set(index, set_darkness, 2 + get(Level) / 3);
 		break;
 	case SummonMinions:
-		return summon_monsters(get_minions(player->type), player->index, true, player->is(Enemy), run);
+		return summon_monsters(get_minions(type), index, true, is(Enemy), run);
 	case SummonUndead:
-		return summon_monsters(RandomUndeadLow, player->index, false, player->is(Enemy), run);
+		return summon_monsters(RandomUndeadLow, index, false, is(Enemy), run);
 	case SummonAnimals:
 		break;
 	case StealCoins:
@@ -1086,8 +1090,10 @@ bool scroll_effect(featn type, magicn magic, bool run) {
 bool scroll_effect(effectn spell, magicn magic, bool run) {
 	auto target = get_target(spell);
 	if(magic == Cursed) {
-		if(target==Item)
-			return scroll_item(CurseItem, magic, run);
+		switch(target) {
+		case Item: return scroll_item(CurseItem, magic, run);
+		default: return player->cast(DarknessSpell, 0, 0, run);
+		}
 	} else {
 		switch(spell) {
 		case LightSpell:
@@ -1107,10 +1113,10 @@ bool scroll_effect(effectn spell, magicn magic, bool run) {
 				player->enchant(MageArmor, get_duration(magic));
 			break;
 		default:
-			if(target == Item)
-				return scroll_item(spell, magic, run);
-			else
-				return player->cast(spell, 0, 0, run);
+			switch(target) {
+			case Item: return scroll_item(spell, magic, run);
+			default: return player->cast(spell, 0, 0, run);
+			}
 			break;
 		}
 	}
