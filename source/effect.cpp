@@ -71,6 +71,7 @@ static spelli spell_data[] = {
 	// Actions
 	{StealCoins, Monster, 0, {Local}, ChanceStealMoney},
 	{OpenChestLock, Feature, 0, {Local, LongTimeAction}, ChancePickChestLock},
+	{CreatePotion, Spell, 0, {LongTimeAction}, ChanceCreatePotion},
 	{RepairWeapon, Item, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
@@ -83,7 +84,6 @@ static spelli spell_data[] = {
 	{KillInnocent, Monster, 0, {Local}, ChanceBackstabbing},
 	{SearchRoom, Site, 0, {LongTimeAction}, ChanceFindItems},
 	{LearnStatue, Feature, 0, {Local, LongTimeAction}, ChanceLearnForgottenStory},
-	{CreatePotion, Spell, 0, {LongTimeAction}, ChanceCreatePotion},
 	{TalkQuest, Monster, 0, {Local, HumanOnly}},
 	{TalkToNpc, Monster, 0, {Local, HumanOnly}, ChanceGatherInformation},
 	{TalkToPlayer, Monster, 0, {Local, NpcOnly}},

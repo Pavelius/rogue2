@@ -17,9 +17,10 @@ enum effectn : unsigned char {
 	CharmPerson,
 	Gate, Teleport,
 	// Actions
-	StealCoins, OpenChestLock, RepairWeapon, CraftWeapon, Donate, Pray, GemCutting, CutWoods, GainHerbs,
+	StealCoins, OpenChestLock, CreatePotion, RepairWeapon, CraftWeapon,
+	Donate, Pray, GemCutting, CutWoods, GainHerbs,
 	MineCave, MeldOre, KillInnocent,
-	SearchRoom, LearnStatue, CreatePotion,
+	SearchRoom, LearnStatue,
 	TalkQuest, TalkToNpc, TalkToPlayer,
 	FirstSpell = CureLightWounds, LastSpell = Teleport,
 	FirstAction = StealCoins, LastAction = TalkToPlayer,
