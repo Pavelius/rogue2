@@ -82,7 +82,9 @@ extern detaili details[];
 template<> slice<siten> random_group<siten>(siten v) {
 	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
 	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
-	static siten random_wilderness[] = {HerbsPlace, PredatorsAnimals, HerdAnimals};
+	static siten random_wilderness[] = {
+		HerbsPlace, PredatorsAnimals, HerdAnimals,
+	};
 	static siten random_cave_sites[] = {
 		EmptyRoom, LootRoom, LootRoom,
 		RatFilled, MonstersLair, MonstersLair, SwarmLair, PeaceLair, SpiderNest,
@@ -1201,7 +1203,7 @@ createsitei sites[] = {
 	{"BleedingPlace", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
 	{"AncientLibrary", NoFeature, {}, {}, {}, RandomTome, {some_web}},
 	{"DeadlyRoom", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_blood}},
-	{"ChargedRoom", NoFeature, {}, {}, {}, BlueRod, {}},
+	{"ChargedRoom", NoFeature, {}, {}, {}, RandomRod, {}},
 	{"CrackedRoom", NoFeature, {}, {}, {}, RandomOre, {}},
 	{"ManaFilledRoom", NoFeature, {}, {}, {}, NoItem, {}},
 	{"GasRoom", NoFeature, {}, {}, {}, RandomLoot, {one_chest, gas_room_traps}},

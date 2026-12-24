@@ -89,7 +89,7 @@ enum itemn : unsigned char {
 	RandomTreasure, RandomCoins, RandomLoot,
 	RandomGem, RandomGemWhite, RandomYellowGem, RandomGemBlue, RandomGemGreen, RandomJewelry,
 	RandomBlades, RandomBladesSmall, RandomMartialWeapon, RandomMissileWeapon,
-	RandomPotion, RandomScroll, RandomTome,
+	RandomPotion, RandomScroll, RandomTome, RandomRod,
 	RandomHerb, RandomHerbCommon, RandomHerbUncommon, RandomHerbRare,
 	RandomMushroom, RandomCommonMushroom, RandomRareMushroom,
 	RandomArmor, RandomShield, RandomArmorOrShield, RandomWeapon, RandomFood, RandomKey,

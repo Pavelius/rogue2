@@ -293,6 +293,7 @@ const char* get_feel(abilityn v, int bonus);
 
 itemn get_remains(monstern type);
 
+monstern get_female(monstern type);
 monstern get_minions(monstern type);
 monstern get_race(monstern type);
 

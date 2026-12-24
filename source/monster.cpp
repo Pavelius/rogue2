@@ -152,6 +152,16 @@ static backgroundi backgrounds[] = {
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
 
+monstern get_female(monstern v) {
+	if(v >= LastMonster)
+		return (monstern)0;
+	auto& e1 = monsters[v];
+	auto& e2 = monsters[v+1];
+	if(!e1.stats.featable::is(Female) && e2.stats.featable::is(Female) && e1.level == e2.level && e1.race == e2.race)
+		return (monstern)(v + 1);
+	return (monstern)0;
+}
+
 int get_encounter_level(monstern type) {
 	return monsters[type].level;
 }

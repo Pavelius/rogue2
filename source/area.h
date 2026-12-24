@@ -91,7 +91,7 @@ enum shapen : unsigned char {
 	ShapeCave, ShapeCircle,
 };
 enum sitef : unsigned char {
-	SiteSearched, SiteLearned, MarkMap, EncounterNPC, EncounterMonsters, TradeGoods, HostileEncounter,
+	SiteSearched, SiteLearned, MarkMap, EncounterNPC, TradeGoods, HostileEncounter,
 };
 enum indexn : unsigned short {
 	IndexStairsUp = 0xFF00, IndexStairsDown,

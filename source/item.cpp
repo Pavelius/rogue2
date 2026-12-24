@@ -351,6 +351,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	static itemn random_mushroom[] = {RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomCommonMushroom, RandomRareMushroom};
 	static itemn random_common_mushroom[] = {FlyMushroom, MushroomOfEnergy, MushroomOfImmobility, MushroomOfKaboom, MushroomOfLostThoughts, MushroomOfMeditation, MushroomOfShivering, MushroomOfTheGlow, MushroomOfTheSwirlyMind};
 	static itemn random_rare_mushroom[] = {MuscleMushroom, MushroomOfEcstasy, MushroomOfHardiness, MushroomOfIndomitabilty, MushroomOfPurity, MushroomOfResilience, MushroomOfTheInnerLight};
+	static itemn random_rod[] = {BlueRod, GreenRod, RedRod};
 	switch(v) {
 	case RandomArmor: return random_armor;
 	case RandomArmorOrShield: return random_armor_or_shield;
@@ -378,6 +379,7 @@ template<> slice<itemn> random_group<itemn>(itemn v) {
 	case RandomOre: return random_ore;
 	case RandomPotion: return random_potion;
 	case RandomRareMushroom: return random_rare_mushroom;
+	case RandomRod: return random_rod;
 	case RandomScroll: return random_scroll;
 	case RandomShield: return random_shield;
 	case RandomTome: return random_tome;
