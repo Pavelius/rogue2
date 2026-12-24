@@ -100,7 +100,7 @@ enum featn : unsigned char {
 	Female, DarkVision, Large,
 	BleedingHit, MightyHit, ParalizeHit, SlashingHit, PierceHit,
 	StunningHit, PushHit, VorpalHit, RetaliateHit,
-	WeakPoison, StrongPoison, DeathPoison, AcidDamage, ColdDamage, FireDamage,
+	WeakPoison, StrongPoison, DeathPoison, AcidDamage, ColdDamage, FireDamage, CauseIllness,
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity, WebImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,

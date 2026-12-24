@@ -528,14 +528,7 @@ void item::consume(messagen msg_broke_away) {
 }
 
 bool item::is(featn v) const {
-	switch(v) {
-	case BleedingHit: return (type >= ShortSword && type <= GreatSword);
-	case StunningHit: return type == Mace || type == GreatMace || type == WarHammer || type == Staff;
-	case PierceHit: return type == Dagger || type == Spear;
-	case RetaliateHit: return type == Spear;
-	case Large: return type == GreatAxe || type == GreatSword || type == Staff || type == Spear;
-	default: return false;
-	}
+	return item_data[type].feats.is(v);
 }
 
 void item::setslot(item& v) {

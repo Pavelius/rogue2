@@ -793,6 +793,12 @@ static void acid_attack(creature* player) {
 	player->add(Corrosion, xrand(1, 3));
 }
 
+static void illness_attack(creature* player, int chance_ill) {
+	if(player->resist(PoisonResistance, PoisonImmunity) || !chance(chance_ill))
+		return;
+	add_value(Illness, 1, 0, 100);
+}
+
 static void poison_attack(const item& weapon) {
 	auto strenght = 0;
 	if(player->is(WeakPoison, weapon))
@@ -1023,6 +1029,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(damage > 0) {
 		opponent->damage(damage);
 		poison_attack(weapon);
+		if(player->is(CauseIllness, weapon))
+			illness_attack(opponent, 15);
 		if(critical_hit)
 			critical_effect(weapon, opponent);
 	}
