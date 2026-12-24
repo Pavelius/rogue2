@@ -147,7 +147,7 @@ static backgroundi backgrounds[] = {
 	{"Commoner"},
 	{"Fighter", {Strenght, Survival, Riding, Riding, LongSword, ChainMail, ShieldMedium}, {Metallurgy, Hunting, Climbing, Dodge}},
 	{"Rogue", {Dexterity, Stealth, Thievery, Thievery, Dagger, LeatherArmor}, {Dodge, Alertness, Haggling, Cooking}},
-	{"Cleric", {Wits, Religion, Religion, Mace, ScaleMail, ShieldMedium, CureLightWounds, CureDisease}},
+	{"Cleric", {Wits, Literacy, Religion, Religion, Mace, ScaleMail, ShieldMedium, CureLightWounds, LightSpell}, {Religion, Haggling, Alchemy, Herbalism}},
 	{"Mage", {Wits, History, Literacy, Literacy, Staff, Robe, MageArmor, Mending, LightSpell, BurningHands}, {History, Religion, Literacy, Alchemy}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");

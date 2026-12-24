@@ -71,7 +71,7 @@ static spelli spell_data[] = {
 	// Actions
 	{StealCoins, Monster, 0, {Local}, ChanceStealMoney},
 	{OpenChestLock, Feature, 0, {Local, LongTimeAction}, ChancePickChestLock},
-	{CreatePotion, Spell, 0, {LongTimeAction}, ChanceCreatePotion},
+	{CreatePotion, Feature, 0, {LongTimeAction}, ChanceCreatePotion},
 	{RepairWeapon, Item, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
@@ -355,12 +355,10 @@ static void remove_darkness(short unsigned i) {
 
 bool creature::canuse(effectn v) const {
 	switch(v) {
-	case RepairWeapon: case CraftWeapon:
-		return is_near(index, Furnance);
-	case LearnStatue:
-		return is_near(index, Statue);
-	default:
-		return true;
+	case RepairWeapon: case CraftWeapon: return is_near(index, Furnance);
+	case LearnStatue: return is_near(index, Statue);
+	case CreatePotion: return is_near(index, AlchemyTable);
+	default: return true;
 	}
 }
 
@@ -718,6 +716,10 @@ static void area_apply_fail(short unsigned index, effectn spell) {
 	}
 }
 
+static void craft_items(itemn items, variant* powers, bool success) {
+	auto gr = random_group(items);
+}
+
 static bool area_apply(short unsigned index, effectn spell, bool run) {
 	auto f = area->features[index];
 	auto t = area->tiles[index];
@@ -801,6 +803,12 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 			player->experience += 10;
 			area_set(index, ChestOpen);
 		}
+		break;
+	case CreatePotion:
+		if(f != AlchemyTable)
+			return false;
+		if(run)
+			craft_items(RandomPotion, alchemy_potions, true);
 		break;
 	default:
 		return false;
