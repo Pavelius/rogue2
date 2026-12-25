@@ -80,13 +80,18 @@ struct detaili {
 extern detaili details[];
 
 template<> slice<siten> random_group<siten>(siten v) {
-	static siten random_house[] = {PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled};
-	static siten random_building[] = {WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop};
+	static siten random_house[] = {
+		PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, PeasantHouse, RatFilled
+	};
+	static siten random_building[] = {
+		WeaponSmith, Blacksmith, Temple, Barracs, Tavern, ArmoryShop, GeneralShop, JewellerShop
+	};
 	static siten random_wilderness[] = {
-		HerbsPlace, PredatorsAnimals, HerdAnimals,
+		EmptyRoom, EmptyRoom, EmptyRoom, EmptyRoom, EmptyRoom, EmptyRoom,
+		HerbsPlace, PredatorsAnimals, HerdAnimals, LightTreeArea, DeepTreeArea, Lake, CursedGraveyard,
 	};
 	static siten random_cave_sites[] = {
-		EmptyRoom, LootRoom, LootRoom,
+		EmptyRoom, EmptyRoom, EmptyRoom, LootRoom, LootRoom,
 		RatFilled, MonstersLair, MonstersLair, SwarmLair, PeaceLair, SpiderNest,
 		WaterCistern, StatueRoom, HerbsPlace,
 		FoodStorage, AbandonedForge, OreDiposits, GemDiposits,
@@ -103,6 +108,7 @@ template<> slice<siten> random_group<siten>(siten v) {
 	default: return {};
 	}
 }
+
 template<> slice<detailn> random_group<detailn>(detailn v) {
 	static detailn random_detail[] = {Ancient, Dark, Unholy, Cold, Massive};
 	switch(v) {
@@ -873,6 +879,9 @@ static bool gen_city() {
 static bool gen_overland() {
 	create_overland_level(crcm, 0);
 	locations.sort(compare_location);
+	size_t maximum_count = xrand(8, 12);
+	if(locations.count > maximum_count)
+		locations.count = maximum_count;
 	area->stats.rooms = (unsigned char)locations.count;
 	dig_dungeon_rooms();
 	return true;
@@ -1010,7 +1019,7 @@ static void create_site(siten type) {
 		set_owner();
 	}
 	if(e.feature) {
-		area_set(center, floor_tile());
+		// area_set(center, floor_tile());
 		area_set(center, e.feature);
 	}
 	site->update();
