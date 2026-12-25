@@ -34,7 +34,7 @@ enum landscapen : unsigned char {
 	Plains, Forest, DeepForest, Swamp, Hills, Mountains, Peaks, River,
 	Caves, Mines, Ruins,
 	Village,
-	LastLandscape = Village,
+	LastLandscape = Village, RandomDungeon,
 	NoLandscape = 0xFF,
 };
 enum detailn : unsigned char {

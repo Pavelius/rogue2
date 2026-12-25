@@ -10,6 +10,7 @@
 #include "quest.h"
 #include "rand.h"
 #include "stringbuilder.h"
+#include "world.h"
 
 static unsigned long checksum() {
 	unsigned long i = 1, m = 0;
@@ -70,6 +71,7 @@ static const char* game_serial(const char* id, bool write_mode) {
 	a.set(human);
 	a.set(current_area);
 	area = bsdata<areai>::elements + current_area;
+	location = find_location(game.world_index);
 	need_update_items = true;
 	need_update_creatures = true;
 	return 0;

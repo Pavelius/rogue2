@@ -5,10 +5,14 @@
 #include "world.h"
 
 crisisi crisis;
+locationi* location;
 
+static leveli village_levels[] = {
+	{Ruins, 4},
+	{}};
 locationi location_data[] = {
 	// Human kindom
-	{GreenAcresVillage, m2i(32, 32), KingdomFaction, Village, Plains},
+	{GreenAcresVillage, m2i(32, 32), KingdomFaction, Village, Plains, village_levels},
 	{LightWoodVillage, m2i(32, 19), KingdomFaction, Village, Forest},
 	{DeppWoodVillage, m2i(39, 42), KingdomFaction, Village, DeepForest},
 	{RiverSwampVillage, m2i(18, 32), KingdomFaction, Village, Swamp},

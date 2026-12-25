@@ -696,7 +696,7 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 			world_tiles[world_index] = landscape;
 		}
 	} else {
-		landscape = Caves;
+		landscape = (level==1) ? random(RandomDungeon) : last_area_landscape;
 		auto pn = find_location(world_index);
 		if(pn) {
 			// TODO: Level of the location
@@ -760,6 +760,7 @@ static void join_followers(short unsigned boss_id, short unsigned index) {
 static void continue_enter_scene() {
 	remove_all_locals();
 	area = find_area(enter_world_index, enter_world_level);
+	location = find_location(enter_world_index);
 	if(!area)
 		area_generate(enter_world_index, enter_world_level);
 	if(!area)

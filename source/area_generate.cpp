@@ -111,6 +111,14 @@ template<> slice<detailn> random_group<detailn>(detailn v) {
 	}
 }
 
+template<> slice<landscapen> random_group<landscapen>(landscapen v) {
+	static landscapen random_dungeon[] = {Mines, Ruins, Caves};
+	switch(v) {
+	case RandomDungeon: return random_dungeon;
+	default: return {};
+	}
+}
+
 monstern random_encounter(siten v) {
 	return sites[v].encounter;
 }
