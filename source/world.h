@@ -46,8 +46,11 @@ enum factionn : unsigned char {
 };
 
 enum locationn : unsigned char {
-    GreenAcresVillage, DeppWoodVillage, VileSwapVillage, BorrowHillsVillage,
-    DwarvenKindom, OrkLand,
+    GreenAcresVillage, LightWoodVillage, DeppWoodVillage, RiverSwampVillage, RedHillsVillage,
+    DwarvenKindom, OrkBloodPeaks, DarkElfAbbys, GoblinEndlessDungeon, UndeadDarkCitadel, DragonLair,
+    OldTower, ActientTemple, FloodedBurrows, ForgottenMine, ForestGrove,
+    BanditLair, AssassinsGuild,
+    LastLocation = AssassinsGuild,
 };
 
 struct army {
@@ -74,16 +77,17 @@ struct crisisi {
 extern crisisi		crisis; // Current game major threat
 
 struct leveli {
-    landscapen      type; // Type of levels. Last level if (landscapen)0.
+    landscapen      type; // Type of levels (Dungeon, Ruins, Mines e.t.c). Last level if (landscapen)0.
     unsigned char   count; // Maximum levels of this type.
     unsigned char   levels; // Real count of levels is xrand(count/2, count).
 };
 
 struct locationi {
+    locationn       location; // This marker of current location.
     short unsigned  index; // Position on world map.
     factionn        faction; // Faction belongs to dwelling.
-    landscapen      type; // Around landscape.
-    leveli*         levels; // Area descriptors.
+    landscapen      ground, around; // Landscape in this place and around on world map. So around landscape must be same.
+    leveli*         levels; // Dungeon levels descriptor. Can be separate blocks.
 };
 extern locationi location_data[];
 extern locationi* location; // Current location on world map.
