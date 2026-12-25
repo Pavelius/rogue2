@@ -685,10 +685,23 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 	auto landscape = Plains;
 	if(level == 0) {
 		landscape = world_tiles[world_index];
-		if(landscape == NoLandscape)
-			landscape = Plains;
-	} else
+		if(landscape == NoLandscape) {
+			auto pn = find_location(world_index, 1);
+			if(pn) {
+				if(pn->index == world_index)
+					landscape = pn->ground;
+				else
+					landscape = pn->around;
+			}
+			world_tiles[world_index] = landscape;
+		}
+	} else {
 		landscape = Caves;
+		auto pn = find_location(world_index);
+		if(pn) {
+			// TODO: Level of the location
+		}
+	}
 	area_generate(landscape, world_index, level);
 }
 
@@ -813,14 +826,6 @@ static void game_clear() {
 
 static void game_create() {
 	politic_create();
-	// All region bordered by peaks
-	world_set(m2i(0, 0), Peaks, mps, 1);
-	world_set(m2i(0, 0), Peaks, 1, mps);
-	world_set(m2i(mps - 1, 0), Peaks, 1, mps);
-	world_set(m2i(0, mps - 1), Peaks, mps, 1);
-	// Start area
-	game.start_area = m2i(32, 32);
-	world_set(game.start_area, Village);
 	area_generate(game.start_area, 0);
 	// Test
 	world_set(m2i(4, 0), River);

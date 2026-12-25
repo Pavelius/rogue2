@@ -109,7 +109,7 @@ extern unsigned short current_area;
 extern unsigned short movement_rate[mps * mps];
 extern landscapen world_tiles[mps * mps];
 
-inline short unsigned m2i(unsigned char x, unsigned char y) { return y * mps + x; }
+constexpr inline short unsigned m2i(unsigned char x, unsigned char y) { return y * mps + x; }
 
 inline bool left_side(short unsigned i) { return (i % mps) == 0; }
 inline bool right_side(short unsigned i) { return (i % mps) == (mps - 1); }

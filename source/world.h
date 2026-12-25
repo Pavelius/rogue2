@@ -92,4 +92,7 @@ struct locationi {
 extern locationi location_data[];
 extern locationi* location; // Current location on world map.
 
+locationi* find_location(short unsigned i);
+locationi* find_location(short unsigned index, int range);
+
 void politic_create();
