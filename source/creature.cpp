@@ -1580,7 +1580,9 @@ static void skills_level_up() {
 	auto count = 3;
 	if(player->is(Human))
 		count++;
-	if(player->get(Wits) >= 60)
+	if(player->get(Wits) >= 40)
+		count++;
+	if(player->get(Wits) >= 70)
 		count++;
 	while(count > 0) {
 		if(!check_levelup_possible()) {

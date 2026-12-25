@@ -1,5 +1,7 @@
 #pragma once
 
+enum landscapen : unsigned char;
+
 enum crisisn : unsigned char {
     UndeadInvasion,
     GreatHorde,
@@ -43,6 +45,11 @@ enum factionn : unsigned char {
     LastFaction = BanditFaction,
 };
 
+enum locationn : unsigned char {
+    GreenAcresVillage, DeppWoodVillage, VileSwapVillage, BorrowHillsVillage,
+    DwarvenKindom, OrkLand,
+};
+
 struct army {
     factionn        owner;
     armyordern      order;
@@ -66,10 +73,19 @@ struct crisisi {
 };
 extern crisisi		crisis; // Current game major threat
 
-struct dungeoni {
-    factionn        faction; // Faction belongs to dwelling
-    unsigned char   minimum, maximum; // Minimum and maximum level count
-    unsigned short  start, count; // First level and count
+struct leveli {
+    landscapen      type; // Type of levels. Last level if (landscapen)0.
+    unsigned char   count; // Maximum levels of this type.
+    unsigned char   levels; // Real count of levels is xrand(count/2, count).
 };
+
+struct locationi {
+    short unsigned  index; // Position on world map.
+    factionn        faction; // Faction belongs to dwelling.
+    landscapen      type; // Around landscape.
+    leveli*         levels; // Area descriptors.
+};
+extern locationi location_data[];
+extern locationi* location; // Current location on world map.
 
 void politic_create();

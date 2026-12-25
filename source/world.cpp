@@ -1,4 +1,5 @@
 #include "rand.h"
+#include "slice.h"
 #include "world.h"
 
 crisisi crisis;
@@ -6,10 +7,15 @@ crisisi crisis;
 static void random_locations() {
 }
 
-void politic_create() {
+static void create_crisis() {
 	static factionn source[] = {
 		KingdomFaction, DwarfFaction, DarkElfFaction, OrkFaction,
 		GoblinFaction, UndeadFaction, DragonFaction,
 	};
+	memset(&crisis, 0, sizeof(crisis));
 	crisis.owner = maprnd(source);
+}
+
+void politic_create() {
+	create_crisis();
 }
