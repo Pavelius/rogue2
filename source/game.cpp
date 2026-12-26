@@ -896,7 +896,7 @@ static void test_player() {
 	create_creature(Human, Cleric, 1);
 	player->additem(RedRod);
 	player->additem(PickAxe);
-	player->additem(Meat);
+	player->additem(Meat, 20);
 	player->additem(Torch);
 	player->additem(KeyChest);
 	update_player();

@@ -1,4 +1,5 @@
 #include "area.h"
+#include "answers.h"
 #include "bsdata.h"
 #include "collectiona.h"
 #include "collection.h"
@@ -23,6 +24,11 @@ extern const char* statue_history[100];
 
 static void apply_effect(void* object, effectn spell);
 
+struct crafti {
+	itemn		type;
+	variant		power;
+	itemn		consume[4]; // Consume this distinct raw materials.
+};
 struct spelli {
 	effectn		id;
 	variantn	target;
@@ -344,6 +350,39 @@ static void remove_darkness(short unsigned i) {
 	if(i >= mps * mps)
 		return;
 	area_remove(i, Darkened);
+}
+
+static itemn get_basic_ingridient(itemn craft) {
+	switch(craft) {
+	case BluePotion: return Stomafillia;
+	case GreenPotion: return Stomacemptia;
+	case RedPotion: return MorgiaRoot;
+	default: return NoItem;
+	}
+}
+
+static void craft_items(const char* header, messagen action, abilityn skill, formulan receipt_count, itemn items, variant* powers, bool success) {
+	auto count = player->get(receipt_count);
+	if(count > 10)
+		count = 10;
+	if(!count)
+		return;
+	auto group = random_group(items);
+	if(!group)
+		return;
+	auto type = group.data[0];
+	for(auto i = 0; i < count; i++)
+		an.add(i, "%1 %-2", getnm(type), get_power_name(powers[i]));
+	pushvalue<answers::header> push(header);
+	auto result = choose_menu(getnm(Cancel), 0, 240, -1, false, -1);
+	if(result == -1)
+		return;
+	auto magic = Cursed;
+	item it(type);
+	it.magic = magic;
+	player->examine(it);
+	player->act(' ', getnm(action), it.namefull());
+	player->additem(it, false);
 }
 
 bool creature::canuse(effectn v) const {
@@ -704,13 +743,12 @@ static void area_apply_fail(short unsigned index, effectn spell) {
 	case Pray:
 		pray_effect(false);
 		break;
+	case CreatePotion:
+		craft_items(getnm(CreatePotion), PlayerCraftPotion, Alchemy, AlchemyReceiptCount, RandomPotion, alchemy_potions, false);
+		break;
 	default:
 		break;
 	}
-}
-
-static void craft_items(itemn items, variant* powers, bool success) {
-	auto gr = random_group(items);
 }
 
 static bool area_apply(short unsigned index, effectn spell, bool run) {
@@ -801,7 +839,7 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		if(f != AlchemyTable)
 			return false;
 		if(run)
-			craft_items(RandomPotion, alchemy_potions, true);
+			craft_items(getnm(CreatePotion), PlayerCraftPotion, Alchemy, AlchemyReceiptCount, RandomPotion, alchemy_potions, true);
 		break;
 	default:
 		return false;

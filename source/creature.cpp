@@ -2284,7 +2284,7 @@ static bool eat_edible(item& it, bool run) {
 		break;
 	case Apple:
 		add_hits += xrand(1, 2);
-		chance_raise_ability += 10;
+		chance_raise_ability += 8;
 		break;
 	case Ration:
 		add_hits += xrand(2, 7);
@@ -2300,6 +2300,8 @@ static bool eat_edible(item& it, bool run) {
 		add_hits += xrand(1, 6);
 		if(player->is(Dwarf) || player->is(DarkElf))
 			add_hits += 2;
+		else
+			chance_poison += 10;
 		chance_raise_ability += 4;
 		break;
 	case ElvenBread:
@@ -2559,6 +2561,11 @@ void creature::examine(item& it) {
 	if(type >= FirstPotion && type <= LastPotion) {
 		if(istrain(Alchemy)) {
 			auto level = get(AlchemyIdentifyLevel);
+			if(level) {
+				auto need_level = type - FirstPotion + 1;
+				if(level >= need_level)
+					it.identified = 1;
+			}
 		}
 	}
 }

@@ -1595,16 +1595,16 @@ static void player_move_cmd() {
 }
 
 void set_item_color(const item& it) {
-	if(it.countable() || !it.identified)
+	if(it.countable())
 		return;
-	if(it.is(Cursed))
+	if(!it.identified_cba)
+		fore = fore.mix(colors::form, 196);
+	else if(it.is(Cursed))
 		fore = fore.mix(colors::red, 128);
 	else if(it.is(Blessed))
 		fore = fore.mix(colors::green, 128);
 	else if(it.is(Artifact))
 		fore = fore.mix(colors::yellow, 128);
-	else
-		fore = fore.mix(colors::form, 196);
 }
 
 static void turn_player() {

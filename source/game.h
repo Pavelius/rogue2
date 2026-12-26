@@ -57,7 +57,7 @@ enum messagen : unsigned char {
 	PlayerEat, PlayerDrink, PlayerReadTome, PlayerReadScroll, PlayerKilled, PlayerHearVoice,
 	PlayerFoundNothing, PlayerFoundItem, PlayerFoundSecretDoor, PlayerFoundTrap,
 	PlayerOpenLockByKey, PlayerOpenChest, PlayerFailOpenLock, PlayerDropInPit, PlayerStickInPit,
-	PlayerCutGems, PlayerLearnStatue, PlayerLearnForgottenKnowledge,
+	PlayerCutGems, PlayerLearnStatue, PlayerLearnForgottenKnowledge, PlayerCraftPotion,
 	PlayerBlock, PlayerDodge,
 	PlayerPickUpItem, PlayerDropItem,
 	PlayerFindSomeGame, PlayerFindHerb,

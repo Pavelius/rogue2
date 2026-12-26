@@ -18,6 +18,8 @@
 
 #include "variant.h"
 
+const unsigned item_count_limit = 0xFFFF;
+
 extern bool need_update_items;
 
 enum messagen : unsigned char;
@@ -145,17 +147,18 @@ extern itemi item_data[LastItem + 1];
 struct item {
 	itemn		type;
 	union {
-		unsigned char count;
+		unsigned short count;
 		struct {
+			unsigned char power; // Item magical power index or 0 - if no magical power
 			unsigned char identified : 1; // Identified item
-			unsigned char power : 3; // Item magical power index (1-7) or 0 - if no magical power
+			unsigned char identified_cba : 1; // Identified Cursed/Blessed/Artifact status
 			unsigned char hits : 2; // 0-1 undamaged, 2 used, 3 damaged
 			magicn magic : 2; // Mundane, Cursed, Blessed, Artifact
 		};
 	};
 	constexpr item() : type((itemn)0), count(0) {}
 	constexpr item(itemn v) : type(v), count(countable() ? 1 : 0) {}
-	constexpr item(itemn v, unsigned char count) : type(v), count(count) {}
+	constexpr item(itemn v, unsigned short count) : type(v), count(count) {}
 	explicit operator bool() const { return type != (itemn)0; }
 	constexpr bool countable() const { return type >= Ration; }
 	constexpr const itemi& geti() const { return item_data[type]; }
@@ -218,6 +221,8 @@ struct wearable {
 	const item* getwear(const void* data) const;
 	int totalweight() const;
 };
+
+const char* get_power_name(variant v);
 
 item* choose_backpack();
 item* choose_backpack(wearn wear);

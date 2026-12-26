@@ -37,7 +37,7 @@ const int lb = 50;
 
 const int mp = 8;
 
-static_assert(sizeof(item) == 2, "Structure `item` must 2 bytes");
+static_assert(sizeof(item) == 4, "Structure `item` must 2 bytes");
 
 collectionv<itemlay> items;
 bool need_update_items;
@@ -558,12 +558,12 @@ void item::join(item& v) {
 	} else {
 		if(type != v.type || !v.countable())
 			return;
-		if(count >= 255)
+		if(count >= item_count_limit)
 			return;
 		int new_count = count + v.count;
-		if(new_count > 255) {
-			v.count = new_count - 255;
-			count = 255;
+		if(new_count > item_count_limit) {
+			v.count = new_count - item_count_limit;
+			count = item_count_limit;
 		} else {
 			count = (unsigned char)new_count;
 			v.clear();
@@ -572,7 +572,7 @@ void item::join(item& v) {
 	}
 }
 
-static const char* get_power_name(variant v) {
+const char* get_power_name(variant v) {
 	switch(v.type) {
 	case Ability: return power_names[v.value];
 	case Feat: return feat_power_names[v.value];
@@ -628,10 +628,11 @@ const char* item::namefull() const {
 		if(countable() && count > 1)
 			sb.adds("x%1i", count);
 	} else {
-		if(identified) {
+		if(identified_cba) {
 			if(magic)
 				sb.adds(getnm((magicn)(gi * 4 + magic)));
-		}
+		} else
+			sb.adds(getnm((magicn)(gi * 4)));
 		sb.adds(pn);
 		if(identified) {
 			auto pw = getpower();
