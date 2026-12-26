@@ -378,7 +378,18 @@ static void craft_items(const char* header, messagen action, abilityn skill, for
 	auto result = choose_menu(getnm(Cancel), 0, 240, -1, false, -1);
 	if(result == -1)
 		return;
-	auto magic = Cursed;
+	auto magic = Mundane;
+	auto skill_level = player->get(skill);
+	if(success) {
+		if(skill_level >= 40 && chance(skill_level / 2)) {
+			magic = Blessed;
+			if(skill_level >= 80 && chance(skill_level / 3))
+				magic = Artifact;
+		}
+	} else {
+		if(!chance(skill_level))
+			magic = Cursed;
+	}
 	item it(type);
 	it.magic = magic;
 	player->examine(it);
