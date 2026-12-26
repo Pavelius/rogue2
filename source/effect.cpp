@@ -58,6 +58,7 @@ static spelli spell_data[] = {
 	{DarknessSpell, Spell, 5},
 	{BlessItem, Item, 100},
 	{CurseItem, Item, 50},
+	{DetectEvilItem, Item, 10},
 	{DetectMagicItem, Item, 10},
 	{IdentifyItem, Item, 10},
 	{UncurseItem, Item, 20},
@@ -615,7 +616,7 @@ void creature::applyfail(effectn v) {
 bool item::apply(effectn v, bool run) {
 	switch(v) {
 	case BlessItem:
-		if(countable() || !identified || magic != Mundane)
+		if(countable() || !identified_cba || magic != Mundane)
 			return false;
 		if(run) {
 			act(ItemGrowColor, GlowGreen);
@@ -623,18 +624,24 @@ bool item::apply(effectn v, bool run) {
 		}
 		break;
 	case CreateArtifact:
-		if(countable() || !identified || !getpower() || magic != Blessed)
+		if(countable() || !identified_cba || !getpower() || magic != Blessed)
 			return false;
 		if(run) {
 			act(ItemGrowColor, GlowYellow);
 			magic = Artifact;
 		}
 		break;
-	case DetectMagicItem:
-		if(countable() || identified || magic != Blessed)
+	case DetectEvilItem:
+		if(countable() || identified_cba || magic != Cursed)
 			return false;
 		if(run)
-			identified = 1;
+			identified_cba = 1;
+		break;
+	case DetectMagicItem:
+		if(countable() || identified_cba)
+			return false;
+		if(run)
+			identified_cba = 1;
 		break;
 	case EnchantItem:
 		if(countable() || power || !identified)
@@ -643,15 +650,16 @@ bool item::apply(effectn v, bool run) {
 		}
 		break;
 	case IdentifyItem:
-		if(countable() || identified)
+		if(countable() || (identified && identified_cba))
 			return false;
 		if(run) {
 			identified = 1;
+			identified_cba = 1;
 			act(ItemGrowColor, GlowWhite);
 		}
 		break;
 	case UncurseItem:
-		if(countable() || !identified || magic != Cursed)
+		if(countable() || !identified_cba || magic != Cursed)
 			return false;
 		if(run) {
 			act(ItemGrowColor, GlowBlue);

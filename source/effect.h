@@ -12,7 +12,7 @@ enum effectn : unsigned char {
 	MageArmor, MageShield, LightSpell, Mending, Sleep, Web,
 	SummonAnimals, SummonMinions, SummonUndead,
 	DarknessSpell,
-	BlessItem, CurseItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
+	BlessItem, CurseItem, DetectEvilItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,
 	BurningHands, FireBolt, IceSpear, MagicMissile, Entaglement, HorrorScare, TurnUndead, MindBurn,
 	CharmPerson,
 	Gate, Teleport,
