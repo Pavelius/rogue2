@@ -540,6 +540,12 @@ static bool confirm_sell(item& it) {
 	auto owner = shop->getowner();
 	if(!owner)
 		return true;
+	auto goods = sites[shop->type].items;
+	if(!it.is(goods)) {
+		console_clear();
+		owner->say(SayDontTrash);
+		return false;
+	}
 	auto total = it.price() * player->sellprice(owner->get(Haggling)) / 100;
 	if(!total)
 		return true;

@@ -23,6 +23,7 @@ bool is_inside(T v, T random_records) {
 			if(is_inside(v, e))
 				return true;
 		}
+		return false;
 	}
 	return v == random_records;
 }
