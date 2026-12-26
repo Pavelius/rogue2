@@ -89,13 +89,6 @@ static spelli spell_data[] = {
 	{TalkToPlayer, Monster, 0, {Local, NpcOnly}},
 }; static_assert(sizeof(spell_data) / sizeof(spell_data[0]) == LastEffect + 1, "Invalid spells description count");
 
-static void add_backpack(itemn type) {
-	item it(type);
-	it.loot();
-	it.create();
-	add_item(player, it);
-}
-
 static bool is_near(short unsigned index, featuren v) {
 	return area_nearest(index, v, 1) != 0xFFFF;
 }
@@ -741,11 +734,11 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 			return false;
 		if(run) {
 			if(f == HerbsFew)
-				add_backpack(RandomHerb);
+				player->additem(RandomHerb);
 			else {
-				add_backpack(RandomHerb);
+				player->additem(RandomHerb);
 				if(chance(60))
-					add_backpack(RandomHerb);
+					player->additem(RandomHerb);
 			}
 			player->experience += 10;
 			area_apply_fail(index, spell);

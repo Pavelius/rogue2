@@ -720,20 +720,35 @@ static void pass_travel_time() {
 		return;
 	auto percent = (get_overland_move_cost(last_area_landscape) + get_overland_move_cost(area->type)) / 2;
 	auto rounds = 60 * enter_travel_hours * 100 * 6 * percent / 100;
-	if(!player->roll(ChanceRideSafe)) {
-		// Test riding for get longer
+	auto good_effect = false;
+	auto bad_effect = false;
+	if(player->roll(ChanceRideSafe))
+		good_effect = player->roll(ChanceRideGood);
+	else {
+		// Fail riding getting lost
 		rounds += rounds * xrand(20, 50) / 100;
-		if(!player->roll(ChanceRideSafe)) {
-			// TODO: test for some bad events (lose something, get in neighboard location, meet hostile creatures).
-		}
-	} else {
-		if(player->roll(ChanceRideGood)) {
-			// TODO: test for some good events (change shortcut, find something useful).
-		}
+		bad_effect = !player->roll(ChanceRideSafe);
 	}
 	auto wait_minutes = rounds / (100 * 6);
 	print(getnm(PassedTravelTime), wait_minutes / 60);
 	player->wait(rounds);
+	if(good_effect) {
+		// Hunting for prey
+		if(player->istrain(Hunting) && player->roll(Hunting)) {
+			player->act(PlayerFindSomeGame);
+			player->additem(Meat, 1);
+		}
+		// Search herbs
+		if(player->istrain(Herbalism) && player->roll(Herbalism)) {
+			player->act(PlayerFindHerb);
+			player->additem(RandomHerbCommon);
+		}
+	}
+	if(bad_effect) {
+		// You can catch desease. Maybe depend on weater (Rain, Snowfall) or landscape (Swamp).
+		if(!player->roll(Survival) && !player->resist(DiseaseResist))
+			illness_attack(player, 1, true);
+	}
 }
 
 void game_continue() {
@@ -879,13 +894,11 @@ static item create(itemn type) {
 
 static void test_player() {
 	create_creature(Human, Cleric, 1);
-	add_equipment(LeatherBoots);
-	player->additem(create(BluePotion, Hits));
-	player->additem(create(RedRod));
-	player->additem(create(PickAxe));
-	player->additem(item(Meat, 20));
-	player->additem(item(Torch, xrand(2, 4)));
-	player->additem(item(KeyChest, xrand(2, 4)));
+	player->additem(RedRod);
+	player->additem(PickAxe);
+	player->additem(Meat);
+	player->additem(Torch);
+	player->additem(KeyChest);
 	update_player();
 	human = player;
 	player->experience += 950;

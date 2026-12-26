@@ -60,6 +60,7 @@ enum messagen : unsigned char {
 	PlayerCutGems, PlayerLearnStatue, PlayerLearnForgottenKnowledge,
 	PlayerBlock, PlayerDodge,
 	PlayerPickUpItem, PlayerDropItem,
+	PlayerFindSomeGame, PlayerFindHerb,
 	ItemUseLastCharge, ItemLastAmmo,
 	PlayerFeelNothingSpecial,
 	MsgSkillFooter, PassedTravelTime,

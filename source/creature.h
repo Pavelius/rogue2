@@ -71,7 +71,7 @@ enum formulan : unsigned char {
 	AlchemyIdentifyLevel, AlchemyReceiptCount,
 	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,
 	ChanceFreeMovement, ChanceClimbPit,
-	ChanceGatherInformation,
+	ChanceGatherInformation, ChanceSurviveWildernessThreat,
 	ChanceStealMoney, ChancePickChestLock, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,
 	ChanceCreatePotion,	ChanceRepairWeapon, ChanceSwimWater,

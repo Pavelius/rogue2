@@ -209,7 +209,7 @@ struct wearable {
 	int	money;
 	creature* owner() const;
 	void additem(item& v, bool try_equip = false);
-	void additem(const item& v) { item it = v; additem(it); }
+	void additem(itemn type, unsigned char count = 0);
 	bool equip(item& v);
 	bool equip(const item& v) { item it = v; return equip(it); }
 	bool is(itemn v) const { for(auto& e : wears) if(e && e.type == v) return true; return false; }
@@ -231,7 +231,6 @@ int decoy_chance(itemn v);
 int area_count(short unsigned area_index, short unsigned index, itemn type);
 
 void add_item(short unsigned area_index, short unsigned index, item& v);
-void add_item(creature* p, item& v);
 void area_use(short unsigned area_index, short unsigned index, itemn type, int need_count);
 void drop_item(short unsigned index, item& v);
 void drop_item(short unsigned index, itemn v);

@@ -661,10 +661,21 @@ void wearable::additem(item& it, bool try_equip) {
 	if(try_equip && equip(it))
 		return;
 	auto pc = owner();
-	if(!pc)
-		return;
-	pc->examine(it);
-	add_item(pc, it);
+	if(pc) {
+		pc->examine(it);
+		add_item(0xFFFF, getbsi(pc), it);
+	}
+}
+
+void wearable::additem(itemn type, unsigned char count) {
+	item it(random(type));
+	it.loot();
+	if(it.countable()) {
+		it.count = count;
+		if(!it.count)
+			it.count = 1;
+	}
+	additem(it, false);
 }
 
 int wearable::totalweight() const {
@@ -734,7 +745,7 @@ bool item::unequip() {
 		p->say(SayItsMine);
 		return false;
 	}
-	add_item(p, *this);
+	add_item(0xFFFF, getbsi(p), *this);
 	return operator bool();
 }
 
@@ -782,7 +793,7 @@ void add_equipment(itemn type) {
 	it.create();
 	player->equip(it);
 	if(it)
-		add_item(player, it);
+		add_item(0xFFFF, getbsi(player), it);
 	auto ammo = get_ammo(type);
 	if(ammo)
 		add_equipment(ammo);

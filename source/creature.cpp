@@ -135,6 +135,7 @@ formulai formulas[] = {
 	{ChanceFreeMovement, Strenght},
 	{ChanceClimbPit, Climbing},
 	{ChanceGatherInformation, Wits},
+	{ChanceSurviveWildernessThreat, Survival},
 	{ChanceStealMoney, Thievery},
 	{ChancePickChestLock, Thievery},
 	{PenaltyTheivery, Alertness, 1, 3},
@@ -533,12 +534,6 @@ void create_monster(short unsigned index, monstern type, bool enemy) {
 		player->set(Enemy);
 }
 
-void add_item(creature* p, item& v) {
-	if(!p)
-		return;
-	add_item(0xFFFF, p - bsdata<creature>::elements, v);
-}
-
 static itemlay* next_item(itemlay* previous) {
 	if(!previous)
 		return bsdata<itemlay>::elements;
@@ -694,11 +689,6 @@ static bool use_area(short unsigned i) {
 	return true;
 }
 
-static void add_hits(creature* player, int value) {
-	if(value < 0)
-		player->damage(-value);
-}
-
 sitei* find_site(apos m) {
 	for(auto& e : bsdata<sitei>()) {
 		if(!e.ispresent())
@@ -781,12 +771,6 @@ static void acid_attack(creature* player) {
 	if(player->resist(AcidResistance))
 		return;
 	player->add(Corrosion, xrand(1, 3));
-}
-
-static void illness_attack(creature* player, int chance_ill) {
-	if(player->resist(PoisonResistance, PoisonImmunity) || !chance(chance_ill))
-		return;
-	add_value(Illness, 1, 0, 100);
 }
 
 static void poison_attack(const item& weapon) {
@@ -1021,8 +1005,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(damage > 0) {
 		opponent->damage(damage);
 		poison_attack(weapon);
-		if(player->is(CauseIllness, weapon))
-			illness_attack(opponent, 15);
+		if(player->is(CauseIllness, weapon) && chance(15))
+			illness_attack(opponent, 1, false);
 		if(critical_hit)
 			critical_effect(weapon, opponent);
 	}
@@ -1402,8 +1386,8 @@ static void check_illness_effect() {
 	if(!player->is(Illness))
 		return;
 	auto minimal_hp = player->hits_maximum / 3;
-	if(player->abilities[Hits] > minimal_hp)
-		add_hits(player, -1);
+	if(player->hits > minimal_hp)
+		player->damage(1);
 }
 
 static void check_illness_cure() {
