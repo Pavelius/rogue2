@@ -18,12 +18,9 @@ T random(T v) {
 template<typename T>
 bool is_inside(T v, T random_records) {
 	auto source = random_group(random_records);
-	while(source) {
-		for(auto e : source) {
-			if(is_inside(v, e))
-				return true;
-		}
-		return false;
+	for(auto e : source) {
+		if(is_inside(v, e))
+			return true;
 	}
 	return v == random_records;
 }

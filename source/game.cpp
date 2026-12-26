@@ -535,14 +535,13 @@ static bool confirm_sell(item& it) {
 	if(!player)
 		return true;
 	auto shop = player->getsite();
-	if(!shop)
+	if(!shop || !shop->is(TradeGoods))
 		return true;
 	auto owner = shop->getowner();
 	if(!owner)
 		return true;
 	auto goods = sites[shop->type].items;
 	if(!it.is(goods)) {
-		console_clear();
 		owner->say(SayDontTrash);
 		return false;
 	}
@@ -550,7 +549,10 @@ static bool confirm_sell(item& it) {
 	if(!total)
 		return true;
 	console_clear();
-	owner->say(getnm(ConfirmSell), it.name(), total);
+	//owner->say(getnm(ConfirmSell), it.name(), total);
+	//answer(0, SayRefuseSell);
+	//if(owner->money >= total)
+	//	answer(1, SayConfirmSell);
 	return false;
 }
 

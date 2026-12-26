@@ -800,17 +800,6 @@ void add_equipment(itemn type) {
 		add_equipment(ammo);
 }
 
-static bool item_inside(itemn value, itemn records) {
-	auto e = random_group(records);
-	while(e) {
-		for(auto v : e) {
-			if(item_inside(value, v))
-				return true;
-		}
-	}
-	return value == records;
-}
-
 bool item::is(itemn v) const {
 	if(type == v || item_data[type].basic == v)
 		return true;

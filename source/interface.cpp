@@ -110,6 +110,7 @@ static tilei feature_frames[] = {
 	{0, {28, 1}, {}, color(151, 28, 70)}, // AcidTrap
 	{0, {32, 1}, {}, color(189, 106, 45)}, // FireTrap
 	{0, {37, 1}, {}, color(189, 106, 45)}, // GasTrap
+	{0, {77, 15}, {}, color(189, 106, 45)}, // Pool
 	{7, {39, 1}, {}, color(102, 70, 18)}, // Door
 	{7, {41, 1}, {}, color(102, 70, 18)}, // OpenedDoor
 	{7, {}}, // HiddenDoor

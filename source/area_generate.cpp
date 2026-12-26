@@ -1232,6 +1232,7 @@ createsitei sites[] = {
 	{"ChargedRoom", 0, NoFeature, {}, {}, {}, RandomRod, {}},
 	{"CrackedRoom", 0, NoFeature, {}, {}, {}, RandomOre, {}},
 	{"ManaFilledRoom", 0, NoFeature, {}, {}, {}, NoItem, {}},
+	{"PoolRoom", 0, Pool, {}, {}, {}, RandomLoot, {}},
 	{"GasRoom", 0, NoFeature, {}, {}, {}, RandomLoot, {one_chest, gas_room_traps}},
 	{"ThornedArea", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
 	{"LightTreeArea", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
