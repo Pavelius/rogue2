@@ -273,6 +273,9 @@
     <ClCompile Include="world.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
+    <ClCompile Include="view_list.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
@@ -418,6 +421,9 @@
     </ClInclude>
     <ClInclude Include="archive.h">
       <Filter>Support</Filter>
+    </ClInclude>
+    <ClInclude Include="view_list.h">
+      <Filter>Interface</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
