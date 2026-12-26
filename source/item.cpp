@@ -542,7 +542,7 @@ bool item::is(featn v) const {
 
 void item::setslot(item& v) {
 	auto s = equiped();
-	if(s == Ammunition || s == Backpack)
+	if(s == Ammunition || s >= Backpack)
 		join(v);
 	else {
 		iswap(*this, v);

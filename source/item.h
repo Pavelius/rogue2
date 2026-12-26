@@ -26,7 +26,7 @@ enum glown : unsigned char;
 enum wearn : unsigned char {
 	MeleeWeapon, MeleeDefence, RangedWeapon, Ammunition,
 	Torso, Head, Neck, Backward, Girdle, Gloves, FingerRight, FingerLeft, Elbows, Legs,
-	Backpack
+	Backpack, Edible,
 };
 enum magicn : unsigned char {
 	Mundane, Cursed, Blessed, Artifact,

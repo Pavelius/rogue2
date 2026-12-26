@@ -2264,31 +2264,32 @@ static bool eat_edible(item& it, bool run) {
 	auto chance_poison = 0;
 	auto chance_raise_ability = 0;
 	auto add_hits = 0;
-	auto add_mana = 0;
 	auto taste = TasteNormal;
 	abilityn ability = Strenght;
 	player->act(' ', getnm(PlayerEat), it.name());
 	switch(it.type) {
 	case BloodyRemains:
+		chance_poison += 20;
 		if(player->is(Goblin) || player->is(Troll))
 			chance_disease += 10;
 		else if(player->is(Dwarf) || player->is(Ratling))
 			chance_disease += 30;
-		else
+		else {
+			chance_poison += 30;
 			chance_disease += 40;
+		}
 		add_hits += xrand(1, 3);
-		chance_poison += 10;
 		break;
 	case Meat:
 		add_hits += xrand(1, 4);
 		chance_disease += 10;
 		chance_poison += 30;
-		chance_raise_ability += 5;
+		chance_raise_ability += 3;
 		break;
 	case CoockedMeat:
 		add_hits += xrand(1, 6);
 		chance_poison += 10;
-		chance_raise_ability += 5;
+		chance_raise_ability += 3;
 		break;
 	case SaltedMeat:
 		add_hits += xrand(1, 3);
@@ -2300,18 +2301,30 @@ static bool eat_edible(item& it, bool run) {
 		chance_raise_ability += 10;
 		break;
 	case Ration:
-		add_hits += xrand(1, 8);
+		add_hits += xrand(2, 7);
 		break;
 	case IronRation:
-		add_hits += xrand(2, 12);
+		add_hits += xrand(5, 12);
+		break;
+	case Bread:
+		add_hits += xrand(1, 6);
+		chance_raise_ability += 4;
+		break;
+	case SpiderBread:
+		add_hits += xrand(1, 6);
+		if(player->is(Dwarf) || player->is(DarkElf))
+			add_hits += 2;
+		chance_raise_ability += 4;
 		break;
 	case ElvenBread:
-		add_hits += xrand(1, 6);
-		chance_raise_ability += 5;
+		add_hits += xrand(2, 7);
+		chance_raise_ability += 6;
 		break;
 	default:
 		break;
 	}
+	if(chance_raise_ability >= 5)
+		taste = TasteGood;
 	if(chance(chance_disease) && !player->resist(DiseaseResist)) {
 		taste = TasteBad;
 		player->add(Illness, 1); // Catch disease
