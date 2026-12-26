@@ -2268,8 +2268,6 @@ static bool eat_edible(item& it, bool run) {
 	auto taste = TasteNormal;
 	abilityn ability = Strenght;
 	player->act(' ', getnm(PlayerEat), it.name());
-	if(chance(40))
-		add_hits += 1;
 	switch(it.type) {
 	case BloodyRemains:
 		if(player->is(Goblin) || player->is(Troll))
@@ -2278,24 +2276,37 @@ static bool eat_edible(item& it, bool run) {
 			chance_disease += 30;
 		else
 			chance_disease += 40;
-		add_hits += xrand(0, 2);
+		add_hits += xrand(1, 3);
 		chance_poison += 10;
 		break;
 	case Meat:
-		add_hits += xrand(0, 2);
+		add_hits += xrand(1, 4);
 		chance_disease += 10;
+		chance_poison += 30;
+		chance_raise_ability += 5;
+		break;
+	case CoockedMeat:
+		add_hits += xrand(1, 6);
+		chance_poison += 10;
+		chance_raise_ability += 5;
+		break;
+	case SaltedMeat:
+		add_hits += xrand(1, 3);
+		chance_poison += 15;
 		chance_raise_ability += 5;
 		break;
 	case Apple:
+		add_hits += xrand(1, 2);
 		chance_raise_ability += 10;
 		break;
 	case Ration:
-		add_hits += xrand(1, 3);
+		add_hits += xrand(1, 8);
 		break;
 	case IronRation:
-		add_hits += xrand(2, 5);
+		add_hits += xrand(2, 12);
 		break;
 	case ElvenBread:
+		add_hits += xrand(1, 6);
 		chance_raise_ability += 5;
 		break;
 	default:

@@ -699,7 +699,8 @@ static void area_generate(short unsigned world_index, unsigned char level) {
 		landscape = (level==1) ? random(RandomDungeon) : last_area_landscape;
 		auto pn = find_location(world_index);
 		if(pn) {
-			// TODO: Level of the location
+			if(level==1 || chance(30))
+				landscape = pn->below;
 		}
 	}
 	area_generate(landscape, world_index, level);

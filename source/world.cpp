@@ -7,32 +7,29 @@
 crisisi crisis;
 locationi* location;
 
-static leveli village_levels[] = {
-	{Ruins, 4},
-	{}};
 locationi location_data[] = {
 	// Human kindom
-	{GreenAcresVillage, m2i(32, 32), KingdomFaction, Village, Plains, village_levels},
-	{LightWoodVillage, m2i(32, 19), KingdomFaction, Village, Forest},
-	{DeppWoodVillage, m2i(39, 42), KingdomFaction, Village, DeepForest},
-	{RiverSwampVillage, m2i(18, 32), KingdomFaction, Village, Swamp},
-	{RedHillsVillage, m2i(46, 13), KingdomFaction, Village, Hills},
+	{GreenAcresVillage, m2i(32, 32), 4, Village, Plains, Ruins},
+	{LightWoodVillage, m2i(32, 19), 0, Village, Forest},
+	{DeppWoodVillage, m2i(39, 42), 0, Village, DeepForest},
+	{RiverSwampVillage, m2i(18, 32), 0, Village, Swamp},
+	{RedHillsVillage, m2i(46, 13), 0, Village, Hills},
 	// Other factions
-	{DwarvenKindom, m2i(13, 17), DwarfFaction, Mines, Mountains},
-	{OrkBloodPeaks, m2i(60, 18), OrkFaction, Caves, Mountains},
-	{DarkElfAbbys, m2i(3, 26), DarkElfFaction, Caves, Mountains},
-	{GoblinEndlessDungeon, m2i(49, 60), GoblinFaction, Caves, Hills},
-	{UndeadDarkCitadel, m2i(3, 52), UndeadFaction, Ruins, Swamp},
-	{DragonLair, m2i(39, 3), DragonFaction, Caves, Mountains},
+	{DwarvenKindom, m2i(13, 17), 40, Mountains, Mountains, Ruins},
+	{OrkBloodPeaks, m2i(60, 18), 40, Mountains, Mountains, Caves},
+	{DarkElfAbbys, m2i(3, 26), 60, Mountains, Mountains, Caves},
+	{GoblinEndlessDungeon, m2i(49, 60), 100, Mountains, Hills, Caves},
+	{UndeadDarkCitadel, m2i(3, 52), 30, Swamp, Swamp, Caves},
+	{DragonLair, m2i(39, 3), 25, Mountains, Mountains, Mines},
 	// Random dungeons
-	{OldTower, m2i(27, 35), NeutralFaction, Ruins, Plains},
-	{ActientTemple, m2i(32, 51), NeutralFaction, Ruins, DeepForest},
-	{FloodedBurrows, m2i(15, 36), NeutralFaction, Ruins, Swamp},
-	{ForgottenMine, m2i(45, 27), NeutralFaction, Mines, Hills},
-	{ForestGrove, m2i(23, 16), NeutralFaction, Caves, Forest},
+	{OldTower, m2i(27, 35), 4, Plains, Plains},
+	{ActientTemple, m2i(32, 51), 8, DeepForest, DeepForest},
+	{FloodedBurrows, m2i(15, 36), 5, Swamp, Swamp},
+	{ForgottenMine, m2i(45, 27), 20, Hills, Hills},
+	{ForestGrove, m2i(23, 16), 10, Forest, Forest},
 	// Secret dungeons
-	{BanditLair, m2i(20, 22), BanditFaction, Caves, DeepForest},
-	{AssassinsGuild, m2i(54, 39), NeutralFaction, Ruins, DeepForest},
+	{BanditLair, m2i(20, 22), 3, DeepForest, DeepForest},
+	{AssassinsGuild, m2i(54, 39), 5, DeepForest, DeepForest},
 };
 static_assert(lenghtof(location_data) == LastLocation + 1, "Invalid locations count");
 
@@ -161,9 +158,9 @@ static void create_world() {
 }
 
 static void create_crisis() {
-	static factionn source[] = {
-		KingdomFaction, DwarfFaction, DarkElfFaction, OrkFaction,
-		GoblinFaction, UndeadFaction, DragonFaction,
+	static locationn source[] = {
+		GreenAcresVillage, DwarvenKindom, DarkElfAbbys, OrkBloodPeaks,
+		GoblinEndlessDungeon, UndeadDarkCitadel, DragonLair,
 	};
 	memset(&crisis, 0, sizeof(crisis));
 	crisis.owner = maprnd(source);

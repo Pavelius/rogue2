@@ -119,7 +119,7 @@ static tilei feature_frames[] = {
 	{4, {53, 1}}, // StairsDown
 	{0, {77, 1}}, // GreenPool
 	{0, {78, 1}}, // RedPool
-	{10, {54, 1}}, // GatePortal
+	{10, {55, 1}}, // GatePortal
 	{10, {55, 1}}, // OpenedGatePortal
 	{10, {71, 1}}, // Furnance
 	{10, {62, 1}}, // Apparatus

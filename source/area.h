@@ -167,6 +167,7 @@ struct abox : apos {
 struct createsitei {
 	typedef void(*fnsite)(const abox& rc);
 	const char*		id;
+	char			chance; // Chance to appear. 0 - is always appear when rolled to generate.
 	featuren		feature; // Feature located in center of this site 
 	monstern		owner, encounter; // Encounter monsters
 	sitefc			flags; // Any specific flags

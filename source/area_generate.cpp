@@ -1075,8 +1075,11 @@ static void area_random_sites(int count, siten group) {
 		source.add(v);
 	auto ps = random_group(group);
 	if(ps) {
-		for(auto v : random_group(group))
+		for(auto v : random_group(group)) {
+			if(sites[v].chance && !chance(sites[v].chance))
+				continue;
 			source.add(v);
+		}
 	} else
 		source.add(group);
 	zshuffle(source.data, source.count);
@@ -1091,9 +1094,15 @@ static void area_generate_sites(const landscapei& e) {
 		// Stairs up automatic generated, when is underground
 		if(area->level > 0)
 			create_site(StairsUpRoom);
-		// Stairs down generated when dungeon is not enough deep
-		if(area->level <= e.levels || chance(40))
-			create_site(StairsDownRoom);
+		auto pn = find_location(area->index);
+		if(pn) {
+			if(area->level <= pn->levels)
+				create_site(StairsDownRoom);
+		} else {
+			// Stairs down generated when dungeon is not enough deep
+			if(area->level <= e.levels || chance(40))
+				create_site(StairsDownRoom);
+		}
 	}
 	// Generate fixed sites by detail
 	for(auto v : details[area->detail].fixed)
@@ -1190,56 +1199,56 @@ landscapei landscapes[] = {
 	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 4, gen_city, place_house, 0, {CharacterHouse, ElderHouse, AlchemyLab}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {
-	{"EmptyRoom", NoFeature, {}, Human, {EncounterNPC}, NoItem, {}},
-	{"LootRoom", NoFeature, {}, Human, {EncounterNPC}, RandomLoot, {chance_loot}},
-	{"StairsUpRoom", StairsUp, {}, Human, {MarkMap}},
-	{"StairsDownRoom", StairsDown, {}, Human, {MarkMap}},
-	{"StatueRoom", Statue, {}, Human, {MarkMap}, RandomLoot},
-	{"MonstersLair", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomLoot, {some_blood, one_chest}},
-	{"SwarmLair", NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomLoot, {some_bones, one_treasure}},
-	{"PeaceLair", NoFeature, {}, RandomGoblinoid, {}, RandomLoot, {}},
-	{"Lake", NoFeature, {}, {}, {}, NoItem, {gen_lake}},
-	{"CursedGraveyard", Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {one_chest}},
-	{"CursedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
-	{"EvilTemple", AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
-	{"NeutralTemple", AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
-	{"GoodTemple", AltarGood, {}, Human, {MarkMap}, RandomLoot, {}},
-	{"ForgottenShrine", RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
-	{"AbandonedForge", Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot, one_chest}},
-	{"FoodStorage", NoFeature, {}, Rat, {MarkMap, HostileEncounter}, RandomFood, {some_web, some_items}},
-	{"WaterCistern", NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
-	{"SpiderNest", NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
-	{"DarkenedRoom", NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, chance_loot}},
-	{"TreasureRoom", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web, some_chest}},
-	{"HerbsPlace", NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
-	{"OreDiposits", NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
-	{"GemDiposits", NoFeature, {}, {}, {MarkMap}, RandomGem, {some_items}},
-	{"GateRoom", GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
-	{"AlchemyLab", AlchemyTable, {}, {}, {MarkMap}, RandomPotion, {}},
-	{"LivingStatuesRoom", NoFeature, {}, {}, {}, RandomLoot, {}},
-	{"BleedingPlace", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
-	{"AncientLibrary", NoFeature, {}, {}, {}, RandomTome, {some_web}},
-	{"DeadlyRoom", NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_blood}},
-	{"ChargedRoom", NoFeature, {}, {}, {}, RandomRod, {}},
-	{"CrackedRoom", NoFeature, {}, {}, {}, RandomOre, {}},
-	{"ManaFilledRoom", NoFeature, {}, {}, {}, NoItem, {}},
-	{"GasRoom", NoFeature, {}, {}, {}, RandomLoot, {one_chest, gas_room_traps}},
-	{"ThornedArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
-	{"LightTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
-	{"DeepTreeArea", NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
-	{"Blacksmith", Furnance, {}, {}, {MarkMap}, RandomWeapon},
-	{"Temple", AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure},
-	{"Barracs", NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon},
-	{"Tavern", NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC}, NoItem},
-	{"ArmoryShop", NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods}, RandomArmorOrShield},
-	{"WeaponSmith", NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
-	{"GeneralShop", NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
-	{"JewellerShop", NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
-	{"CharacterHouse", StairsDown, {}, {}, {MarkMap}, RandomLoot, {}},
-	{"PeasantHouse", NoFeature, {}, RandomFamily, {}},
-	{"ElderHouse", NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
-	{"RatFilledHouse", NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},
-	{"LockedHouse", NoFeature, {}, {}, {MarkMap}, RandomTreasure, {lock_doors}},
-	{"PredatorsAnimals", NoFeature, {}, RandomPredators, {HostileEncounter}, RandomTreasure, {some_blood}},
-	{"HerdAnimals", NoFeature, {}, {}, {MarkMap}},
+	{"EmptyRoom", 0, NoFeature, {}, Human, {EncounterNPC}, NoItem, {}},
+	{"LootRoom", 0, NoFeature, {}, Human, {EncounterNPC}, RandomLoot, {chance_loot}},
+	{"StairsUpRoom", 0, StairsUp, {}, Human, {MarkMap}},
+	{"StairsDownRoom", 0, StairsDown, {}, Human, {MarkMap}},
+	{"StatueRoom", 20, Statue, {}, Human, {MarkMap}, RandomLoot},
+	{"MonstersLair", 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomLoot, {some_blood, one_chest}},
+	{"SwarmLair", 0, NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomLoot, {some_bones, one_treasure}},
+	{"PeaceLair", 0, NoFeature, {}, RandomGoblinoid, {}, RandomLoot, {}},
+	{"Lake", 0, NoFeature, {}, {}, {}, NoItem, {gen_lake}},
+	{"CursedGraveyard", 0, Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {one_chest}},
+	{"CursedRoom", 0, NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"EvilTemple", 0, AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
+	{"NeutralTemple", 0, AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
+	{"GoodTemple", 0, AltarGood, {}, Human, {MarkMap}, RandomLoot, {}},
+	{"ForgottenShrine", 0, RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
+	{"AbandonedForge", 40, Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot, one_chest}},
+	{"FoodStorage", 0, NoFeature, {}, Rat, {MarkMap, HostileEncounter}, RandomFood, {some_web, some_items}},
+	{"WaterCistern", 0, NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
+	{"SpiderNest", 0, NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
+	{"DarkenedRoom", 0, NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, chance_loot}},
+	{"TreasureRoom", 0, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web, some_chest}},
+	{"HerbsPlace", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
+	{"OreDiposits", 0, NoFeature, {}, {}, {MarkMap}, RandomOre, {some_items}},
+	{"GemDiposits", 0, NoFeature, {}, {}, {MarkMap}, RandomGem, {some_items}},
+	{"GateRoom", 10, GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
+	{"AlchemyLab", 20, AlchemyTable, {}, {}, {MarkMap}, RandomPotion, {}},
+	{"LivingStatuesRoom", 0, NoFeature, {}, {}, {}, RandomLoot, {}},
+	{"BleedingPlace", 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
+	{"AncientLibrary", 40, NoFeature, {}, {}, {}, RandomTome, {some_web}},
+	{"DeadlyRoom", 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_blood}},
+	{"ChargedRoom", 0, NoFeature, {}, {}, {}, RandomRod, {}},
+	{"CrackedRoom", 0, NoFeature, {}, {}, {}, RandomOre, {}},
+	{"ManaFilledRoom", 0, NoFeature, {}, {}, {}, NoItem, {}},
+	{"GasRoom", 0, NoFeature, {}, {}, {}, RandomLoot, {one_chest, gas_room_traps}},
+	{"ThornedArea", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {some_thorns}},
+	{"LightTreeArea", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {some_trees}},
+	{"DeepTreeArea", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
+	{"Blacksmith", 0, Furnance, {}, {}, {MarkMap}, RandomWeapon},
+	{"Temple", 0, AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure},
+	{"Barracs", 0, NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon},
+	{"Tavern", 0, NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC}, NoItem},
+	{"ArmoryShop", 0, NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods}, RandomArmorOrShield},
+	{"WeaponSmith", 0, NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},
+	{"GeneralShop", 0, NoFeature, Trader, {}, {MarkMap, TradeGoods}, RandomFood},
+	{"JewellerShop", 0, NoFeature, DwarfJeweller, {}, {MarkMap, TradeGoods}, RandomJewelry},
+	{"CharacterHouse", 0, StairsDown, {}, {}, {MarkMap}, RandomLoot, {}},
+	{"PeasantHouse", 0, NoFeature, {}, RandomFamily, {}},
+	{"ElderHouse", 0, NoFeature, Elder, RandomPeasant, {MarkMap}, RandomTreasure},
+	{"RatFilledHouse", 0, NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},
+	{"LockedHouse", 0, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {lock_doors}},
+	{"PredatorsAnimals", 0, NoFeature, {}, RandomPredators, {HostileEncounter}, RandomTreasure, {some_blood}},
+	{"HerdAnimals", 0, NoFeature, {}, {}, {MarkMap}},
 }; static_assert(lenghtof(sites) == LastSite + 1);
