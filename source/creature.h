@@ -106,6 +106,7 @@ enum monstern : unsigned char {
 	GiantFrog, GiantBat, GiantLizard, GiantSpider,
 	GiantAnt, GiantAntWarrior, GiantAntQueen, GiantBee, GiantBeeWarrior, GiantBeeQueen,
 	Rabbit, RabbitFemale, Racoon, Rat,
+	AliveStatue, AliveIronStatue, AliveGranitStatue,
 	Skeleton, Zombie, Ghoul, GhoulFemale,
 	PriestOfGod, DwarfSmith, DwarfBartender, DwarfJeweller, Trader, Druid, Elder, Beggar, BeggarFemale,
 	MilitiaLeader, Milita, MilitiaFemale,

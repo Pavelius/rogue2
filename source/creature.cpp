@@ -906,10 +906,12 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 			armor = 0;
 		}
 	}
-	if(player->is(PierceHit, weapon))
-		armor = 0;
-	else if(player->is(SlashingHit, weapon))
-		armor /= 2;
+	if(!opponent->is(ArmorPierceImmunity)) {
+		if(player->is(PierceHit, weapon))
+			armor = 0;
+		else if(player->is(SlashingHit, weapon))
+			armor /= 2;
+	}
 	if(player->is(MightyHit, weapon))
 		damage += 2;
 }
@@ -2518,7 +2520,7 @@ void creature::raise(abilityn v) {
 		basic.abilities[v] += xrand(3, 5);
 		break;
 	case Hits: case Mana:
-		basic.abilities[v] += xrand(3, 8);
+		basic.abilities[v] += xrand(5, 10);
 		break;
 	case DamageMelee: case DamageRanged: case DamageThrown:
 	case Armor: case Block: case BlockRanged:

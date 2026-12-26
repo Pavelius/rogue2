@@ -103,7 +103,7 @@ enum featn : unsigned char {
 	StunningHit, PushHit, VorpalHit, RetaliateHit,
 	WeakPoison, StrongPoison, DeathPoison, AcidDamage, ColdDamage, FireDamage, CauseIllness,
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
-	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity, WebImmunity,
+	AcidImmunity, ArmorPierceImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity, WebImmunity,
 	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,
 	All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
 	UseUntrained, NpcOnly, HumanOnly, LongTimeAction, ToolRequired,
