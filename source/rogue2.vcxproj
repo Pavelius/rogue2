@@ -89,7 +89,7 @@
     <ClCompile Include="main_util.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="manual.cpp" />
+    <ClCompile Include="game_manual.cpp" />
     <ClCompile Include="math.cpp" />
     <ClCompile Include="monster.cpp" />
     <ClCompile Include="png.cpp">
@@ -160,7 +160,6 @@
     <ClInclude Include="item.h" />
     <ClInclude Include="itemlay.h" />
     <ClInclude Include="keyname.h" />
-    <ClInclude Include="manual.h" />
     <ClInclude Include="math.h" />
     <ClInclude Include="point.h" />
     <ClInclude Include="posable.h" />

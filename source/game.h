@@ -49,6 +49,7 @@ enum messagen : unsigned char {
 	Abilities, Skills, Races, Spells,
 	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
+	ManaCost, SpellTarget,
 	LevelUp, MsgMultiplyChoose, ChooseFavorSpell,
 	MsgHeal, MsgCurePoison, MsgTwoHands, MsgLocked,
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
@@ -128,6 +129,7 @@ void main_util();
 void open_backpack();
 void open_drop_item();
 void open_inventory();
+void open_manual();
 void open_ground();
 void paint_item_description(int index, long value, const char* format);
 bool pass_all_test();

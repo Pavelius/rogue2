@@ -5,6 +5,7 @@ struct item;
 
 enum featn : unsigned char;
 enum magicn : unsigned char;
+enum variantn : unsigned char;
 
 enum effectn : unsigned char {
 	// Spells
@@ -38,6 +39,8 @@ struct spellable {
 
 int get_action_cost(effectn v);
 int get_mana(effectn v);
+
+variantn get_target(effectn v);
 
 bool player_cando(effectn v);
 bool scroll_effect(effectn type, magicn magic, bool run);

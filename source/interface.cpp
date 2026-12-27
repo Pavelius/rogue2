@@ -30,7 +30,6 @@
 #include "indexa.h"
 #include "itemlay.h"
 #include "keyname.h"
-#include "manual.h"
 #include "print.h"
 #include "pushvalue.h"
 #include "rand.h"

@@ -156,7 +156,7 @@
     <ClCompile Include="draw_move.cpp">
       <Filter>Interface</Filter>
     </ClCompile>
-    <ClCompile Include="manual.cpp">
+    <ClCompile Include="game_manual.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
     <ClCompile Include="bin_font.cpp">
@@ -394,9 +394,6 @@
     </ClInclude>
     <ClInclude Include="draw_move.h">
       <Filter>Interface</Filter>
-    </ClInclude>
-    <ClInclude Include="manual.h">
-      <Filter>Logic</Filter>
     </ClInclude>
     <ClInclude Include="creaturea.h">
       <Filter>Logic</Filter>

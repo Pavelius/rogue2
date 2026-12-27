@@ -108,7 +108,7 @@ int get_action_cost(effectn v) {
 	return 100;
 }
 
-static variantn get_target(effectn v) {
+variantn get_target(effectn v) {
 	return spell_data[v].target;
 }
 

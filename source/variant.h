@@ -12,7 +12,8 @@ enum tilen : unsigned char;
 
 enum variantn : unsigned char {
 	Variant,
-	Ability, Feat, Feature, Gender, Item, Monster, Site, Spell, Tile
+	Ability, Feat, Feature, Gender, Item, Monster, Site, Spell, Tile,
+	LastVariant = Tile,
 };
 union variant {
 	struct {
