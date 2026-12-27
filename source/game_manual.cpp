@@ -91,7 +91,7 @@ static void content_window() {
 	auto value = content.data[content_current];
 	sb.add("#%1\n", content_names[value]);
 	switch(topic) {
-	case Skills: content_skills(sb, (abilityn)value); break;
+	case Abilities: case Skills: content_skills(sb, (abilityn)value); break;
 	case Spells: content_spells(sb, (effectn)value); break;
 	default: break;
 	}
@@ -103,13 +103,20 @@ static void check_topic_elements() {
 	if(current == topic_current)
 		return;
 	current = topic_current;
+	content_origin = 0;
+	content_current = 0;
 	content.clear();
 	auto topic = topic_elements[topic_current];
 	switch(topic) {
 	case Abilities: content.select(Strenght, Wits); content_names = bsenum<abilityn>::names; break;
 	case Races: content.select(FirstRace, LastRace, 2); content_names = bsenum<monstern>::names; break;
-	case Skills: content.select(FirstSkill, LastSkill); content_names = bsenum<abilityn>::names; break;
 	case Spells: content.select(FirstSpell, LastSpell); content_names = bsenum<effectn>::names; break;
+	case Skills:
+		content.select(FirstSkill, LastSkill);
+		content.add(WeaponSkill);
+		content.add(BalisticSkill);
+		content_names = bsenum<abilityn>::names;
+		break;
 	default: content.clear(); content_names = 0; break;
 	}
 	content.sort(compare_content);

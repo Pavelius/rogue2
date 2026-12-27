@@ -4,6 +4,7 @@ typedef void(*fnlistrow)(int index, void* data);
 typedef void(*fnevent)();
 
 extern int list_hilite;
+extern int* list_current;
 
 int list_per_page(int row_height);
 

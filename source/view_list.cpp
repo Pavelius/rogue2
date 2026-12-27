@@ -4,10 +4,10 @@
 #include "view_list.h"
 
 int list_hilite;
+int* list_current;
 
 static int list_index_value;
 static int* list_origin;
-static int* list_current;
 
 static void rectf_hilite() {
 	pushvalue<alpha> push_alpha((list_hilite != -1 && hpressed) ? 32 : 64);
@@ -133,8 +133,6 @@ void paint_list(int& origin, int& current, int maximum, void* elements, size_t e
 			if(hkey == MouseLeft) {
 				if(hpressed)
 					execute(choose, (long)i, 0, &current);
-				//else if(choose)
-				//	execute(choose, (long)pd, i, 0);
 			}
 		}
 		caret.y += row_height;
