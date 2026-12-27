@@ -1,12 +1,15 @@
 #include "answers.h"
 #include "area.h"
 #include "bsdata.h"
+#include "collection.h"
 #include "creature.h"
 #include "creaturea.h"
 #include "draw.h"
 #include "game.h"
 #include "print.h"
+#include "pushvalue.h"
 #include "rand.h"
+#include "view_list.h"
 
 static bool show_grid = true;
 
@@ -116,7 +119,7 @@ static void debug_possession() {
 	for(auto p : creatures) {
 		if(p == human)
 			continue;
-		if(area_range(human->index, p->index)>=6)
+		if(area_range(human->index, p->index) >= 6)
 			continue;
 		an.add((long)p, p->name());
 	}

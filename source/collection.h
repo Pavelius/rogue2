@@ -24,7 +24,7 @@ struct collection : adat<unsigned char, 256> {
 	void group(fncgroup proc);
 	void distinct();
 	void match(fncfilter proc, bool keep);
-	void select(unsigned char v1, unsigned char v2);
+	void select(unsigned char v1, unsigned char v2, unsigned char step = 1);
 	void select(unsigned char v1, unsigned char v2, fncfilter proc, bool keep);
 	void shuffle();
 	void sort(fncompare proc) { qsort(data, count, sizeof(data[0]), proc); }

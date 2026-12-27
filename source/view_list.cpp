@@ -5,103 +5,137 @@
 
 int list_hilite;
 
-void correct_list(int& origin, int maximum, int per_page) {
-	if(origin + per_page > maximum)
-		origin = maximum - per_page + 1;
-	if(origin < 0)
-		origin = 0;
+static int list_index_value;
+static int* list_origin;
+static int* list_current;
+
+static void rectf_hilite() {
+	pushvalue<alpha> push_alpha((list_hilite != -1 && hpressed) ? 32 : 64);
+	pushvalue<fore> push_fore(colors::button);
+	rectf();
 }
 
-void correct_list_minimal(int& current, int maximum) {
+static void rectb_focus() {
+	pushvalue<fore> push_fore(colors::button);
+	rectb();
+}
+
+static void correct_list(int& current, int maximum) {
 	if(current >= maximum)
 		current = maximum - 1;
 	if(current < 0)
 		current = 0;
 }
 
-void correct_list(int& origin, int& current, int maximum, int per_page) {
-	correct_list_minimal(current, maximum);
-	correct_list(origin, maximum, per_page);
-}
-
-static void mouse_input_list(int& origin, int maximum, int row_height) {
-	if(!ishilite())
+void ensure_visible(int& origin, int current, int maximum, int per_page) {
+	auto origin_next = origin + per_page;
+	if(current >= origin && current < origin_next)
 		return;
-	auto per_page = (height + row_height - 1) / row_height;
+	else if(current < origin)
+		origin = current;
+	else
+		origin = current - (per_page - 1);
+	if(origin < 0)
+		origin = 0;
+}
+
+static void cbsetlist() {
+	cbsetint();
+	*list_origin = list_index_value;
+}
+
+static bool set_value(int& origin, int& result, int value, int maximum, int per_page) {
+	correct_list(value, maximum);
+	if(value == result)
+		return false;
+	if(value >= origin && value < origin + per_page)
+		execute(cbsetint, value, 0, &result);
+	else if(value < origin) {
+		list_index_value = value;
+		list_origin = &origin;
+		execute(cbsetlist, value, 0, &result);
+	} else {
+		list_index_value = value - per_page + 1;
+		if(list_index_value < 0)
+			list_index_value = 0;
+		list_origin = &origin;
+		execute(cbsetlist, value, 0, &result);
+	}
+	return true;
+}
+
+void input_list(int& origin, int& current, int maximum, int per_page) {
 	switch(hkey) {
-	case MouseWheelUp: execute(cbsetint, origin - 1, 0, &origin); break;
-	case MouseWheelDown: execute(cbsetint, origin + 1, 0, &origin); break;
+	case KeyUp: set_value(origin, current, current - 1, maximum, per_page); break;
+	case KeyDown: set_value(origin, current, current + 1, maximum, per_page); break;
+	case KeyHome: set_value(origin, current, 0, maximum, per_page); break;
+	case KeyEnd: set_value(origin, current, maximum - 1, maximum, per_page); break;
+	case KeyPageDown:
+		set_value(origin, current,
+			(current == origin + (per_page - 1)) ? current + (per_page - 1) : origin + (per_page - 1),
+			maximum, per_page);
+		break;
+	case KeyPageUp:
+		set_value(origin, current,
+			(current == origin) ? current - (per_page - 1) : origin,
+			maximum, per_page);
+		break;
 	default: break;
 	}
 }
 
-static void cbsetintev() {
-	auto p = (int*)hobject;
-	*p = hparam;
+int list_per_page(int row_height) {
+	return (height + row_height - 1) / row_height;
 }
 
-static void input_list(int& origin, int& current, int maximum, point size) {
-	auto per_row = imax(1, width / size.x);
-	auto per_page = ((height + size.y - 1) / size.y) * per_row;
-	switch(hkey) {
-	case KeyLeft: execute(cbsetintev, current - 1, (long)&origin, &current); break;
-	case KeyRight: execute(cbsetintev, current + 1, (long)&origin, &current); break;
-	case KeyUp: execute(cbsetintev, current - per_row, (long)&origin, &current); break;
-	case KeyDown: execute(cbsetintev, current + per_row, (long)&origin, &current); break;
-	default: break;
-	}
+static void check_focus(int& current) {
+	if(!list_current)
+		list_current = &current;
 }
 
-static void mouse_input_scroll(int& origin, int maximum, int per_page, int slider_height, int bar_position, int bar_height) {
-	static int bar_position_start;
-	static point mouse_start;
-	pushrect push;
-	rect ru = {caret.x, caret.y, caret.x + width, caret.y + bar_position - 1};
-	rect rb = {caret.x, caret.y + bar_position, caret.x + width, caret.y + bar_position + bar_height - 1};
-	rect rd = {caret.x, caret.y + bar_position + bar_height, caret.x + width, caret.y + slider_height};
-	if(hkey == MouseLeft && hmouse.in(ru)) {
-		if(!hpressed)
-			execute(cbsetint, origin - per_page + 1, 0, &origin);
-	} else if(hkey == MouseLeft && hmouse.in(rd)) {
-		if(!hpressed)
-			execute(cbsetint, origin + per_page - 1, 0, &origin);
-	}
+void choose_list_command() {
+	list_current = (int*)hobject;
+	if(list_current)
+		*list_current = hparam;
 }
 
-static void rectf_hilite() {
-	auto push_alpha = alpha; alpha = hpressed ? 64 : 32;
-	auto push_fore = fore; fore = colors::white;
-	rectf();
-	fore = push_fore;
-	alpha = push_alpha;
-}
-
-void paint_list(int& origin, int maximum, void* elements, size_t element_size, int row_height, fnlistrow proc, fnlistrowallow proc_allow, fnevent choose) {
+void paint_list(int& origin, int& current, int maximum, void* elements, size_t element_size, int row_height, fnlistrow proc, fnevent choose) {
 	if(!height || !width || !row_height)
 		return;
 	pushrect push;
 	pushvalue<clipping> push_clip; setclipall();
+	// Prepare list and input keys
+	if(!choose)
+		choose = choose_list_command;
 	auto per_page = (height + row_height - 1) / row_height;
-	correct_list(origin, maximum, per_page);
-	mouse_input_list(origin, maximum, row_height);
+	check_focus(current);
 	if(!ishilite())
 		list_hilite = -1;
 	else
 		list_hilite = origin + (hmouse.y - caret.y) / row_height;
+	correct_list(current, maximum);
+	ensure_visible(origin, current, maximum, per_page);
+	if(list_current == &current)
+		input_list(origin, current, maximum, per_page);
+	// Paint rows
 	height = row_height;
 	for(auto i = origin; i < maximum; i++) {
 		if(i > origin + per_page)
 			break;
 		auto pd = (unsigned char*)elements + element_size * i;
-		auto allow = proc_allow ? proc_allow(i, pd) : true;
-		if(i == list_hilite) {
-			if(allow)
-				rectf_hilite();
+		if(i == current) {
+			rectf_hilite();
+			if(list_current == &current)
+				rectb_focus();
 		}
 		proc(i, pd);
-		if(allow && choose && i == list_hilite) {
-			if(hkey == MouseLeft && !hpressed)
-				execute(choose, (long)pd, i, 0);
+		if(i == list_hilite) {
+			if(hkey == MouseLeft) {
+				if(hpressed)
+					execute(choose, (long)i, 0, &current);
+				//else if(choose)
+				//	execute(choose, (long)pd, i, 0);
+			}
 		}
 		caret.y += row_height;
 	}

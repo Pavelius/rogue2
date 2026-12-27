@@ -44,6 +44,7 @@ color colors::special;
 color colors::tips::text;
 color colors::tips::back;
 
+point focus_pos;
 long hparam, hparam2;
 const void* hobject;
 color fore, fore_stroke; // Current context colors
@@ -1787,23 +1788,24 @@ void blit(surface& ds, int x1, int y1, int w, int h, unsigned flags, const surfa
 			w, h, 4);
 }
 
-void blit(surface& dest, int x, int y, int width, int height, unsigned flags, const surface& source, int x_source, int y_source, int width_source, int height_source) {
+void blit(surface& d, int x, int y, int width, int height, unsigned flags, const surface& source, int x_source, int y_source, int width_source, int height_source) {
 	if(width == width_source && height == height_source) {
-		blit(dest, x, y, width, height, flags, source, x_source, y_source);
+		blit(d, x, y, width, height, flags, source, x_source, y_source);
 		return;
 	}
-	if(source.bpp != dest.bpp)
+	if(source.bpp != d.bpp)
 		return;
-	if(!corrects(dest, x, y, width, height))
+	if(!corrects(d, x, y, width, height))
 		return;
 	if(!corrects(source, x_source, y_source, width_source, height_source))
 		return;
 	int ox;
 	if(!correctb(x_source, y_source, width, height, ox))
 		return;
+	auto& s = const_cast<surface&>(source);
 	scale32(
-		dest.ptr(x, y), dest.scanline, width, height,
-		const_cast<surface&>(source).ptr(x_source, y_source) + ox * 4, source.scanline, width_source, height_source);
+		d.ptr(x, y), d.scanline, width, height,
+		s.ptr(x_source, y_source) + ox * 4, s.scanline, width_source, height_source);
 }
 
 const pma* pma::getheader(const char* id) const {
@@ -2170,7 +2172,7 @@ void button_clear() {
 }
 
 void button_check(unsigned key, bool execute_by_press) {
-	static rect	button_rect;
+	static point focus_pos;
 	button_clear();
 	if(input_disabled)
 		return;
@@ -2179,22 +2181,22 @@ void button_check(unsigned key, bool execute_by_press) {
 		button_hilited = true;
 		if(hkey == MouseLeft) {
 			if(hpressed)
-				button_rect = rc;
+				focus_pos = caret;
 			if(hpressed == execute_by_press)
 				button_executed = true;
 		}
 	}
 	if(hkey == MouseLeft && !hpressed)
-		button_rect.clear();
+		focus_pos.clear();
 	if(key && hkey == key)
-		button_rect = rc;
+		focus_pos = caret;
 	else if(hkey == InputKeyUp) {
-		if(button_rect == rc) {
+		if(focus_pos == caret) {
 			button_executed = true;
-			button_rect.clear();
+			focus_pos.clear();
 		}
 	}
-	if(button_rect == rc)
+	if(focus_pos == caret)
 		button_pressed = true;
 }
 

@@ -45,10 +45,10 @@ void collection::group(fncgroup proc) {
 	distinct();
 }
 
-void collection::select(unsigned char v1, unsigned char v2) {
+void collection::select(unsigned char v1, unsigned char v2, unsigned char step) {
 	auto ps = data;
 	auto pe = endof();
-	for(auto v = v1; v != v2; v++) {
+	for(auto v = v1; v <= v2; v += step) {
 		if(ps >= pe)
 			break;
 		*ps++ = v;

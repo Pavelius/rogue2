@@ -158,6 +158,7 @@ struct surface {
 extern long	hparam, hparam2; // Command context or parameters
 extern const void* hobject; // Command object
 
+extern void* focus;
 extern color fore, fore_stroke;
 extern unsigned char alpha; // Current global alpha value
 extern point text_next; // After each text output contain position next glyph.

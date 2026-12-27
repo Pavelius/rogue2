@@ -803,7 +803,7 @@ static void paint_button(const char* format, bool pressed) {
 	text(format, -1, TextBold);
 }
 
-static void button(const char* title, unsigned key, int format_width) {
+void button(const char* title, unsigned key, int format_width) {
 	if(format_width == -1)
 		format_width = textw(title) + metrics::padding * 2;
 	pushvalue<width> push(format_width);
@@ -1795,6 +1795,7 @@ static void player_move_world_cmd() {
 
 void choose_player_world_move() {
 	while(ismodal()) {
+		update_player();
 		fillform();
 		paint_world_low();
 		paint_world_high();

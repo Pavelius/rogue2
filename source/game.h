@@ -45,7 +45,8 @@ enum glown : unsigned char {
 };
 
 enum messagen : unsigned char {
-	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory, Skills,
+	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory,
+	Abilities, Skills, Races, Spells,
 	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	LevelUp, MsgMultiplyChoose, ChooseFavorSpell,
@@ -105,6 +106,7 @@ inline sprite* gres(resid id) { return resid_data[id]; }
 
 void answer(long param, speechn v, ...);
 void add_answer_items(short unsigned area_index, short unsigned index, fnvisible filter);
+void button(const char* title, unsigned key, int format_width);
 void cast_spell();
 void cast_last_spell();
 void choose_player_move();

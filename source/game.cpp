@@ -852,12 +852,6 @@ static void game_clear() {
 static void game_create() {
 	politic_create();
 	area_generate(game.start_area, 0);
-	// Test
-	world_set(m2i(4, 0), River);
-	world_set(m2i(4, 1), River);
-	world_set(m2i(4, 2), River);
-	world_set(m2i(4, 3), River);
-	world_set(m2i(5, 3), River);
 }
 
 static void put_item(short unsigned i, itemn v) {
