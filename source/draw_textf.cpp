@@ -107,14 +107,14 @@ static const char* skip_line(const char* p) {
 extern sprite* resid_data[];
 
 static void paint_image(int ri, int id) {
+	if(!clipping) // Perfomance optimiation
+		return;
 	auto ps = resid_data[ri];
 	if(!ps)
 		return;
-	width = ps->get(id).sx;
-	height = ps->get(id).sy;
-	if(!clipping) // Perfomance optimiation
-		return;
-	image(ps, id, ImageNoOffset);
+	// width = ps->get(id).sx;
+	// height = ps->get(id).sy;
+	image(ps, id, 0);
 }
 
 static bool match(const char** string, const char* name) {

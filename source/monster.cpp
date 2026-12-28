@@ -17,10 +17,13 @@
 #include "adat.h"
 #include "bsdata.h"
 #include "creature.h"
+#include "game.h"
 #include "generate.h"
 #include "math.h"
+#include "pushvalue.h"
 #include "rand.h"
 #include "slice.h"
+#include "stringbuilder.h"
 
 struct statblock : statable, spellable {
 	adat<itemn, 8> items;
@@ -247,4 +250,20 @@ void player_apply(backgroundn type) {
 	apply_stats(backgrounds[player->background].stats);
 	for(auto i = 2; i > 0; i--)
 		player->raise(maprnd(backgrounds[player->background].random));
+}
+
+static void add(stringbuilder& sb, abilityn id, int value) {
+	sb.addn("%1:\t%2i", getnm(id), value);
+}
+
+void content_monsters(stringbuilder& sb, monstern page) {
+	auto& e = monsters[page];
+	sb.addn("/tab 64");
+	sb.addn("/x -64 y 70 image %1i %2i", ResMonsters, page - FirstMonster);
+	add(sb, Level, e.level);
+	add(sb, Strenght, e.strenght);
+	add(sb, Dexterity, e.dexterity);
+	add(sb, Wits, e.wits);
+	add(sb, Hits, e.level);
+	add(sb, Mana, e.level);
 }

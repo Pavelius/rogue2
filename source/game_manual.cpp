@@ -83,8 +83,7 @@ static void content_spells(stringbuilder& sb, effectn page) {
 	add(sb, ManaCost, get_mana(page));
 }
 
-static void content_monsters(stringbuilder& sb, monstern page) {
-}
+void content_monsters(stringbuilder& sb, monstern page);
 
 static void content_window() {
 	if(!content || content_current >= (int)content.count)
