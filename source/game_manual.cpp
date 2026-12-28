@@ -132,6 +132,7 @@ void open_manual() {
 	const int window_height = 303;
 	auto text_height = texth() + 2;
 	while(ismodal()) {
+		clear_focus_data();
 		check_topic_elements();
 		fillform();
 		setpos(8, 8, 80, window_height);
@@ -148,6 +149,7 @@ void open_manual() {
 		setpos(4, getheight() - text_height - metrics::padding);
 		button(getnm(Cancel), KeyEscape, -1);
 		fire(buttoncancel);
+		input_focus();
 		domodal();
 	}
 }

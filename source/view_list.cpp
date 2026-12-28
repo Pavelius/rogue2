@@ -87,11 +87,6 @@ int list_per_page(int row_height) {
 	return (height + row_height - 1) / row_height;
 }
 
-static void check_focus(int& current) {
-	if(!focus)
-		focus = &current;
-}
-
 void choose_list_command() {
 	focus = (void*)hobject;
 	if(focus)
@@ -107,7 +102,7 @@ void paint_list(int& origin, int& current, int maximum, void* elements, size_t e
 	if(!choose)
 		choose = choose_list_command;
 	auto per_page = (height + row_height - 1) / row_height;
-	check_focus(current);
+	check_focus(&current);
 	if(!ishilite())
 		list_hilite = -1;
 	else

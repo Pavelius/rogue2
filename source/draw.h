@@ -281,6 +281,10 @@ inline void	setclip() { clipping.set(0, 0, getwidth(), getheight()); }
 inline void	setclipall() { setclip({caret.x, caret.y, caret.x + width, caret.y + height}); }
 inline void	setpos(const rect& v) { setpos(v.x1, v.y1, v.width(), v.height()); }
 
+void check_focus(void* v); // External focus handling
+void clear_focus_data();
+void input_focus();
+
 void breakmodal(long result);
 void buttoncancel();
 void buttonok();

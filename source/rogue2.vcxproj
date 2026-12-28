@@ -79,6 +79,7 @@
     <ClCompile Include="indexa.cpp" />
     <ClCompile Include="information.cpp" />
     <ClCompile Include="interface_debug.cpp" />
+    <ClCompile Include="view_focus.cpp" />
     <ClCompile Include="view_list.cpp" />
     <ClCompile Include="world.cpp" />
     <ClCompile Include="quest.cpp" />

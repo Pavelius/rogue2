@@ -276,6 +276,9 @@
     <ClCompile Include="view_list.cpp">
       <Filter>Interface</Filter>
     </ClCompile>
+    <ClCompile Include="view_focus.cpp">
+      <Filter>Interface</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sprite_util.h">
