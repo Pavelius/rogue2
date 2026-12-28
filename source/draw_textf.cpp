@@ -104,15 +104,17 @@ static const char* skip_line(const char* p) {
 	return skipcr(p);
 }
 
-static void paint_image(const char* name, int id, const char* folder) {
-//	auto ps = gres(name, folder);
-//	if(!ps)
-//		return;
-//	width = ps->get(id).sx;
-//	height = ps->get(id).sy;
-//	if(!clipping) // Perfomance optimiation
-//		return;
-//	image(ps, id, ImageNoOffset);
+extern sprite* resid_data[];
+
+static void paint_image(int ri, int id) {
+	auto ps = resid_data[ri];
+	if(!ps)
+		return;
+	width = ps->get(id).sx;
+	height = ps->get(id).sy;
+	if(!clipping) // Perfomance optimiation
+		return;
+	image(ps, id, 0);
 }
 
 static bool match(const char** string, const char* name) {
@@ -372,10 +374,18 @@ static const char* parse_widget_command(const char* p) {
 			width = getparam(p);
 			continue;
 		} else if(equaln(p, "x")) {
-			caret.x = push_caret.x + getparam(p);
+			auto v = getparam(p);
+			if(v > 0)
+				caret.x = push_caret.x + v;
+			else
+				caret.x = push_caret.x + width + v;
 			continue;
 		} else if(equaln(p, "y")) {
-			caret.y = push_caret.y + getparam(p);
+			auto v = getparam(p);
+			if(v > 0)
+				caret.y = push_caret.y + v;
+			else
+				caret.y = push_caret.y + height + v;
 			continue;
 		} else if(equaln(p, "a")) {
 			alpha = getparam(p);
@@ -407,10 +417,9 @@ static const char* parse_widget_command(const char* p) {
 			continue;
 		} else if(equaln(p, "image")) {
 			sb.clear();
-			auto name = getparam(p, sb);
+			auto ri = getparam(p);
 			auto id = getparam(p);
-			auto folder = getparam(p, sb);
-			paint_image(name, id, folder);
+			paint_image(ri, id);
 		} else if(equaln(p, "text")) {
 			sb.clear();
 			p = read_lf(p, sb);

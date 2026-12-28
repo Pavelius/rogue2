@@ -44,7 +44,7 @@ color colors::special;
 color colors::tips::text;
 color colors::tips::back;
 
-point focus_pos;
+void* focus;
 long hparam, hparam2;
 const void* hobject;
 color fore, fore_stroke; // Current context colors

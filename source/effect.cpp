@@ -991,6 +991,8 @@ static void select_targets(effectn spell) {
 		if(bsdata<sitei>::elements[player->site_id].apply(spell, false))
 			targets.add(bsdata<sitei>::elements + player->site_id);
 		break;
+	default:
+		break;
 	}
 }
 

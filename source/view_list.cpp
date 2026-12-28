@@ -4,7 +4,6 @@
 #include "view_list.h"
 
 int list_hilite;
-int* list_current;
 
 static int list_index_value;
 static int* list_origin;
@@ -89,14 +88,14 @@ int list_per_page(int row_height) {
 }
 
 static void check_focus(int& current) {
-	if(!list_current)
-		list_current = &current;
+	if(!focus)
+		focus = &current;
 }
 
 void choose_list_command() {
-	list_current = (int*)hobject;
-	if(list_current)
-		*list_current = hparam;
+	focus = (void*)hobject;
+	if(focus)
+		*((int*)focus) = hparam;
 }
 
 void paint_list(int& origin, int& current, int maximum, void* elements, size_t element_size, int row_height, fnlistrow proc, fnevent choose) {
@@ -115,7 +114,7 @@ void paint_list(int& origin, int& current, int maximum, void* elements, size_t e
 		list_hilite = origin + (hmouse.y - caret.y) / row_height;
 	correct_list(current, maximum);
 	ensure_visible(origin, current, maximum, per_page);
-	if(list_current == &current)
+	if(focus == &current)
 		input_list(origin, current, maximum, per_page);
 	// Paint rows
 	height = row_height;
@@ -125,7 +124,7 @@ void paint_list(int& origin, int& current, int maximum, void* elements, size_t e
 		auto pd = (unsigned char*)elements + element_size * i;
 		if(i == current) {
 			rectf_hilite();
-			if(list_current == &current)
+			if(focus == &current)
 				rectb_focus();
 		}
 		proc(i, pd);

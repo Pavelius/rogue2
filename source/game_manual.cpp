@@ -5,7 +5,7 @@
 #include "game.h"
 #include "view_list.h"
 
-static messagen topic_elements[] = {Abilities, Races, Skills, Spells};
+static messagen topic_elements[] = {Abilities, Races, Skills, Spells, Monsters};
 static collection content;
 static const char** content_names;
 static int topic_current, topic_origin;
@@ -83,6 +83,10 @@ static void content_spells(stringbuilder& sb, effectn page) {
 	add(sb, ManaCost, get_mana(page));
 }
 
+static void content_monsters(stringbuilder& sb, monstern page) {
+	sb.add("/x -48 y 64 image %1i %2i", ResMonsters, page - FirstMonster);
+}
+
 static void content_window() {
 	if(!content || content_current >= (int)content.count)
 		return;
@@ -92,6 +96,7 @@ static void content_window() {
 	sb.add("#%1\n", content_names[value]);
 	switch(topic) {
 	case Abilities: case Skills: content_skills(sb, (abilityn)value); break;
+	case Monsters: content_monsters(sb, (monstern)value); break;
 	case Spells: content_spells(sb, (effectn)value); break;
 	default: break;
 	}
@@ -109,6 +114,7 @@ static void check_topic_elements() {
 	auto topic = topic_elements[topic_current];
 	switch(topic) {
 	case Abilities: content.select(Strenght, Wits); content_names = bsenum<abilityn>::names; break;
+	case Monsters: content.select(FirstMonster, LastMonster); content_names = bsenum<monstern>::names; break;
 	case Races: content.select(FirstRace, LastRace, 2); content_names = bsenum<monstern>::names; break;
 	case Spells: content.select(FirstSpell, LastSpell); content_names = bsenum<effectn>::names; break;
 	case Skills:
