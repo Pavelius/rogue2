@@ -114,7 +114,7 @@ static void paint_image(int ri, int id) {
 	height = ps->get(id).sy;
 	if(!clipping) // Perfomance optimiation
 		return;
-	image(ps, id, 0);
+	image(ps, id, ImageNoOffset);
 }
 
 static bool match(const char** string, const char* name) {

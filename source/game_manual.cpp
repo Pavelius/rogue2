@@ -31,7 +31,7 @@ static void add(stringbuilder& sb, messagen id, const char* value) {
 }
 
 static void add(stringbuilder& sb, messagen id, int value) {
-	add(sb, id, str("%1i", value));
+	sb.addn("%1: %2i", getnm(id), value);
 }
 
 static void paint_message(int index, void* data) {
@@ -84,7 +84,6 @@ static void content_spells(stringbuilder& sb, effectn page) {
 }
 
 static void content_monsters(stringbuilder& sb, monstern page) {
-	sb.add("/x -48 y 64 image %1i %2i", ResMonsters, page - FirstMonster);
 }
 
 static void content_window() {
