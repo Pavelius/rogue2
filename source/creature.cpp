@@ -1864,6 +1864,7 @@ void creature::clear() {
 	custom_name = NoName;
 	site_id = 0xFFFF;
 	boss_id = 0xFFFF;
+	charm_id = 0xFFFF;
 	fear_id = 0xFFFF;
 	if(human == this)
 		human = 0;
