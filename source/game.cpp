@@ -871,9 +871,9 @@ static void game_string(stringbuilder& sb, const char* id) {
 
 static void initialize_strings() {
 	metrics::font = gres(FontT);
-	metrics::h1 = gres(Font1);
+	metrics::h1 = gres(Font3);
 	metrics::h2 = gres(Font2);
-	metrics::h3 = gres(Font3);
+	metrics::h3 = gres(Font1);
 	stringbuilder::custom = game_string;
 }
 

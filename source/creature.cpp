@@ -197,7 +197,7 @@ int get_experience_need(int level) {
 static void update_derived() {
 	player->hits_maximum = player->abilities[Hits];
 	player->hits_maximum += player->get(BaseHitPoints);
-	player->hits_maximum += player->get(AdditionalHitPoints);;
+	player->hits_maximum += player->get(AdditionalHitPoints);
 	player->mana_maximum = player->abilities[Mana];
 	player->mana_maximum += player->get(BaseManaPoints);
 	player->mana_maximum += player->get(AdditionalManaPoints);;
@@ -337,7 +337,7 @@ static void update_boost_effect() {
 	}
 }
 
-static abilityn get_skill_base(abilityn v) {
+abilityn get_skill_base(abilityn v) {
 	switch(v) {
 	case Alchemy: case Alertness: case Literacy:
 	case Haggling: case Survival:

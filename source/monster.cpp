@@ -256,14 +256,50 @@ static void add(stringbuilder& sb, abilityn id, int value) {
 	sb.addn("%1:\t%2i", getnm(id), value);
 }
 
+static int calc(formulan v, int param) {
+	auto& e = formulas[v];
+	return e.base + param * e.multiplier / e.divider;
+}
+
+static int calc(formulan v, const monsteri& e) {
+	auto& ei = formulas[v];
+	switch(ei.ability) {
+	case Strenght: return calc(v, e.strenght);
+	case Dexterity: return calc(v, e.dexterity);
+	case Wits: return calc(v, e.wits);
+	default: return calc(v, e.stats.abilities[ei.ability]);
+	}
+}
+
 void content_monsters(stringbuilder& sb, monstern page) {
 	auto& e = monsters[page];
-	sb.addn("/tab 64");
-	sb.addn("/x -64 y 70 image %1i %2i", ResMonsters, page - FirstMonster);
+	sb.addn("/tab 80");
+	sb.addn("/x -80 y 80 image %1i %2i", ResMonsters, page - FirstMonster);
 	add(sb, Level, e.level);
 	add(sb, Strenght, e.strenght);
 	add(sb, Dexterity, e.dexterity);
 	add(sb, Wits, e.wits);
-	add(sb, Hits, e.level);
+	auto hits_maximum = e.stats.abilities[Hits];
+	hits_maximum += calc(BaseHitPoints, e);
+	hits_maximum += calc(AdditionalHitPoints, e);
+	add(sb, Hits, hits_maximum);
 	add(sb, Mana, e.level);
+	auto skills_count = 0;
+	for(auto n = FirstSkill; n <= LastSkill; n = (abilityn)(n + 1)) {
+		if(!e.stats.abilities[n])
+			continue;
+		if(!skills_count)
+			sb.addn("###%1", getnm(Skills));
+		auto min = 8;
+		auto max = 10;
+		if(get_skill_base(n)==Wits)
+			min += calc(BaseWitsSkill, e.wits);
+		else
+			min += calc(BaseDexteritySkill, e.dexterity);
+		min += (e.stats.abilities[n] - 1) * 4;
+		max += (e.stats.abilities[n] - 1) * 4;
+		min += e.level * 2;
+		sb.addn("%1:\t%2i-%3i%%", getnm(n), min, min + max);
+		skills_count++;
+	}
 }

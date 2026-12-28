@@ -283,6 +283,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 };
 
 abilityn choose_levelup_skill(int times);
+abilityn get_skill_base(abilityn v);
 directionn lookat(point from, point to);
 
 creature* find_creature(short unsigned i);
