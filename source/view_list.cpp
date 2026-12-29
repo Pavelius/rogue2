@@ -63,7 +63,7 @@ static bool set_value(int& origin, int& result, int value, int maximum, int per_
 	return true;
 }
 
-void input_list(int& origin, int& current, int maximum, int per_page) {
+static void input_list(int& origin, int& current, int maximum, int per_page) {
 	switch(hkey) {
 	case KeyUp: set_value(origin, current, current - 1, maximum, per_page); break;
 	case KeyDown: set_value(origin, current, current + 1, maximum, per_page); break;
@@ -78,6 +78,22 @@ void input_list(int& origin, int& current, int maximum, int per_page) {
 		set_value(origin, current,
 			(current == origin) ? current - (per_page - 1) : origin,
 			maximum, per_page);
+		break;
+	default: break;
+	}
+}
+
+static void input_list_mouse(int& origin, int& current, int maximum, int per_page) {
+	if(list_hilite == -1)
+		return;
+	switch(hkey) {
+	case MouseWheelUp:
+		if(origin)
+			execute(cbsetint, origin - 1, 0, &origin);
+		break;
+	case MouseWheelDown:
+		if(origin < maximum - per_page)
+			execute(cbsetint, origin + 1, 0, &origin);
 		break;
 	default: break;
 	}
@@ -103,12 +119,12 @@ void paint_list(int& origin, int& current, int maximum, void* elements, size_t e
 		choose = choose_list_command;
 	auto per_page = (height + row_height - 1) / row_height;
 	check_focus(&current);
+	correct_list(current, maximum);
 	if(!ishilite())
 		list_hilite = -1;
 	else
 		list_hilite = origin + (hmouse.y - caret.y) / row_height;
-	correct_list(current, maximum);
-	ensure_visible(origin, current, maximum, per_page);
+	input_list_mouse(origin, current, maximum, per_page);
 	if(focus == &current)
 		input_list(origin, current, maximum, per_page);
 	// Paint rows

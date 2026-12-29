@@ -479,6 +479,10 @@ bool creature::apply(effectn v, bool run) {
 		if(run)
 			enchant(MageArmor, (xrand(3, 5) + player->get(Level) / 3) * Hour);
 		break;
+	case MageShield:
+		if(run)
+			enchant(MageShield, (1 + player->get(Level) / 3) * 10 * Minute);
+		break;
 	case Web:
 		if(area_is(index, Webbed))
 			return false;

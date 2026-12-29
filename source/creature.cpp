@@ -309,8 +309,10 @@ static void update_abilities() {
 	add_value(Block, player->wears[Head].block());
 	add_value(Block, player->wears[Elbows].block());
 	add_value(Block, player->wears[Legs].block());
-	if(player->is(MageShield))
-		add_value(Block, 3);
+	if(player->is(MageShield)) {
+		add_value(Block, 4);
+		add_value(BlockRanged, 4);
+	}
 	// Parry bonuses
 	add_value(Parry, player->wears[MeleeWeapon].parry());
 	add_value(Parry, player->wears[Torso].parry());
@@ -367,6 +369,7 @@ static void update_skills() {
 void update_player() {
 	copy_stats(*player, player->basic, Strenght, Mana);
 	memcpy(player->data, player->basic.data, sizeof(player->basic.data));
+	memset(player->spellable::spells, 0, sizeof(player->spellable::spells));
 	update_abilities();
 	update_wear_items();
 	update_boost_effect();
@@ -2406,16 +2409,18 @@ static bool scroll_use(item& it, bool run) {
 	if(!power)
 		return false;
 	auto magic = it.magic;
-	if(run) {
+	if(run)
 		player->act(PlayerReadScroll);
+	switch(power.type) {
+	case Spell: if(!scroll_effect((effectn)power.type, magic, run)) return false; break;
+	case Feat: if(!scroll_effect((featn)power.type, magic, run)) return false; break;
+	default: return false;
+	}
+	if(run) {
 		it.clear();
 		player->wait();
 	}
-	switch(power.type) {
-	case Spell: return scroll_effect((effectn)power.type, magic, run);
-	case Feat: return scroll_effect((featn)power.type, magic, run);
-	default: return false;
-	}
+	return true;
 }
 
 bool item::use(bool run) {
