@@ -752,6 +752,7 @@ static void paint_statuses(const creature* player) {
 	caret.y += 4;
 	paint_status(ps, 32, player->is(Stunning));
 	paint_status(ps, 2, player->is(Blooding));
+	paint_status(ps, 23, player->is(Paralized));
 	paint_status(ps, 24, player->is(Corrosion));
 	paint_status(ps, 26, player->is(Illness));
 }
