@@ -88,6 +88,7 @@ void content_monsters(stringbuilder& sb, monstern page);
 static void content_window() {
 	if(!content || content_current >= (int)content.count)
 		return;
+	pushrect push;
 	char temp[4096]; stringbuilder sb(temp); sb.clear();
 	auto topic = topic_elements[topic_current];
 	auto value = content.data[content_current];
@@ -98,6 +99,7 @@ static void content_window() {
 	case Spells: content_spells(sb, (effectn)value); break;
 	default: break;
 	}
+	setoffset(4, 0);
 	textf(temp);
 }
 
