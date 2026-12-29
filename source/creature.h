@@ -148,6 +148,7 @@ enum helpn : unsigned char {
 struct statable : featable {
 	char abilities[Drunk + 1] = {};
 	void add(abilityn v, int i) { abilities[v] += i; }
+	void raise(abilityn v, int mode, int min, int max);
 };
 struct formulai {
 	formulan	index;
@@ -261,7 +262,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	bool moveto(short unsigned ni);
 	bool moveaway(short unsigned ni);
 	void spend(int minutes) { wait(moves_per_minute * refresh_per_move * minutes); }
-	void raise(abilityn v);
+	void raise(abilityn v, int mode = 0);
 	void remove(featn v) { basic.remove(v); }
 	void remove(effectn v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
@@ -324,13 +325,14 @@ void illness_attack(creature* player, int value, bool feel);
 bool is_creature_hidden(const void* object);
 bool is_present(short unsigned i, int radius, monstern type);
 bool is_female(monstern type);
+bool is_female(monstern type, monstern candidat);
 bool is_free(short unsigned i);
 bool is_free_no_creature(short unsigned index);
 bool is_skill(unsigned char v);
 void logs(messagen v);
 void logs(char separator, const char* format, ...);
 void make_move();
-void player_apply(monstern type);
+void player_apply(monstern type, int mode = 0);
 void player_apply(backgroundn type);
 void player_move(directionn d);
 void player_shoot();

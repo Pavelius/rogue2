@@ -66,8 +66,9 @@ const int gmw = lb / 10;
 itemi item_data[LastItem + 1] = {
 	{Backpack, NoItem, Organic, 0, 0, "item-1", {}, {0, 2}},
 	{MeleeWeapon, Bite, Organic, 0, 0, "item-1", {PierceHit}, {0, 5, 7, 1}},
-	{MeleeWeapon, Claws, Organic, 0, 0, "item-1", {SlashingHit, BleedingHit}, {3, 4, 8, 3}},
-	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 6, 5, 1}},
+	{MeleeWeapon, Claws, Organic, 0, 0, "item-1", {SlashingHit, BleedingHit}, {3, 4, 8, 5}},
+	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 8, 5, 1}},
+	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 12, 2, 1}},
 	{MeleeWeapon, Staff, Wood, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {2, 6, 7, 5}, swords_powers},
 	{MeleeWeapon, Spear, Wood, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6, 7}, pierce_melee_weapon_powers},
 	{MeleeWeapon, Axe, Iron, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5, 0}, swords_powers},
@@ -575,7 +576,7 @@ void item::join(item& v) {
 const char* get_power_name(variant v) {
 	switch(v.type) {
 	case Ability: return power_names[v.value];
-	case Feat: return feat_power_names[v.value];
+	// case Feat: return feat_power_names[v.value];
 	case Spell: return spell_power_names[v.value];
 	default: return power_names[0];
 	}
@@ -689,7 +690,7 @@ int wearable::totalweight() const {
 }
 
 void add_item(short unsigned area_index, short unsigned index, item& v) {
-	if(!v)
+	if(!v || index==0xFFFF)
 		return;
 	for(auto& e : bsdata<itemlay>()) {
 		if(e.area_index == area_index && e.index == index)

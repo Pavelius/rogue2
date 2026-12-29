@@ -529,6 +529,13 @@ bool creature::apply(effectn v, bool run) {
 		if(run)
 			area_set(index, set_darkness, 2 + get(Level) / 3);
 		break;
+	case TurnUndead:
+		if(!is(Undead))
+			return false;
+		if(run) {
+
+		}
+		break;
 	case SummonMinions:
 		return summon_monsters(get_minions(type), index, true, is(Enemy), run);
 	case SummonUndead:

@@ -101,6 +101,14 @@ static void content_window() {
 	textf(temp);
 }
 
+static void select_monsters(collection& result) {
+	for(auto n = FirstMonster; n <= LastMonster - 1; n = (monstern)(n + 1)) {
+		result.add(n);
+		if(is_female(n, (monstern)(n+1)))
+			n = (monstern)(n+1);
+	}
+}
+
 static void check_topic_elements() {
 	static int current = -1;
 	if(current == topic_current)
@@ -112,7 +120,7 @@ static void check_topic_elements() {
 	auto topic = topic_elements[topic_current];
 	switch(topic) {
 	case Abilities: content.select(Strenght, Wits); content_names = bsenum<abilityn>::names; break;
-	case Monsters: content.select(FirstMonster, LastMonster); content_names = bsenum<monstern>::names; break;
+	case Monsters: select_monsters(content); content_names = bsenum<monstern>::names; break;
 	case Races: content.select(FirstRace, LastRace, 2); content_names = bsenum<monstern>::names; break;
 	case Spells: content.select(FirstSpell, LastSpell); content_names = bsenum<effectn>::names; break;
 	case Skills:

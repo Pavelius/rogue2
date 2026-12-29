@@ -39,7 +39,7 @@ enum materialn : unsigned char {
 	LastMaterial = Adamantium
 };
 enum itemn : unsigned char {
-	NoItem, Bite, Claws, Slam,
+	NoItem, Bite, Claws, Slam, GreatSlam,
 	Staff, Spear, Axe, Mace, WarHammer, PickAxe, GreatMace, GreatAxe,
 	Dagger, ShortSword, LongSword, Scimitar, GreatSword,
 	ShortBow, LongBow, Crossbow, HeavyCrossbow,
@@ -100,21 +100,25 @@ enum itemn : unsigned char {
 	LastRandomItem = RandomLag,
 };
 enum featn : unsigned char {
-	Female, DarkVision, Large,
 	BleedingHit, MightyHit, ParalizeHit, SlashingHit, PierceHit,
 	StunningHit, PushHit, VorpalHit, RetaliateHit,
-	WeakPoison, StrongPoison, DeathPoison, AcidDamage, ColdDamage, FireDamage, CauseIllness,
+	WeakPoison, StrongPoison, DeathPoison, CauseIllness,
+	AcidDamage, ColdDamage, FireDamage,
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
-	AcidImmunity, ArmorPierceImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity, WebImmunity,
-	Fly, FastMove, SlowMove, FastAttack, SlowAttack, IgnoreArmor,
-	All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
+	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity,
+	IgnoreArmorPierce, IgnoreWeb,
+	DarkVision, FastAttack, FastMove, Fly,
+	SlowAttack, SlowMove, Undead,
+	// Special states
+	Female, Large, All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
 	UseUntrained, NpcOnly, HumanOnly, LongTimeAction, ToolRequired,
-	NothingToSay, Mirrorred, NeedClimb, Enemy, Local,
-	LastFeat = Local,
+	NothingToSay, Mirrorred, NeedClimb, Paralized, Enemy, Local,
+	LastNamedFeat = Undead, LastFeat = Local,
 };
 
 extern const char* power_names[];
 extern const char* feat_power_names[];
+extern const char* feat_info[];
 extern const char* item_state_names[4 * 2]; // Status: used and damaged
 
 struct creature;

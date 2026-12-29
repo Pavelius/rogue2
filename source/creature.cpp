@@ -757,31 +757,20 @@ static void pay_attack(const item& weapon) {
 void poison_attack(creature* player, int value) {
 	if(value <= 0 || player->isdead())
 		return;
-	if(player->resist(PoisonResistance, PoisonImmunity) || player->roll(Strenght, -value))
+	if(player->resist(PoisonResistance, PoisonImmunity))
 		return;
-	auto v = player->get(Poison) + value;
 	player->fixact(PoisonVisual);
-	if(v >= player->hits_maximum || v >= 120) // Reach maximum hits or maximum poison value
+	value += player->abilities[Poison];
+	if(value >= player->hits_maximum || value >= 120) // Reach maximum hits or maximum poison value
 		player->kill();
 	else
-		player->set(Poison, v);
+		player->abilities[Poison] = value;
 }
 
 static void acid_attack(creature* player) {
 	if(player->resist(AcidResistance))
 		return;
 	player->add(Corrosion, xrand(1, 3));
-}
-
-static void poison_attack(const item& weapon) {
-	auto strenght = 0;
-	if(player->is(WeakPoison, weapon))
-		strenght += xrand(1, 3);
-	if(player->is(StrongPoison, weapon))
-		strenght += xrand(2, 6);
-	if(player->is(DeathPoison, weapon))
-		strenght += xrand(3, 8);
-	poison_attack(opponent, strenght);
 }
 
 void illness_attack(creature* player, int value, bool feel) {
@@ -890,7 +879,7 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 			armor = 0;
 		}
 	}
-	if(!opponent->is(ArmorPierceImmunity)) {
+	if(!opponent->is(IgnoreArmorPierce)) {
 		if(player->is(PierceHit, weapon))
 			armor = 0;
 		else if(player->is(SlashingHit, weapon))
@@ -898,6 +887,12 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 	}
 	if(player->is(MightyHit, weapon))
 		damage += 2;
+}
+
+static void paralize_attack(creature* opponent) {
+	if(opponent->resist(PoisonResistance) || opponent->roll(Strenght))
+		return;
+	opponent->set(ParalizeHit);
 }
 
 static void critical_effect(item& weapon, creature* opponent) {
@@ -1004,11 +999,17 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	damage -= armor;
 	if(damage > 0) {
 		opponent->damage(damage);
-		poison_attack(weapon);
-		if(player->is(CauseIllness, weapon) && chance(15))
-			illness_attack(opponent, 1, false);
-		if(critical_hit)
+		if(player->is(StrongPoison, weapon))
+			poison_attack(opponent, xrand(1, 3));
+		if(player->is(DeathPoison, weapon))
+			poison_attack(opponent, xrand(2, 7));
+		if(critical_hit) {
+			if(player->is(WeakPoison, weapon))
+				poison_attack(opponent, xrand(1, 6));
+			if(player->is(CauseIllness, weapon))
+				illness_attack(opponent, 1, false);
 			critical_effect(weapon, opponent);
+		}
 	}
 	// Retaliate hit
 	if(is_melee && opponent->isready() && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
@@ -1249,7 +1250,7 @@ static bool check_climb() {
 
 static bool check_web() {
 	if(area_is(player->index, Webbed)) {
-		if(player->is(WebImmunity))
+		if(player->is(IgnoreWeb))
 			return true; // Not affected by web.
 		if(player->roll(ChanceFreeMovement))
 			area_remove(player->index, Webbed);
@@ -2499,15 +2500,24 @@ bool creature::damage(int v, featn resistance) {
 	return v > 0;
 }
 
-void creature::raise(abilityn v) {
+void statable::raise(abilityn v, int mode, int min, int max) {
+	if(mode == -1)
+		abilities[v] += min;
+	else if(mode == 1)
+		abilities[v] += max;
+	else
+		abilities[v] += xrand(min, max);
+}
+
+void creature::raise(abilityn v, int mode) {
 	switch(v) {
 	case Level: case Experience:
 		break; // Already raised in statistic
 	case Strenght: case Dexterity: case Wits:
-		basic.abilities[v] += xrand(3, 5);
+		basic.raise(v, mode, 3, 5);
 		break;
 	case Hits: case Mana:
-		basic.abilities[v] += xrand(5, 10);
+		basic.raise(v, mode, 5, 10);
 		break;
 	case DamageMelee: case DamageRanged: case DamageThrown:
 	case Armor: case Block: case BlockRanged:
@@ -2515,9 +2525,9 @@ void creature::raise(abilityn v) {
 		break;
 	default:
 		if(basic.abilities[v])
-			basic.abilities[v] += xrand(4, 8);
+			basic.raise(v, mode, 4, 8);
 		else
-			basic.abilities[v] += xrand(8, 18);
+			basic.raise(v, mode, 8, 18);
 		break;
 	}
 }

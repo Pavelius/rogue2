@@ -31,11 +31,11 @@ enum effectn : unsigned char {
 extern const char* spell_power_names[];
 
 struct spellable {
-	unsigned spells = 0;
-	constexpr void add(const spellable& v) { spells |= v.spells; }
-	constexpr bool is(effectn v) const { return (spells & (1 << v)) != 0; }
-	constexpr void set(effectn v) { spells |= (1 << v); }
-	constexpr void remove(effectn v) { spells &= ~(1 << v); }
+	unsigned spells[2] = {};
+	constexpr void add(const spellable& v) { for(unsigned i = 0; i < sizeof(spells) / sizeof(spells[0]); i++) spells[i] |= v.spells[i]; }
+	constexpr bool is(effectn v) const { return (spells[v / 32] & (1 << (v % 32))) != 0; }
+	constexpr void set(effectn v) { spells[v / 32] |= (1 << (v % 32)); }
+	constexpr void remove(effectn v) { spells[v / 32] &= ~(1 << (v % 32)); }
 };
 
 int get_action_cost(effectn v);

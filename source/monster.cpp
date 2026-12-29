@@ -33,6 +33,7 @@ struct statblock : statable, spellable {
 	constexpr void set(effectn v) { spellable::set(v); }
 	constexpr void set(abilityn v) { abilities[v]++; }
 	constexpr void set(itemn v) { items.add(v); }
+	constexpr bool is(featn v) const { return featable::is(v); }
 };
 struct monsteri {
 	const char*	id;
@@ -43,6 +44,7 @@ struct monsteri {
 	const char*	avatar;
 	statblock	stats;
 	monstern	minions;
+	bool is(featn v) const { return stats.featable::is(v); }
 };
 struct backgroundi {
 	const char*	id;
@@ -81,7 +83,7 @@ static monsteri monsters[] = {
 	{"OrkLeader", 3, Ork, 40, 15, 15, BloodyRemains, "350", {Spear, ScaleMail, WeaponSkill}, OrkWild},
 	{"OrkHill", 2, Ork, 25, 20, 10, BloodyRemains, "432", {Scimitar, LeatherArmor}},
 	{"OrkHillFemale", 2, Ork, 25, 20, 10, BloodyRemains, "432_f", {Female, Scimitar, LeatherArmor}},
-	{"OrkHillLeader", 4, Ork, 30, 20, 15, BloodyRemains, "433", {Female, Scimitar, ScaleMail, WeaponSkill}, OrkHill},
+	{"OrkHillLeader", 4, Ork, 30, 20, 15, BloodyRemains, "433", {Scimitar, ScaleMail, WeaponSkill}, OrkHill},
 	{"OrkWarrior", 4, Ork, 40, 20, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
 	{"OrkWarriorFemale", 4, Ork, 40, 20, 10, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
 	{"OrkChampion", 7, Ork, 40, 20, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
@@ -97,7 +99,7 @@ static monsteri monsters[] = {
 	{"TrollWild", 4, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
 	{"TrollWildFemale", 4, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
 	{"StoneGiant", 8, StoneGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
-	{"StoneGiantFemale", 8, StoneGiantFemale, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
+	{"StoneGiantFemale", 8, StoneGiant, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
 	{"Bear", 8, Bear, 50, 20, 4, BloodyRemains, "347", {Claws}},
 	{"Boar", 4, Boar, 30, 25, 3, BloodyRemains, "357", {Slam, Block}},
 	{"Wolf", 3, Wolf, 20, 30, 4, BloodyRemains, "113", {Bite, BleedingHit, WeaponSkill}},
@@ -108,25 +110,25 @@ static monsteri monsters[] = {
 	{"GiantFrog", 2, GiantFrog, 20, 25, 3, BloodyRemains, "9", {Slam, DamageMelee}},
 	{"GiantBat", 1, GiantBat, 10, 30, 3, BloodyRemains, "2", {Bite}},
 	{"GiantLizard", 6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Bite, Armor}},
-	{"GiantSpider", 5, GiantSpider, 35, 20, 1, BloodyRemains, "29", {Bite, StrongPoison, WebImmunity, Web}},
+	{"GiantSpider", 5, GiantSpider, 35, 20, 1, BloodyRemains, "29", {Bite, StrongPoison, IgnoreWeb, Web}},
 	{"GiantAnt", 1, GiantAnt, 10, 20, 1, Shell, "10", {Bite, WeakPoison}},
 	{"GiantAntWarrior", 3, GiantAnt, 15, 20, 1, Shell, "11", {Bite, WeakPoison}},
-	{"GiantAntQueen", 10, GiantAnt, 40, 20, 3, Shell, "12", {Bite, WeakPoison, SummonMinions}, GiantAnt},
+	{"GiantAntQueen", 10, GiantAnt, 40, 20, 3, Shell, "12", {Bite, WeakPoison, SummonMinions, Female}, GiantAnt},
 	{"GiantBee", 1, GiantBee, 10, 40, 1, Shell, "22", {Bite, WeakPoison}},
 	{"GiantBeeWarrior", 3, GiantBee, 10, 40, 1, Shell, "21", {Bite, WeakPoison}},
-	{"GiantBeeQueen", 10, GiantBee, 20, 40, 3, Shell, "20", {Bite, WeakPoison, SummonMinions}, GiantBee},
+	{"GiantBeeQueen", 10, GiantBee, 20, 40, 3, Shell, "20", {Bite, WeakPoison, SummonMinions, Female}, GiantBee},
 	{"Rabbit", 1, Rabbit, 6, 20, 3, BloodyRemains, "103", {Bite}},
-	{"RabbitFemale", 1, Rabbit, 5, 22, 3, BloodyRemains, "104", {Bite}},
+	{"RabbitFemale", 1, Rabbit, 5, 22, 3, BloodyRemains, "104", {Bite, Female}},
 	{"Racoon", 2, Racoon, 10, 30, 3, BloodyRemains, "89", {Bite}},
 	{"Rat", 1, Rat, 5, 30, 3, BloodyRemains, "3", {Bite}},
-	{"AliveStatue", 5, AliveStatue, 50, 10, 3, NoItem, "281", {Slam, Armor, Armor, Armor, ArmorPierceImmunity, AcidImmunity, PoisonImmunity}},
-	{"AliveIronStatue", 7, AliveStatue, 60, 10, 3, NoItem, "280", {Slam, Armor, Armor, Armor, ArmorPierceImmunity, AcidImmunity, PoisonImmunity}},
-	{"AliveGranitStatue", 10, AliveStatue, 60, 10, 3, NoItem, "420", {Slam, Armor, Armor, Armor, ArmorPierceImmunity, AcidImmunity, PoisonImmunity}},
-	{"AliveIceStatue", 6, AliveStatue, 50, 10, 3, NoItem, "423", {Slam, Armor, Armor, Armor, ArmorPierceImmunity, AcidImmunity, PoisonImmunity, ColdImmunity}},
-	{"Skeleton", 1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Block, Spear}},
-	{"Zombie", 2, Zombie, 30, 10, 8, Bones, "16", {Dagger}},
-	{"Ghoul", 3, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit}},
-	{"GhoulFemale", 3, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit}},
+	{"AliveStatue", 5, AliveStatue, 50, 10, 3, NoItem, "281", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
+	{"AliveIronStatue", 7, AliveStatue, 50, 10, 3, NoItem, "280", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
+	{"AliveGranitStatue", 10, AliveStatue, 60, 10, 3, NoItem, "420", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
+	{"AliveIceStatue", 6, AliveStatue, 50, 10, 3, NoItem, "423", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, ColdImmunity, SlowAttack}},
+	{"Skeleton", 1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Block, Spear, Undead}},
+	{"Zombie", 2, Zombie, 30, 10, 8, Bones, "16", {Dagger, Undead}},
+	{"Ghoul", 3, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit, Undead}},
+	{"GhoulFemale", 3, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit, Undead, Female}},
 	{"PriestOfGod", 10, Human, 25, 10, 40, BloodyRemains, "307", {Staff, CureLightWounds, CureSeriousWounds, CureDisease, CurePoison}},
 	{"DwarfSmith", 10, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, PoisonResistance, Metallurgy, Metallurgy}},
 	{"DwarfBartender", 10, Dwarf, 25, 10, 30, BloodyRemains, "130", {PoisonResistance, Haggling}},
@@ -138,7 +140,7 @@ static monsteri monsters[] = {
 	{"BeggarFemale", 3, Human, 15, 12, 12, BloodyRemains, "312_f", {Female}},
 	{"MilitaLeader", 5, Human, 30, 30, 10, BloodyRemains, "109", {Dagger, LeatherArmor, Dodge}},
 	{"Milita", 3, Human, 25, 25, 15, BloodyRemains, "108", {Dagger, LeatherArmor, Dodge}},
-	{"MilitaFemale", 3, Human, 25, 25, 15, BloodyRemains, "108_f", {Dagger, LeatherArmor, Dodge}},
+	{"MilitaFemale", 3, Human, 25, 25, 15, BloodyRemains, "108_f", {Dagger, LeatherArmor, Dodge, Female}},
 	{"Theif", 2, Human, 20, 15, 20, BloodyRemains, "314", {Dagger, Dodge, Thievery}},
 	{"TheifFemale", 2, Human, 20, 15, 20, BloodyRemains, "314_f", {Female, Dagger, Dodge, Thievery}},
 	{"TheifMaster", 10, Human, 25, 30, 20, BloodyRemains, "313", {Dagger, Dodge, Thievery, Thievery, Thievery}},
@@ -154,7 +156,7 @@ static backgroundi backgrounds[] = {
 	{"Commoner"},
 	{"Fighter", {Strenght, Survival, Riding, Riding, LongSword, ChainMail, ShieldMedium}, {Metallurgy, Hunting, Climbing, Dodge}},
 	{"Rogue", {Dexterity, Stealth, Thievery, Thievery, Dagger, LeatherArmor}, {Dodge, Alertness, Haggling, Cooking}},
-	{"Cleric", {Wits, Literacy, Religion, Religion, Mace, ScaleMail, ShieldMedium, CureLightWounds, LightSpell}, {Religion, Haggling, Alchemy, Herbalism}},
+	{"Cleric", {Wits, Literacy, Religion, Religion, Mace, ScaleMail, ShieldMedium, CureLightWounds, LightSpell, TurnUndead}, {Religion, Haggling, Alchemy, Herbalism}},
 	{"Mage", {Wits, History, Literacy, Literacy, Staff, Robe, MageArmor, Mending, LightSpell, BurningHands}, {History, Religion, Literacy, Alchemy}},
 };
 static_assert(lenghtof(backgrounds) == (LastBackground + 1), "Invalid monsters count");
@@ -163,8 +165,8 @@ monstern get_female(monstern v) {
 	if(v >= LastMonster)
 		return (monstern)0;
 	auto& e1 = monsters[v];
-	auto& e2 = monsters[v+1];
-	if(!e1.stats.featable::is(Female) && e2.stats.featable::is(Female) && e1.level == e2.level && e1.race == e2.race)
+	auto& e2 = monsters[v + 1];
+	if(!e1.is(Female) && e2.is(Female) && e1.level == e2.level && e1.race == e2.race)
 		return (monstern)(v + 1);
 	return (monstern)0;
 }
@@ -199,22 +201,33 @@ monstern get_minions(monstern type) {
 	return monsters[type].minions;
 }
 
-static void apply_stats(const statblock& e) {
+bool is_female(monstern base, monstern compare) {
+	if(compare > LastMonster)
+		return false;
+	return get_female(base) == compare;
+}
+
+static void apply_stats(const statblock& e, int mode) {
 	// Additional skills and ability from template
 	for(abilityn i = (abilityn)0; i < lenghtof(e.abilities); i = (abilityn)(i + 1)) {
 		for(auto n = e.abilities[i]; n > 0; n--)
-			player->raise(i);
+			player->raise(i, mode);
 	}
 	// Feats by template
-	player->featable::add(e);
+	player->basic.featable::add(e);
 	// Spells by template
 	player->known.add(e);
 	// Items equip by template
 	for(auto v : e.items)
 		add_equipment(v);
+	// Finale touch
+	if(e.is(Undead)) {
+		player->set(PoisonImmunity);
+		player->set(DiseaseImmunity);
+	}
 }
 
-void player_apply(monstern type) {
+void player_apply(monstern type, int mode) {
 	auto& e = monsters[type];
 	player->abilities[Level] += e.level;
 	if(!player->abilities[Level])
@@ -225,14 +238,14 @@ void player_apply(monstern type) {
 	player->basic.abilities[Wits] += e.wits;
 	player->basic.abilities[WeaponSkill] += 25 + imax(10, e.level * 3);
 	player->basic.abilities[BalisticSkill] += 25 + imax(10, e.level * 3);
-	apply_stats(e.stats);
+	apply_stats(e.stats, mode);
 	// Random gender depended ability raise
-	if(chance(40))
-		player->basic.abilities[Dexterity] += xrand(2, 5);
+	if(mode==0 && chance(40))
+		player->basic.raise(Dexterity, mode, 2, 5);
 	else if(player->is(Female))
-		player->basic.abilities[Wits] += xrand(3, 6);
+		player->basic.raise(Wits, mode, 3, 6);
 	else
-		player->basic.abilities[Strenght] += xrand(2, 5);
+		player->basic.raise(Strenght, mode, 2, 5);
 	// Separate known skill progress by levels
 	for(auto v = FirstSkill; v <= LastSkill; v = (abilityn)(v + 1)) {
 		if(player->basic.abilities[v])
@@ -240,14 +253,14 @@ void player_apply(monstern type) {
 	}
 	if(type >= FirstMonster && type <= LastMonster) {
 		// Staring funds
-		if(player->basic.abilities[Wits] >= 20)
+		if(mode==0 && player->basic.abilities[Wits] >= 20)
 			player->money += xrand(3 * e.level, 18 * e.level);
 	}
 }
 
 void player_apply(backgroundn type) {
 	player->background = random(type);
-	apply_stats(backgrounds[player->background].stats);
+	apply_stats(backgrounds[player->background].stats, 0);
 	for(auto i = 2; i > 0; i--)
 		player->raise(maprnd(backgrounds[player->background].random));
 }
@@ -267,39 +280,67 @@ static int calc(formulan v, const monsteri& e) {
 	case Strenght: return calc(v, e.strenght);
 	case Dexterity: return calc(v, e.dexterity);
 	case Wits: return calc(v, e.wits);
+	case Level: return calc(v, e.level);
 	default: return calc(v, e.stats.abilities[ei.ability]);
 	}
 }
 
-void content_monsters(stringbuilder& sb, monstern page) {
-	auto& e = monsters[page];
-	sb.addn("/tab 80");
-	sb.addn("/x -80 y 80 image %1i %2i", ResMonsters, page - FirstMonster);
-	add(sb, Level, e.level);
-	add(sb, Strenght, e.strenght);
-	add(sb, Dexterity, e.dexterity);
-	add(sb, Wits, e.wits);
-	auto hits_maximum = e.stats.abilities[Hits];
-	hits_maximum += calc(BaseHitPoints, e);
-	hits_maximum += calc(AdditionalHitPoints, e);
-	add(sb, Hits, hits_maximum);
-	add(sb, Mana, e.level);
-	auto skills_count = 0;
-	for(auto n = FirstSkill; n <= LastSkill; n = (abilityn)(n + 1)) {
-		if(!e.stats.abilities[n])
-			continue;
-		if(!skills_count)
-			sb.addn("###%1", getnm(Skills));
-		auto min = 8;
-		auto max = 10;
-		if(get_skill_base(n)==Wits)
-			min += calc(BaseWitsSkill, e.wits);
+static void create_example(creature& e, monstern type, int mode) {
+	e.clear(); player = &e;
+	player_apply(type, mode);
+	update_player();
+}
+
+static void add(stringbuilder& sb, abilityn v) {
+	switch(v) {
+	case WeaponSkill:
+		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]); // , getv(player->damage(player->wears[MeleeWeapon], 0))));
+		break;
+	case BalisticSkill:
+		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]); // , getv(player->damage(player->wears[RangedWeapon], 0))));
+		break;
+	case Armor:
+		if(player->abilities[Block])
+			sb.addn("%1:\t%2i-%3i", getnm(v), player->abilities[Armor], player->abilities[Armor] + player->abilities[Block]);
 		else
-			min += calc(BaseDexteritySkill, e.dexterity);
-		min += (e.stats.abilities[n] - 1) * 4;
-		max += (e.stats.abilities[n] - 1) * 4;
-		min += e.level * 2;
-		sb.addn("%1:\t%2i-%3i%%", getnm(n), min, min + max);
-		skills_count++;
+			sb.addn("%1:\t%2i", getnm(v), player->abilities[Armor]);
+		break;
+	default:
+		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]);
+		break;
+	}
+}
+
+void content_monsters(stringbuilder& sb, monstern page) {
+	pushvalue<player> push;
+	creature cmax; create_example(cmax, page, 1);
+	creature cmin; create_example(cmin, page, -1);
+	sb.addn("/tab 80");
+	sb.addn("/x 200 y 80 image %1i %2i", ResMonsters, page - FirstMonster);
+	if(is_female(page, (monstern)(page + 1)))
+		sb.addn("/x 280 y 80 image %1i %2i", ResMonsters, page - FirstMonster + 1);
+	add(sb, Level, monsters[page].level);
+	add(sb, Strenght);
+	add(sb, Dexterity);
+	add(sb, Wits);
+	add(sb, Hits);
+	add(sb, Mana);
+	add(sb, WeaponSkill);
+	add(sb, BalisticSkill);
+	add(sb, Armor);
+	auto feats_count = 0;
+	sb.addn("###%1", getnm(Feats));
+	for(auto n = FirstSkill; n <= LastSkill; n = (abilityn)(n + 1)) {
+		if(!player->basic.abilities[n])
+			continue;
+		sb.addn("*  %1 %2i-%3i%%", getnm(n), cmin.abilities[n], cmax.abilities[n], getnm(Skills));
+		feats_count++;
+	}
+	statblock stats = {Claws, ParalizeHit, Undead};
+	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n+1)) {
+		if(!player->basic.is(n))
+			continue;
+		sb.addn("*  %1.", feat_info[n]);
+		feats_count++;
 	}
 }

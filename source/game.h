@@ -46,7 +46,7 @@ enum glown : unsigned char {
 
 enum messagen : unsigned char {
 	ApplicationTitle, Cancel, Apply, Yes, No, And, PickUp, DropDown, Inventory,
-	Abilities, Monsters, Skills, Races, Spells,
+	Abilities, Monsters, Skills, Feats, Races, Spells,
 	StartNewGame, ContinueExistingGame, OpenManual, QuitGame,
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	ManaCost, SpellTarget,
