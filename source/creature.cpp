@@ -121,7 +121,7 @@ template<> slice<monstern> random_group(monstern v) {
 
 formulai formulas[] = {
 	{AdditionalArmor, Strenght, 1, 30},
-	{AdditionalDamageMelee, Strenght, 1, 20},
+	{AdditionalDamageMelee, Strenght, 1, 15},
 	{HearingDistance, Wits, 1, 8, 3},
 	{BaseHitPoints, Level, 3},
 	{AdditionalHitPoints, Strenght, 1, 3},
@@ -132,6 +132,7 @@ formulai formulas[] = {
 	{BonusAttackAnimals, Hunting, 1, 3},
 	{BonusDamageAnimals, Hunting, 1, 10},
 	{ChanceGainHuntingTrophy, Hunting},
+	{ChanceCriticalHit, Dexterity},
 	{ChanceFreeMovement, Strenght},
 	{ChanceClimbPit, Climbing},
 	{ChanceGatherInformation, Wits},
@@ -868,8 +869,13 @@ static abilityn damage_skill(abilityn v) {
 }
 
 static void attack_effect_stun(creature* opponent) {
-	if(!opponent->resist(StunResistance, StunImmunity))
+	if(!opponent->resist(StunResistance))
 		opponent->set(Stunning);
+}
+
+static void attack_effect_paralize(creature* opponent) {
+	if(!opponent->resist(PoisonResistance))
+		opponent->set(Paralized);
 }
 
 static void special_attack(item& weapon, creature* opponent, int& armor, int& damage) {
@@ -889,12 +895,6 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 		damage += 2;
 }
 
-static void paralize_attack(creature* opponent) {
-	if(opponent->resist(PoisonResistance) || opponent->roll(Strenght))
-		return;
-	opponent->set(ParalizeHit);
-}
-
 static void critical_effect(item& weapon, creature* opponent) {
 	if(opponent->isdead())
 		return;
@@ -909,6 +909,8 @@ static void critical_effect(item& weapon, creature* opponent) {
 	}
 	if(player->is(FireDamage, weapon))
 		opponent->add(Burning, xrand(1, 2));
+	if(player->is(ParalizeHit, weapon))
+		attack_effect_paralize(opponent);
 }
 
 static int add_bonus_damage(const creature* player, const creature* enemy, const item& weapon, featn feat, int value, featn resistance) {
@@ -1376,10 +1378,15 @@ static void check_blooding() {
 
 static void check_stun() {
 	if(player->is(Stunning)) {
-		if(player->roll(Strenght))
+		if(player->resist(StunResistance) || player->roll(Strenght))
 			player->remove(Stunning);
-		if(player->is(StunResistance) && player->roll(Strenght))
-			player->remove(Stunning);
+	}
+}
+
+static void check_paralize() {
+	if(player->is(Paralized)) {
+		if(player->resist(PoisonResistance) || player->roll(Strenght))
+			player->remove(Paralized);
 	}
 }
 
@@ -1637,8 +1644,13 @@ void make_move() {
 	check_locale_remove();
 	if(!player->operator bool())
 		return; // Dead from blooding, burning, cold or other bad
-	check_level_up();
 	check_human_turn();
+	// Skip turn is paralized
+	if(player->is(Paralized)) {
+		check_paralize();
+		return;
+	}
+	check_level_up();
 	ready_actions();
 	// check_horror();
 	if(player->ishuman()) {

@@ -70,7 +70,7 @@ enum formulan : unsigned char {
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
 	AlchemyIdentifyLevel, AlchemyReceiptCount,
 	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,
-	ChanceFreeMovement, ChanceClimbPit,
+	ChanceCriticalHit, ChanceFreeMovement, ChanceClimbPit,
 	ChanceGatherInformation, ChanceSurviveWildernessThreat,
 	ChanceStealMoney, ChancePickChestLock, PenaltyTheivery,
 	ChanceDodgeTraps, ChanceDodgeVisibleTraps, ChanceDodgeBlow,

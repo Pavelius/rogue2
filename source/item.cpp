@@ -64,10 +64,10 @@ static variant boots_powers[mp] = {Variant, Dexterity, StunImmunity, Dodge, Aler
 const int gmw = lb / 10;
 
 itemi item_data[LastItem + 1] = {
-	{Backpack, NoItem, Organic, 0, 0, "item-1", {}, {0, 2}},
-	{MeleeWeapon, Bite, Organic, 0, 0, "item-1", {PierceHit}, {0, 5, 7, 1}},
-	{MeleeWeapon, Claws, Organic, 0, 0, "item-1", {SlashingHit, BleedingHit}, {3, 4, 8, 5}},
-	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 8, 5, 1}},
+	{Backpack, NoItem, Organic, 0, 0, "item-1", {}, {0, 2, 2, 5}},
+	{MeleeWeapon, Bite, Organic, 0, 0, "item-1", {PierceHit}, {5, 5, 7, 1}},
+	{MeleeWeapon, Claws, Organic, 0, 0, "item-1", {SlashingHit}, {0, 4, 8, 5}},
+	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {MightyHit}, {0, 8, 5, 1}},
 	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 12, 2, 1}},
 	{MeleeWeapon, Staff, Wood, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {2, 6, 7, 5}, swords_powers},
 	{MeleeWeapon, Spear, Wood, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6, 7}, pierce_melee_weapon_powers},
