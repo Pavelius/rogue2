@@ -84,10 +84,10 @@ static monsteri monsters[] = {
 	{"OrkHill", 2, Ork, 25, 20, 10, BloodyRemains, "432", {Scimitar, LeatherArmor}},
 	{"OrkHillFemale", 2, Ork, 25, 20, 10, BloodyRemains, "432_f", {Female, Scimitar, LeatherArmor}},
 	{"OrkHillLeader", 4, Ork, 30, 20, 15, BloodyRemains, "433", {Scimitar, ScaleMail, WeaponSkill}, OrkHill},
-	{"OrkWarrior", 4, Ork, 40, 20, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
-	{"OrkWarriorFemale", 4, Ork, 40, 20, 10, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
-	{"OrkChampion", 7, Ork, 40, 20, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
-	{"OrkChampionFemale", 7, Ork, 40, 20, 10, BloodyRemains, "122_f", {Female, LongSword, ChainMail, WeaponSkill}},
+	{"OrkWarrior", 4, Ork, 40, 15, 10, BloodyRemains, "1", {Scimitar, LeatherArmor, WeaponSkill}},
+	{"OrkWarriorFemale", 4, Ork, 15, 20, 10, BloodyRemains, "1_f", {Female, Scimitar, LeatherArmor, WeaponSkill}},
+	{"OrkChampion", 7, Ork, 40, 15, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
+	{"OrkChampionFemale", 7, Ork, 40, 15, 10, BloodyRemains, "122_f", {Female, LongSword, ChainMail, WeaponSkill}},
 	{"Hobgoblin", 1, Goblin, 15, 25, 10, BloodyRemains, "4", {}},
 	{"HobgoblinFemale", 1, Goblin, 15, 25, 10, BloodyRemains, "4_f", {Female}},
 	{"Kobold", 1, Kobold, 10, 20, 20, BloodyRemains, "5", {Dagger, ShortBow, BalisticSkill}},
@@ -125,8 +125,8 @@ static monsteri monsters[] = {
 	{"AliveIronStatue", 7, AliveStatue, 50, 10, 3, NoItem, "280", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
 	{"AliveGranitStatue", 10, AliveStatue, 60, 10, 3, NoItem, "420", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
 	{"AliveIceStatue", 6, AliveStatue, 50, 10, 3, NoItem, "423", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, ColdImmunity, SlowAttack}},
-	{"Skeleton", 1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Spear, Undead}},
-	{"Zombie", 2, Zombie, 30, 10, 8, Bones, "16", {Dagger, Undead}},
+	{"Skeleton", 1, Skeleton, 15, 15, 6, Bones, "8", {Block, Spear, Undead}},
+	{"Zombie", 2, Zombie, 30, 10, 6, Bones, "16", {Dagger, Undead}},
 	{"Ghoul", 3, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit, Undead}},
 	{"GhoulFemale", 3, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit, Undead, Female}},
 	{"PriestOfGod", 10, Human, 25, 10, 40, BloodyRemains, "307", {Staff, CureLightWounds, CureSeriousWounds, CureDisease, CurePoison}},
@@ -351,15 +351,15 @@ void content_monsters(stringbuilder& sb, monstern page) {
 			for(; n <= LastResist; n = (featn)(n + 1)) {
 				if(player->basic.is(n)) {
 					if(count > 0)
-						sb.adds(",");
+						sb.add(",");
 					sb.adds("%-1", feat_info[n]);
 					count++;
 				}
 			}
 			n = (featn)(n - 1);
-			sb.adds(".");
+			sb.add(".");
 		} else if(n >= FirstImmunity && n <= LastImmunity) {
-			sb.addn("*  %1", getnm(ResistTo));
+			sb.addn("*  %1", getnm(ImmunityTo));
 			auto count = 0;
 			for(; n <= LastImmunity; n = (featn)(n + 1)) {
 				if(player->basic.is(n)) {
@@ -370,7 +370,7 @@ void content_monsters(stringbuilder& sb, monstern page) {
 				}
 			}
 			n = (featn)(n - 1);
-			sb.adds(".");
+			sb.add(".");
 		} else
 			sb.addn("*  %1.", feat_info[n]);
 	}
