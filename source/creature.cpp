@@ -1383,11 +1383,14 @@ static void check_stun() {
 	}
 }
 
-static void check_paralize() {
+static bool check_paralize() {
 	if(player->is(Paralized)) {
 		if(player->resist(PoisonResistance) || player->roll(Strenght))
 			player->remove(Paralized);
+		player->wait();
+		return false;
 	}
+	return true;
 }
 
 static void check_illness_effect() {
@@ -1645,11 +1648,8 @@ void make_move() {
 	if(!player->operator bool())
 		return; // Dead from blooding, burning, cold or other bad
 	check_human_turn();
-	// Skip turn is paralized
-	if(player->is(Paralized)) {
-		check_paralize();
+	if(!check_paralize())
 		return;
-	}
 	check_level_up();
 	ready_actions();
 	// check_horror();
