@@ -56,8 +56,8 @@ static variant blue_tome[mp] = {CureLightWounds, MageArmor, LightSpell, Mending,
 static variant blue_rod[mp] = {CureSeriousWounds, CureDisease, CurePoison, IceSpear, HorrorScare, LightSpell, SummonUndead};
 static variant green_rod[mp] = {Sleep, Entaglement, MageArmor, Web};
 static variant red_rod[mp] = {BurningHands, FireBolt};
-static variant scroll_low[mp] = {MageArmor, Mending, UncurseItem, DarknessSpell, LightSpell, SummonUndead, DetectMagicItem, IdentifyItem};
-static variant scroll_medium[mp] = {BlessItem};
+static variant scroll_low[mp] = {MageArmor, Mending, DetectEvilItem, DarknessSpell, LightSpell, SummonUndead, DetectMagicItem, IdentifyItem};
+static variant scroll_medium[mp] = {BlessItem, UncurseItem, CureDisease, CureAll};
 static variant scroll_high[mp] = {CreateArtifact};
 static variant boots_powers[mp] = {Variant, Dexterity, StunImmunity, Dodge, Alertness, Survival, Riding, Mining};
 

@@ -88,6 +88,7 @@ static monsteri monsters[] = {
 	{"OrkHillLeader", 6, Ork, 40, 15, 15, BloodyRemains, "433", {Scimitar, ScaleMail, WeaponSkill}, OrkHill},
 	{"OrkChampion", 7, Ork, 40, 15, 10, BloodyRemains, "122", {LongSword, ChainMail, WeaponSkill}},
 	{"OrkChampionFemale", 7, Ork, 40, 15, 10, BloodyRemains, "122_f", {Female, LongSword, ChainMail, WeaponSkill}},
+	{"Lizardman", 2, Ork, 40, 15, 10, BloodyRemains, "28", {Axe, ShieldMedium, Swimming, Swimming}},
 	{"Hobgoblin", 1, Goblin, 15, 25, 10, BloodyRemains, "4", {}},
 	{"HobgoblinFemale", 1, Goblin, 15, 25, 10, BloodyRemains, "4_f", {Female}},
 	{"Kobold", 1, Kobold, 10, 20, 20, BloodyRemains, "5", {Dagger, ShortBow, BalisticSkill}},
@@ -138,6 +139,9 @@ static monsteri monsters[] = {
 	{"Elder", 15, Human, 10, 13, 20, BloodyRemains, "297", {Staff, History, Religion}},
 	{"Beggar", 3, Human, 15, 12, 12, BloodyRemains, "312", {}},
 	{"BeggarFemale", 3, Human, 15, 12, 12, BloodyRemains, "312_f", {Female}},
+	{"GuardSpearman", 5, Human, 25, 20, 15, BloodyRemains, "57", {Spear, ScaleMail}},
+	{"GuardSwordman", 8, Human, 30, 25, 20, BloodyRemains, "185", {LongSword, ScaleMail}},
+	{"GuardSwordmanMaster", 13, Human, 35, 30, 15, BloodyRemains, "186", {LongSword, ScaleMail}},
 	{"MilitaLeader", 5, Human, 30, 30, 10, BloodyRemains, "109", {Dagger, LeatherArmor, Dodge}},
 	{"Milita", 3, Human, 25, 25, 15, BloodyRemains, "108", {Dagger, LeatherArmor, Dodge}},
 	{"MilitaFemale", 3, Human, 25, 25, 15, BloodyRemains, "108_f", {Dagger, LeatherArmor, Dodge, Female}},
@@ -240,7 +244,7 @@ void player_apply(monstern type, int mode) {
 	player->basic.abilities[BalisticSkill] += 25 + imax(10, e.level * 3);
 	apply_stats(e.stats, mode);
 	// Random gender depended ability raise
-	if(mode==0 && chance(40))
+	if(mode == 0 && chance(40))
 		player->basic.raise(Dexterity, mode, 2, 5);
 	else if(player->is(Female))
 		player->basic.raise(Wits, mode, 3, 6);
@@ -253,7 +257,7 @@ void player_apply(monstern type, int mode) {
 	}
 	if(type >= FirstMonster && type <= LastMonster) {
 		// Staring funds
-		if(mode==0 && player->basic.abilities[Wits] >= 20)
+		if(mode == 0 && player->basic.abilities[Wits] >= 20)
 			player->money += xrand(3 * e.level, 18 * e.level);
 	}
 }
@@ -348,7 +352,7 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	sb.addn("\n", getnm(Feats));
 	auto ph = sb.get();
 	// Feats
-	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n+1)) {
+	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n + 1)) {
 		if(!player->basic.is(n))
 			continue;
 		if(n >= FirstResist && n <= LastResist) {
