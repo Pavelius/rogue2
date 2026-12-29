@@ -1146,7 +1146,7 @@ static void paint_grayed(const char* value, const char* grayed) {
 	caret.y += texth();
 }
 
-static const char* getv(const rangei& v) {
+const char* getnm(const rangei& v) {
 	static char temp[32]; stringbuilder sb(temp);
 	if(v.count == 0)
 		sb.add("%1i", v.start);
@@ -1158,11 +1158,11 @@ static const char* getv(const rangei& v) {
 static void paint_field(abilityn v) {
 	switch(v) {
 	case WeaponSkill:
-		paint_field(getnm(v), str("%1i%%(%2)", player->abilities[v], getv(player->damage(player->wears[MeleeWeapon], 0))));
+		paint_field(getnm(v), str("%1i%%(%2)", player->abilities[v], getnm(player->damage(player->wears[MeleeWeapon], 0))));
 		break;
 	case BalisticSkill:
 		if(player->wears[RangedWeapon])
-			paint_field(getnm(v), str("%1i%%(%2)", player->abilities[v], getv(player->damage(player->wears[RangedWeapon], 0))));
+			paint_field(getnm(v), str("%1i%%(%2)", player->abilities[v], getnm(player->damage(player->wears[RangedWeapon], 0))));
 		else
 			paint_field(getnm(v), str("%1i%%", player->abilities[v]));
 		break;

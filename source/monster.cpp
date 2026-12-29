@@ -134,7 +134,7 @@ static monsteri monsters[] = {
 	{"DwarfBartender", 10, Dwarf, 25, 10, 30, BloodyRemains, "130", {PoisonResistance, Haggling}},
 	{"DwarfJeweller", 10, Dwarf, 25, 10, 30, BloodyRemains, "374", {PoisonResistance, Gemcutting, Gemcutting}},
 	{"Trader", 10, Human, 10, 13, 20, BloodyRemains, "84", {Haggling}},
-	{"Druid", 20, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy}},
+	{"Druid", 20, Human, 20, 20, 50, BloodyRemains, "285", {Staff, Survival, Literacy, CureLightWounds, CureCriticalWounds, CurePoison, CureDisease, BurningHands, IceSpear}},
 	{"Elder", 15, Human, 10, 13, 20, BloodyRemains, "297", {Staff, History, Religion}},
 	{"Beggar", 3, Human, 15, 12, 12, BloodyRemains, "312", {}},
 	{"BeggarFemale", 3, Human, 15, 12, 12, BloodyRemains, "312_f", {Female}},
@@ -299,10 +299,11 @@ static void create_example(creature& e, monstern type, int mode) {
 static void add(stringbuilder& sb, abilityn v) {
 	switch(v) {
 	case WeaponSkill:
-		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]); // , getv(player->damage(player->wears[MeleeWeapon], 0))));
+		sb.addn("%1:\t%2i%% (%3)", getnm(v), player->abilities[v], getnm(player->damage(player->wears[MeleeWeapon], 0)));
 		break;
 	case BalisticSkill:
-		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]); // , getv(player->damage(player->wears[RangedWeapon], 0))));
+		if(player->wears[RangedWeapon])
+			sb.addn("%1:\t%2i (%3)", getnm(v), player->abilities[v], getnm(player->damage(player->wears[RangedWeapon], 0)));
 		break;
 	case Armor:
 		if(player->abilities[Block])
@@ -333,8 +334,8 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	add(sb, WeaponSkill);
 	add(sb, BalisticSkill);
 	add(sb, Armor);
-	auto feats_count = 0;
 	sb.addn("###%1", getnm(Feats));
+	auto ph = sb.get();
 	// Feats
 	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n+1)) {
 		if(!player->basic.is(n))
@@ -358,7 +359,7 @@ void content_monsters(stringbuilder& sb, monstern page) {
 			for(; n <= LastImmunity; n = (featn)(n + 1)) {
 				if(player->basic.is(n)) {
 					if(count > 0)
-						sb.adds(",");
+						sb.add(",");
 					sb.adds("%-1", feat_info[n]);
 					count++;
 				}
@@ -367,13 +368,25 @@ void content_monsters(stringbuilder& sb, monstern page) {
 			sb.adds(".");
 		} else
 			sb.addn("*  %1.", feat_info[n]);
-		feats_count++;
 	}
 	// Skills
 	for(auto n = FirstSkill; n <= LastSkill; n = (abilityn)(n + 1)) {
 		if(!player->basic.abilities[n])
 			continue;
 		sb.addn("*  %1 %2i-%3i%%", getnm(n), cmin.abilities[n], cmax.abilities[n], getnm(Skills));
-		feats_count++;
 	}
+	// Spells
+	auto spells_count = 0;
+	for(auto n = FirstSpell; n <= LastSpell; n = (effectn)(n + 1)) {
+		if(!player->known.is(n))
+			continue;
+		if(!spells_count)
+			sb.addn("*  %1 ", getnm(Spells));
+		else
+			sb.add(",");
+		sb.adds("%-1", getnm(n));
+		spells_count++;
+	}
+	if(spells_count)
+		sb.add(".");
 }
