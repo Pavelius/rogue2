@@ -123,6 +123,7 @@ formulai formulas[] = {
 	{AdditionalArmor, Strenght, 1, 30},
 	{AdditionalDamageMelee, Strenght, 1, 15},
 	{HearingDistance, Wits, 1, 8, 3},
+	{BaseParryBonus, Dexterity, 1, 5},
 	{BaseHitPoints, Level, 3},
 	{AdditionalHitPoints, Strenght, 1, 3},
 	{BaseManaPoints, Wits, 1, 2},

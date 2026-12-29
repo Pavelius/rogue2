@@ -66,7 +66,7 @@ enum abilityn : unsigned char {
 	FirstSkill = Alchemy, LastSkill = Woodcutting,
 };
 enum formulan : unsigned char {
-	AdditionalArmor, AdditionalDamageMelee, HearingDistance,
+	AdditionalArmor, AdditionalDamageMelee, HearingDistance, BaseParryBonus,
 	BaseHitPoints, AdditionalHitPoints, BaseManaPoints, AdditionalManaPoints,
 	AlchemyIdentifyLevel, AlchemyReceiptCount,
 	BonusAttackAnimals, BonusDamageAnimals, ChanceGainHuntingTrophy,

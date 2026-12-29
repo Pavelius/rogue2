@@ -311,6 +311,9 @@ static void add(stringbuilder& sb, abilityn v) {
 		else
 			sb.addn("%1:\t%2i", getnm(v), player->abilities[Armor]);
 		break;
+	case Dodge: case Parry:
+		sb.addn("%1:\t%2i%%", getnm(v), player->abilities[v]);
+		break;
 	default:
 		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]);
 		break;
@@ -332,6 +335,8 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	add(sb, Hits);
 	add(sb, Mana);
 	add(sb, WeaponSkill);
+	add(sb, Parry);
+	add(sb, Dodge);
 	add(sb, BalisticSkill);
 	add(sb, Armor);
 	sb.addn("###%1", getnm(Feats));
