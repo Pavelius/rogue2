@@ -78,9 +78,9 @@ static monsteri monsters[] = {
 	{"TrollFemale", 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision, Female}},
 	{"Goblin", 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
 	{"GoblinFemale", 1, Goblin, 10, 30, 10, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
-	{"OrkWild", 1, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
-	{"OrkWildFemale", 1, Ork, 30, 15, 10, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
-	{"OrkLeader", 3, Ork, 40, 15, 15, BloodyRemains, "350", {Spear, ScaleMail, WeaponSkill}, OrkWild},
+	{"OrkWild", 3, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
+	{"OrkWildFemale", 3, Ork, 30, 15, 10, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
+	{"OrkLeader", 5, Ork, 40, 15, 15, BloodyRemains, "350", {Spear, ScaleMail, WeaponSkill}, OrkWild},
 	{"OrkHill", 2, Ork, 25, 20, 10, BloodyRemains, "432", {Scimitar, LeatherArmor}},
 	{"OrkHillFemale", 2, Ork, 25, 20, 10, BloodyRemains, "432_f", {Female, Scimitar, LeatherArmor}},
 	{"OrkHillLeader", 4, Ork, 30, 20, 15, BloodyRemains, "433", {Scimitar, ScaleMail, WeaponSkill}, OrkHill},
@@ -92,25 +92,25 @@ static monsteri monsters[] = {
 	{"HobgoblinFemale", 1, Goblin, 15, 25, 10, BloodyRemains, "4_f", {Female}},
 	{"Kobold", 1, Kobold, 10, 20, 20, BloodyRemains, "5", {Dagger, ShortBow, BalisticSkill}},
 	{"KoboldFemale", 1, Kobold, 10, 20, 20, BloodyRemains, "5_f", {Female, Dagger, ShortBow, BalisticSkill}},
-	{"Gnoll", 2, Gnoll, 40, 15, 10, BloodyRemains, "13", {Axe, Armor}},
-	{"GnollFemale", 2, Gnoll, 40, 15, 10, BloodyRemains, "13_f", {Female, Axe, Armor}},
-	{"Ogre", 3, Ogre, 50, 15, 10, BloodyRemains, "23", {Slam}},
-	{"OgreFemale", 3, Ogre, 50, 15, 10, BloodyRemains, "23_f", {Slam, Female}},
-	{"TrollWild", 4, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
-	{"TrollWildFemale", 4, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
-	{"StoneGiant", 8, StoneGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
-	{"StoneGiantFemale", 8, StoneGiant, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
-	{"Bear", 8, Bear, 50, 20, 4, BloodyRemains, "347", {Claws}},
+	{"Gnoll", 3, Gnoll, 40, 15, 10, BloodyRemains, "13", {Axe, Armor}},
+	{"GnollFemale", 3, Gnoll, 40, 15, 10, BloodyRemains, "13_f", {Female, Axe, Armor}},
+	{"Ogre", 5, Ogre, 50, 15, 10, BloodyRemains, "23", {Slam}},
+	{"OgreFemale", 5, Ogre, 50, 15, 10, BloodyRemains, "23_f", {Slam, Female}},
+	{"TrollWild", 6, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
+	{"TrollWildFemale", 6, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
+	{"StoneGiant", 10, StoneGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
+	{"StoneGiantFemale", 10, StoneGiant, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
+	{"Bear", 7, Bear, 50, 20, 4, BloodyRemains, "347", {Claws}},
 	{"Boar", 4, Boar, 30, 25, 3, BloodyRemains, "357", {Slam, Block}},
 	{"Wolf", 3, Wolf, 20, 30, 4, BloodyRemains, "113", {Bite, BleedingHit, WeaponSkill}},
-	{"Dog", 1, Dog, 20, 30, 4, BloodyRemains, "6", {Bite, WeaponSkill}},
+	{"Dog", 2, Dog, 20, 30, 4, BloodyRemains, "6", {Bite, WeaponSkill}},
 	{"DireBoar", 7, Boar, 40, 30, 3, BloodyRemains, "478", {Slam, Block, StunningHit}},
 	{"DireWolf", 6, Wolf, 30, 30, 4, BloodyRemains, "91", {Bite, BleedingHit, WeaponSkill, DamageMelee}},
 	{"StagBeetle", 10, StagBeetle, 30, 15, 1, Shell, "26", {Slam, StunningHit, Armor, Armor}},
 	{"GiantFrog", 2, GiantFrog, 20, 25, 3, BloodyRemains, "9", {Slam, DamageMelee}},
 	{"GiantBat", 1, GiantBat, 10, 30, 3, BloodyRemains, "2", {Bite}},
 	{"GiantLizard", 6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Bite, Armor}},
-	{"GiantSpider", 5, GiantSpider, 35, 20, 1, BloodyRemains, "29", {Bite, StrongPoison, IgnoreWeb, Web}},
+	{"GiantSpider", 6, GiantSpider, 35, 20, 1, BloodyRemains, "29", {Bite, StrongPoison, IgnoreWeb, Web}},
 	{"GiantAnt", 1, GiantAnt, 10, 20, 1, Shell, "10", {Bite, WeakPoison}},
 	{"GiantAntWarrior", 3, GiantAnt, 15, 20, 1, Shell, "11", {Bite, WeakPoison}},
 	{"GiantAntQueen", 10, GiantAnt, 40, 20, 3, Shell, "12", {Bite, WeakPoison, SummonMinions, Female}, GiantAnt},
@@ -119,16 +119,16 @@ static monsteri monsters[] = {
 	{"GiantBeeQueen", 10, GiantBee, 20, 40, 3, Shell, "20", {Bite, WeakPoison, SummonMinions, Female}, GiantBee},
 	{"Rabbit", 1, Rabbit, 6, 20, 3, BloodyRemains, "103", {Bite}},
 	{"RabbitFemale", 1, Rabbit, 5, 22, 3, BloodyRemains, "104", {Bite, Female}},
-	{"Racoon", 2, Racoon, 10, 30, 3, BloodyRemains, "89", {Bite}},
+	{"Racoon", 1, Racoon, 10, 30, 3, BloodyRemains, "89", {Bite}},
 	{"Rat", 1, Rat, 5, 30, 3, BloodyRemains, "3", {Bite}},
-	{"AliveStatue", 5, AliveStatue, 50, 10, 3, NoItem, "281", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
-	{"AliveIronStatue", 7, AliveStatue, 50, 10, 3, NoItem, "280", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
+	{"AliveStatue", 7, AliveStatue, 50, 10, 3, NoItem, "281", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
+	{"AliveIronStatue", 9, AliveStatue, 50, 10, 3, NoItem, "280", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
 	{"AliveGranitStatue", 10, AliveStatue, 60, 10, 3, NoItem, "420", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
-	{"AliveIceStatue", 6, AliveStatue, 50, 10, 3, NoItem, "423", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, ColdImmunity, SlowAttack}},
+	{"AliveIceStatue", 8, AliveStatue, 50, 10, 3, NoItem, "423", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, ColdImmunity, SlowAttack}},
 	{"Skeleton", 1, Skeleton, 15, 15, 6, Bones, "8", {Block, Spear, Undead}},
 	{"Zombie", 2, Zombie, 30, 10, 6, Bones, "16", {Dagger, Undead}},
-	{"Ghoul", 3, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit, Undead}},
-	{"GhoulFemale", 3, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit, Undead, Female}},
+	{"Ghoul", 4, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit, Undead}},
+	{"GhoulFemale", 4, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit, Undead, Female}},
 	{"PriestOfGod", 10, Human, 25, 10, 40, BloodyRemains, "307", {Staff, CureLightWounds, CureSeriousWounds, CureDisease, CurePoison}},
 	{"DwarfSmith", 10, Dwarf, 35, 10, 25, BloodyRemains, "331", {WarHammer, PoisonResistance, Metallurgy, Metallurgy}},
 	{"DwarfBartender", 10, Dwarf, 25, 10, 30, BloodyRemains, "130", {PoisonResistance, Haggling}},
@@ -303,7 +303,7 @@ static void add(stringbuilder& sb, abilityn v) {
 		break;
 	case BalisticSkill:
 		if(player->wears[RangedWeapon])
-			sb.addn("%1:\t%2i (%3)", getnm(v), player->abilities[v], getnm(player->damage(player->wears[RangedWeapon], 0)));
+			sb.addn("%1:\t%2i%% (%3)", getnm(v), player->abilities[v], getnm(player->damage(player->wears[RangedWeapon], 0)));
 		break;
 	case Armor:
 		if(player->abilities[Block])
@@ -313,6 +313,12 @@ static void add(stringbuilder& sb, abilityn v) {
 		break;
 	case Dodge: case Parry:
 		sb.addn("%1:\t%2i%%", getnm(v), player->abilities[v]);
+		break;
+	case Hits:
+		sb.addn("%1:\t%2i", getnm(v), player->hits_maximum);
+		break;
+	case Mana:
+		sb.addn("%1:\t%2i", getnm(v), player->mana_maximum);
 		break;
 	default:
 		sb.addn("%1:\t%2i", getnm(v), player->abilities[v]);
@@ -325,9 +331,9 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	creature cmax; create_example(cmax, page, 1);
 	creature cmin; create_example(cmin, page, -1);
 	sb.addn("/tab 80");
-	sb.addn("/x 200 y 80 image %1i %2i", ResMonsters, page - FirstMonster);
+	sb.addn("/x 200 y 86 image %1i %2i", ResMonsters, page - FirstMonster);
 	if(is_female(page, (monstern)(page + 1)))
-		sb.addn("/x 280 y 80 image %1i %2i", ResMonsters, page - FirstMonster + 1);
+		sb.addn("/x 280 y 86 image %1i %2i", ResMonsters, page - FirstMonster + 1);
 	add(sb, Level, monsters[page].level);
 	add(sb, Strenght);
 	add(sb, Dexterity);
@@ -337,9 +343,9 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	add(sb, WeaponSkill);
 	add(sb, Parry);
 	add(sb, Dodge);
-	add(sb, BalisticSkill);
 	add(sb, Armor);
-	sb.addn("###%1", getnm(Feats));
+	add(sb, BalisticSkill);
+	sb.addn("\n", getnm(Feats));
 	auto ph = sb.get();
 	// Feats
 	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n+1)) {
@@ -378,7 +384,7 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	for(auto n = FirstSkill; n <= LastSkill; n = (abilityn)(n + 1)) {
 		if(!player->basic.abilities[n])
 			continue;
-		sb.addn("*  %1 %2i-%3i%%", getnm(n), cmin.abilities[n], cmax.abilities[n], getnm(Skills));
+		sb.addn("*  %1 [%2i]-[%3i]%%", getnm(n), cmin.abilities[n], cmax.abilities[n], getnm(Skills));
 	}
 	// Spells
 	auto spells_count = 0;
