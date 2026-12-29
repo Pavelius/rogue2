@@ -120,8 +120,8 @@ template<> slice<monstern> random_group(monstern v) {
 }
 
 formulai formulas[] = {
-	{AdditionalArmor, Strenght, 1, 20},
-	{AdditionalDamageMelee, Strenght, 1, 15},
+	{AdditionalArmor, Strenght, 1, 30},
+	{AdditionalDamageMelee, Strenght, 1, 20},
 	{HearingDistance, Wits, 1, 8, 3},
 	{BaseHitPoints, Level, 3},
 	{AdditionalHitPoints, Strenght, 1, 3},

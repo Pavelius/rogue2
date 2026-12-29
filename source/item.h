@@ -113,6 +113,8 @@ enum featn : unsigned char {
 	Female, Large, All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
 	UseUntrained, NpcOnly, HumanOnly, LongTimeAction, ToolRequired,
 	NothingToSay, Mirrorred, NeedClimb, Paralized, Enemy, Local,
+	FirstResist = AcidResistance, LastResist = StunResistance,
+	FirstImmunity = AcidImmunity, LastImmunity = StunImmunity,
 	LastNamedFeat = Undead, LastFeat = Local,
 };
 

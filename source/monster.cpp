@@ -125,7 +125,7 @@ static monsteri monsters[] = {
 	{"AliveIronStatue", 7, AliveStatue, 50, 10, 3, NoItem, "280", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
 	{"AliveGranitStatue", 10, AliveStatue, 60, 10, 3, NoItem, "420", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
 	{"AliveIceStatue", 6, AliveStatue, 50, 10, 3, NoItem, "423", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, ColdImmunity, SlowAttack}},
-	{"Skeleton", 1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Block, Spear, Undead}},
+	{"Skeleton", 1, Skeleton, 20, 20, 10, Bones, "8", {Armor, Spear, Undead}},
 	{"Zombie", 2, Zombie, 30, 10, 8, Bones, "16", {Dagger, Undead}},
 	{"Ghoul", 3, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit, Undead}},
 	{"GhoulFemale", 3, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit, Undead, Female}},
@@ -289,6 +289,11 @@ static void create_example(creature& e, monstern type, int mode) {
 	e.clear(); player = &e;
 	player_apply(type, mode);
 	update_player();
+	// Set weapon feats to basic
+	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n + 1)) {
+		if(player->wears[MeleeWeapon].is(n))
+			player->set(n);
+	}
 }
 
 static void add(stringbuilder& sb, abilityn v) {
@@ -330,17 +335,45 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	add(sb, Armor);
 	auto feats_count = 0;
 	sb.addn("###%1", getnm(Feats));
+	// Feats
+	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n+1)) {
+		if(!player->basic.is(n))
+			continue;
+		if(n >= FirstResist && n <= LastResist) {
+			sb.addn("*  %1", getnm(ResistTo));
+			auto count = 0;
+			for(; n <= LastResist; n = (featn)(n + 1)) {
+				if(player->basic.is(n)) {
+					if(count > 0)
+						sb.adds(",");
+					sb.adds("%-1", feat_info[n]);
+					count++;
+				}
+			}
+			n = (featn)(n - 1);
+			sb.adds(".");
+		} else if(n >= FirstImmunity && n <= LastImmunity) {
+			sb.addn("*  %1", getnm(ResistTo));
+			auto count = 0;
+			for(; n <= LastImmunity; n = (featn)(n + 1)) {
+				if(player->basic.is(n)) {
+					if(count > 0)
+						sb.adds(",");
+					sb.adds("%-1", feat_info[n]);
+					count++;
+				}
+			}
+			n = (featn)(n - 1);
+			sb.adds(".");
+		} else
+			sb.addn("*  %1.", feat_info[n]);
+		feats_count++;
+	}
+	// Skills
 	for(auto n = FirstSkill; n <= LastSkill; n = (abilityn)(n + 1)) {
 		if(!player->basic.abilities[n])
 			continue;
 		sb.addn("*  %1 %2i-%3i%%", getnm(n), cmin.abilities[n], cmax.abilities[n], getnm(Skills));
-		feats_count++;
-	}
-	statblock stats = {Claws, ParalizeHit, Undead};
-	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n+1)) {
-		if(!player->basic.is(n))
-			continue;
-		sb.addn("*  %1.", feat_info[n]);
 		feats_count++;
 	}
 }
