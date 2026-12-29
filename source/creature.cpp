@@ -54,7 +54,7 @@ static variant story_effect[] = {
 	Survival, Smithing, Haggling, History, Strenght, Religion, Hunting, Literacy, Dexterity, Wits,
 	Dexterity, Literacy, Strenght, Climbing, Stealth, Riding, FoodReservation, Wits, Survival, Swimming,
 	Gemcutting, Thievery, Hunting, History, Dodge, Dexterity, Herbalism, Wits, Haggling, Strenght,
-	Alertness, Haggling, Survival, History, Religion, Alchemy, DiseaseResist, LongSword, CureLightWounds, Dog,
+	Alertness, Haggling, Survival, History, Religion, Alchemy, DiseaseResist, LongSword, CureLightWounds, DogOld,
 	// 1 - Parents (Underground)
 	Mining, Smithing, Gemcutting, History, Metallurgy, Strenght, Haggling, Dexterity, Religion, Wits,
 	Climbing, Swimming, Strenght, Survival, Alertness, Stealth, Literacy, Wits, Herbalism, Dexterity,
@@ -900,24 +900,6 @@ static void special_attack(item& weapon, creature* opponent, int& armor, int& da
 		damage += 2;
 }
 
-static void critical_effect(item& weapon, creature* opponent) {
-	if(opponent->isdead())
-		return;
-	opponent->fixact(BloodVisual);
-	if(player->is(BleedingHit, weapon))
-		opponent->set(Blooding);
-	if(player->is(StunningHit, weapon))
-		attack_effect_stun(opponent);
-	if(player->is(ColdDamage, weapon)) {
-		opponent->add(Freezing, 2);
-		area_set(opponent->index, Iced);
-	}
-	if(player->is(FireDamage, weapon))
-		opponent->add(Burning, xrand(1, 2));
-	if(player->is(ParalizeHit, weapon))
-		attack_effect_paralize(opponent);
-}
-
 static int add_bonus_damage(const creature* player, const creature* enemy, const item& weapon, featn feat, int value, featn resistance) {
 	if(!player->is(feat, weapon))
 		return 0;
@@ -973,8 +955,14 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 		damage += player->get(BonusDamageAnimals);
 	}
 	// Roll to hit enemy
-	if(!chance(irng(attack_skill, 5, 95)))
+	if(!chance(irng(attack_skill, 5, 95))) {
+		// Retaliate hit
+		if(is_melee && opponent->isready() && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
+			if(!player->roll(ChanceDodgeBlow))
+				player->damage(1);
+		}
 		return; // Miss by skill
+	}
 	if(damage_percent)
 		damage = damage * damage_percent / 100;
 	auto armor = opponent->get(Armor);
@@ -999,7 +987,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
 		return; // Miss if cursed
 	// Only melee attack can be dodged
-	if(is_melee && damage && opponent->roll(ChanceDodgeBlow)) {
+	if(is_melee && damage && opponent->istrain(Dodge) && opponent->roll(ChanceDodgeBlow)) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent parry damage
 	}
@@ -1008,22 +996,31 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	damage -= armor;
 	if(damage > 0) {
 		opponent->damage(damage);
-		if(player->is(StrongPoison, weapon))
-			poison_attack(opponent, xrand(1, 3));
-		if(player->is(DeathPoison, weapon))
-			poison_attack(opponent, xrand(2, 7));
-		if(critical_hit) {
-			if(player->is(WeakPoison, weapon))
-				poison_attack(opponent, xrand(1, 6));
-			if(player->is(CauseIllness, weapon))
-				illness_attack(opponent, 1, false);
-			critical_effect(weapon, opponent);
+		if(!opponent->isdead()) {
+			if(player->is(StrongPoison, weapon))
+				poison_attack(opponent, xrand(1, 3));
+			if(player->is(DeathPoison, weapon))
+				poison_attack(opponent, xrand(2, 7));
+			if(critical_hit) {
+				opponent->fixact(BloodVisual);
+				if(player->is(WeakPoison, weapon))
+					poison_attack(opponent, xrand(1, 6));
+				if(player->is(CauseIllness, weapon))
+					illness_attack(opponent, 1, false);
+				if(player->is(BleedingHit, weapon))
+					opponent->set(Blooding);
+				if(player->is(StunningHit, weapon))
+					attack_effect_stun(opponent);
+				if(player->is(ColdDamage, weapon)) {
+					opponent->add(Freezing, 2);
+					area_set(opponent->index, Iced);
+				}
+				if(player->is(FireDamage, weapon))
+					opponent->add(Burning, xrand(1, 2));
+				if(player->is(ParalizeHit, weapon))
+					attack_effect_paralize(opponent);
+			}
 		}
-	}
-	// Retaliate hit
-	if(is_melee && opponent->isready() && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
-		if(!player->roll(ChanceDodgeBlow))
-			player->damage(1);
 	}
 	// Each hit have 5% of damage weapon
 	if(chance(5))

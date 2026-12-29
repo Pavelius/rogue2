@@ -472,9 +472,10 @@ static itemn get_ammo(itemn v) {
 
 int decoy_chance(itemn v) {
 	switch(v) {
-	case Apple: return 5;
 	case BloodyRemains: return 30;
 	case Meat: return 20;
+	case Bread: case SpiderBread: return 10;
+	case Apple: case ElvenBread: return 5;
 	default: return 0;
 	}
 }

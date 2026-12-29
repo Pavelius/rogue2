@@ -102,7 +102,7 @@ enum monstern : unsigned char {
 	Hobgoblin, HobgoblinFemale,
 	Kobold, KoboldFemale, Gnoll, GnollFemale,
 	Ogre, OgreFemale, TrollWild, TrollWildFemale, StoneGiant, StoneGiantFemale,
-	Bear, Boar, Wolf, Dog, DireBoar, DireWolf,
+	Bear, Boar, Wolf, DogOld, DogWild, DireBoar, DireWolf,
 	StagBeetle,
 	GiantFrog, GiantBat, GiantLizard, GiantSpider,
 	GiantAnt, GiantAntWarrior, GiantAntQueen, GiantBee, GiantBeeWarrior, GiantBeeQueen,
