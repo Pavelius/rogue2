@@ -346,14 +346,14 @@ static void paint_creature() {
 		if(p->wears[Backward])
 			paint_wear(pc, get_acc_back(p->wears[Backward].type), feats);
 		// Primary arm
-		if(p->wears[MeleeWeapon].is(Large))
+		if(p->wears[MeleeWeapon].is(TwoHanded))
 			image(pa, 9, feats);
 		else
 			image(pa, get_arms(p->wears[MeleeWeapon].type), feats);
 		// Torso and armor
 		image(pb, get_avatar(p->type, get_armor(p->wears[Torso].type)), feats);
 		// Secondanary arm
-		if(p->wears[MeleeWeapon].is(Large))
+		if(p->wears[MeleeWeapon].is(TwoHanded))
 			image(pa, get_arms(p->wears[MeleeWeapon].type), feats);
 		else
 			image(pa, get_arms(p->wears[MeleeDefence].type) - 36 + 10, feats);

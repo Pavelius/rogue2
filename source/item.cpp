@@ -68,24 +68,24 @@ itemi item_data[LastItem + 1] = {
 	{MeleeWeapon, Bite, Organic, 0, 0, "item-1", {PierceHit}, {5, 5, 7, 1}},
 	{MeleeWeapon, Claws, Organic, 0, 0, "item-1", {SlashingHit}, {0, 4, 8, 5}},
 	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {MightyHit}, {0, 8, 5, 1}},
-	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 12, 2, 1}},
-	{MeleeWeapon, Staff, Wood, 4 * lb, 2 * gp, "item6", {StunningHit, Large}, {2, 6, 7, 5}, swords_powers},
-	{MeleeWeapon, Spear, Wood, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, Large}, {0, 6, 6, 7}, pierce_melee_weapon_powers},
+	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 10, 2, 1}},
+	{MeleeWeapon, Staff, Wood, 4 * lb, 2 * gp, "item6", {StunningHit, TwoHanded}, {2, 6, 7, 5}, swords_powers},
+	{MeleeWeapon, Spear, Wood, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, TwoHanded}, {0, 6, 6, 7}, pierce_melee_weapon_powers},
 	{MeleeWeapon, Axe, Iron, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5, 0}, swords_powers},
 	{MeleeWeapon, Mace, Iron, 5 * lb, 1 * gp, "item7", {StunningHit}, {0, 6, 4, 0}, swords_powers},
 	{MeleeWeapon, WarHammer, Iron, 5 * lb, 4 * gp, "item42", {StunningHit}, {0, 7, 4, 1}, swords_powers},
 	{MeleeWeapon, PickAxe, Iron, 5 * lb, 4 * gp, "item195", {PierceHit}, {0, 6, 4, 0}, swords_powers},
-	{MeleeWeapon, Mace, Iron, 10 * lb, 20 * gp, "item24", {StunningHit, Large}, {-2, 10, 2, 0}, swords_powers},
-	{MeleeWeapon, Axe, Iron, 7 * lb, 30 * gp, "item189", {MightyHit, Large}, {0, 11, 2, 0}, swords_powers},
+	{MeleeWeapon, Mace, Iron, 10 * lb, 20 * gp, "item24", {StunningHit, TwoHanded}, {-2, 10, 2, 0}, swords_powers},
+	{MeleeWeapon, Axe, Iron, 7 * lb, 30 * gp, "item189", {MightyHit, TwoHanded}, {0, 11, 2, 0}, swords_powers},
 	{MeleeWeapon, Dagger, Iron, 1 * lb, 5 * gp, "item0", {PierceHit}, {5, 4, 10, 3}, swords_powers},
 	{MeleeWeapon, ShortSword, Iron, 2 * lb, 5 * gp, "item2", {SlashingHit}, {3, 6, 6, 2}, swords_powers},
 	{MeleeWeapon, ShortSword, Iron, 3 * lb, 5 * gp, "item4", {SlashingHit}, {2, 8, 5, 3}, swords_powers},
 	{MeleeWeapon, ShortSword, Iron, 2 * lb, 6 * gp, "item36", {SlashingHit}, {1, 7, 6, 2}, swords_powers},
-	{MeleeWeapon, ShortSword, Iron, 10 * lb, 40 * gp, "item190", {SlashingHit, BleedingHit, Large}, {-3, 12, 2, 0}, swords_powers},
-	{RangedWeapon, ShortBow, Wood, 1 * lb, 10 * gp, "item50", {Large}, {0, 6, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
-	{RangedWeapon, ShortBow, Wood, 2 * lb, 20 * gp, "item76", {Large}, {0, 7, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
-	{RangedWeapon, Crossbow, Wood, 3 * lb, 20 * gp, "item67", {Large}, {0, 7, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
-	{RangedWeapon, Crossbow, Wood, 5 * lb, 30 * gp, "item77", {Large}, {0, 10, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
+	{MeleeWeapon, ShortSword, Iron, 10 * lb, 40 * gp, "item190", {SlashingHit, BleedingHit, TwoHanded}, {-3, 12, 2, 0}, swords_powers},
+	{RangedWeapon, ShortBow, Wood, 1 * lb, 10 * gp, "item50", {TwoHanded}, {0, 6, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
+	{RangedWeapon, ShortBow, Wood, 2 * lb, 20 * gp, "item76", {TwoHanded}, {0, 7, 2, 0, 0, 0, Arrow}, pierce_melee_weapon_powers},
+	{RangedWeapon, Crossbow, Wood, 3 * lb, 20 * gp, "item67", {TwoHanded}, {0, 7, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
+	{RangedWeapon, Crossbow, Wood, 5 * lb, 30 * gp, "item77", {TwoHanded}, {0, 10, 1, 0, 0, 0, Bolt}, pierce_melee_weapon_powers},
 	{Torso, Clothes, Cloth, 2 * lb, 5 * gp, "item9", {}, {0, 0, 0, 0, 0}},
 	{Torso, Clothes, Cloth, 1 * lb, 25 * gp, "item662", {}, {0, 0, 0, 0, 0}},
 	{Torso, Clothes, Cloth, 3 * lb, 1 * gp, "item663", {}, {0, 0, 0, 0, 0}},
@@ -584,7 +584,7 @@ const char* get_power_name(variant v) {
 
 static void add_weapon_info(stringbuilder& sb, const item& it) {
 	sb.adds("(%1i/%2i/%3i)", it.attack(), it.parry(), it.damage());
-	if(it.is(Large))
+	if(it.is(TwoHanded))
 		sb.adds(getnm(MsgTwoHands));
 }
 

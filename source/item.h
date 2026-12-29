@@ -110,7 +110,7 @@ enum featn : unsigned char {
 	DarkVision, FastAttack, FastMove, Fly,
 	SlowAttack, SlowMove, Undead,
 	// Special states
-	Female, Large, All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
+	Female, TwoHanded, All, Blooding, Regenerating, Rotting, Boosting, Stunning, Lighted,
 	UseUntrained, NpcOnly, HumanOnly, LongTimeAction, ToolRequired,
 	NothingToSay, Mirrorred, NeedClimb, Paralized, Enemy, Local,
 	FirstResist = AcidResistance, LastResist = StunResistance,

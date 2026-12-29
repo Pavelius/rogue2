@@ -121,7 +121,8 @@ template<> slice<monstern> random_group(monstern v) {
 
 formulai formulas[] = {
 	{AdditionalArmor, Strenght, 1, 30},
-	{AdditionalDamageMelee, Strenght, 1, 15},
+	{AdditionalDamageMelee, Strenght, 1, 25},
+	{AdditionalDamageMaximum, Strenght, 1, 10},
 	{HearingDistance, Wits, 1, 8, 3},
 	{BaseParryBonus, Dexterity, 1, 5},
 	{BaseHitPoints, Level, 3},
@@ -949,6 +950,8 @@ rangei creature::damage(const item& weapon, const creature* opponent) const {
 	r.count += add_bonus_damage(this, opponent, weapon, ColdDamage, 3, ColdResistance);
 	r.count += add_bonus_damage(this, opponent, weapon, FireDamage, 3, FireResistance);
 	r.start += get(damage_skill(weapon_ability));
+	if(weapon.is(MeleeWeapon))
+		r.count += get(AdditionalDamageMaximum);
 	return r;
 }
 
