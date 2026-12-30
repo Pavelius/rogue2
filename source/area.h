@@ -65,7 +65,7 @@ enum featuren : unsigned char {
 	GatePortal, OpenedGatePortal,
 	Furnance, Apparatus,
 	Chest, ChestLocked, ChestOpen, AlchemyTable,
-	FirstTrap = Pit, LastTrap = GasTrap, LastFeature = AlchemyTable,
+	FirstTrap = Pit, LastTrap = SnakeTrap, LastFeature = AlchemyTable,
 	RandomAltar, RandomTrap,
 };
 enum siten : unsigned char {

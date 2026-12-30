@@ -1225,7 +1225,7 @@ createsitei sites[] = {
 	{"GemDiposits", 0, NoFeature, {}, {}, {MarkMap}, RandomGem, {some_items}},
 	{"GateRoom", 10, GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
 	{"AlchemyLab", 20, AlchemyTable, {}, {}, {MarkMap}, RandomPotion, {}},
-	{"LivingStatuesRoom", 0, NoFeature, {}, AliveStatue, {}, RandomLoot, {}},
+	{"LivingStatuesRoom", 0, NoFeature, {}, {}, {}, RandomLoot, {}},
 	{"BleedingPlace", 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
 	{"AncientLibrary", 40, NoFeature, {}, {}, {}, RandomTome, {some_web}},
 	{"DeadlyRoom", 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_blood}},

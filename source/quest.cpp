@@ -87,12 +87,18 @@ job* find_create_job(short unsigned owner) {
 }
 
 bool job::pass(short unsigned pretender, bool run) {
-	auto have = area_count(0xFFFF, pretender, item);
-	if(have < counter)
-		return false;
+	if(item) {
+		auto have = area_count(0xFFFF, pretender, item);
+		if(have < counter)
+			return false;
+	} else {
+		if(passed < counter)
+			return false;
+	}
 	if(run) {
 		auto p = bsdata<creature>::ptr(pretender);
-		area_use(0xFFFF, pretender, item, counter);
+		if(item)
+			area_use(0xFFFF, pretender, item, counter);
 		p->money += reward;
 		p->experience += reward;
 	}

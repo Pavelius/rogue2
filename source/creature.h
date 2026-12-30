@@ -60,7 +60,7 @@ enum abilityn : unsigned char {
 	Woodcutting,
 	CarryCapacity,
 	Hits, Mana, Faith,
-	DrainedStrenght, DrainedDexterity, DrainedWits,
+	StrenghtDrained, DexterityDrained, WitsDrained,
 	Poison, Illness, Corrosion, Burning, Freezing, Drunk,
 	Experience,
 	LastAbility = Experience,
@@ -320,7 +320,7 @@ void check_level_up();
 void create_creature(monstern type);
 void create_creature(monstern race, backgroundn background, int level);
 void create_creature(short unsigned index_position, monstern type);
-void create_monster(short unsigned index_position, monstern type, bool enemy = true);
+void create_monster(short unsigned index_position, monstern type, bool enemy = true, bool only_if_no_other = false);
 void creature_every_minute();
 void creature_every_5_minutes();
 void creature_every_10_minutes();

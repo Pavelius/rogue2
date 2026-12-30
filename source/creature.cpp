@@ -290,9 +290,9 @@ static void update_abilities() {
 		add_value(BalisticSkill, -10);
 	}
 	// Drained
-	add_value(Strenght, -player->abilities[DrainedStrenght], 1);
-	add_value(Dexterity, -player->abilities[DrainedDexterity], 1);
-	add_value(Wits, -player->abilities[DrainedWits], 1);
+	add_value(Strenght, -player->abilities[StrenghtDrained], 1);
+	add_value(Dexterity, -player->abilities[DexterityDrained], 1);
+	add_value(Wits, -player->abilities[WitsDrained], 1);
 	// Weapon skill
 	add_value(WeaponSkill, player->wears[Torso].attack());
 	add_value(WeaponSkill, player->wears[MeleeWeapon].attack());
@@ -494,6 +494,20 @@ static void update_legacy() {
 	}
 }
 
+bool area_monsters_present(short unsigned i1, int radius, monstern type) {
+	update_creatures();
+	for(auto p : creatures) {
+		if(!(*p) || !p->is(Local))
+			continue;
+		if(area_range(i1, p->index) > radius)
+			continue;
+		if(type && !p->is(type))
+			continue;
+		return true;
+	}
+	return false;
+}
+
 void create_creature(monstern type) {
 	player = bsdata<creature>::addz();
 	if(!player)
@@ -538,7 +552,7 @@ void create_creature(short unsigned index_position, monstern type) {
 	player->setindex(index_position);
 }
 
-void create_monster(short unsigned index, monstern type, bool enemy) {
+void create_monster(short unsigned index, monstern type, bool enemy, bool only_if_no_other) {
 	create_creature(index, type);
 	if(!player)
 		return; // Monster don't create anymore. Reaching limit. This is correct.
@@ -715,11 +729,11 @@ sitei* find_site(apos m) {
 static void when_enter_site(creature* player, sitei* site) {
 	switch(site->type) {
 	case LivingStatuesRoom:
-		if(site->killed)
+		if(site->killed > 0)
 			return;
-		if(chance(30)) {
+		if(chance(30) && !area_monsters_present(site->center(), 3, AliveStatue)) {
 			player->act(' ', getnm(SundellyStatueMakeAlive));
-			create_monster(site->center(), Skeleton, true);
+			create_monster(site->center(), AliveStatue, true);
 		}
 		break;
 	}
@@ -1017,7 +1031,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 			if(player->is(DeathPoison, weapon))
 				poison_attack(opponent, xrand(2, 7));
 			if(player->is(DrainStrenght, weapon))
-				attack_effect_drain(opponent, DrainedStrenght);
+				attack_effect_drain(opponent, StrenghtDrained);
 			if(critical_hit) {
 				opponent->fixact(BloodVisual);
 				if(player->is(WeakPoison, weapon))
@@ -2001,7 +2015,7 @@ static void cleanup_owner(short unsigned owner, short unsigned killer) {
 
 static void check_kill_quest_pass(creature* p) {
 	for(auto& e : bsdata<job>()) {
-		if(!e)
+		if(!e || !e.is(QuestKnown))
 			continue;
 		if(e.type == CaptainNeedKill) {
 			if(p->is(e.monster))

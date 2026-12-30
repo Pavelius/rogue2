@@ -471,13 +471,13 @@ bool creature::apply(effectn v, bool run) {
 		}
 		break;
 	case CureDraining:
-		if(abilities[DrainStrenght]==0 && abilities[DrainedDexterity] == 0 && abilities[DrainedWits] == 0)
+		if(abilities[StrenghtDrained]==0 && abilities[DexterityDrained] == 0 && abilities[WitsDrained] == 0)
 			return false;
 		if(run) {
 			fixmsg(getnm(MsgUndrain), 0, GlowGreen);
-			abilities[DrainStrenght] = 0;
-			abilities[DrainedDexterity] = 0;
-			abilities[DrainedWits] = 0;
+			abilities[StrenghtDrained] = 0;
+			abilities[DexterityDrained] = 0;
+			abilities[WitsDrained] = 0;
 		}
 		break;
 	case RestoreMana:
