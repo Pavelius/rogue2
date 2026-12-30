@@ -209,24 +209,6 @@ static void update_derived() {
 	player->mana_maximum += player->get(AdditionalManaPoints);;
 }
 
-static void add_value(abilityn v, int value) {
-	value += player->abilities[v];
-	if(value > 120)
-		value = 120;
-	else if(value < -120)
-		value = -120;
-	player->abilities[v] = (char)value;
-}
-
-void add_value(abilityn v, int value, int minimum) {
-	value += player->abilities[v];
-	if(value > 120)
-		value = 120;
-	else if(value < minimum)
-		value = minimum;
-	player->abilities[v] = (char)value;
-}
-
 void add_value(abilityn v, int value, int minimum, int maximum) {
 	value += player->abilities[v];
 	if(value > maximum)
@@ -284,7 +266,7 @@ static void update_wear_items() {
 }
 
 static void update_abilities() {
-	static wearn equipments[] = {Torso, Backward, MeleeDefence, Head, Elbows, Gloves, Legs};
+	static wearn equipments[] = {Torso, Backward, MeleeDefence, Head, Girdle, Elbows, Gloves, Legs};
 	if(player->is(Stunning)) {
 		add_value(Dexterity, -20);
 		add_value(WeaponSkill, -10);
