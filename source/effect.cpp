@@ -83,7 +83,7 @@ static spelli spell_data[] = {
 	{RepairWeapon, Item, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{CraftWeapon, Spell, 0, {LongTimeAction}, ChanceRepairWeapon},
 	{Donate, Feature, 0, {Local}},
-	{Pray, Feature, 0, {Local, LongTimeAction}, ChanceGodBlessing},
+	{Pray, Feature, 0, {Local, LongTimeAction, UseUntrained}, ChanceGodBlessing},
 	{GemCutting, Item, 0, {LongTimeAction}},
 	{CutWoods, Feature, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceCutTree, Axe},
 	{GainHerbs, Feature, 0, {Local, LongTimeAction}, ChanceGainHerb},
@@ -97,9 +97,27 @@ static spelli spell_data[] = {
 	{TalkToPlayer, Monster, 0, {Local, NpcOnly}},
 }; static_assert(sizeof(spell_data) / sizeof(spell_data[0]) == LastEffect + 1, "Invalid spells description count");
 
-static bool is_near(short unsigned index, featuren v) {
-	return area_nearest(index, v, 1) != 0xFFFF;
-}
+struct prayi {
+	prayn		id;
+	int			cost;
+	abilityn	feel;
+	glown		glow;
+	messagen	common;
+};
+static prayi prayers[] = {
+	{PrayHits, 1, Hits, {}, {}},
+	{PrayMana, 1, Mana, {}, {}},
+	{PraySanity, 1, Illness, {}, {}},
+	{PrayAbjurance, 1, Armor, {}, {}},
+	{PrayRestoration, 1, StrenghtDrained, {}, {}},
+	{PrayKnowledge, 1, {}, GlowBlue, {}},
+	{PrayDesecrate, 1, {}, GlowWhite, {}},
+	{PrayDeathward, 2, {}, {}, {}},
+	{PraySecrets, 2, {}, {}, {}},
+	{PraySlaves, 2, {}, {}, {}},
+	{PrayBlessing, 3, {}, GlowGreen, {}},
+	{PrayMiracle, 5, {}, GlowYellow, {}},
+}; static_assert(lenghtof(prayers) == PrayMiracle + 1);
 
 int get_mana(effectn v) {
 	return spell_data[v].mana;
@@ -113,50 +131,25 @@ variantn get_target(effectn v) {
 	return spell_data[v].target;
 }
 
-bool spell_is_hostile(unsigned char v) {
+static bool is_near(short unsigned index, featuren v) {
+	return area_nearest(index, v, 1) != 0xFFFF;
+}
+
+bool is_spell_hostile(unsigned char v) {
 	return spell_data[v].flags.is(Enemy);
 }
 
-/*
-static bool is_item_identified(const void* object) {
-	return ((item*)object)->identified != 0;
-}
-
-static bool is_item_identified_cba(const void* object) {
-	return ((item*)object)->identified_cba != 0;
-}
-
-static bool is_item_blessed(const void* object) {
-	return ((item*)object)->magic == Blessed;
-}
-
-static bool is_item_cursed(const void* object) {
-	return ((item*)object)->magic == Cursed;
-}
-
-static bool is_item_mundane(const void* object) {
-	return ((item*)object)->magic == Mundane;
-}
-
-static void select_items(collectiona& targets, creature* player) {
-	for(auto& e : player->wears) {
-		if(!e)
-			continue;
-		targets.add(&e);
-	}
-	if(!player->is(Local)) { // Optimization. In 90% not locals not possesed items.
-		for(auto p = player->nextitem(0); p; p = player->nextitem(p))
-			targets.add(p);
-	}
-}*/
-
-bool spell_is_combat(unsigned char v) {
+bool is_spell_combat(unsigned char v) {
 	switch(v) {
 	case SummonAnimals: case SummonMinions: case SummonUndead:
 		return true;
 	default:
-		return spell_is_hostile(v);
+		return is_spell_hostile(v);
 	}
+}
+
+static bool feature_is_trap(short unsigned n) {
+	return is_trap(area->features[n]);
 }
 
 static bool is_close(unsigned char v) {
@@ -279,17 +272,6 @@ static bool speech_help(creature* player) {
 	return speech_help(player, n, true);
 }
 
-static magicn get_pray_power() {
-	auto magic = Mundane;
-	auto chance_god_blessing = player->get(ChanceGodBlessing) + player->get(Faith) * 3;
-	if(chance(chance_god_blessing / 2)) {
-		magic = Blessed;
-		if(chance(chance_god_blessing / 5))
-			magic = Artifact;
-	}
-	return magic;
-}
-
 static slice<tipn> get_tips(monstern type) {
 	static tipn dwarven_smith_tips[] = {TipsArmor, TipsMagicItem, TipsWeapon};
 	static tipn beggar_tips[] = {TipsAdventure, TipsRace};
@@ -323,36 +305,36 @@ static void diety_say(speechn v) {
 	player->voice(PlayerHearVoice, getnm(speechn(v * 3 + xrand() % 3)), 0);
 }
 
-static void pray_effect(bool success) {
-	adat<effectn, 16> effect;
-	if(success) {
-		static effectn lesser_effect[] = {CureAll, RestoreMana, CureDisease, CurePoison};
-		static effectn greater_effect[] = {BlessItem, CreateArtifact, UncurseItem, IdentifyItem};
-		// First of all diety heal and restore creature.
-		for(auto v : lesser_effect) {
-			if(player_cando(v))
-				effect.add(v);
-		}
-		// Secondary (if creature have faith) give valuable gift.
-		if(!effect && player->get(Faith) > 0) {
-			for(auto v : greater_effect) {
-				if(player_cando(v))
-					effect.add(v);
-			}
-			if(effect) // ... and reduce faith
-				add_value(Faith, -1, 0);
-		}
-		if(effect)
-			scroll_effect(effect.random(), get_pray_power(), true);
-		else
-			player->act(DietyNotAnswer);
-	} else {
-		add_value(Faith, -1, 0);
-		if(chance(70))
-			player->act(DietyNotAnswer);
-		else
-			diety_say(DietySayRefuse);
+static unsigned char choose_human(const char* cancel, const char* header, int menu_Width = -1) {
+	pushvalue<answers::header> push_header(header);
+	if(player->ishuman())
+		return (unsigned char)choose_menu(getnm(Cancel), 0, menu_Width, -1, false, 0xFF);
+	else {
+		auto result = (unsigned char)an.random();
+		an.clear();
+		return result;
 	}
+}
+
+static void pray_effect(bool success) {
+	auto faith = player->get(Faith);
+	for(auto& e : prayers) {
+		if(e.cost > faith)
+			continue;
+		if(!player->apply(e.id, success, false))
+			continue;
+		an.add(e.id, getnm(e.id));
+	}
+	if(!an)
+		return;
+	auto pray = (prayn)choose_human(getnm(Cancel), 0);
+	if(pray == 0xFF)
+		return;
+	auto& e = prayers[pray];
+	if(e.feel)
+		player->act(' ', get_feel(e.feel, 1));
+	player->apply(e.id, success, true);
+	player->add(Faith, -e.cost);
 }
 
 static int get_duration(magicn magic) {
@@ -1056,7 +1038,7 @@ static void select_targets(collectiona& targets, effectn spell) {
 		}
 		break;
 	case Monster:
-		if(spell_is_hostile(spell)) {
+		if(is_spell_hostile(spell)) {
 			for(auto p : enemies) {
 				if(p->apply(spell, false))
 					targets.add(p);
@@ -1083,10 +1065,6 @@ static void select_targets(collectiona& targets, effectn spell) {
 	default:
 		break;
 	}
-}
-
-static bool is_featuren_trap(short unsigned n) {
-	return is_trap(area->features[n]);
 }
 
 bool creature::apply(prayn pray, bool blessing, bool run) {
@@ -1123,7 +1101,7 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		}
 		break;
 	case PrayAbjurance:
-		if(get(Faith) < 1 || is(MageArmor))
+		if(is(MageArmor))
 			return false;
 		if(run) {
 			enchant(MageArmor, 12 * Hour);
@@ -1186,10 +1164,10 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		}
 		break;
 	case PraySecrets:
-		if(!set_area_flags(is_featuren_trap, true, Hidden, false, false))
+		if(!set_area_flags(feature_is_trap, true, Hidden, false, false))
 			return false;
 		if(run) {
-			set_area_flags(is_featuren_trap, true, Hidden, false, true);
+			set_area_flags(feature_is_trap, true, Hidden, false, true);
 			if(blessing)
 				area_change(DoorHidden, Door);
 		}

@@ -304,6 +304,7 @@ static void update_abilities() {
 static void create_finish() {
 	player->hits = player->hits_maximum;
 	player->mana = player->mana_maximum;
+	player->abilities[Faith] = player->get(FaithMaximum);
 }
 
 static void copy_stats(statable& v1, const statable& v2, abilityn from, abilityn to) {
@@ -346,9 +347,9 @@ void update_player() {
 	copy_stats(*player, player->basic, Strenght, Mana);
 	memcpy(player->data, player->basic.data, sizeof(player->basic.data));
 	memset(player->spellable::spells, 0, sizeof(player->spellable::spells));
+	update_boost_effect();
 	update_abilities();
 	update_wear_items();
-	update_boost_effect();
 	update_derived();
 	update_skills();
 }
@@ -1513,7 +1514,7 @@ static bool ready_spells(bool combat_spells) {
 	select(allowed_spells, player->known);
 	allowed_spells.match(is_enough_mana, true);
 	if(combat_spells)
-		allowed_spells.match(spell_is_combat, true);
+		allowed_spells.match(is_spell_combat, true);
 	return allowed_spells.operator bool();
 }
 
@@ -1691,7 +1692,7 @@ void make_move() {
 		} else
 			player->moveto(opponent->index);
 	} else {
-		allowed_spells.match(spell_is_combat, false);
+		allowed_spells.match(is_spell_combat, false);
 		if(player->move_index != 0xFFFF) { // If move order is active
 			if(player->move_index == player->index)
 				player->move_index = 0xFFFF;

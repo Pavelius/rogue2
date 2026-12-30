@@ -46,5 +46,5 @@ variantn get_target(effectn v);
 bool player_cando(effectn v);
 bool scroll_effect(effectn type, magicn magic, bool run);
 bool scroll_effect(featn type, magicn magic, bool run);
-bool spell_is_combat(unsigned char v);
-bool spell_is_hostile(unsigned char v);
+bool is_spell_combat(unsigned char v);
+bool is_spell_hostile(unsigned char v);

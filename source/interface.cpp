@@ -1839,9 +1839,17 @@ long choose_menu(const char* cancel, const char* footer, int menu_width, int men
 		}
 	}
 	if(menu_height == -1) {
-		menu_height = an.elements.count * (texth() + metrics::padding) + metrics::padding;
+		menu_height = an.elements.count * (texth() + 5) + metrics::padding;
 		if(answers::header)
 			menu_height += gres(Font2)->height + metrics::padding * 4;
+	}
+	if(menu_width == -1) {
+		menu_width = 0;
+		for(auto& e : an) {
+			auto w = textw(e.text) + 24 + metrics::padding * 2;
+			if(menu_width < w)
+				menu_width = w;
+		}
 	}
 	pushrect push;
 	while(ismodal()) {
