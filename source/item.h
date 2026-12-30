@@ -48,6 +48,7 @@ enum itemn : unsigned char {
 	ShieldSmall, ShieldMedium, ShieldLarge, ShieldTower,
 	LeatherBoots, IronBoots,
 	LeatherGridle, MetalGridle,
+	LeatherBracers, IronBracers,
 	Cloack, CloackHooded, CloackAdorment,
 	RingBrass, RingGreen, RingRed, RingBlue,
 	BluePotion, GreenPotion, RedPotion,
