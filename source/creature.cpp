@@ -157,7 +157,7 @@ formulai formulas[] = {
 	{ChanceHitShooting, BalisticSkill},
 	{ChanceRideSafe, Riding},
 	{ChanceRideGood, Riding, 1, 2},
-	{FaithMaximum, Religion, 1, 10},
+	{FaithMaximum, Religion, 1, 10, 2},
 	{ChanceGodBlessing, Religion},
 	{ChanceGemCutting, Gemcutting},
 	{ChanceFindGem, Gemcutting, 1, 4},
@@ -950,12 +950,12 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	// Roll to hit enemy
 	if(!chance(irng(attack_skill, 5, 95))) {
 		// Retaliate hit
-		if(is_melee && opponent->isready()
+		if(is_melee
+			&& opponent->isready()
 			&& opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])
-			&& chance(50)) {
-			if(!player->roll(ChanceDodgeBlow))
-				player->damage(1);
-		}
+			&& chance(50)
+			&& !player->rollt(ChanceDodgeBlow))
+			player->damage(1);
 		return; // Miss by skill
 	}
 	if(damage_percent)
@@ -982,7 +982,7 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	if(damage > 0 && weapon.is(Cursed) && chance(50)) // Cursed weapon miss half time
 		return; // Miss if cursed
 	// Only melee attack can be dodged
-	if(is_melee && damage && opponent->istrain(Dodge) && opponent->roll(ChanceDodgeBlow)) {
+	if(is_melee && damage > 0 && opponent->rollt(ChanceDodgeBlow)) {
 		opponent->fixmsg(getnm(PlayerDodge), 0, GlowGreen);
 		return; // Opponent parry damage
 	}
@@ -2180,6 +2180,10 @@ bool creature::moveaway(short unsigned ni) {
 
 bool creature::roll(abilityn v, int bonus) const {
 	return chance(get(v) + bonus);
+}
+
+bool creature::rollt(formulan v) const {
+	return istrain(formulas[v].ability) && chance(get(v));
 }
 
 bool creature::roll(formulan v) const {

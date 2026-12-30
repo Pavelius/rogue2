@@ -447,6 +447,87 @@ bool creature::cando(effectn v) const {
 	return true;
 }
 
+bool creature::apply(prayn pray, bool blessing, bool run) {
+	switch(pray) {
+	case PrayHits:
+		if(get(Faith) < 1 || hits >= hits_maximum)
+			return false;
+		if(run) {
+			hits = hits_maximum;
+			add(Faith, -1);
+		}
+		break;
+	case PrayMana:
+		if(get(Faith) < 1 || mana >= mana_maximum)
+			return false;
+		if(run) {
+			mana = mana_maximum;
+			add(Faith, -1);
+		}
+		break;
+	case PraySanity:
+		if(get(Faith) < 1 || (!is(Illness) && !is(Poison)))
+			return false;
+		if(run) {
+
+		}
+		break;
+	case PrayAbjurance:
+		if(get(Faith) < 1 || is(MageArmor))
+			return false;
+		if(run) {
+		}
+		break;
+	case PrayRestoration:
+		if(get(Faith) < 1 || (!is(StrenghtDrained) && !is(DexterityDrained) && !is(WitsDrained)))
+			return false;
+		if(run) {
+		}
+		break;
+	case PrayKnowledge:
+		if(run) {
+		}
+		break;
+	case PrayDesecrate:
+		if(run) {
+		}
+		break;
+	case PrayDeathward:
+		if(get(Faith) < 2 || is(DeathImmunity))
+			return false;
+		if(run) {
+		}
+		break;
+	case PraySecrets:
+		if(get(Faith) < 2 || is(DeathImmunity))
+			return false;
+		if(run) {
+		}
+		break;
+	case PraySlaves:
+		if(get(Faith) < 2)
+			return false;
+		if(run) {
+		}
+		break;
+	case PrayBlessing:
+		if(get(Faith) < 3)
+			return false;
+		if(run) {
+		}
+		break;
+	case PrayMiracle:
+		if(get(Faith) < 5)
+			return false;
+		if(run) {
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
 bool creature::apply(effectn v, bool run) {
 	if(is(v))
 		return false;
@@ -492,7 +573,7 @@ bool creature::apply(effectn v, bool run) {
 		}
 		break;
 	case CureDraining:
-		if(abilities[StrenghtDrained]==0 && abilities[DexterityDrained] == 0 && abilities[WitsDrained] == 0)
+		if(abilities[StrenghtDrained] == 0 && abilities[DexterityDrained] == 0 && abilities[WitsDrained] == 0)
 			return false;
 		if(run) {
 			fixmsg(getnm(MsgUndrain), 0, GlowGreen);

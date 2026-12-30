@@ -147,6 +147,11 @@ enum helpn : unsigned char {
 	HelpHeroRecognize, HelpHeroesCount,
 	LastHelp = HelpHeroesCount,
 };
+enum prayn : unsigned char {
+	PrayHits, PrayMana, PraySanity, PrayAbjurance, PrayRestoration, PrayKnowledge, PrayDesecrate,
+	PrayDeathward, PraySecrets, PraySlaves,
+	PrayBlessing, PrayMiracle,
+};
 
 struct statable : featable {
 	char abilities[Drunk + 1] = {};
@@ -220,6 +225,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	bool apply(abilityn v, magicn magic, bool run);
 	bool apply(featn v, magicn magic, bool run);
 	bool apply(effectn v, bool run);
+	bool apply(prayn v, bool blessing, bool run);
 	void applyfail(effectn v);
 	bool cando(effectn v) const;
 	bool canhear(short unsigned i) const;
@@ -275,6 +281,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	bool roll(abilityn v, int bonus = 0) const;
 	bool roll(formulan v) const;
 	bool roll(formulan v, int bonus) const;
+	bool rollt(formulan v) const;
 	void say(speechn v) const;
 	void say(tipn v) const;
 	void say(const char* format, ...) const;
