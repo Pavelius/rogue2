@@ -209,6 +209,13 @@ void area_change(tilen t1, tilen t2) {
 	}
 }
 
+void area_change(featuren t1, featuren t2) {
+	for(auto i = 0; i < mps * mps; i++) {
+		if(area->features[i] == t1)
+			area->features[i] = t2;
+	}
+}
+
 void areai::clear() {
 	need_update_creatures = true;
 	need_update_items = true;

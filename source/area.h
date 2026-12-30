@@ -253,6 +253,7 @@ directionn area_border(apos v);
 sitei* find_site(apos m);
 
 void area_change(tilen t1, tilen t2);
+void area_change(featuren t1, featuren t2);
 void area_correct_tiles();
 void area_damage(const abox& m, int value, featn type);
 void area_enter(short unsigned index, unsigned char level, short unsigned start, short unsigned travel_hours = 8);

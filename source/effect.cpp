@@ -117,6 +117,39 @@ bool spell_is_hostile(unsigned char v) {
 	return spell_data[v].flags.is(Enemy);
 }
 
+/*
+static bool is_item_identified(const void* object) {
+	return ((item*)object)->identified != 0;
+}
+
+static bool is_item_identified_cba(const void* object) {
+	return ((item*)object)->identified_cba != 0;
+}
+
+static bool is_item_blessed(const void* object) {
+	return ((item*)object)->magic == Blessed;
+}
+
+static bool is_item_cursed(const void* object) {
+	return ((item*)object)->magic == Cursed;
+}
+
+static bool is_item_mundane(const void* object) {
+	return ((item*)object)->magic == Mundane;
+}
+
+static void select_items(collectiona& targets, creature* player) {
+	for(auto& e : player->wears) {
+		if(!e)
+			continue;
+		targets.add(&e);
+	}
+	if(!player->is(Local)) { // Optimization. In 90% not locals not possesed items.
+		for(auto p = player->nextitem(0); p; p = player->nextitem(p))
+			targets.add(p);
+	}
+}*/
+
 bool spell_is_combat(unsigned char v) {
 	switch(v) {
 	case SummonAnimals: case SummonMinions: case SummonUndead:
@@ -352,6 +385,21 @@ static void remove_darkness(short unsigned i) {
 	area_remove(i, Darkened);
 }
 
+static bool set_area_flags(fnareais filter, bool keep, areafn value, bool apply, bool run) {
+	for(short unsigned i = 0; i < mps * mps; i++) {
+		if(filter(i) != keep)
+			continue;
+		if(run) {
+			if(apply)
+				area_set(i, value);
+			else
+				area_remove(i, value);
+		} else
+			return true;
+	}
+	return run;
+}
+
 static itemn get_basic_ingridient(itemn craft) {
 	switch(craft) {
 	case BluePotion: return Stomafillia;
@@ -444,96 +492,6 @@ bool creature::cando(effectn v) const {
 		return false;
 	if(!player->canuse(v))
 		return false;
-	return true;
-}
-
-bool creature::apply(prayn pray, bool blessing, bool run) {
-	switch(pray) {
-	case PrayHits:
-		if(get(Faith) < 1 || hits >= hits_maximum)
-			return false;
-		if(run) {
-			act(' ', get_feel(Hits, 1));
-			hits = hits_maximum;
-			add(Faith, -1);
-		}
-		break;
-	case PrayMana:
-		if(get(Faith) < 1 || mana >= mana_maximum)
-			return false;
-		if(run) {
-			act(' ', get_feel(Mana, 1));
-			mana = mana_maximum;
-			add(Faith, -1);
-		}
-		break;
-	case PraySanity:
-		if(get(Faith) < 1 || (!is(Illness) && !is(Poison)))
-			return false;
-		if(run) {
-			act(' ', get_feel(Illness, -1));
-			set(Illness, 0);
-			set(Poison, 0);
-		}
-		break;
-	case PrayAbjurance:
-		if(get(Faith) < 1 || is(MageArmor))
-			return false;
-		if(run) {
-			act(' ', get_feel(Armor, 1));
-			enchant(MageArmor, 12 * Hour);
-			if(blessing) {
-
-			}
-		}
-		break;
-	case PrayRestoration:
-		if(get(Faith) < 1 || (!is(StrenghtDrained) && !is(DexterityDrained) && !is(WitsDrained)))
-			return false;
-		if(run) {
-		}
-		break;
-	case PrayKnowledge:
-		if(run) {
-		}
-		break;
-	case PrayDesecrate:
-		if(run) {
-		}
-		break;
-	case PrayDeathward:
-		if(get(Faith) < 2 || is(DeathImmunity))
-			return false;
-		if(run) {
-		}
-		break;
-	case PraySecrets:
-		if(get(Faith) < 2 || is(DeathImmunity))
-			return false;
-		if(run) {
-		}
-		break;
-	case PraySlaves:
-		if(get(Faith) < 2)
-			return false;
-		if(run) {
-		}
-		break;
-	case PrayBlessing:
-		if(get(Faith) < 3)
-			return false;
-		if(run) {
-		}
-		break;
-	case PrayMiracle:
-		if(get(Faith) < 5)
-			return false;
-		if(run) {
-		}
-		break;
-	default:
-		return false;
-	}
 	return true;
 }
 
@@ -1055,7 +1013,7 @@ static void creature_range(collectiona& source, short unsigned start_index, shor
 	source.count = ps - source.data;
 }
 
-static void select_targets(effectn spell) {
+static void select_targets(collectiona& targets, effectn spell) {
 	auto start_index = player->index;
 	auto close_range = is_close(spell);
 	auto target = get_target(spell);
@@ -1127,10 +1085,150 @@ static void select_targets(effectn spell) {
 	}
 }
 
+static bool is_featuren_trap(short unsigned n) {
+	return is_trap(area->features[n]);
+}
+
+bool creature::apply(prayn pray, bool blessing, bool run) {
+	collectiona targets;
+	switch(pray) {
+	case PrayHits:
+		if(hits >= hits_maximum)
+			return false;
+		if(run) {
+			hits = hits_maximum;
+			if(blessing)
+				set(BlessOfMana);
+		}
+		break;
+	case PrayMana:
+		if(mana >= mana_maximum)
+			return false;
+		if(run) {
+			mana = mana_maximum;
+			if(blessing)
+				set(BlessOfMana);
+		}
+		break;
+	case PraySanity:
+		if(!is(Illness) && !is(Poison))
+			return false;
+		if(run) {
+			set(Illness, 0);
+			set(Poison, 0);
+			if(blessing) {
+				add_enchant(getbsi(this), DiseaseImmunity, 24 * Hour);
+				add_enchant(getbsi(this), PoisonImmunity, 24 * Hour);
+			}
+		}
+		break;
+	case PrayAbjurance:
+		if(get(Faith) < 1 || is(MageArmor))
+			return false;
+		if(run) {
+			enchant(MageArmor, 12 * Hour);
+			if(blessing)
+				enchant(MageShield, 6 * Hour);
+		}
+		break;
+	case PrayRestoration:
+		if(!is(StrenghtDrained) && !is(DexterityDrained) && !is(WitsDrained))
+			return false;
+		if(run) {
+			set(StrenghtDrained, 0);
+			set(DexterityDrained, 0);
+			set(WitsDrained, 0);
+			if(blessing)
+				set(BlessOfDraining);
+		}
+		break;
+	case PrayKnowledge:
+		select_targets(targets, IdentifyItem);
+		if(!targets)
+			return false;
+		if(run) {
+			if(blessing) {
+				for(auto p : targets.records<item>()) {
+					p->apply(IdentifyItem);
+					p->apply(DetectMagicItem);
+				}
+			} else {
+				auto p = (item*)targets.random();
+				if(p) {
+					p->apply(IdentifyItem);
+					p->apply(DetectMagicItem);
+				}
+			}
+		}
+		break;
+	case PrayDesecrate:
+		select_targets(targets, UncurseItem);
+		if(!targets)
+			return false;
+		if(run) {
+			if(blessing) {
+				for(auto p : targets.records<item>())
+					p->apply(UncurseItem);
+			} else {
+				auto p = (item*)targets.random();
+				if(p)
+					p->apply(UncurseItem);
+			}
+		}
+		break;
+	case PrayDeathward:
+		if(is(DeathImmunity))
+			return false;
+		if(run) {
+			add_enchant(getbsi(this), DeathImmunity, game.minutes + 24 * Hour);
+			if(blessing)
+				set(BlessOfRessurection);
+		}
+		break;
+	case PraySecrets:
+		if(!set_area_flags(is_featuren_trap, true, Hidden, false, false))
+			return false;
+		if(run) {
+			set_area_flags(is_featuren_trap, true, Hidden, false, true);
+			if(blessing)
+				area_change(DoorHidden, Door);
+		}
+		break;
+	case PraySlaves:
+		if(run) {
+			for(auto n = xrand(2, 4); n > 0; n--)
+				create_monster(player->index, Skeleton, false, false, getbsi(player));
+		}
+		break;
+	case PrayBlessing:
+		select_targets(targets, BlessItem);
+		if(!targets)
+			return false;
+		if(run) {
+			if(blessing) {
+				for(auto p : targets.records<item>())
+					p->apply(BlessItem);
+			} else {
+				auto p = (item*)targets.random();
+				if(p)
+					p->apply(BlessItem);
+			}
+		}
+		break;
+	case PrayMiracle:
+		if(run) {
+		}
+		break;
+	default:
+		return false;
+	}
+	return true;
+}
+
 bool player_cando(effectn v) {
 	if(!player->cando(v))
 		return false;
-	select_targets(v);
+	select_targets(targets, v);
 	return targets.operator bool();
 }
 
@@ -1165,7 +1263,7 @@ bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 			return false;
 		}
 	}
-	select_targets(spell);
+	select_targets(targets, spell);
 	if(!targets) {
 		if(run) {
 			if(player->ishuman())
@@ -1286,7 +1384,8 @@ void use_action(effectn spell) {
 }
 
 static bool scroll_item(effectn spell, magicn magic, bool run) {
-	select_targets(spell);
+	collectiona targets;
+	select_targets(targets, spell);
 	if(!targets)
 		return false;
 	if(run) {
