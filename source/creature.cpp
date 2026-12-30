@@ -284,6 +284,7 @@ static void update_wear_items() {
 }
 
 static void update_abilities() {
+	static wearn equipments[] = {Torso, Backward, MeleeDefence, Head, Elbows, Gloves, Legs};
 	if(player->is(Stunning)) {
 		add_value(Dexterity, -20);
 		add_value(WeaponSkill, -10);
@@ -300,36 +301,22 @@ static void update_abilities() {
 	add_value(BalisticSkill, player->wears[RangedWeapon].attack());
 	// Armor
 	add_value(Armor, player->get(AdditionalArmor));
-	add_value(Armor, player->wears[Torso].armor());
-	add_value(Armor, player->wears[Backward].armor());
-	add_value(Armor, player->wears[MeleeDefence].armor());
-	add_value(Armor, player->wears[Head].armor());
-	add_value(Armor, player->wears[Elbows].armor());
-	add_value(Armor, player->wears[Legs].armor());
+	for(auto w : equipments)
+		add_value(Armor, player->wears[w].armor());
 	if(player->is(MageArmor))
 		add_value(Armor, 2);
 	// Block
 	add_value(Block, player->wears[MeleeWeapon].block());
-	add_value(Block, player->wears[Torso].block());
-	add_value(Block, player->wears[Backward].block());
-	add_value(Block, player->wears[MeleeDefence].block());
-	add_value(Block, player->wears[Head].block());
-	add_value(Block, player->wears[Elbows].block());
-	add_value(Block, player->wears[Legs].block());
+	for(auto w : equipments)
+		add_value(Block, player->wears[w].block());
 	if(player->is(MageShield)) {
-		add_value(Block, 4);
-		add_value(BlockRanged, 4);
+		add_value(Block, 3);
+		add_value(BlockRanged, 3);
 	}
 	// Parry bonuses
 	add_value(Parry, player->wears[MeleeWeapon].parry());
-	add_value(Parry, player->wears[Torso].parry());
-	add_value(Parry, player->wears[Backward].parry());
-	add_value(Parry, player->wears[MeleeDefence].parry());
-	add_value(Parry, player->wears[Head].parry());
-	add_value(Parry, player->wears[Elbows].parry());
-	add_value(Parry, player->wears[Legs].parry());
-	// Damage bonus
-	add_value(DamageMelee, player->get(AdditionalDamageMelee));
+	for(auto w : equipments)
+		add_value(Parry, player->wears[w].parry());
 }
 
 static void create_finish() {
@@ -888,13 +875,6 @@ static abilityn weapon_skill(const item& weapon) {
 	return WeaponSkill;
 }
 
-static abilityn damage_skill(abilityn v) {
-	switch(v) {
-	case BalisticSkill: return DamageRanged;
-	default: return DamageMelee;
-	}
-}
-
 static void attack_effect_stun(creature* opponent) {
 	if(!opponent->resist(StunResistance))
 		opponent->set(Stunning);
@@ -961,9 +941,11 @@ rangei creature::damage(const item& weapon, const creature* opponent) const {
 	r.count = weapon.damage();
 	r.count += add_bonus_damage(this, opponent, weapon, ColdDamage, 3, ColdResistance);
 	r.count += add_bonus_damage(this, opponent, weapon, FireDamage, 3, FireResistance);
-	r.start += get(damage_skill(weapon_ability));
-	if(weapon.is(MeleeWeapon))
+	r.start += get(Damage);
+	if(weapon.is(MeleeWeapon)) {
+		r.start += get(AdditionalDamageMelee);
 		r.count += get(AdditionalDamageMaximum);
+	}
 	return r;
 }
 
@@ -1935,20 +1917,10 @@ void creature::setindex(short unsigned i) {
 void creature::add(abilityn v, int i) {
 	if(v < sizeof(abilities) / sizeof(abilities[0])) {
 		i += abilities[v];
-		switch(v) {
-		case DamageMelee: case DamageRanged: case DamageThrown:
-			if(i > 120)
-				i = 120;
-			else if(i < -120)
-				i = -120;
-			break;
-		default:
-			if(i > 120)
-				i = 120;
-			else if(i < 0)
-				i = 0;
-			break;
-		}
+		if(i > 120)
+			i = 120;
+		else if(i < 0)
+			i = 0;
 		abilities[v] = (char)i;
 	} else if(v == Experience)
 		experience += i;
@@ -2621,8 +2593,7 @@ void creature::raise(abilityn v, int mode) {
 	case Hits: case Mana:
 		basic.raise(v, mode, 5, 10);
 		break;
-	case DamageMelee: case DamageRanged: case DamageThrown:
-	case Armor: case Block: case BlockRanged:
+	case Damage: case Armor: case Block: case BlockRanged:
 		basic.abilities[v]++; // This ability raise only per one points
 		break;
 	default:

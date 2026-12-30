@@ -45,8 +45,8 @@ bool need_update_items;
 variant alchemy_potions[10] = {Mana, Hits, AcidImmunity, Poison, ColdImmunity, Illness, PoisonImmunity, Strenght, Dexterity, Wits};
 
 static variant no_powers[mp] = {Variant};
-static variant swords_powers[mp] = {Variant, WeaponSkill, DamageMelee, Dexterity, ColdDamage, FireDamage, StrongPoison, VorpalHit};
-static variant pierce_melee_weapon_powers[mp] = {Variant, WeaponSkill, DamageMelee, Dexterity};
+static variant swords_powers[mp] = {Variant, WeaponSkill, Damage, Dexterity, ColdDamage, FireDamage, StrongPoison, VorpalHit};
+static variant pierce_melee_weapon_powers[mp] = {Variant, WeaponSkill, Damage, Dexterity};
 static variant blue_potion_powers[mp] = {Hits, Mana, Strenght, Dexterity, Wits, Poison, Illness, Drunk};
 static variant red_potion_powers[mp] = {WeaponSkill, BalisticSkill, Dodge, Armor, FastMove, FastAttack, Fly, FireImmunity};
 static variant green_potion_powers[mp] = {Regenerating, Boosting, Experience, AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, PoisonImmunity};
