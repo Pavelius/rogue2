@@ -106,6 +106,8 @@ itemi item_data[LastItem + 1] = {
 	{Girdle, LeatherGridle, Iron, 7 * lb, 10 * gp, "item109", {}, {0, 0, 0, 3, 0, 1}},
 	{Elbows, LeatherBracers, Leather, 5 * lb, 5 * gp, "item15", {}, {0, 0, 0, 5, 0, 0}},
 	{Elbows, LeatherBracers, Iron, 15 * lb, 10 * gp, "item14", {}, {0, 0, 0, 5, 0, 1}},
+	{Gloves, LeatherGloves, Leather, 2 * lb, 2 * gp, "item32", {}, {0, 0, 0, 5, 0, 0}},
+	{Gloves, LeatherGloves, Iron, 5 * lb, 5 * gp, "item31", {}, {0, 0, 0, 5, 0, 1}},
 	{Backward, Cloack, Cloth, 4 * lb, 10 * gp, "item38", {}, {0, 0, 0, 2, 0, 1}},
 	{Backward, Cloack, Cloth, 5 * lb, 15 * gp, "item75", {}, {0, 0, 0, 5, 0, 1}},
 	{Backward, Cloack, Cloth, 3 * lb, 30 * gp, "item314", {}, {0, 0, 0, 5, 0, 0}},
