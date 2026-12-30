@@ -1988,9 +1988,22 @@ static void cleanup_owner(short unsigned owner, short unsigned killer) {
 		add_history(CharacterKilled, RandomEvent, 0xFFFF, killer);
 }
 
+static void check_kill_quest_pass(creature* p) {
+	for(auto& e : bsdata<job>()) {
+		if(!e)
+			continue;
+		if(e.type == CaptainNeedKill) {
+			if(p->is(e.monster))
+				e.passed++;
+		}
+	}
+}
+
 void creature::kill() {
 	auto killer = (opponent == this && player) ? getbsi(player) : 0xFFFF;
 	cleanup_owner(getbsi(this), killer);
+	if(opponent == this && player == human)
+		check_kill_quest_pass(this);
 	if(d100() < 40)
 		area_set(index, Blood);
 	fixact(BloodVisual);
