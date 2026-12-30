@@ -286,6 +286,10 @@ static void update_abilities() {
 		add_value(WeaponSkill, -10);
 		add_value(BalisticSkill, -10);
 	}
+	// Drained
+	add_value(Strenght, -player->abilities[DrainedStrenght]);
+	add_value(Dexterity, -player->abilities[DrainedDexterity]);
+	add_value(Wits, -player->abilities[DrainedWits]);
 	// Weapon skill
 	add_value(WeaponSkill, player->wears[Torso].attack());
 	add_value(WeaponSkill, player->wears[MeleeWeapon].attack());
@@ -883,6 +887,11 @@ static void attack_effect_paralize(creature* opponent) {
 		opponent->set(Paralized);
 }
 
+static void attack_effect_drain(creature* opponent, abilityn ability) {
+	if(!opponent->resist(DeathResistance))
+		opponent->add(ability, 1);
+}
+
 static void special_attack(item& weapon, creature* opponent, int& armor, int& damage) {
 	if(player->is(VorpalHit, weapon)) {
 		if(!opponent->resist(DeathResistance, DeathImmunity)) {
@@ -1001,6 +1010,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 				poison_attack(opponent, xrand(1, 3));
 			if(player->is(DeathPoison, weapon))
 				poison_attack(opponent, xrand(2, 7));
+			if(player->is(DrainStrenght, weapon))
+				attack_effect_drain(opponent, DrainedStrenght);
 			if(critical_hit) {
 				opponent->fixact(BloodVisual);
 				if(player->is(WeakPoison, weapon))

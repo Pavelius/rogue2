@@ -103,7 +103,7 @@ enum itemn : unsigned char {
 };
 enum featn : unsigned char {
 	BleedingHit, MightyHit, ParalizeHit, SlashingHit, PierceHit,
-	StunningHit, PushHit, VorpalHit, RetaliateHit,
+	StunningHit, PushHit, VorpalHit, RetaliateHit, DrainStrenght,
 	WeakPoison, StrongPoison, DeathPoison, CauseIllness,
 	AcidDamage, ColdDamage, FireDamage,
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
