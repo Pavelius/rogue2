@@ -408,7 +408,7 @@ static void some_items(const abox& rc) {
 }
 
 static void place_usual_traps() {
-	place_traps_in_corridors(xrand(6, 12), RandomTrap, true);
+	place_traps_in_corridors(xrand(4, 10), RandomTrap, true);
 }
 
 static void chance_loot(const abox& rc) {
@@ -1195,7 +1195,7 @@ landscapei landscapes[] = {
 	{"River", Grass, WallBuilding, WoodenFloor, General, 2, 3, 2, gen_overland, place_none, 0},
 	{"Caves", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 2, {}, RandomCaveSites, 0, RandomCaveSites, {place_usual_traps}},
 	{"Mines", WallCave, WallCave, Cave, RandomDetail, 0, 0, 0, gen_cave, place_cave, 2, {}, RandomCaveSites},
-	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites},
+	{"Ruins", WallDungeon, WallDungeon, Dungeon, RandomDetail, 0, 0, 0, gen_dungeon, place_floor, 3, {}, RandomCaveSites, 0, RandomCaveSites, {place_usual_traps}},
 	{"Village", Grass, WallBuilding, WoodenFloor, General, 4, 4, 4, gen_city, place_house, 0, {CharacterHouse, ElderHouse, AlchemyLab}, RandomBuilding, 8, PeasantHouse, {generate_random_npc}},
 }; static_assert(lenghtof(landscapes) == Village + 1);
 createsitei sites[] = {

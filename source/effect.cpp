@@ -548,7 +548,8 @@ bool creature::apply(effectn v, bool run) {
 		if(!is(Undead))
 			return false;
 		if(run) {
-
+			fixact(SearchVisual);
+			damage(xrand(2, 8));
 		}
 		break;
 	case SummonMinions:

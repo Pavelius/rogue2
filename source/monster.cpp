@@ -130,7 +130,7 @@ static monsteri monsters[] = {
 	{"AliveGranitStatue", 10, AliveStatue, 60, 10, 3, NoItem, "420", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, SlowAttack}},
 	{"AliveIceStatue", 8, AliveStatue, 50, 10, 3, NoItem, "423", {GreatSlam, Armor, Armor, Armor, IgnoreArmorPierce, AcidImmunity, PoisonImmunity, ColdImmunity, SlowAttack}},
 	{"Skeleton", 1, Skeleton, 15, 15, 6, Bones, "8", {Block, Spear, Undead}},
-	{"Zombie", 2, Zombie, 30, 10, 6, Bones, "16", {Dagger, Undead}},
+	{"Zombie", 2, Zombie, 30, 10, 6, Bones, "16", {Dagger, Undead, SlowMove}},
 	{"Ghoul", 4, Ghoul, 30, 20, 8, BloodyRemains, "30", {Claws, ParalizeHit, Undead}},
 	{"GhoulFemale", 4, Ghoul, 30, 20, 8, BloodyRemains, "30_f", {Claws, ParalizeHit, Undead, Female}},
 	{"Wight", 6, Wight, 30, 20, 8, BloodyRemains, "134", {Claws, DrainStrenght, Undead}},

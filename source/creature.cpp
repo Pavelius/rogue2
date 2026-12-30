@@ -732,7 +732,8 @@ static void update_site(creature* player) {
 		return;
 	if(pn) {
 		player->site_id = pn - bsdata<sitei>::elements;
-		player->act('\n', site_look[pn->type]);
+		if(player->ishuman())
+			player->act('\n', site_look[pn->type]);
 		when_enter_site(player, pn);
 	} else
 		player->site_id = 0xFFFF;
@@ -969,7 +970,9 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 	// Roll to hit enemy
 	if(!chance(irng(attack_skill, 5, 95))) {
 		// Retaliate hit
-		if(is_melee && opponent->isready() && opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])) {
+		if(is_melee && opponent->isready()
+			&& opponent->is(RetaliateHit, opponent->wears[MeleeWeapon])
+			&& chance(50)) {
 			if(!player->roll(ChanceDodgeBlow))
 				player->damage(1);
 		}
@@ -1243,12 +1246,16 @@ static void traps_interact() {
 	case AcidTrap:
 		player->damage(xrand(1, 4), AcidResistance);
 		player->add(Corrosion, xrand(2, 3));
+		if(chance(30))
+			area->features[i] = NoFeature;
 		break;
 	case GasTrap:
 		poison_attack(player, xrand(1, 3));
 		break;
 	case SnakeTrap:
-		poison_attack(player, xrand(1, 3));
+		for(auto n = xrand(2, 4); n>0; n--)
+			create_monster(i, LargeSnake, true);
+		area->features[i] = NoFeature;
 		break;
 	case FireTrap:
 		area_damage(around(player->index, 1), 6, FireResistance);

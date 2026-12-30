@@ -48,7 +48,7 @@ static directionn all_directions[] = {West, East, North, South, NorthWest, North
 
 template<> slice<featuren> random_group<featuren>(featuren v) {
 	static featuren random_altar[] = {AltarEvil, AltarGood, AltarNeutral};
-	static featuren random_trap[] = {Pit, FireTrap, AcidTrap};
+	static featuren random_trap[] = {Pit, FireTrap, AcidTrap, GasTrap, SnakeTrap};
 	switch(v) {
 	case RandomAltar: return random_altar;
 	case RandomTrap: return random_trap;

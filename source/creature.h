@@ -252,7 +252,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	bool ishuman() const { return this == human; }
 	bool ismirror() const { return is(Mirrorred); }
 	bool isowner() const;
-	bool isready() const { return hits > 0; }
+	bool isready() const { return hits > 0 && !is(Paralized); }
 	bool istrain(abilityn v) const { return basic.abilities[v] != 0; }
 	bool isunaware() const { return wait_refresh >= moves_per_minute * refresh_per_move; }
 	bool isvisible() const;
