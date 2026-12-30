@@ -1991,10 +1991,12 @@ static void check_kill_quest_pass(creature* p) {
 }
 
 void creature::kill() {
-	auto killer = (opponent == this && player) ? getbsi(player) : 0xFFFF;
-	cleanup_owner(getbsi(this), killer);
-	if(opponent == this && player == human)
-		check_kill_quest_pass(this);
+	if(player) {
+		cleanup_owner(getbsi(this), getbsi(player));
+		if(player->ishuman())
+			check_kill_quest_pass(this);
+		player->experience += get_experience_reward(this);
+	}
 	if(d100() < 40)
 		area_set(index, Blood);
 	fixact(BloodVisual);
@@ -2002,8 +2004,6 @@ void creature::kill() {
 	auto human_killed = ishuman();
 	drop_remains(this, player);
 	drop_throphy(this, 20);
-	if(killer != 0xFFFF)
-		player->experience += get_experience_reward(opponent);
 	clear();
 	if(human_killed)
 		end_game(LoseKilled);
@@ -2485,9 +2485,8 @@ bool item::use(bool run) {
 	case ScrollLow: case ScrollMedium: case ScrollHigh:
 	case ScrollVeryHigh: case ScrollPowerful:
 		return scroll_use(*this, run);
-	case Torch: return use_enchant(*this, LightSpell, 20, run);
-	default:
-		return false;
+	case Torch: return use_enchant(*this, LightSpell, 30, run);
+	default: return false;
 	}
 }
 

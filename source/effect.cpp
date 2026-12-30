@@ -536,7 +536,7 @@ bool creature::apply(effectn v, bool run) {
 		if(area->darkness() < 2)
 			return false;
 		if(run)
-			enchant(LightSpell, (xrand(20, 40) + get(Level) * 2) * Minute);
+			enchant(LightSpell, (1 + get(Level)) * 10 * Minute);
 		break;
 	case DarknessSpell:
 		if(run)
