@@ -2054,6 +2054,10 @@ bool creature::resist(featn v) const {
 	return resist(v, get_immunity(v));
 }
 
+int creature::getitems(itemn type) const {
+	return area_count(0xFFFF, getbsi(this), type);
+}
+
 int creature::getlos() const {
 	int darkness = area->darkness();
 	if(is(DarkVision))

@@ -210,6 +210,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	alignmentn getalignment() const;
 	int	get(abilityn v) const { return (v < sizeof(abilities) / sizeof(abilities[0])) ? abilities[v] : 0; }
 	int	get(formulan v) const { auto& e = formulas[v]; return e.base + get(e.ability) * e.multiplier / e.divider; }
+	int getitems(itemn type) const;
 	int getlos() const;
 	int buyprice(int shop_skill) const { return 170 + shop_skill - get(Haggling); }
 	int sellprice(int shop_skill) const { return imax(20, 50 - (shop_skill - get(Haggling))); }

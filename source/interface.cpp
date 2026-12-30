@@ -1839,9 +1839,9 @@ long choose_menu(const char* cancel, const char* footer, int menu_width, int men
 		}
 	}
 	if(menu_height == -1) {
-		menu_height = (an.elements.count) * (texth() + metrics::padding) + metrics::padding;
+		menu_height = an.elements.count * (texth() + metrics::padding) + metrics::padding;
 		if(answers::header)
-			menu_height += gres(Font2)->height + metrics::padding * 3;
+			menu_height += gres(Font2)->height + metrics::padding * 4;
 	}
 	pushrect push;
 	while(ismodal()) {

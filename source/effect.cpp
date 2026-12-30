@@ -361,6 +361,19 @@ static itemn get_basic_ingridient(itemn craft) {
 	}
 }
 
+static itemn get_item_by_power(const slice<itemn>& items, variant power) {
+	for(auto v : items) {
+		auto powers = item_data[v].powers;
+		if(!powers)
+			continue;
+		for(auto i = 0; i < 8; i++) {
+			if(powers[i] == power)
+				return v;
+		}
+	}
+	return NoItem;
+}
+
 static void craft_items(const char* header, messagen action, abilityn skill, formulan receipt_count, itemn items, variant* powers, bool success) {
 	auto count = player->get(receipt_count);
 	if(count > 10)
@@ -370,13 +383,22 @@ static void craft_items(const char* header, messagen action, abilityn skill, for
 	auto group = random_group(items);
 	if(!group)
 		return;
-	auto type = group.data[0];
-	for(auto i = 0; i < count; i++)
+	for(auto i = 0; i < count; i++) {
+		auto type = get_item_by_power(group, powers[i]);
+		auto ingridient = get_basic_ingridient(type);
+		if(ingridient) {
+			// Not enough ingredients
+			if(!player->getitems(ingridient))
+				continue;
+		}
 		an.add(i, "%1 %-2", getnm(type), get_power_name(powers[i]));
+	}
 	pushvalue<answers::header> push(header);
 	auto result = choose_menu(getnm(Cancel), 0, 240, -1, false, -1);
 	if(result == -1)
 		return;
+	auto power = powers[result];
+	auto type = get_item_by_power(group, power);
 	auto magic = Mundane;
 	auto skill_level = player->get(skill);
 	if(success) {
@@ -391,6 +413,7 @@ static void craft_items(const char* header, messagen action, abilityn skill, for
 	}
 	item it(type);
 	it.magic = magic;
+	it.setpower(power);
 	player->examine(it);
 	player->act(' ', getnm(action), it.namefull());
 	player->additem(it, false);
