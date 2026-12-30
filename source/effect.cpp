@@ -453,6 +453,7 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		if(get(Faith) < 1 || hits >= hits_maximum)
 			return false;
 		if(run) {
+			act(' ', get_feel(Hits, 1));
 			hits = hits_maximum;
 			add(Faith, -1);
 		}
@@ -461,6 +462,7 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		if(get(Faith) < 1 || mana >= mana_maximum)
 			return false;
 		if(run) {
+			act(' ', get_feel(Mana, 1));
 			mana = mana_maximum;
 			add(Faith, -1);
 		}
@@ -469,13 +471,20 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		if(get(Faith) < 1 || (!is(Illness) && !is(Poison)))
 			return false;
 		if(run) {
-
+			act(' ', get_feel(Illness, -1));
+			set(Illness, 0);
+			set(Poison, 0);
 		}
 		break;
 	case PrayAbjurance:
 		if(get(Faith) < 1 || is(MageArmor))
 			return false;
 		if(run) {
+			act(' ', get_feel(Armor, 1));
+			enchant(MageArmor, 12 * Hour);
+			if(blessing) {
+
+			}
 		}
 		break;
 	case PrayRestoration:
