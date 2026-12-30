@@ -1217,7 +1217,7 @@ createsitei sites[] = {
 	{"AbandonedForge", 40, Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot, one_chest}},
 	{"FoodStorage", 0, NoFeature, {}, Rat, {MarkMap, HostileEncounter}, RandomFood, {some_web, some_items}},
 	{"WaterCistern", 0, NoFeature, {}, Human, {MarkMap}, RandomLoot, {water_area}},
-	{"SpiderNest", 0, NoFeature, {}, GiantSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
+	{"SpiderNest", 0, NoFeature, {}, LargeSpider, {MarkMap, HostileEncounter}, RandomLoot, {many_web}},
 	{"DarkenedRoom", 0, NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, NoItem, {unnatural_dark, some_blood, chance_loot}},
 	{"TreasureRoom", 0, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {many_treasures, many_web, some_chest}},
 	{"HerbsPlace", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {some_herbs}},
