@@ -30,6 +30,7 @@
 #include "math.h"
 #include "print.h"
 #include "pushvalue.h"
+#include "quest.h"
 #include "rand.h"
 #include "stringbuilder.h"
 #include "stringset.h"
@@ -103,6 +104,7 @@ template<> slice<monstern> random_group(monstern v) {
 	static monstern random_villager[] = {RandomPeasant, RandomChild, RandomBeggar};
 	static monstern random_undead_low[] = {Skeleton, Skeleton, Skeleton, Zombie, Zombie, Ghoul};
 	static monstern random_predators[] = {Wolf, Bear, Boar};
+	static monstern random_herd_animals[] = {Rabbit, RabbitFemale, Boar};
 	static monstern random_goblinoid[] = {Goblin, GoblinFemale, Hobgoblin, HobgoblinFemale, Kobold, KoboldFemale};
 	static monstern random_swarm[] = {GiantBat, Rat};
 	switch(v) {
@@ -112,6 +114,7 @@ template<> slice<monstern> random_group(monstern v) {
 	case RandomGoblinoid: return random_goblinoid;
 	case RandomVillager: return random_villager;
 	case RandomPredators: return random_predators;
+	case RandomHerdAnimals: return random_herd_animals;
 	case RandomSwarm: return random_swarm;
 	case RandomNPC: return random_npc;
 	case RandomUndeadLow: return random_undead_low;
@@ -125,7 +128,7 @@ formulai formulas[] = {
 	{AdditionalDamageMaximum, Strenght, 1, 10},
 	{HearingDistance, Wits, 1, 8, 3},
 	{BaseParryBonus, Dexterity, 1, 5},
-	{BaseHitPoints, Level, 3},
+	{BaseHitPoints, Level, 4},
 	{AdditionalHitPoints, Strenght, 1, 3},
 	{BaseManaPoints, Wits, 1, 2},
 	{AdditionalManaPoints, Level},
@@ -1955,15 +1958,47 @@ static void drop_remains(creature* player, creature* killer) {
 		ps->killed++; // Add bodies in this site
 }
 
+static void cleanup_owner(short unsigned owner, short unsigned killer) {
+	// Cleanup history. Leave only name here.
+	auto need_mark_kill = false;
+	for(auto& e : bsdata<historyi>()) {
+		if(!e)
+			continue;
+		if(e.owner == owner) {
+			e.owner = 0xFFFF;
+			need_mark_kill = true;
+		}
+		if(e.character == owner) {
+			e.character = 0xFFFF;
+			need_mark_kill = true;
+		}
+	}
+	// Clean up bosses and charmers
+	for(auto& e : bsdata<creature>()) {
+		if(!e)
+			continue;
+		if(e.boss_id == owner)
+			e.boss_id = 0xFFFF;
+		if(e.charm_id == owner)
+			e.charm_id = 0xFFFF;
+		if(e.fear_id == owner)
+			e.fear_id = 0xFFFF;
+	}
+	if(need_mark_kill)
+		add_history(CharacterKilled, RandomEvent, 0xFFFF, killer);
+}
+
 void creature::kill() {
+	auto killer = (opponent == this && player) ? getbsi(player) : 0xFFFF;
+	cleanup_owner(getbsi(this), killer);
 	if(d100() < 40)
 		area_set(index, Blood);
 	fixact(BloodVisual);
 	logn(PlayerKilled);
 	auto human_killed = ishuman();
 	drop_remains(this, player);
-	drop_throphy(this, 30);
-	if(opponent == this && player)
+	drop_throphy(this, 20);
+	if(killer != 0xFFFF)
 		player->experience += get_experience_reward(opponent);
 	clear();
 	if(human_killed)

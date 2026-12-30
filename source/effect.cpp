@@ -596,11 +596,8 @@ bool creature::apply(effectn v, bool run) {
 			if(!p)
 				say(NoQuestForYou);
 			else if(p->is(QuestKnown) && p->pass(pretender, true)) {
-				auto& e = quests[p->type];
-				if(e.success)
-					e.success();
 				say(quest_finish[p->type], p->counter, p->reward);
-				mark_history(p->type, p->owner, pretender);
+				add_history(p->type, PassedQuest, p->owner, pretender);
 				p->clear();
 			} else {
 				say(quest_intro[p->type], p->counter, p->reward);

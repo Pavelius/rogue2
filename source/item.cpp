@@ -65,12 +65,12 @@ const int gmw = lb / 10;
 
 itemi item_data[LastItem + 1] = {
 	{Backpack, NoItem, Organic, 0, 0, "item-1", {}, {0, 2, 0, 0}},
-	{MeleeWeapon, Bite, Organic, 0, 0, "item-1", {PierceHit}, {5, 5, 7, 1}},
+	{MeleeWeapon, Bite, Organic, 0, 0, "item-1", {PierceHit}, {5, 5, 7, 0}},
 	{MeleeWeapon, Claws, Organic, 0, 0, "item-1", {SlashingHit}, {0, 4, 8, 5}},
-	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {MightyHit}, {0, 8, 5, 1}},
-	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 10, 2, 1}},
+	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {MightyHit}, {0, 8, 5, 0}},
+	{MeleeWeapon, Slam, Organic, 0, 0, "item-1", {StunningHit, MightyHit}, {0, 10, 2, 0}},
 	{MeleeWeapon, Staff, Wood, 4 * lb, 2 * gp, "item6", {StunningHit, TwoHanded}, {2, 6, 7, 5}, swords_powers},
-	{MeleeWeapon, Spear, Wood, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, TwoHanded}, {0, 6, 6, 7}, pierce_melee_weapon_powers},
+	{MeleeWeapon, Spear, Wood, 4 * lb, 2 * gp, "item60", {PierceHit, RetaliateHit, TwoHanded}, {0, 6, 6, 3}, pierce_melee_weapon_powers},
 	{MeleeWeapon, Axe, Iron, 2 * lb, 5 * gp, "item3", {MightyHit}, {0, 6, 5, 0}, swords_powers},
 	{MeleeWeapon, Mace, Iron, 5 * lb, 1 * gp, "item7", {StunningHit}, {0, 6, 4, 0}, swords_powers},
 	{MeleeWeapon, WarHammer, Iron, 5 * lb, 4 * gp, "item42", {StunningHit}, {0, 7, 4, 1}, swords_powers},

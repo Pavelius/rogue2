@@ -1251,5 +1251,5 @@ createsitei sites[] = {
 	{"RatFilledHouse", 0, NoFeature, {}, Rat, {HostileEncounter}, RandomTreasure, {some_blood}},
 	{"LockedHouse", 0, NoFeature, {}, {}, {MarkMap}, RandomTreasure, {lock_doors}},
 	{"PredatorsAnimals", 0, NoFeature, {}, RandomPredators, {HostileEncounter}, RandomTreasure, {some_blood}},
-	{"HerdAnimals", 0, NoFeature, {}, {}, {MarkMap}},
+	{"HerdAnimals", 0, NoFeature, RandomHerdAnimals, {}, {MarkMap}},
 }; static_assert(lenghtof(sites) == LastSite + 1);

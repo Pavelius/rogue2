@@ -252,9 +252,6 @@
     <ClCompile Include="quest.cpp">
       <Filter>Logic</Filter>
     </ClCompile>
-    <ClCompile Include="game_quest.cpp">
-      <Filter>Logic</Filter>
-    </ClCompile>
     <ClCompile Include="bin_wmp_plains.cpp">
       <Filter>Resources</Filter>
     </ClCompile>
