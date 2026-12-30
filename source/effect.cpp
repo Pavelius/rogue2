@@ -45,6 +45,7 @@ static spelli spell_data[] = {
 	{CureAll, Monster, 30, {Local}},
 	{CureDisease, Monster, 20, {Local}},
 	{CurePoison, Monster, 20, {Local}},
+	{CureDraining, Monster, 20, {Local}},
 	{RestoreMana, Monster, 0, {Local}},
 	{MageArmor, Spell, 10},
 	{MageShield, Monster, 5},
@@ -467,6 +468,16 @@ bool creature::apply(effectn v, bool run) {
 		if(run) {
 			fixmsg(getnm(MsgCurePoison), abilities[Illness], GlowGreen);
 			abilities[Illness] = 0;
+		}
+		break;
+	case CureDraining:
+		if(abilities[DrainStrenght]==0 && abilities[DrainedDexterity] == 0 && abilities[DrainedWits] == 0)
+			return false;
+		if(run) {
+			fixmsg(getnm(MsgUndrain), 0, GlowGreen);
+			abilities[DrainStrenght] = 0;
+			abilities[DrainedDexterity] = 0;
+			abilities[DrainedWits] = 0;
 		}
 		break;
 	case RestoreMana:

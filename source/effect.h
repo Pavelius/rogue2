@@ -10,7 +10,7 @@ enum variantn : unsigned char;
 enum effectn : unsigned char {
 	// Spells
 	CureLightWounds, CureSeriousWounds, CureCriticalWounds, CureAll,
-	CureDisease, CurePoison, RestoreMana,
+	CureDisease, CurePoison, CureDraining, RestoreMana,
 	MageArmor, MageShield, LightSpell, Mending, Sleep, Web,
 	SummonAnimals, SummonMinions, SummonUndead,
 	DarknessSpell,

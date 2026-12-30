@@ -58,7 +58,7 @@ enum featuren : unsigned char {
 	Statue, HiveHole, Hive, Hole,
 	Plant, HerbsEmpty, HerbsFew, HerbsMany,
 	AltarGood, AltarNeutral, AltarEvil,
-	Pit, AcidTrap, FireTrap, GasTrap,
+	Pit, AcidTrap, FireTrap, GasTrap, SnakeTrap,
 	Pool, Door, OpenedDoor, DoorHidden, DoorLocked, StuckDoor,
 	StairsUp, StairsDown,
 	GreenPool, RedPool,

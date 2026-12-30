@@ -113,7 +113,7 @@ static monsteri monsters[] = {
 	{"GiantBat", 1, GiantBat, 10, 30, 3, BloodyRemains, "2", {Bite}},
 	{"GiantLizard", 6, GiantLizard, 40, 20, 2, BloodyRemains, "78", {Bite, Armor}},
 	{"LargeSpider", 6, LargeSpider, 20, 20, 1, BloodyRemains, "29", {Bite, StrongPoison, IgnoreWeb, Web}},
-	{"GiantCentipede", 7, GiantCentipede, 25, 30, 1, BloodyRemains, "27", {Bite, StrongPoison}},
+	{"GiantCentipede", 8, GiantCentipede, 20, 25, 1, BloodyRemains, "27", {Bite, StrongPoison}},
 	{"LargeSnake", 4, LargeSnake, 10, 25, 1, BloodyRemains, "228", {Bite, StrongPoison}},
 	{"GiantAnt", 1, GiantAnt, 10, 20, 1, Shell, "10", {Bite, WeakPoison}},
 	{"GiantAntWarrior", 3, GiantAnt, 15, 20, 1, Shell, "11", {Bite, WeakPoison}},

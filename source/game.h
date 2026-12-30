@@ -52,7 +52,7 @@ enum messagen : unsigned char {
 	Coins, Rounds, Time, Days, Hours, Minutes,
 	ManaCost, SpellTarget,
 	LevelUp, MsgMultiplyChoose, ChooseFavorSpell,
-	MsgHeal, MsgCurePoison, MsgTwoHands, MsgLocked,
+	MsgHeal, MsgCurePoison, MsgUndrain, MsgTwoHands, MsgLocked,
 	TomeLearnNothing, TomeLearnSkill, TomeLearnSpell, TomeReaded,
 	DietyNotAnswer, SundellyStatueMakeAlive,
 	MsgNoMana, MsgNoTargets, MsgNoRangedWeapon, MsgNoAmmo,

@@ -290,9 +290,9 @@ static void update_abilities() {
 		add_value(BalisticSkill, -10);
 	}
 	// Drained
-	add_value(Strenght, -player->abilities[DrainedStrenght]);
-	add_value(Dexterity, -player->abilities[DrainedDexterity]);
-	add_value(Wits, -player->abilities[DrainedWits]);
+	add_value(Strenght, -player->abilities[DrainedStrenght], 1);
+	add_value(Dexterity, -player->abilities[DrainedDexterity], 1);
+	add_value(Wits, -player->abilities[DrainedWits], 1);
 	// Weapon skill
 	add_value(WeaponSkill, player->wears[Torso].attack());
 	add_value(WeaponSkill, player->wears[MeleeWeapon].attack());
@@ -1247,6 +1247,9 @@ static void traps_interact() {
 	case GasTrap:
 		poison_attack(player, xrand(1, 3));
 		break;
+	case SnakeTrap:
+		poison_attack(player, xrand(1, 3));
+		break;
 	case FireTrap:
 		area_damage(around(player->index, 1), 6, FireResistance);
 		break;
@@ -1984,6 +1987,7 @@ static void cleanup_owner(short unsigned owner, short unsigned killer) {
 		if(e.fear_id == owner)
 			e.fear_id = 0xFFFF;
 	}
+	remove_enchant(owner); // Remove all effects
 	if(need_mark_kill)
 		add_history(CharacterKilled, RandomEvent, 0xFFFF, killer);
 }
