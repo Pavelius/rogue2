@@ -169,10 +169,8 @@ static bool summon_monsters(monstern monster, short unsigned index, bool check_p
 			return false; // Your minions already present in the sight.
 	}
 	if(run) {
-		for(auto i = xrand(1, 3); i > 0; i--) {
-			create_monster(index, monster, is_hostile);
-			player->boss_id = master;
-		}
+		for(auto i = xrand(1, 3); i > 0; i--)
+			create_monster(index, monster, is_hostile, false, master);
 	}
 	return true;
 }

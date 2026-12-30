@@ -521,11 +521,13 @@ void create_creature(short unsigned index_position, monstern type) {
 	player->setindex(index_position);
 }
 
-void create_monster(short unsigned index, monstern type, bool enemy, bool only_if_no_other) {
+void create_monster(short unsigned index, monstern type, bool enemy, bool only_if_no_other, short unsigned boss_id) {
+	pushvalue<player> push;
 	create_creature(index, type);
 	if(!player)
 		return; // Monster don't create anymore. Reaching limit. This is correct.
 	player->set(Local);
+	player->boss_id = boss_id;
 	if(enemy)
 		player->set(Enemy);
 }
@@ -1201,6 +1203,16 @@ static abox around(short unsigned i, int r) {
 	return {x1, y1, x2 - x1 + 1, y2 - y1 + 1};
 }
 
+static rangei snake_count() {
+	if(area->level >= 7)
+		return {2, 4};
+	else if(area->level >= 5)
+		return {2, 3};
+	else if(area->level >= 3)
+		return {1, 2};
+	return {1};
+}
+
 static void traps_interact() {
 	auto i = player->index;
 	auto f = area->features[i];
@@ -1231,7 +1243,7 @@ static void traps_interact() {
 		poison_attack(player, xrand(1, 3));
 		break;
 	case SnakeTrap:
-		for(auto n = xrand(2, 4); n>0; n--)
+		for(auto n = snake_count().roll(); n > 0; n--)
 			create_monster(i, LargeSnake, true);
 		area->features[i] = NoFeature;
 		break;
