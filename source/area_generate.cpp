@@ -1239,7 +1239,7 @@ createsitei sites[] = {
 	{"DeepTreeArea", 0, NoFeature, {}, {}, {MarkMap}, NoItem, {many_trees}},
 	{"Blacksmith", 0, Furnance, {}, {}, {MarkMap}, RandomWeapon},
 	{"Temple", 0, AltarGood, PriestOfGod, {}, {MarkMap, EncounterNPC}, RandomTreasure},
-	{"Barracs", 0, NoFeature, MilitiaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon},
+	{"Barracs", 0, NoFeature, MilitaLeader, Milita, {MarkMap, TradeGoods}, RandomWeapon},
 	{"Tavern", 0, NoFeature, DwarfBartender, {}, {MarkMap, EncounterNPC}, NoItem},
 	{"ArmoryShop", 0, NoFeature, DwarfSmith, {}, {MarkMap, TradeGoods}, RandomArmorOrShield},
 	{"WeaponSmith", 0, NoFeature, DwarfSmith, {}, {MarkMap, EncounterNPC, TradeGoods}, RandomWeapon},

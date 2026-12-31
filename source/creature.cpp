@@ -131,7 +131,7 @@ formulai formulas[] = {
 	{BaseHitPoints, Level, 4},
 	{AdditionalHitPoints, Strenght, 1, 3},
 	{BaseManaPoints, Wits, 1, 2},
-	{AdditionalManaPoints, Level},
+	{AdditionalManaPoints, Level, 3},
 	{AlchemyIdentifyLevel, Alchemy, 1, 25},
 	{AlchemyReceiptCount, Alchemy, 1, 8},
 	{BonusAttackAnimals, Hunting, 1, 3},

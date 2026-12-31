@@ -101,9 +101,9 @@ enum monstern : unsigned char {
 	Lizardman,
 	Hobgoblin, HobgoblinFemale,
 	Kobold, KoboldFemale, Gnoll, GnollFemale,
-	Ogre, OgreFemale, TrollWild, TrollWildFemale, StoneGiant, StoneGiantFemale,
+	Ogre, OgreFemale, TrollWild, TrollWildFemale, FireGiant, FireGiantFemale, FireGiantKing,
 	Bear, Boar, Wolf, DogOld, DogWild, DireBoar, DireWolf,
-	StagBeetle,
+	FireBeetle, StagBeetle,
 	GiantFrog, GiantBat, GiantLizard, LargeSpider, GiantCentipede,
 	LargeSnake,
 	GiantAnt, GiantAntWarrior, GiantAntQueen, GiantBee, GiantBeeWarrior, GiantBeeQueen,
@@ -111,8 +111,10 @@ enum monstern : unsigned char {
 	AliveStatue, AliveIronStatue, AliveGranitStatue, AliveIceStatue,
 	Skeleton, Zombie, Ghoul, GhoulFemale, Wight,
 	PriestOfGod, DwarfSmith, DwarfBartender, DwarfJeweller, Trader, Druid, Elder, Beggar, BeggarFemale,
+	EvilNecromancer, EvilNecromancerFemale,
+	BarbarianWarrior, BarbarianWarriorFemale, BarbarianLeader, BarbarianLeaderFemale,
 	GuardSpearman, GuardSwordman, GuardSwordmanMaster,
-	MilitiaLeader, Milita, MilitiaFemale,
+	MilitaLeader, Milita, MilitaFemale,
 	Theif, TheifFemale, TheifMaster, TheifMasterFemale,
 	PeasantMale, PeasantFemale, YoungBoy, YoungGirl, YoungGirlCute,
 	FirstRace = Human, LastRace = TrollFemale,
@@ -306,7 +308,6 @@ directionn lookat(point from, point to);
 creature* find_creature(short unsigned i);
 creature* find_hidden_creature();
 
-const char* getid(monstern v);
 const char* get_avatar(monstern v);
 const char* get_feel(abilityn v, int bonus);
 
