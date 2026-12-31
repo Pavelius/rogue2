@@ -279,7 +279,7 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	bool moveaway(short unsigned ni);
 	void spend(int minutes) { wait(moves_per_minute * refresh_per_move * minutes); }
 	void raise(abilityn v, int mode = 0);
-	void remove(featn v) { basic.remove(v); }
+	void remove(featn v) { basic.remove(v); featable::remove(v); }
 	void remove(effectn v) { spellable::remove(v); }
 	bool resist(featn resistane, featn immunity) const;
 	bool resist(featn resistane) const;

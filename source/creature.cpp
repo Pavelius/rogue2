@@ -2022,7 +2022,6 @@ static void check_kill_quest_pass(creature* p) {
 void creature::kill() {
 	if(is(BlessOfRessurection)) {
 		remove(BlessOfRessurection);
-		featable::remove(BlessOfRessurection);
 		hits = hits_maximum;
 		experience += 50;
 		hear(DietySaySaveLife);
@@ -2234,15 +2233,15 @@ bool creature::roll(formulan v, int bonus) const {
 void creature::damage(int v) {
 	if(v <= 0)
 		return;
-	if(is(BlessOfHits) && hits <= hits_maximum / 4) {
-		remove(BlessOfHits);
-		hits = hits_maximum;
-		hear(DietySayIntervention);
-	}
 	fixmsg("-%1i", v, GlowRed);
 	hits -= v;
 	if(hits <= 0)
 		kill();
+	else if(is(BlessOfHits) && hits <= hits_maximum / 4) {
+		remove(BlessOfHits);
+		hits = hits_maximum;
+		hear(DietySayIntervention);
+	}
 }
 
 void creature::say(tipn v) const {
