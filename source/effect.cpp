@@ -342,8 +342,12 @@ static void pray_effect(bool success, featuren altar) {
 	if(pray == 0xFF)
 		return;
 	auto& e = prayers[pray];
-	if(e.feel)
-		player->act(' ', get_feel(e.feel, 1));
+	if(e.feel) {
+		auto b = 1;
+		if(e.feel == Illness || e.feel == StrenghtDrained)
+			b = -1;
+		player->act(' ', get_feel(e.feel, b));
+	}
 	if(success) {
 		if(e.success && chance(60))
 			player->hear(e.success);
