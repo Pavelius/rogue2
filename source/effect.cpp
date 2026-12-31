@@ -117,7 +117,7 @@ static prayi prayers[] = {
 	{PraySecrets, 2, AltarNeutral, {}, {}},
 	{PrayRage, 2, AltarEvil, {}, {}},
 	{PrayBlessing, 3, NoFeature, {}, DietySayBlessItem},
-	{PrayMiracle, 5, NoFeature, {}, DietySayArtifact},
+	{PrayMiracle, 6, NoFeature, {}, DietySayArtifact},
 }; static_assert(lenghtof(prayers) == PrayMiracle + 1);
 
 int get_mana(effectn v) {
