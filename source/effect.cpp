@@ -153,6 +153,14 @@ static bool feature_is_trap(short unsigned n) {
 	return is_trap(area->features[n]);
 }
 
+static bool feature_is_hidden_trap(short unsigned n) {
+	return is_trap(area->features[n]) && area_is(n, Hidden);
+}
+
+static bool feature_is_hidden_door(short unsigned n) {
+	return area->features[n]==DoorHidden && area_is(n, Hidden);
+}
+
 static bool is_close(unsigned char v) {
 	return spell_data[v].flags.is(Local);
 }
@@ -339,7 +347,7 @@ static void pray_effect(bool success, featuren altar) {
 	if(success) {
 		if(e.success && chance(60))
 			player->hear(e.success);
-		else if(chance(60)) {
+		else if(chance(80)) {
 			switch(altar) {
 			case AltarEvil: player->hear(DietySayEvil); break;
 			case AltarGood: player->hear(DietySayGood); break;
@@ -1089,15 +1097,20 @@ static void select_targets(collectiona& targets, effectn spell) {
 	}
 }
 
-static bool enchant_item(creature* player, effectn spell, bool blessing, bool run) {
+static bool enchant_item(creature* player, effectn spell, bool blessing, bool run, int return_faith = 0) {
 	collectiona targets;
 	select_targets(targets, spell);
 	if(!targets)
 		return false;
 	if(run) {
 		if(blessing) {
-			for(auto p : targets.records<item>())
-				p->apply(spell);
+			if(return_faith)
+				player->add(Faith, return_faith);
+			else {
+				// Mass effect
+				for(auto p : targets.records<item>())
+					p->apply(spell);
+			}
 		} else {
 			auto p = (item*)targets.random();
 			if(p)
@@ -1169,12 +1182,14 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		}
 		break;
 	case PraySecrets:
-		if(!set_area_flags(feature_is_trap, true, Hidden, false, false))
+		if(!set_area_flags(feature_is_hidden_trap, true, Hidden, false, false))
 			return false;
 		if(run) {
-			set_area_flags(feature_is_trap, true, Hidden, false, true);
-			if(blessing)
+			set_area_flags(feature_is_hidden_trap, true, Hidden, false, true);
+			if(blessing) {
+				set_area_flags(feature_is_hidden_door, true, Hidden, false, true);
 				area_change(DoorHidden, Door);
+			}
 		}
 		break;
 	case PrayRage:
@@ -1182,14 +1197,14 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 			return false;
 		if(run) {
 			enchant(BloodLust, 12 * Hour);
-//			if(blessing)
-//				enchant(MageShield, 6 * Hour);
+			//			if(blessing)
+			//				enchant(MageShield, 6 * Hour);
 		}
 		break;
 	case PrayKnowledge: return enchant_item(this, IdentifyItem, blessing, run);
 	case PrayDesecrate: return enchant_item(this, UncurseItem, blessing, run);
-	case PrayBlessing: return enchant_item(this, BlessItem, blessing, run);
-	case PrayMiracle: return enchant_item(this, CreateArtifact, blessing, run);
+	case PrayBlessing: return enchant_item(this, BlessItem, blessing, run, 1);
+	case PrayMiracle: return enchant_item(this, CreateArtifact, blessing, run, 2);
 	default: return false;
 	}
 	return true;

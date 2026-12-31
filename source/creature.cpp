@@ -2669,7 +2669,7 @@ const char* get_feel(abilityn v, int bonus) {
 }
 
 void add_alignment(int value) {
-	value += player->alignment + value;
+	value += player->alignment;
 	if(value < -10000)
 		value = -10000;
 	else if(value > 6000)
