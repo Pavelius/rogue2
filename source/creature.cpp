@@ -514,6 +514,8 @@ void create_creature(monstern race, backgroundn background, int level) {
 	random_name();
 	player->experience = get_experience_need(level);
 	check_level_up();
+	// Maximum faith on start
+	player->set(Faith, player->get(FaithMaximum));
 }
 
 void create_creature(short unsigned index_position, monstern type) {
