@@ -285,20 +285,25 @@ static void update_abilities() {
 	add_value(Armor, player->get(AdditionalArmor));
 	for(auto w : equipments)
 		add_value(Armor, player->wears[w].armor());
-	if(player->is(MageArmor))
-		add_value(Armor, 2);
 	// Block
 	add_value(Block, player->wears[MeleeWeapon].block());
 	for(auto w : equipments)
 		add_value(Block, player->wears[w].block());
-	if(player->is(MageShield)) {
-		add_value(Block, 3);
-		add_value(BlockRanged, 3);
-	}
 	// Parry bonuses
 	add_value(Parry, player->wears[MeleeWeapon].parry());
 	for(auto w : equipments)
 		add_value(Parry, player->wears[w].parry());
+	// Spells and other effects
+	if(player->is(MageArmor))
+		add_value(Armor, 2);
+	if(player->is(MageShield)) {
+		add_value(Block, 3);
+		add_value(BlockRanged, 3);
+	}
+	if(player->is(BloodLust)) {
+		add_value(Damage, 2);
+		add_value(WeaponSkill, 10);
+	}
 }
 
 static void create_finish() {
@@ -522,15 +527,27 @@ void create_creature(short unsigned index_position, monstern type) {
 	player->setindex(index_position);
 }
 
-void create_monster(short unsigned index, monstern type, bool enemy, bool only_if_no_other, short unsigned boss_id) {
+void create_monster(short unsigned index, monstern type, bool enemy, bool only_if_no_other) {
 	pushvalue<player> push;
 	create_creature(index, type);
 	if(!player)
 		return; // Monster don't create anymore. Reaching limit. This is correct.
 	player->set(Local);
-	player->boss_id = boss_id;
 	if(enemy)
 		player->set(Enemy);
+}
+
+void create_minion(short unsigned index, monstern type) {
+	if(!player)
+		return;
+	pushvalue<player> push;
+	create_creature(index, type);
+	if(!player)
+		return; // Monster don't create anymore. Reaching limit. This is correct.
+	player->set(Local);
+	if(push.value->is(Enemy))
+		player->set(Enemy);
+	player->boss_id = getbsi(push.value);
 }
 
 static itemlay* next_item(itemlay* previous) {

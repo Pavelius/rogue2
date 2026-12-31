@@ -49,6 +49,7 @@ static spelli spell_data[] = {
 	{RestoreMana, Monster, 0, {Local}},
 	{MageArmor, Spell, 10},
 	{MageShield, Monster, 5},
+	{BloodLust, Monster, 4},
 	{LightSpell, Spell, 3},
 	{Mending, Item, 10},
 	{Sleep, Monster, 7, {All, Enemy}},
@@ -100,23 +101,23 @@ static spelli spell_data[] = {
 struct prayi {
 	prayn		id;
 	int			cost;
+	featuren	altar;
 	abilityn	feel;
-	glown		glow;
-	messagen	common;
+	speechn		success;
 };
 static prayi prayers[] = {
-	{PrayHits, 1, Hits, {}, {}},
-	{PrayMana, 1, Mana, {}, {}},
-	{PraySanity, 1, Illness, {}, {}},
-	{PrayAbjurance, 1, Armor, {}, {}},
-	{PrayRestoration, 1, StrenghtDrained, {}, {}},
-	{PrayKnowledge, 1, {}, GlowBlue, {}},
-	{PrayDesecrate, 1, {}, GlowWhite, {}},
-	{PrayDeathward, 2, {}, {}, {}},
-	{PraySecrets, 2, {}, {}, {}},
-	{PraySlaves, 2, {}, {}, {}},
-	{PrayBlessing, 3, {}, GlowGreen, {}},
-	{PrayMiracle, 5, {}, GlowYellow, {}},
+	{PrayHits, 1, NoFeature, Hits, DietySayHeal},
+	{PrayMana, 1, NoFeature, Mana, DietySayMana},
+	{PraySanity, 1, NoFeature, Illness, DietySayCureDisease},
+	{PrayAbjurance, 1, NoFeature, Armor, DietySayProtection},
+	{PrayRestoration, 1, NoFeature, StrenghtDrained, DietySayRestore},
+	{PrayKnowledge, 1, NoFeature, {}, DietySayIdentify},
+	{PrayDesecrate, 1, NoFeature, {}, DietySayUncurse},
+	{PrayDeathward, 2, AltarGood, {}, {}},
+	{PraySecrets, 2, AltarNeutral, {}, {}},
+	{PrayRage, 2, AltarEvil, {}, {}},
+	{PrayBlessing, 3, NoFeature, {}, DietySayBlessItem},
+	{PrayMiracle, 5, NoFeature, {}, DietySayArtifact},
 }; static_assert(lenghtof(prayers) == PrayMiracle + 1);
 
 int get_mana(effectn v) {
@@ -167,6 +168,10 @@ static bool is_kickable(effectn spell) {
 	return true;
 }
 
+static void diety_say(speechn v) {
+	player->voice(PlayerHearVoice, getnm(speechn(v * 3 + xrand() % 3)), 0);
+}
+
 static int get_penalty(variantn target, void* object, formulan formula) {
 	if(!formula)
 		return 0;
@@ -196,7 +201,7 @@ static bool summon_monsters(monstern monster, short unsigned index, bool check_p
 	}
 	if(run) {
 		for(auto i = xrand(1, 3); i > 0; i--)
-			create_monster(index, monster, is_hostile, false, master);
+			create_minion(index, monster);
 	}
 	return true;
 }
@@ -301,10 +306,6 @@ static void learn_statue_text(bool pass_test) {
 		end_game(WinStatuesHistory);
 }
 
-static void diety_say(speechn v) {
-	player->voice(PlayerHearVoice, getnm(speechn(v * 3 + xrand() % 3)), 0);
-}
-
 static unsigned char choose_human(const char* cancel, const char* header, int menu_Width = -1) {
 	pushvalue<answers::header> push_header(header);
 	if(player->ishuman())
@@ -316,25 +317,47 @@ static unsigned char choose_human(const char* cancel, const char* header, int me
 	}
 }
 
-static void pray_effect(bool success) {
+static void pray_effect(bool success, featuren altar) {
 	auto faith = player->get(Faith);
 	for(auto& e : prayers) {
 		if(e.cost > faith)
 			continue;
+		if(e.altar && e.altar != altar)
+			continue;
+		if(e.id == PraySecrets && !player->ishuman())
+			continue; // Traps and secret doors not revealed by npc.
 		if(!player->apply(e.id, success, false))
 			continue;
 		an.add(e.id, getnm(e.id));
 	}
-	if(!an)
+	if(!an) {
+		player->act(DietyNotAnswer);
 		return;
-	auto pray = (prayn)choose_human(getnm(Cancel), 0);
+	}
+	auto pray = (prayn)choose_human(getnm(Cancel), getnm(WhatPray));
 	if(pray == 0xFF)
 		return;
 	auto& e = prayers[pray];
 	if(e.feel)
 		player->act(' ', get_feel(e.feel, 1));
+	if(success) {
+		if(e.success && chance(60))
+			diety_say(e.success);
+		else if(chance(60)) {
+			switch(altar) {
+			case AltarEvil: diety_say(DietySayEvil); break;
+			case AltarGood: diety_say(DietySayGood); break;
+			default: diety_say(DietySayNeutral); break;
+			}
+		} else {
+			static speechn mystery[] = {DietySayMystery, DietySayMysteryTime, DietySayMysteryStatue};
+			diety_say(maprnd(mystery));
+		}
+	}
 	player->apply(e.id, success, true);
 	player->add(Faith, -e.cost);
+	if(success)
+		player->experience += 20;
 }
 
 static int get_duration(magicn magic) {
@@ -545,6 +568,10 @@ bool creature::apply(effectn v, bool run) {
 		if(run)
 			enchant(MageShield, (1 + player->get(Level) / 3) * 10 * Minute);
 		break;
+	case BloodLust:
+		if(run)
+			enchant(BloodLust, (2 + player->get(Level) / 2) * 5 * Minute);
+		break;
 	case Web:
 		if(area_is(index, Webbed))
 			return false;
@@ -735,8 +762,7 @@ bool item::apply(effectn v, bool run) {
 		if(countable() || (identified && identified_cba))
 			return false;
 		if(run) {
-			identified = 1;
-			identified_cba = 1;
+			identified = 1; identified_cba = 1;
 			act(ItemGrowColor, GlowWhite);
 		}
 		break;
@@ -831,7 +857,7 @@ static void area_apply_fail(short unsigned index, effectn spell) {
 		add_alignment(f, 50);
 		break;
 	case Pray:
-		pray_effect(false);
+		pray_effect(false, f);
 		break;
 	case CreatePotion:
 		craft_items(getnm(CreatePotion), PlayerCraftPotion, Alchemy, AlchemyReceiptCount, RandomPotion, alchemy_potions, false);
@@ -915,7 +941,7 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
 			return false;
 		if(run)
-			pray_effect(true);
+			pray_effect(true, f);
 		break;
 	case OpenChestLock:
 		if(f != ChestLocked)
@@ -1067,8 +1093,25 @@ static void select_targets(collectiona& targets, effectn spell) {
 	}
 }
 
-bool creature::apply(prayn pray, bool blessing, bool run) {
+static bool enchant_item(creature* player, effectn spell, bool blessing, bool run) {
 	collectiona targets;
+	select_targets(targets, spell);
+	if(!targets)
+		return false;
+	if(run) {
+		if(blessing) {
+			for(auto p : targets.records<item>())
+				p->apply(spell);
+		} else {
+			auto p = (item*)targets.random();
+			if(p)
+				p->apply(spell);
+		}
+	}
+	return true;
+}
+
+bool creature::apply(prayn pray, bool blessing, bool run) {
 	switch(pray) {
 	case PrayHits:
 		if(hits >= hits_maximum)
@@ -1076,7 +1119,7 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		if(run) {
 			hits = hits_maximum;
 			if(blessing)
-				set(BlessOfMana);
+				set(BlessOfHits);
 		}
 		break;
 	case PrayMana:
@@ -1120,40 +1163,6 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 				set(BlessOfDraining);
 		}
 		break;
-	case PrayKnowledge:
-		select_targets(targets, IdentifyItem);
-		if(!targets)
-			return false;
-		if(run) {
-			if(blessing) {
-				for(auto p : targets.records<item>()) {
-					p->apply(IdentifyItem);
-					p->apply(DetectMagicItem);
-				}
-			} else {
-				auto p = (item*)targets.random();
-				if(p) {
-					p->apply(IdentifyItem);
-					p->apply(DetectMagicItem);
-				}
-			}
-		}
-		break;
-	case PrayDesecrate:
-		select_targets(targets, UncurseItem);
-		if(!targets)
-			return false;
-		if(run) {
-			if(blessing) {
-				for(auto p : targets.records<item>())
-					p->apply(UncurseItem);
-			} else {
-				auto p = (item*)targets.random();
-				if(p)
-					p->apply(UncurseItem);
-			}
-		}
-		break;
 	case PrayDeathward:
 		if(is(DeathImmunity))
 			return false;
@@ -1172,33 +1181,20 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 				area_change(DoorHidden, Door);
 		}
 		break;
-	case PraySlaves:
-		if(run) {
-			for(auto n = xrand(2, 4); n > 0; n--)
-				create_monster(player->index, Skeleton, false, false, getbsi(player));
-		}
-		break;
-	case PrayBlessing:
-		select_targets(targets, BlessItem);
-		if(!targets)
+	case PrayRage:
+		if(is(BloodLust))
 			return false;
 		if(run) {
-			if(blessing) {
-				for(auto p : targets.records<item>())
-					p->apply(BlessItem);
-			} else {
-				auto p = (item*)targets.random();
-				if(p)
-					p->apply(BlessItem);
-			}
+			enchant(BloodLust, 12 * Hour);
+//			if(blessing)
+//				enchant(MageShield, 6 * Hour);
 		}
 		break;
-	case PrayMiracle:
-		if(run) {
-		}
-		break;
-	default:
-		return false;
+	case PrayKnowledge: return enchant_item(this, IdentifyItem, blessing, run);
+	case PrayDesecrate: return enchant_item(this, UncurseItem, blessing, run);
+	case PrayBlessing: return enchant_item(this, BlessItem, blessing, true);
+	case PrayMiracle: return enchant_item(this, CreateArtifact, blessing, true);
+	default: return false;
 	}
 	return true;
 }

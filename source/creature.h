@@ -136,7 +136,10 @@ enum speechn : unsigned char {
 	SayHello, SayItsMine, SayIamBusy, SayNothingToSay,
 	SayPickPockets, SayCatchTheives, SayThisIsStupid,
 	SayRefuseBuy, SayConfirmBuy, SayYouMustLeave, SayDontTrash,
-	DietySayRefuse,
+	DietySayRefuse, DietySayHeal, DietySayMana, DietySayCureDisease,
+	DietySayRestore, DietySayProtection, DietySayIdentify, DietySayUncurse,
+	DietySayBlessItem, DietySayArtifact,
+	DietySayGood, DietySayNeutral, DietySayEvil, DietySayMystery, DietySayMysteryTime, DietySayMysteryStatue,
 	NoQuestForYou, YouReturnInQuest, DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
 };
@@ -149,7 +152,7 @@ enum helpn : unsigned char {
 };
 enum prayn : unsigned char {
 	PrayHits, PrayMana, PraySanity, PrayAbjurance, PrayRestoration, PrayKnowledge, PrayDesecrate,
-	PrayDeathward, PraySecrets, PraySlaves,
+	PrayDeathward, PraySecrets, PrayRage,
 	PrayBlessing, PrayMiracle,
 };
 
@@ -326,7 +329,8 @@ void check_level_up();
 void create_creature(monstern type);
 void create_creature(monstern race, backgroundn background, int level);
 void create_creature(short unsigned index_position, monstern type);
-void create_monster(short unsigned index_position, monstern type, bool enemy = true, bool only_if_no_other = false, short unsigned boss_id = 0xFFFF);
+void create_monster(short unsigned index_position, monstern type, bool enemy = true, bool only_if_no_other = false);
+void create_minion(short unsigned index_position, monstern type);
 void creature_every_minute();
 void creature_every_5_minutes();
 void creature_every_10_minutes();

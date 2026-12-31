@@ -11,7 +11,7 @@ enum effectn : unsigned char {
 	// Spells
 	CureLightWounds, CureSeriousWounds, CureCriticalWounds, CureAll,
 	CureDisease, CurePoison, CureDraining, RestoreMana,
-	MageArmor, MageShield, LightSpell, Mending, Sleep, Web,
+	MageArmor, MageShield, BloodLust, LightSpell, Mending, Sleep, Web,
 	SummonAnimals, SummonMinions, SummonUndead,
 	DarknessSpell,
 	BlessItem, CurseItem, DetectEvilItem, DetectMagicItem, IdentifyItem, UncurseItem, EnchantItem, CreateArtifact,

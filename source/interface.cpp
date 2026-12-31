@@ -106,10 +106,10 @@ static tilei feature_frames[] = {
 	{6, {57, 1}, {}}, // AltarNeutral
 	{6, {58, 1}, {}}, // AltarEvil
 	{0, {76, 1}, {}}, // Pit
-	{0, {28, 1}, {}, color(151, 28, 70)}, // AcidTrap
-	{0, {32, 1}, {}, color(189, 106, 45)}, // FireTrap
-	{0, {37, 1}, {}, color(189, 106, 45)}, // GasTrap
-	{0, {34, 1}, {}, color(189, 106, 45)}, // SnakeTrap
+	{0, {28, 1}, {}, color(190, 15, 23)}, // AcidTrap
+	{0, {32, 1}, {}, color(190, 15, 23)}, // FireTrap
+	{0, {37, 1}, {}, color(190, 15, 23)}, // GasTrap
+	{0, {34, 1}, {}, color(190, 15, 23)}, // SnakeTrap
 	{0, {77, 15}, {}, color(189, 106, 45)}, // Pool
 	{7, {39, 1}, {}, color(102, 70, 18)}, // Door
 	{7, {41, 1}, {}, color(102, 70, 18)}, // OpenedDoor
@@ -1839,14 +1839,22 @@ long choose_menu(const char* cancel, const char* footer, int menu_width, int men
 		}
 	}
 	if(menu_height == -1) {
-		menu_height = an.elements.count * (texth() + 5) + metrics::padding;
+		menu_height = an.elements.count * (texth() + 2) + metrics::padding;
+		if(cancel)
+			menu_height += texth() + metrics::padding;
 		if(answers::header)
-			menu_height += gres(Font2)->height + metrics::padding * 4;
+			menu_height += gres(Font2)->height + metrics::padding;
 	}
 	if(menu_width == -1) {
 		menu_width = 0;
 		for(auto& e : an) {
 			auto w = textw(e.text) + 24 + metrics::padding * 2;
+			if(menu_width < w)
+				menu_width = w;
+		}
+		if(answers::header) {
+			pushfont push(gres(Font2));
+			auto w = textw(answers::header) + metrics::padding * 2;
 			if(menu_width < w)
 				menu_width = w;
 		}
