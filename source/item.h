@@ -109,7 +109,7 @@ enum featn : unsigned char {
 	AcidResistance, ColdResistance, DeathResistance, DiseaseResist, FireResistance, PoisonResistance, StunResistance,
 	AcidImmunity, ColdImmunity, DeathImmunity, DiseaseImmunity, FireImmunity, PoisonImmunity, StunImmunity,
 	IgnoreArmorPierce, IgnoreWeb,
-	DarkVision, FastAttack, FastMove, Fly,
+	DarkVision, FastAttack, FastMove, Fly, Rage,
 	SlowAttack, SlowMove, Undead,
 	// Special states
 	All, Female, TwoHanded,

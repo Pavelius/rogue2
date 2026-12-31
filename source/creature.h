@@ -95,13 +95,13 @@ enum monstern : unsigned char {
 	DarkElf, DarkElfFemale, Elf, ElfFemale, Gnome, GnomeFemale,
 	HighElf, HighElfFemale, Hurthling, HurthlingFemale, MistElf, MistElfFemale,
 	Ork, OrkFemale, Ratling, RatlingFemale, Troll, TrollFemale,
-	Goblin, GoblinFemale,
+	Goblin, GoblinFemale, GoblinBerserker, GoblinBerserkerFemale, GoblinChief, GoblinChiefFemale,
 	OrkWild, OrkWildFemale, OrkHill, OrkHillFemale, OrkWarrior, OrkWarriorFemale,
 	OrkWildLeader, OrkHillLeader, OrkChampion, OrkChampionFemale,
 	Lizardman,
 	Hobgoblin, HobgoblinFemale,
 	Kobold, KoboldFemale, Gnoll, GnollFemale,
-	Ogre, OgreFemale, TrollWild, TrollWildFemale, FireGiant, FireGiantFemale, FireGiantKing,
+	Ogre, OgreFemale, TrollWild, TrollWildFemale, HillGiant, HillGiantFemale, HillGiantChieftain, HillGiantChieftainFemale,
 	Bear, Boar, Wolf, DogOld, DogWild, DireBoar, DireWolf,
 	FireBeetle, StagBeetle,
 	GiantFrog, GiantBat, GiantLizard, LargeSpider, GiantCentipede,
@@ -314,8 +314,10 @@ const char* get_feel(abilityn v, int bonus);
 itemn get_remains(monstern type);
 
 monstern get_female(monstern type);
+monstern get_leader(monstern type);
 monstern get_minions(monstern type);
 monstern get_race(monstern type);
+monstern get_tought(monstern type);
 
 point i2s(short unsigned i);
 

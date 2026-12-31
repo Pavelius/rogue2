@@ -145,6 +145,9 @@ static bool is_hostile(monstern v) {
 	}
 }
 
+static monstern random_monster(monstern type) {
+}
+
 static void random_encounter(apos center, monstern monster, bool hostile) {
 	if(monster == RandomNPC) {
 		if(area_have_npc(center, 3))
@@ -783,7 +786,6 @@ static void join_followers(short unsigned boss_id, short unsigned index) {
 static void continue_enter_scene() {
 	remove_all_locals();
 	area = find_area(enter_world_index, enter_world_level);
-	location = find_location(enter_world_index);
 	if(!area)
 		area_generate(enter_world_index, enter_world_level);
 	if(!area)

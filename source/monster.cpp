@@ -78,6 +78,10 @@ static monsteri monsters[] = {
 	{TrollFemale, 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision, Female}},
 	{Goblin, 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
 	{GoblinFemale, 1, Goblin, 10, 30, 10, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
+	{GoblinBerserker, 3, Goblin, 10, 30, 10, BloodyRemains, "324", {Axe, Dodge}},
+	{GoblinBerserkerFemale, 3, Goblin, 10, 30, 10, BloodyRemains, "324_f", {Axe, Dodge, Female}},
+	{GoblinChief, 5, Goblin, 10, 30, 10, BloodyRemains, "323", {Spear, ShieldMedium, LeatherArmor, Dodge}},
+	{GoblinChiefFemale, 5, Goblin, 10, 30, 10, BloodyRemains, "323_f", {Spear, ShieldMedium, LeatherArmor, Dodge, Female}},
 	{OrkWild, 3, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
 	{OrkWildFemale, 3, Ork, 30, 15, 10, BloodyRemains, "349_f", {Female, Spear, LeatherArmor}},
 	{OrkHill, 4, Ork, 35, 15, 10, BloodyRemains, "432", {Scimitar, LeatherArmor}},
@@ -99,9 +103,10 @@ static monsteri monsters[] = {
 	{OgreFemale, 5, Ogre, 50, 15, 10, BloodyRemains, "23_f", {Slam, Female}},
 	{TrollWild, 6, Troll, 55, 15, 10, BloodyRemains, "34", {Claws, Regenerating}},
 	{TrollWildFemale, 6, Troll, 55, 15, 10, BloodyRemains, "34_f", {Claws, Regenerating, Female}},
-	{FireGiant, 10, FireGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
-	{FireGiantFemale, 10, FireGiant, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
-	{FireGiantFemale, 15, FireGiant, 80, 15, 10, BloodyRemains, "249", {Slam}},
+	{HillGiant, 10, HillGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
+	{HillGiantFemale, 10, HillGiant, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
+	{HillGiantChieftain, 15, HillGiant, 80, 15, 10, BloodyRemains, "250", {Slam, Damage}},
+	{HillGiantChieftain, 15, HillGiant, 80, 15, 10, BloodyRemains, "250_f", {Slam, Damage, Female}},
 	{Bear, 7, Bear, 50, 20, 4, BloodyRemains, "347", {Claws}},
 	{Boar, 4, Boar, 30, 25, 3, BloodyRemains, "357", {Slam, Block}},
 	{Wolf, 3, Wolf, 20, 30, 4, BloodyRemains, "113", {Bite, BleedingHit, WeaponSkill, FastMove}},
@@ -185,6 +190,20 @@ monstern get_female(monstern v) {
 	if(!e1.is(Female) && e2.is(Female) && e1.level == e2.level && e1.race == e2.race)
 		return (monstern)(v + 1);
 	return (monstern)0;
+}
+
+monstern get_leader(monstern v) {
+	switch(v) {
+	case Goblin: case GoblinFemale: case GoblinBerserker: case GoblinBerserkerFemale: return GoblinChief;
+	default: return (monstern)0;
+	}
+}
+
+monstern get_tough(monstern v) {
+	switch(v) {
+	case Goblin: case GoblinFemale: return GoblinBerserker;
+	default: return (monstern)0;
+	}
 }
 
 int get_encounter_level(monstern type) {

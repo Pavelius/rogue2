@@ -70,7 +70,8 @@ enum featuren : unsigned char {
 };
 enum siten : unsigned char {
 	EmptyRoom, LootRoom,
-	StairsUpRoom, StairsDownRoom, StatueRoom,
+	StairsUpRoom, StairsDownRoom, CaveEntrance, CaveEmpthy,
+	StatueRoom,
 	MonstersLair, SwarmLair, PeaceLair,
 	Lake, CursedGraveyard, CursedRoom,
 	EvilTemple, NeutralTemple, GoodTemple, ForgottenShrine,
@@ -166,7 +167,7 @@ struct abox : apos {
 
 struct createsitei {
 	typedef void(*fnsite)(const abox& rc);
-	const char*		id;
+	siten			id;
 	char			chance; // Chance to appear. 0 - is always appear when rolled to generate.
 	featuren		feature; // Feature located in center of this site 
 	monstern		owner, encounter; // Encounter monsters
