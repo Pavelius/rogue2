@@ -158,7 +158,7 @@ static bool feature_is_hidden_trap(short unsigned n) {
 }
 
 static bool feature_is_hidden_door(short unsigned n) {
-	return area->features[n]==DoorHidden && area_is(n, Hidden);
+	return area->features[n] == DoorHidden && area_is(n, Hidden);
 }
 
 static bool is_close(unsigned char v) {
@@ -351,7 +351,7 @@ static void pray_effect(bool success, featuren altar) {
 	if(success) {
 		if(e.success && chance(60))
 			player->hear(e.success);
-		else if(chance(80)) {
+		else if(chance(90)) {
 			switch(altar) {
 			case AltarEvil: player->hear(DietySayEvil); break;
 			case AltarGood: player->hear(DietySayGood); break;
@@ -1107,18 +1107,17 @@ static bool enchant_item(creature* player, effectn spell, bool blessing, bool ru
 	if(!targets)
 		return false;
 	if(run) {
-		if(blessing) {
-			if(return_faith)
-				player->add(Faith, return_faith);
-			else {
-				// Mass effect
-				for(auto p : targets.records<item>())
-					p->apply(spell);
-			}
+		if(blessing && !return_faith) {
+			// Mass effect
+			for(auto p : targets.records<item>())
+				p->apply(spell);
 		} else {
+			// Single effect
 			auto p = (item*)targets.random();
 			if(p)
 				p->apply(spell);
+			if(blessing)
+				player->add(Faith, return_faith);
 		}
 	}
 	return true;
@@ -1201,8 +1200,8 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 			return false;
 		if(run) {
 			enchant(BloodLust, 12 * Hour);
-			//			if(blessing)
-			//				enchant(MageShield, 6 * Hour);
+			if(blessing)
+				create_minion(index, Ghoul);
 		}
 		break;
 	case PrayKnowledge: return enchant_item(this, IdentifyItem, blessing, run);

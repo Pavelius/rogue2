@@ -2021,9 +2021,12 @@ static void check_kill_quest_pass(creature* p) {
 
 void creature::kill() {
 	if(is(BlessOfRessurection)) {
+		remove(BlessOfRessurection);
+		featable::remove(BlessOfRessurection);
 		hits = hits_maximum;
 		experience += 50;
 		hear(DietySaySaveLife);
+		return;
 	}
 	if(player) {
 		cleanup_owner(getbsi(this), getbsi(player));
