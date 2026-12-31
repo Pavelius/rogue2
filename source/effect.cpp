@@ -168,10 +168,6 @@ static bool is_kickable(effectn spell) {
 	return true;
 }
 
-static void diety_say(speechn v) {
-	player->voice(PlayerHearVoice, getnm(speechn(v * 3 + xrand() % 3)), 0);
-}
-
 static int get_penalty(variantn target, void* object, formulan formula) {
 	if(!formula)
 		return 0;
@@ -342,16 +338,16 @@ static void pray_effect(bool success, featuren altar) {
 		player->act(' ', get_feel(e.feel, 1));
 	if(success) {
 		if(e.success && chance(60))
-			diety_say(e.success);
+			player->hear(e.success);
 		else if(chance(60)) {
 			switch(altar) {
-			case AltarEvil: diety_say(DietySayEvil); break;
-			case AltarGood: diety_say(DietySayGood); break;
-			default: diety_say(DietySayNeutral); break;
+			case AltarEvil: player->hear(DietySayEvil); break;
+			case AltarGood: player->hear(DietySayGood); break;
+			default: player->hear(DietySayNeutral); break;
 			}
 		} else {
 			static speechn mystery[] = {DietySayMystery, DietySayMysteryTime, DietySayMysteryStatue};
-			diety_say(maprnd(mystery));
+			player->hear(maprnd(mystery));
 		}
 	}
 	player->apply(e.id, success, true);
@@ -1138,8 +1134,8 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 			set(Illness, 0);
 			set(Poison, 0);
 			if(blessing) {
-				add_enchant(getbsi(this), DiseaseImmunity, 24 * Hour);
-				add_enchant(getbsi(this), PoisonImmunity, 24 * Hour);
+				enchant(DiseaseImmunity, 24 * Hour);
+				enchant(PoisonImmunity, 24 * Hour);
 			}
 		}
 		break;
@@ -1167,7 +1163,7 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		if(is(DeathImmunity))
 			return false;
 		if(run) {
-			add_enchant(getbsi(this), DeathImmunity, game.minutes + 24 * Hour);
+			enchant(DeathImmunity, 24 * Hour);
 			if(blessing)
 				set(BlessOfRessurection);
 		}
@@ -1192,8 +1188,8 @@ bool creature::apply(prayn pray, bool blessing, bool run) {
 		break;
 	case PrayKnowledge: return enchant_item(this, IdentifyItem, blessing, run);
 	case PrayDesecrate: return enchant_item(this, UncurseItem, blessing, run);
-	case PrayBlessing: return enchant_item(this, BlessItem, blessing, true);
-	case PrayMiracle: return enchant_item(this, CreateArtifact, blessing, true);
+	case PrayBlessing: return enchant_item(this, BlessItem, blessing, run);
+	case PrayMiracle: return enchant_item(this, CreateArtifact, blessing, run);
 	default: return false;
 	}
 	return true;
@@ -1250,8 +1246,14 @@ bool creature::cast(effectn spell, int mana_cost, int action_cost, bool run) {
 			targets.top(1);
 		for(auto p : targets)
 			apply_effect(p, spell);
-		if(mana_cost)
+		if(mana_cost) {
 			mana -= mana_cost;
+			if(is(BlessOfMana) && mana <= mana_maximum / 4) {
+				remove(BlessOfMana);
+				mana = mana_maximum;
+				hear(DietySayIntervention);
+			}
+		}
 		if(action_cost)
 			wait(action_cost);
 	}

@@ -138,7 +138,7 @@ enum speechn : unsigned char {
 	SayRefuseBuy, SayConfirmBuy, SayYouMustLeave, SayDontTrash,
 	DietySayRefuse, DietySayHeal, DietySayMana, DietySayCureDisease,
 	DietySayRestore, DietySayProtection, DietySayIdentify, DietySayUncurse,
-	DietySayBlessItem, DietySayArtifact,
+	DietySayBlessItem, DietySayArtifact, DietySayIntervention, DietySaySaveLife,
 	DietySayGood, DietySayNeutral, DietySayEvil, DietySayMystery, DietySayMysteryTime, DietySayMysteryStatue,
 	NoQuestForYou, YouReturnInQuest, DontPushMePlaceOwner, DontPushMe,
 	LastSpeech = DontPushMe,
@@ -239,12 +239,15 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	void damage(int v);
 	bool damage(int v, featn resistance);
 	void enchant(effectn spell, unsigned duration);
+	void enchant(featn v, unsigned duration);
 	void examine(item& it);
 	void fixact() { fixact(sight); }
 	void fixact(directionn d);
 	void fixact(visualn v);
 	void fixmsg(const char* format, int param, glown color);
 	void heal(int value);
+	void hear(messagen header, const char* format, const char* format_param) const;
+	void hear(speechn id) const;
 	bool is(abilityn v) const { return abilities[v] > 0; }
 	bool is(featn v) const { return featable::is(v); }
 	bool is(featn v, const item& m) const { return featable::is(v) || m.is(v) || m.ispower(v); }
@@ -292,7 +295,6 @@ struct creature : drawable, posable, statable, spellable, wearable {
 	void set(featn v) { basic.set(v); }
 	void setindex(short unsigned i);
 	void update();
-	void voice(messagen header, const char* format, const char* format_param);
 	void wait(int v) { wait_refresh += v; need_end_turn = true; }
 	void wait() { wait(100); }
 };

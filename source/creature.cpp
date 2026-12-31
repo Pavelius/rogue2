@@ -888,6 +888,11 @@ static void attack_effect_paralize(creature* opponent) {
 }
 
 static void attack_effect_drain(creature* opponent, abilityn ability) {
+	if(opponent->is(BlessOfDraining)) {
+		if(chance(40))
+			opponent->remove(BlessOfDraining);
+		return;
+	}
 	if(!opponent->resist(DeathResistance))
 		opponent->add(ability, 1);
 }
@@ -1905,6 +1910,10 @@ bool creature::apply(featn v, magicn magic, bool run) {
 	return true;
 }
 
+void creature::enchant(featn v, unsigned duration) {
+	add_enchant(getbsi(this), v, game.minutes + duration);
+}
+
 void creature::clear() {
 	remove_order(this);
 	memset((void*)this, 0, sizeof(*this));
@@ -2009,6 +2018,11 @@ static void check_kill_quest_pass(creature* p) {
 }
 
 void creature::kill() {
+	if(is(BlessOfRessurection)) {
+		hits = hits_maximum;
+		experience += 50;
+		hear(DietySaySaveLife);
+	}
 	if(player) {
 		cleanup_owner(getbsi(this), getbsi(player));
 		if(player->ishuman())
@@ -2215,6 +2229,11 @@ bool creature::roll(formulan v, int bonus) const {
 void creature::damage(int v) {
 	if(v <= 0)
 		return;
+	if(is(BlessOfHits) && hits <= hits_maximum / 4) {
+		remove(BlessOfHits);
+		hits = hits_maximum;
+		hear(DietySayIntervention);
+	}
 	fixmsg("-%1i", v, GlowRed);
 	hits -= v;
 	if(hits <= 0)
@@ -2236,13 +2255,19 @@ void creature::say(const char* format, ...) const {
 	printv(0, "\"", 0);
 }
 
-void creature::voice(messagen header, const char* format, const char* format_param) {
+void creature::hear(messagen header, const char* format, const char* format_param) const {
+	if(!ishuman())
+		return;
 	pushvalue<stringvar_gender> push_gender(is(Female) ? 0 : 1);
 	pushvalue<stringvar_name> push_name(name());
 	print(getnm(header));
 	print(": \"");
 	printv(0, format, format_param);
 	print("\"");
+}
+
+void creature::hear(speechn id) const {
+	hear(PlayerHearVoice, getnm(speechn(id * 3 + xrand() % 3)), 0);
 }
 
 void creature::say(speechn v) const {
