@@ -942,7 +942,7 @@ static bool area_apply(short unsigned index, effectn spell, bool run) {
 		}
 		break;
 	case Pray:
-		if(f != AltarGood && f != AltarEvil && f != AltarNeutral)
+		if(!player->get(Faith) || (f != AltarGood && f != AltarEvil && f != AltarNeutral))
 			return false;
 		if(run)
 			pray_effect(true, f);
