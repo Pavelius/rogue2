@@ -68,6 +68,7 @@ struct landscapei {
 	char			random_count;
 	siten			last; // Group of random sites last of rooms.
 	fnevent			prepare[4];
+	monstern        dweller; // This is main dweller of area.
 };
 extern landscapei landscapes[];
 
@@ -125,8 +126,18 @@ template<> slice<landscapen> random_group<landscapen>(landscapen v) {
 	}
 }
 
+static monstern get_dweller() {
+	auto p = find_location(area->index);
+	if(p)
+		return p->dweller;
+	return landscapes[area->type].dweller;
+}
+
 monstern random_encounter(siten v) {
-	return sites[v].encounter;
+	auto r = sites[v].encounter;
+	if(r == CurrentDweller)
+		return get_dweller();
+	return r;
 }
 
 static void generate_random_npc() {
@@ -1210,14 +1221,14 @@ createsitei sites[] = {
 	{CaveEntrance, 0, StairsDown, {}, Human, {MarkMap}, NoItem, {shape_cave_entrance}},
 	{CaveEmpthy, 0, NoFeature, {}, Human, {}, NoItem, {shape_cave_entrance}},
 	{StatueRoom, 20, Statue, {}, Human, {MarkMap}, RandomLoot},
-	{MonstersLair, 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, RandomLoot, {some_blood, one_chest}},
+	{MonstersLair, 0, NoFeature, {}, CurrentDweller, {HostileEncounter}, RandomLoot, {some_blood, one_chest}},
 	{SwarmLair, 0, NoFeature, {}, RandomSwarm, {HostileEncounter}, RandomLoot, {some_bones, one_treasure}},
-	{PeaceLair, 0, NoFeature, {}, RandomGoblinoid, {}, RandomLoot, {}},
+	{PeaceLair, 0, NoFeature, {}, CurrentDweller, {}, RandomLoot, {}},
 	{Lake, 0, NoFeature, {}, {}, {}, NoItem, {gen_lake}},
 	{CursedGraveyard, 0, Grave, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {one_chest}},
 	{CursedRoom, 0, NoFeature, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
 	{EvilTemple, 0, AltarEvil, {}, RandomUndeadLow, {MarkMap, HostileEncounter}, RandomLoot, {some_blood}},
-	{NeutralTemple, 0, AltarNeutral, {}, RandomGoblinoid, {MarkMap, HostileEncounter}, RandomLoot, {}},
+	{NeutralTemple, 0, AltarNeutral, {}, CurrentDweller, {MarkMap, HostileEncounter}, RandomLoot, {}},
 	{GoodTemple, 0, AltarGood, {}, Human, {MarkMap}, RandomLoot, {}},
 	{ForgottenShrine, 0, RandomAltar, {}, Human, {MarkMap}, RandomLoot, {some_treasures}},
 	{AbandonedForge, 40, Furnance, {}, Human, {MarkMap}, RandomIgnot, {few_ignot, one_chest}},
@@ -1232,9 +1243,9 @@ createsitei sites[] = {
 	{GateRoom, 10, GatePortal, {}, {}, {MarkMap}, RandomLoot, {}},
 	{AlchemyLab, 15, AlchemyTable, {}, {}, {MarkMap}, RandomPotion, {}},
 	{LivingStatuesRoom, 20, NoFeature, {}, {}, {}, RandomLoot, {}},
-	{BleedingPlace, 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {many_blood}},
+	{BleedingPlace, 0, NoFeature, {}, Goblin, {HostileEncounter}, NoItem, {many_blood}},
 	{AncientLibrary, 40, NoFeature, {}, {}, {}, RandomTome, {some_web}},
-	{DeadlyRoom, 0, NoFeature, {}, RandomGoblinoid, {HostileEncounter}, NoItem, {some_blood}},
+	{DeadlyRoom, 0, NoFeature, {}, Goblin, {HostileEncounter}, NoItem, {some_blood}},
 	{ChargedRoom, 0, NoFeature, {}, {}, {}, RandomRod, {}},
 	{CrackedRoom, 0, NoFeature, {}, {}, {}, RandomOre, {}},
 	{ManaFilledRoom, 0, NoFeature, {}, {}, {}, NoItem, {}},

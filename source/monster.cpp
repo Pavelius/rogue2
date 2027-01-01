@@ -78,8 +78,8 @@ static monsteri monsters[] = {
 	{TrollFemale, 0, Troll, 45, 20, 10, BloodyRemains, "troll", {Woodcutting, FoodReservation, Gemcutting, Mining, DarkVision, Female}},
 	{Goblin, 1, Goblin, 10, 30, 10, BloodyRemains, "0", {Dagger, Dodge}},
 	{GoblinFemale, 1, Goblin, 10, 30, 10, BloodyRemains, "0_f", {Female, Dagger, Dodge}},
-	{GoblinBerserker, 3, Goblin, 10, 30, 10, BloodyRemains, "324", {Axe, Dodge}},
-	{GoblinBerserkerFemale, 3, Goblin, 10, 30, 10, BloodyRemains, "324_f", {Axe, Dodge, Female}},
+	{GoblinBerserker, 3, Goblin, 10, 30, 10, BloodyRemains, "324", {Axe, Dodge, Rage}},
+	{GoblinBerserkerFemale, 3, Goblin, 10, 30, 10, BloodyRemains, "324_f", {Axe, Dodge, Rage, Female}},
 	{GoblinChief, 5, Goblin, 10, 30, 10, BloodyRemains, "323", {Spear, ShieldMedium, LeatherArmor, Dodge}},
 	{GoblinChiefFemale, 5, Goblin, 10, 30, 10, BloodyRemains, "323_f", {Spear, ShieldMedium, LeatherArmor, Dodge, Female}},
 	{OrkWild, 3, Ork, 30, 15, 10, BloodyRemains, "349", {Spear, LeatherArmor}},
@@ -158,7 +158,7 @@ static monsteri monsters[] = {
 	{BarbarianLeaderFemale, 5, Human, 25, 20, 10, BloodyRemains, "352_f", {Axe, ShieldSmall, ScaleMail, Female}},
 	{GuardSpearman, 5, Human, 25, 20, 15, BloodyRemains, "57", {Spear, ScaleMail}},
 	{GuardSwordman, 8, Human, 30, 25, 20, BloodyRemains, "185", {LongSword, ScaleMail}},
-	{GuardSwordmanMaster, 13, Human, 35, 30, 15, BloodyRemains, "186", {LongSword, ChainMail, WeaponSkill}},
+	{GuardSwordmanMaster, 13, Human, 35, 30, 15, BloodyRemains, "186", {LongSword, ChainMail, WeaponSkill, DisarmingHit}},
 	{MilitaLeader, 5, Human, 30, 30, 10, BloodyRemains, "109", {Dagger, LeatherArmor, Dodge}},
 	{Milita, 3, Human, 25, 25, 15, BloodyRemains, "108", {Dagger, LeatherArmor, Dodge}},
 	{MilitaFemale, 3, Human, 25, 25, 15, BloodyRemains, "108_f", {Dagger, LeatherArmor, Dodge, Female}},
@@ -202,6 +202,7 @@ monstern get_leader(monstern v) {
 monstern get_tough(monstern v) {
 	switch(v) {
 	case Goblin: case GoblinFemale: return GoblinBerserker;
+	case OrkWild: case OrkWildFemale: return OrkWarrior;
 	default: return (monstern)0;
 	}
 }

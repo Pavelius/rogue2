@@ -102,7 +102,7 @@ enum itemn : unsigned char {
 	LastRandomItem = RandomLag,
 };
 enum featn : unsigned char {
-	BleedingHit, MightyHit, ParalizeHit, SlashingHit, PierceHit,
+	BleedingHit, MightyHit, ParalizeHit, SlashingHit, PierceHit, DisarmingHit,
 	StunningHit, PushHit, VorpalHit, RetaliateHit, DrainStrenght,
 	WeakPoison, StrongPoison, DeathPoison, CauseIllness,
 	AcidDamage, ColdDamage, FireDamage,
@@ -205,7 +205,7 @@ struct item {
 	bool iscoins() const { return type >= SP && type <= GP; }
 	bool isherb() const { return type >= FirstHerb && type <= LastHerb; }
 	bool ismagical() const;
-	bool isnatural() const { return type <= Slam; }
+	bool isnatural() const { return type <= GreatSlam; }
 	bool ispower(variant v) const;
 	void join(item& v);
 	void loot();

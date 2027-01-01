@@ -145,20 +145,34 @@ static bool is_hostile(monstern v) {
 	}
 }
 
-static monstern random_monster(monstern type) {
+static int encounter_count(int level) {
+	if(!area->level || level <= area->level)
+		return xrand(2, 4);
+	else if(level == area->level + 1)
+		return xrand(1, 2);
+	else
+		return 1;
 }
 
-static void random_encounter(apos center, monstern monster, bool hostile) {
-	if(monster == RandomNPC) {
+static void random_monster(apos center, monstern type, bool enemy) {
+	for(auto i = encounter_count(get_encounter_level(type)); i > 0; i--) {
+		auto female = get_female(type);
+		if(female && chance(40))
+			create_monster(center, female, enemy);
+		else
+			create_monster(center, type, enemy);
+	}
+}
+
+static void random_encounter(apos center, monstern type, bool enemy) {
+	switch(type) {
+	case RandomNPC:
 		if(area_have_npc(center, 3))
 			return; // If any other npc present
 		place_hidden_npc(center);
-	} else {
-		if(area_have_monsters(center, 3))
-			return; // If any monster present - not spawn any 
-		int count, level;
-		switch(monster) {
-		case RandomFamily:
+		break;
+	case RandomFamily:
+		if(!area_have_monsters(center, 3)) { // If any monster present - not spawn
 			create_monster(center, PeasantMale, false);
 			if(chance(60)) {
 				create_monster(center, PeasantFemale, false);
@@ -167,20 +181,20 @@ static void random_encounter(apos center, monstern monster, bool hostile) {
 						create_monster(center, RandomChild, false);
 				}
 			}
-			break;
-		default:
-			monster = random(monster);
-			level = get_encounter_level(monster);
-			if(!area->level || level <= area->level)
-				count = xrand(1, 4);
-			else if(level == area->level + 1)
-				count = xrand(1, 2);
-			else
-				count = 1;
-			while(count-- > 0)
-				create_monster(center, monster, hostile);
-			break;
 		}
+		break;
+	default:
+		if(!area_have_monsters(center, 3)) { // If any monster present - not spawn
+			type = random(type);
+			auto tought = get_tough(type);
+			auto leader = get_leader(type);
+			random_monster(center, type, enemy);
+			if(tought && area->level >= get_encounter_level(tought))
+				random_monster(center, tought, enemy);
+			if(leader && area->level >= get_encounter_level(leader))
+				create_monster(center, leader, enemy);
+		}
+		break;
 	}
 }
 

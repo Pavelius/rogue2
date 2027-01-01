@@ -1,6 +1,7 @@
 #pragma once
 
 enum landscapen : unsigned char;
+enum monstern : unsigned char;
 
 enum crisisn : unsigned char {
     UndeadInvasion,
@@ -43,6 +44,7 @@ extern crisisi		crisis; // Current game major threat
 
 struct locationi {
     locationn       location; // This marker of current location.
+    monstern        dweller; // This is main dweller of area.
     short unsigned  index; // Position on world map.
     short unsigned  levels; // Count levels
     landscapen      ground, around, below; // Landscape in this place, around and below on world map.

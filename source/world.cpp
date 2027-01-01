@@ -1,4 +1,5 @@
 #include "area.h"
+#include "creature.h"
 #include "game.h"
 #include "rand.h"
 #include "slice.h"
@@ -9,27 +10,27 @@ locationi* location;
 
 locationi location_data[] = {
 	// Human kindom
-	{GreenAcresVillage, m2i(32, 32), 4, Village, Plains, Ruins},
-	{LightWoodVillage, m2i(32, 19), 0, Village, Forest},
-	{DeppWoodVillage, m2i(39, 42), 0, Village, DeepForest},
-	{RiverSwampVillage, m2i(18, 32), 0, Village, Swamp},
-	{RedHillsVillage, m2i(46, 13), 0, Village, Hills},
+	{GreenAcresVillage, PeasantMale, m2i(32, 32), 4, Village, Plains, Ruins},
+	{LightWoodVillage, PeasantMale, m2i(32, 19), 0, Village, Forest},
+	{DeppWoodVillage, PeasantMale, m2i(39, 42), 0, Village, DeepForest},
+	{RiverSwampVillage, PeasantMale, m2i(18, 32), 0, Village, Swamp},
+	{RedHillsVillage, PeasantMale, m2i(46, 13), 0, Village, Hills},
 	// Other factions
-	{DwarvenKindom, m2i(13, 17), 40, Mountains, Mountains, Ruins},
-	{OrkBloodPeaks, m2i(60, 18), 40, Mountains, Mountains, Caves},
-	{DarkElfAbbys, m2i(3, 26), 60, Mountains, Mountains, Caves},
-	{GoblinEndlessDungeon, m2i(49, 60), 100, Mountains, Hills, Caves},
-	{UndeadDarkCitadel, m2i(3, 52), 30, Swamp, Swamp, Caves},
-	{DragonLair, m2i(39, 3), 25, Mountains, Mountains, Mines},
+	{DwarvenKindom, DwarfSmith, m2i(13, 17), 40, Mountains, Mountains, Ruins},
+	{OrkBloodPeaks, OrkWild, m2i(60, 18), 40, Mountains, Mountains, Caves},
+	{DarkElfAbbys, OrkWild, m2i(3, 26), 60, Mountains, Mountains, Caves},
+	{GoblinEndlessDungeon, Goblin, m2i(49, 60), 100, Mountains, Hills, Caves},
+	{UndeadDarkCitadel, Skeleton, m2i(3, 52), 30, Swamp, Swamp, Caves},
+	{DragonLair, Kobold, m2i(39, 3), 25, Mountains, Mountains, Mines},
 	// Random dungeons
-	{OldTower, m2i(27, 35), 4, Plains, Plains},
-	{ActientTemple, m2i(32, 51), 8, DeepForest, DeepForest},
-	{FloodedBurrows, m2i(15, 36), 5, Swamp, Swamp},
-	{ForgottenMine, m2i(45, 27), 20, Hills, Hills},
-	{ForestGrove, m2i(23, 16), 10, Forest, Forest},
+	{OldTower, Goblin, m2i(27, 35), 4, Plains, Plains},
+	{ActientTemple, Goblin, m2i(32, 51), 8, DeepForest, DeepForest},
+	{FloodedBurrows, Goblin, m2i(15, 36), 5, Swamp, Swamp},
+	{ForgottenMine, Goblin, m2i(45, 27), 20, Hills, Hills},
+	{ForestGrove, Goblin, m2i(23, 16), 10, Forest, Forest},
 	// Secret dungeons
-	{BanditLair, m2i(20, 22), 3, DeepForest, DeepForest},
-	{AssassinsGuild, m2i(54, 39), 5, DeepForest, DeepForest},
+	{BanditLair, Goblin, m2i(20, 22), 3, DeepForest, DeepForest},
+	{AssassinsGuild, Goblin, m2i(54, 39), 5, DeepForest, DeepForest},
 };
 static_assert(lenghtof(location_data) == LastLocation + 1, "Invalid locations count");
 

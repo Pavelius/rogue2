@@ -105,13 +105,12 @@ template<> slice<monstern> random_group(monstern v) {
 	static monstern random_undead_low[] = {Skeleton, Skeleton, Skeleton, Zombie, Zombie, Ghoul};
 	static monstern random_predators[] = {Wolf, Bear, Boar};
 	static monstern random_herd_animals[] = {Rabbit, RabbitFemale, Boar};
-	static monstern random_goblinoid[] = {Goblin, GoblinFemale, Hobgoblin, HobgoblinFemale, Kobold, KoboldFemale};
+	static monstern random_goblinoid[] = {Goblin, Hobgoblin, Kobold};
 	static monstern random_swarm[] = {GiantBat, Rat};
 	switch(v) {
 	case RandomBeggar: return random_beggar;
 	case RandomChild: return random_child;
 	case RandomFamily: case RandomPeasant: return random_peasant;
-	case RandomGoblinoid: return random_goblinoid;
 	case RandomVillager: return random_villager;
 	case RandomPredators: return random_predators;
 	case RandomHerdAnimals: return random_herd_animals;
@@ -899,6 +898,15 @@ static void attack_effect_drain(creature* opponent, abilityn ability) {
 		opponent->add(ability, 1);
 }
 
+static void attack_effect_disarm(creature* attacker, creature* opponent) {
+	if(opponent->wears[MeleeWeapon].isnatural())
+		return;
+	if(!opponent->roll(Strenght)) {
+		drop_item(attacker->index, opponent->wears[MeleeWeapon]);
+		opponent->update();
+	}
+}
+
 static void special_attack(item& weapon, creature* opponent, int& armor, int& damage) {
 	if(player->is(VorpalHit, weapon)) {
 		if(!opponent->resist(DeathResistance, DeathImmunity)) {
@@ -1023,6 +1031,8 @@ static void make_attack(item& weapon, int attack_skill, int damage_percent) {
 				poison_attack(opponent, xrand(2, 7));
 			if(player->is(DrainStrenght, weapon))
 				attack_effect_drain(opponent, StrenghtDrained);
+			if(player->is(DisarmingHit, weapon))
+				attack_effect_disarm(player, opponent);
 			if(critical_hit) {
 				opponent->fixact(BloodVisual);
 				if(player->is(WeakPoison, weapon))

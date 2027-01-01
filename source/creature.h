@@ -121,9 +121,10 @@ enum monstern : unsigned char {
 	FirstNpc = PriestOfGod,
 	FirstMonster = Goblin, LastMonster = YoungGirlCute,
 	RandomPeasant, RandomChild, RandomBeggar, RandomVillager,
-	RandomUndeadLow, RandomSwarm, RandomGoblinoid,
+	RandomUndeadLow, RandomSwarm,
 	RandomFamily, RandomNPC, RandomPredators, RandomHerdAnimals,
-	FirstRandomMonster = RandomPeasant, LastRandomMonster = RandomHerdAnimals
+	FirstRandomMonster = RandomPeasant, LastRandomMonster = RandomHerdAnimals,
+	CurrentDweller,
 };
 enum backgroundn : unsigned char {
 	Commoner,
@@ -317,7 +318,7 @@ monstern get_female(monstern type);
 monstern get_leader(monstern type);
 monstern get_minions(monstern type);
 monstern get_race(monstern type);
-monstern get_tought(monstern type);
+monstern get_tough(monstern type);
 
 point i2s(short unsigned i);
 
