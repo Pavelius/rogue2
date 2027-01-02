@@ -335,6 +335,7 @@ void check_level_up();
 void create_creature(monstern type);
 void create_creature(monstern race, backgroundn background, int level);
 void create_creature(short unsigned index_position, monstern type);
+void create_finish();
 void create_monster(short unsigned index_position, monstern type, bool enemy = true, bool only_if_no_other = false);
 void create_minion(short unsigned index_position, monstern type);
 void creature_every_minute();

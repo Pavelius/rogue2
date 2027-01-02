@@ -240,6 +240,10 @@ bool is_female(monstern base, monstern compare) {
 }
 
 static void add_equipment_stat(itemn type) {
+	type = random(type);
+	item it(type);
+	it.create(0, 0, 0);
+	player->equip(it);
 }
 
 static void apply_stats(const statblock& e, int mode) {
@@ -330,6 +334,8 @@ static void create_example(creature& e, monstern type, int mode) {
 		if(player->wears[MeleeWeapon].is(n))
 			player->set(n);
 	}
+	create_finish();
+	update_player();
 }
 
 static void add(stringbuilder& sb, abilityn v) {
@@ -364,6 +370,8 @@ static void add(stringbuilder& sb, abilityn v) {
 
 void content_monsters(stringbuilder& sb, monstern page) {
 	pushvalue<player> push;
+	pushvalue<need_update_creatures> push_creatures;
+	pushvalue<need_update_items> push_items;
 	creature cmax; create_example(cmax, page, 1);
 	creature cmin; create_example(cmin, page, -1);
 	sb.addn("/tab 80");

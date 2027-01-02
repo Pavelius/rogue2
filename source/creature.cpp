@@ -305,7 +305,7 @@ static void update_abilities() {
 	}
 }
 
-static void create_finish() {
+void create_finish() {
 	player->hits = player->hits_maximum;
 	player->mana = player->mana_maximum;
 	player->abilities[Faith] = player->get(FaithMaximum);
@@ -316,6 +316,8 @@ static void copy_stats(statable& v1, const statable& v2, abilityn from, abilityn
 }
 
 static void update_boost_effect() {
+	if(!bsdata<creature>::have(player))
+		return;
 	short unsigned parent = getbsi(player);
 	for(auto& e : bsdata<enchanti>()) {
 		if(e && e.parent == parent)
