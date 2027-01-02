@@ -3,6 +3,7 @@
 #include "creature.h"
 #include "draw.h"
 #include "game.h"
+#include "pushvalue.h"
 #include "view_list.h"
 
 static messagen topic_elements[] = {Abilities, Races, Skills, Spells, Monsters};
@@ -12,7 +13,7 @@ static int topic_current, topic_origin;
 static int content_current, content_origin;
 
 static void add(stringbuilder& sb, const formulai& v) {
-	if(v.multiplier == 1 && v.divider == 1)
+	if(v.multiplier == 1 && v.divider == 1 && !v.base)
 		return;
 	sb.add("[~");
 	sb.adds(getnm(v.ability));
@@ -44,7 +45,7 @@ static void paint_message(int index, void* data) {
 
 static void paint_content(int index, void* data) {
 	pushrect push;
-	auto v = *((abilityn*)data);
+	auto v = *((const unsigned char*)data);
 	caret.x += 4; width -= 4 * 2;
 	text(content_names[v]);
 }
@@ -100,11 +101,13 @@ static void content_window() {
 	default: break;
 	}
 	setoffset(4, 0);
+	pushvalue<clipping> push_clip;
+	setclipall();
 	textf(temp);
 }
 
 static void select_monsters(collection& result) {
-	for(auto n = FirstMonster; n <= LastMonster - 1; n = (monstern)(n + 1)) {
+	for(auto n = FirstMonster; n <= LastMonster; n = (monstern)(n + 1)) {
 		result.add(n);
 		if(is_female(n, (monstern)(n+1)))
 			n = (monstern)(n+1);

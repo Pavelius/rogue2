@@ -109,7 +109,7 @@ void choose_list_command() {
 		*((int*)focus) = hparam;
 }
 
-void paint_list(int& origin, int& current, int maximum, void* elements, size_t element_size, int row_height, fnlistrow proc, fnevent choose) {
+void paint_list(int& origin, int& current, int maximum, void* elements, unsigned element_size, int row_height, fnlistrow proc, fnevent choose) {
 	if(!height || !width || !row_height)
 		return;
 	pushrect push;

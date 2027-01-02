@@ -91,7 +91,7 @@ static spelli spell_data[] = {
 	{MineCave, Tile, 0, {Local, LongTimeAction, ToolRequired, UseUntrained}, ChanceMineWall, PickAxe},
 	{MeldOre, Item, 0, {LongTimeAction}, ChanceMeldOre},
 	{KillInnocent, Monster, 0, {Local}, ChanceBackstabbing},
-	{SearchRoom, Site, 0, {LongTimeAction}, ChanceFindItems},
+	{SearchRoom, Site, 0, {LongTimeAction, HumanOnly}, ChanceFindItems},
 	{LearnStatue, Feature, 0, {Local, LongTimeAction}, ChanceLearnForgottenStory},
 	{TalkQuest, Monster, 0, {Local, HumanOnly}},
 	{TalkToNpc, Monster, 0, {Local, HumanOnly}, ChanceGatherInformation},
@@ -364,6 +364,7 @@ static void pray_effect(bool success, featuren altar) {
 	}
 	player->apply(e.id, success, true);
 	player->add(Faith, -e.cost);
+	update_player();
 	if(success)
 		player->experience += 20;
 }

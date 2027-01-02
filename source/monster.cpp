@@ -106,7 +106,7 @@ static monsteri monsters[] = {
 	{HillGiant, 10, HillGiant, 70, 15, 10, BloodyRemains, "31", {Slam}},
 	{HillGiantFemale, 10, HillGiant, 70, 15, 10, BloodyRemains, "31_f", {Slam, Female}},
 	{HillGiantChieftain, 15, HillGiant, 80, 15, 10, BloodyRemains, "250", {Slam, Damage}},
-	{HillGiantChieftain, 15, HillGiant, 80, 15, 10, BloodyRemains, "250_f", {Slam, Damage, Female}},
+	{HillGiantChieftainFemale, 15, HillGiant, 80, 15, 10, BloodyRemains, "250_f", {Slam, Damage, Female}},
 	{Bear, 7, Bear, 50, 20, 4, BloodyRemains, "347", {Claws}},
 	{Boar, 4, Boar, 30, 25, 3, BloodyRemains, "357", {Slam, Block}},
 	{Wolf, 3, Wolf, 20, 30, 4, BloodyRemains, "113", {Bite, BleedingHit, WeaponSkill, FastMove}},
@@ -151,11 +151,11 @@ static monsteri monsters[] = {
 	{Beggar, 3, Human, 15, 12, 12, BloodyRemains, "312", {}},
 	{BeggarFemale, 3, Human, 15, 12, 12, BloodyRemains, "312_f", {Female}},
 	{EvilNecromancer, 5, Human, 15, 20, 30, BloodyRemains, "126", {Staff, SummonUndead}},
-	{EvilNecromancer, 5, Human, 15, 20, 30, BloodyRemains, "126_f", {Staff, SummonUndead, Female}},
-	{BarbarianWarrior, 3, Human, 20, 20, 10, BloodyRemains, "351", {Axe, ShieldSmall, LeatherArmor}},
-	{BarbarianWarriorFemale, 3, Human, 20, 20, 10, BloodyRemains, "351_f", {Axe, ShieldSmall, LeatherArmor, Female}},
-	{BarbarianLeader, 5, Human, 25, 20, 10, BloodyRemains, "352", {Axe, ShieldSmall, ScaleMail}},
-	{BarbarianLeaderFemale, 5, Human, 25, 20, 10, BloodyRemains, "352_f", {Axe, ShieldSmall, ScaleMail, Female}},
+	{EvilNecromancerFemale, 5, Human, 15, 20, 30, BloodyRemains, "126_f", {Staff, SummonUndead, Female}},
+	{BarbarianWarrior, 3, Human, 20, 20, 10, BloodyRemains, "351", {Axe, ShieldSmall, LeatherArmor, Rage}},
+	{BarbarianWarriorFemale, 3, Human, 20, 20, 10, BloodyRemains, "351_f", {Axe, ShieldSmall, LeatherArmor, Rage, Female}},
+	{BarbarianLeader, 5, Human, 25, 20, 10, BloodyRemains, "352", {Axe, ShieldSmall, ScaleMail, Rage}},
+	{BarbarianLeaderFemale, 5, Human, 25, 20, 10, BloodyRemains, "352_f", {Axe, ShieldSmall, ScaleMail, Rage, Female}},
 	{GuardSpearman, 5, Human, 25, 20, 15, BloodyRemains, "57", {Spear, ScaleMail}},
 	{GuardSwordman, 8, Human, 30, 25, 20, BloodyRemains, "185", {LongSword, ScaleMail}},
 	{GuardSwordmanMaster, 13, Human, 35, 30, 15, BloodyRemains, "186", {LongSword, ChainMail, WeaponSkill, DisarmingHit}},
@@ -239,6 +239,9 @@ bool is_female(monstern base, monstern compare) {
 	return get_female(base) == compare;
 }
 
+static void add_equipment_stat(itemn type) {
+}
+
 static void apply_stats(const statblock& e, int mode) {
 	// Additional skills and ability from template
 	for(abilityn i = (abilityn)0; i < lenghtof(e.abilities); i = (abilityn)(i + 1)) {
@@ -251,7 +254,7 @@ static void apply_stats(const statblock& e, int mode) {
 	player->known.add(e);
 	// Items equip by template
 	for(auto v : e.items)
-		add_equipment(v);
+		add_equipment(v, mode == 0);
 	// Finale touch
 	if(e.is(Undead)) {
 		player->set(PoisonImmunity);
@@ -318,6 +321,7 @@ static int calc(formulan v, const monsteri& e) {
 }
 
 static void create_example(creature& e, monstern type, int mode) {
+	pushvalue<xrand_seed> push_seed;
 	e.clear(); player = &e;
 	player_apply(type, mode);
 	update_player();
@@ -376,7 +380,7 @@ void content_monsters(stringbuilder& sb, monstern page) {
 	add(sb, Parry);
 	add(sb, Armor);
 	add(sb, BalisticSkill);
-	sb.addn("\n", getnm(Feats));
+	sb.addn("\n");
 	auto ph = sb.get();
 	// Feats
 	for(auto n = (featn)0; n <= LastNamedFeat; n = (featn)(n + 1)) {

@@ -327,7 +327,7 @@ int get_experience_need(int level);
 int get_heroes_count();
 
 void add_alignment(int value);
-void add_equipment(itemn type);
+void add_equipment(itemn type, bool add_to_inventiry = true);
 void add_value(abilityn v, int value, int minimum = -120, int maximum = 120);
 void balance_alignment(int value);
 void check_human_turn();
