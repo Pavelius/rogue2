@@ -299,7 +299,8 @@ static void update_abilities() {
 		add_value(Block, 3);
 		add_value(BlockRanged, 3);
 	}
-	if(player->is(BloodLust) || (player->is(Rage) && player->hits <= player->hits_maximum / 2)) {
+	if(player->is(BloodLust)
+		|| (player->is(Rage) && player->hits > 0 && player->hits <= player->hits_maximum / 2)) {
 		add_value(Damage, 2);
 		add_value(WeaponSkill, 10);
 	}

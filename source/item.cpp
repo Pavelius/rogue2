@@ -793,19 +793,17 @@ int item::price(int skill, int shop_skill) const {
 	return price() * (160 + shop_skill - skill) / 100;
 }
 
-void add_equipment(itemn type, bool add_to_inventory) {
+void add_equipment(itemn type) {
 	type = random(type);
 	item it(type);
 	it.loot();
 	it.create();
 	player->equip(it);
-	if(add_to_inventory) {
-		if(it)
-			add_item(0xFFFF, getbsi(player), it);
-	}
+	if(it)
+		add_item(0xFFFF, getbsi(player), it);
 	auto ammo = get_ammo(type);
 	if(ammo)
-		add_equipment(ammo, add_to_inventory);
+		add_equipment(ammo);
 }
 
 bool item::is(itemn v) const {

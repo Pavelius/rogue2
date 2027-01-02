@@ -257,8 +257,12 @@ static void apply_stats(const statblock& e, int mode) {
 	// Spells by template
 	player->known.add(e);
 	// Items equip by template
-	for(auto v : e.items)
-		add_equipment_stat(v);
+	for(auto v : e.items) {
+		if(mode != 0)
+			add_equipment_stat(v);
+		else
+			add_equipment(v);
+	}
 	// Finale touch
 	if(e.is(Undead)) {
 		player->set(PoisonImmunity);
@@ -334,8 +338,6 @@ static void create_example(creature& e, monstern type, int mode) {
 		if(player->wears[MeleeWeapon].is(n))
 			player->set(n);
 	}
-	create_finish();
-	update_player();
 }
 
 static void add(stringbuilder& sb, abilityn v) {
